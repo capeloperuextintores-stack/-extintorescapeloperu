@@ -6,7 +6,7 @@ import MigasDePan from '../../../components/MigasDePan.astro';
 import ClaseFuego from '../../../components/ClaseFuego.astro';
 import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
-import { agruparPorCategoria, agruparEspecificaciones, relacionados } from '../../../lib/catalogo';
+import { agruparPorCategoria, agruparEspecificaciones, opcionesProducto, relacionados } from '../../../lib/catalogo';
 import { obtenerSitio } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -121,7 +121,8 @@ const enlaceAccion =
           </ul>
         )
       }
-      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={d.capacidades ?? []} variante="amplia" />
+      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesProducto(d.capacidades, d.presentaciones)} variante="amplia" />
+      {d.presentaciones?.includes('Vacío') && <p class="text-sm text-tinta-suave">La presentación vacía se vende a distribuidores.</p>}
       {
         d.ficha_tecnica && (
           <a href={d.ficha_tecnica} class={enlaceAccion} target="_blank" rel="noopener">

@@ -6,7 +6,7 @@ import { iniciarPestanas } from '../lib/pestanas.ts';
 type Campo = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const raiz = document.querySelector<HTMLElement>('[data-contacto-inicio]')!;
-const datos: { whatsapp: string; urlWeb: string; horario: Tramo[] } = JSON.parse(
+const datos: { whatsapp: string; urlWeb: string; horario: Tramo[]; feriados: string[] } = JSON.parse(
   raiz.querySelector('[data-datos]')!.textContent!,
 );
 
@@ -41,7 +41,7 @@ function rellenar(select: HTMLSelectElement, opciones: string[]) {
 function actualizarDias() {
   const ahora = new Date();
   fechas = new Map(
-    proximosDias(datos.horario, ahora, 10)
+    proximosDias(datos.horario, ahora, 10, datos.feriados)
       .filter((f) => franjasDe(datos.horario, f, ahora).length)
       .map((f) => [formatoDia.format(f), f]),
   );

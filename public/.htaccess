@@ -2,6 +2,13 @@ ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
 
+# 301 de las URLs del catálogo anterior. Solo se comprueban en Hostinger (astro preview no lee .htaccess).
+# El orden importa: gana la primera regla que coincide.
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/(rodante|rodante-ul)/?$ /productos/extintores-rodantes/$1/
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/([a-z0-9-]+)/?$ /productos/extintores-portatiles/$1/
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/?$ /productos/extintores-portatiles/
+RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-portatiles/
+
 # Activar el certificado SSL en hPanel antes de subir este archivo, o el sitio dará error.
 # Redirige con 301 a https y www (solo para el dominio real; localhost no se toca).
 <IfModule mod_rewrite.c>

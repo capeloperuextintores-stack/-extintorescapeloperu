@@ -1,7 +1,8 @@
 {
   "titulo": "Extintor portátil asiático PQS-ABC",
-  "titulo_corto": "PQS-ABC",
-  "categoria": "extintores",
+  "titulo_corto": "PQS",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "resumen": "Extintor multiusos de polvo químico seco para fuegos A, B y C. Seguro en equipos eléctricos (no conductor).",
   "imagen": "/images/uploads/pqs-abc.png",
   "imagen_alt": "Extintor rojo de 12 kg sobre un pedestal metálico rojo con letrero de extintor",

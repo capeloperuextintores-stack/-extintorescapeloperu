@@ -1,10 +1,11 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
   "titulo": "Extintor portátil americano de agua presurizada tipo A con certificación UL",
-  "titulo_corto": "Agua presurizada",
+  "titulo_corto": "Agua",
   "resumen": "Extintor portátil americano de agua presurizada tipo A, con certificación UL.",
   "clases_fuego": [
     "A"

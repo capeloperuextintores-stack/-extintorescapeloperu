@@ -1,5 +1,6 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-rodantes",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,

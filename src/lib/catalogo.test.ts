@@ -6,6 +6,7 @@ import {
   indiceCotizacion,
   megaMenuProductos,
   megaMenuServicios,
+  opcionesProducto,
   ordenar,
   productosPortada,
   relacionados,
@@ -111,4 +112,19 @@ test('indiceCotizacion: producto con 2 capacidades y servicio sin opciones', () 
   assert.deepEqual(idx['producto:sin'].opciones, []);
   assert.deepEqual(idx['servicio:recarga'], { titulo: 'Serv recarga', href: '/servicios/recarga/', opciones: [] });
   assert.equal(Object.keys(idx).length, 3);
+});
+
+test('opcionesProducto: cruza ambas listas o devuelve la que haya', () => {
+  const pres = ['Cargado', 'Vacío'];
+  assert.deepEqual(opcionesProducto(['2 kg', '4 kg'], pres), ['2 kg · Cargado', '2 kg · Vacío', '4 kg · Cargado', '4 kg · Vacío']);
+  assert.deepEqual(opcionesProducto(['2 kg']), ['2 kg']);
+  assert.deepEqual(opcionesProducto(undefined, pres), pres);
+  assert.deepEqual(opcionesProducto(), []);
+  // Rodante de acero inoxidable: el agente va dentro de la capacidad.
+  assert.deepEqual(opcionesProducto(['50 L · Espuma'], pres), ['50 L · Espuma · Cargado', '50 L · Espuma · Vacío']);
+});
+
+test('indiceCotizacion: las opciones incluyen la presentación', () => {
+  const idx = indiceCotizacion([prod('pqs', 'x', { capacidades: ['6 kg'], presentaciones: ['Vacío'] })], []);
+  assert.deepEqual(idx['producto:pqs'].opciones, ['6 kg · Vacío']);
 });

@@ -16,8 +16,14 @@ function enLima(fecha: Date) {
   return { dia: DIAS.indexOf(p.weekday) + 1, hora: `${p.hour}:${p.minute}` };
 }
 
-/** Abierto desde la hora de apertura (incluida) hasta la de cierre (excluida). */
-export function estaAbierto(horario: Tramo[], fecha: Date): boolean {
+/** "AAAA-MM-DD" del día en Lima. Perú no cambia de hora: Lima es siempre UTC-5. */
+export function fechaLima(fecha: Date): string {
+  return new Date(fecha.getTime() - 5 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** Abierto desde la hora de apertura (incluida) hasta la de cierre (excluida). `feriados`: "AAAA-MM-DD", cerrado todo el día. */
+export function estaAbierto(horario: Tramo[], fecha: Date, feriados: string[] = []): boolean {
+  if (feriados.includes(fechaLima(fecha))) return false;
   const { dia, hora } = enLima(fecha);
   return horario.some((t) => t.dias_semana.includes(dia) && hora >= t.desde && hora < t.hasta);
 }
@@ -26,15 +32,14 @@ export function estaAbierto(horario: Tramo[], fecha: Date): boolean {
  * Los próximos `n` días con atención; hoy cuenta solo si aún no se ha cerrado.
  * Cada fecha cae a mediodía de Lima: formatéela con `timeZone: 'America/Lima'`.
  */
-export function proximosDias(horario: Tramo[], desde: Date, n: number): Date[] {
+export function proximosDias(horario: Tramo[], desde: Date, n: number, feriados: string[] = []): Date[] {
   const ahora = enLima(desde);
-  // Perú no cambia de hora: Lima es siempre UTC-5.
-  const hoyLima = new Date(desde.getTime() - 5 * 3_600_000).toISOString().slice(0, 10);
-  const mediodia = Date.parse(`${hoyLima}T12:00:00-05:00`);
+  const mediodia = Date.parse(`${fechaLima(desde)}T12:00:00-05:00`);
   const dias: Date[] = [];
   // El tope evita un bucle sin fin si el horario no tiene días.
-  for (let i = 0; dias.length < n && i <= n * 7; i++) {
+  for (let i = 0; dias.length < n && i <= (n + feriados.length) * 7; i++) {
     const fecha = new Date(mediodia + i * UN_DIA);
+    if (feriados.includes(fechaLima(fecha))) continue;
     const { dia } = enLima(fecha);
     if (horario.some((t) => t.dias_semana.includes(dia) && (i > 0 || ahora.hora < t.hasta))) dias.push(fecha);
   }

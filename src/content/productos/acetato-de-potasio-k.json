@@ -1,10 +1,11 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
   "titulo": "Extintor portátil americano de acetato de potasio clase K con certificación UL",
-  "titulo_corto": "Acetato de potasio K",
+  "titulo_corto": "Acetato de potasio",
   "resumen": "Extintor de químicos húmedos para grasas y aceites de cocina, clases K y A, con boquilla pulverizadora.",
   "clases_fuego": [
     "K",

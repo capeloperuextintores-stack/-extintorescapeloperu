@@ -108,6 +108,13 @@ collections:
         widget: list
         required: false
         field: { name: capacidad, label: Capacidad o modelo, widget: string }
+      - name: presentaciones
+        label: Presentaciones (se eligen al cotizar)
+        widget: select
+        multiple: true
+        required: false
+        options: [Cargado, Vacío]
+        hint: "Vacío: para distribuidores"
       - name: especificaciones
         label: Especificaciones
         widget: list
@@ -164,6 +171,7 @@ collections:
         fields:
           - { name: nombre_comercial, label: Nombre comercial, widget: string }
           - { name: razon_social, label: Razón social, widget: string }
+          - { name: ruc, label: RUC, widget: string, required: false, pattern: ['^\d{11}$', '11 dígitos, sin espacios'] }
           - { name: lema, label: Lema, widget: string }
           - name: whatsapp
             label: WhatsApp
@@ -205,6 +213,15 @@ collections:
                   - { label: Domingo, value: 7 }
               - { name: desde, label: Abre (24 h), widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Formato HH:MM, p. ej. 08:30'] }
               - { name: hasta, label: Cierra (24 h), widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Formato HH:MM, p. ej. 18:00'] }
+          - name: feriados
+            label: Feriados
+            label_singular: Feriado
+            widget: list
+            required: false
+            hint: Días sin atención
+            fields:
+              - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+              - { name: nombre, label: Nombre, widget: string }
           - name: mensajes_barra
             label: Mensajes de la barra superior
             widget: list

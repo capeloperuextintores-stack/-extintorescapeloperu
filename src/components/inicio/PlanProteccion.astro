@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ClaseFuego from '../ClaseFuego.astro';
 import Icono from '../Icono.astro';
+import { opcionesProducto } from '../../lib/catalogo';
 import { CLASES_FUEGO, type ClaseFuegoId } from '../../lib/clases-fuego';
 import { enlaceWhatsApp, obtenerSitio } from '../../lib/sitio';
 
@@ -142,7 +143,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       <ul class="mt-4 divide-y divide-white/20">
         {
           productos.map((p) => (
-            <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={p.data.capacidades?.[0] ?? ''} hidden>
+            <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={opcionesProducto(p.data.capacidades, p.data.presentaciones)[0] ?? ''} hidden>
               <a
                 href={`/productos/${p.data.categoria.id}/${p.id}/`}
                 class="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold underline-offset-4 hover:underline"

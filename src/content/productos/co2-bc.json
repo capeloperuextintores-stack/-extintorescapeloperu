@@ -1,7 +1,8 @@
 {
   "titulo": "Extintor de gas carbónico CO2-BC asiático",
-  "titulo_corto": "CO2-BC",
-  "categoria": "extintores",
+  "titulo_corto": "Gas carbónico (CO2)",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "resumen": "Extintor de CO2 sin residuo para equipos electrónicos y líquidos inflamables. Desplaza el oxígeno y enfría.",
   "imagen": "/images/uploads/co2-bc.png",
   "imagen_alt": "Dos extintores de CO2 rojos con manguera negra, montados en pedestales metálicos rojos, uno con letrero de gas carbónico",

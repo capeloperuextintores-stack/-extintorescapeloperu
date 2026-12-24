@@ -87,9 +87,16 @@ export function relacionados<T extends Entrada & { data: { grupo?: string; categ
 
 export interface EntradaCotizacion { titulo: string; href: string; opciones: string[] }
 
+/** Cruza capacidades y presentaciones ("4 kg · Vacío"); si falta una lista, queda la otra. */
+export function opcionesProducto(capacidades: string[] = [], presentaciones: string[] = []): string[] {
+  if (!presentaciones.length) return capacidades;
+  if (!capacidades.length) return presentaciones;
+  return capacidades.flatMap((c) => presentaciones.map((p) => `${c} · ${p}`));
+}
+
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
 export function indiceCotizacion(
-  productos: (Producto & { data: { capacidades?: string[] } })[],
+  productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[] } })[],
   servicios: (Servicio & { data: { opciones?: string[] } })[],
 ): Record<string, EntradaCotizacion> {
   const indice: Record<string, EntradaCotizacion> = {};
@@ -97,7 +104,7 @@ export function indiceCotizacion(
     indice[`producto:${p.id}`] = {
       titulo: p.data.titulo,
       href: `/productos/${p.data.categoria.id}/${p.id}/`,
-      opciones: p.data.capacidades ?? [],
+      opciones: opcionesProducto(p.data.capacidades, p.data.presentaciones),
     };
   }
   for (const s of servicios) {

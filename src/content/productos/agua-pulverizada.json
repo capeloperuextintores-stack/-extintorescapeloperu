@@ -1,10 +1,11 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
   "titulo": "Extintor portátil americano de agua desionizada (pulverizada) tipo AC con certificación UL",
-  "titulo_corto": "Agua pulverizada",
+  "titulo_corto": "Agua desionizada",
   "resumen": "Extintor portátil americano de agua desionizada (pulverizada) tipo AC, con certificación UL.",
   "clases_fuego": [
     "A",

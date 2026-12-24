@@ -17,7 +17,7 @@ const enlace =
   'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:bg-accion-hover focus-visible:-outline-offset-3 focus-visible:outline-white before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]';
 ---
 
-<div data-barra data-horario={JSON.stringify(sitio.horario)} class="hidden bg-accion text-white xl:block">
+<div data-barra data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class="hidden bg-accion text-white xl:block">
   <div class="mx-auto grid h-9 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4">
     <div class="flex items-center">
       <a href={`tel:+51${tel.replace(/\s/g, '')}`} class={enlace} aria-label={`Llamar al ${tel}`}>
@@ -64,18 +64,25 @@ const enlace =
 </div>
 
 <script>
-  import { estaAbierto, horaCorta, type Tramo } from '../lib/horario.ts';
+  import { estaAbierto, fechaLima, horaCorta, type Tramo } from '../lib/horario.ts';
 
   const barra = document.querySelector<HTMLElement>('[data-barra]')!;
   const horario: Tramo[] = JSON.parse(barra.dataset.horario!);
+  const feriados: { fecha: string; nombre: string }[] = JSON.parse(barra.dataset.feriados!);
   const estado = barra.querySelector<HTMLElement>('[data-estado]')!;
 
   function pintarEstado() {
-    const tramo = horario.find((t) => estaAbierto([t], new Date()));
+    const ahora = new Date();
+    const feriado = feriados.find((f) => f.fecha === fechaLima(ahora));
+    const tramo = feriado ? undefined : horario.find((t) => estaAbierto([t], ahora));
     estado.querySelector('[data-punto]')!.toggleAttribute('data-abierto', !!tramo);
-    estado.querySelector('[data-texto]')!.textContent = tramo
-      ? `Abierto ahora · hasta las ${horaCorta(tramo.hasta)}`
-      : 'Cerrado ahora';
+    // Un nombre largo no cabe junto al mensaje rotativo: se omite.
+    const nombre = feriado && feriado.nombre.length <= 22 ? `: ${feriado.nombre}` : '';
+    estado.querySelector('[data-texto]')!.textContent = feriado
+      ? `Cerrado hoy · feriado${nombre}`
+      : tramo
+        ? `Abierto ahora · hasta las ${horaCorta(tramo.hasta)}`
+        : 'Cerrado ahora';
     estado.hidden = false;
   }
   pintarEstado();

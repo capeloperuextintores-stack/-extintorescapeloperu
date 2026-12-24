@@ -30,6 +30,7 @@ const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
   urlWeb: new URL('/', Astro.site).href,
   horario: sitio.horario,
+  feriados: sitio.feriados.map((f) => f.fecha),
 }).replace(/</g, '\\u003c');
 
 interface Campo {

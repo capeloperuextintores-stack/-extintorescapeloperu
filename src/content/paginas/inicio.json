@@ -30,13 +30,13 @@
     {
       "titulo": "Venta de extintores nacionales e importados",
       "titulo_acento": "con certificación UL e ISO",
-      "texto": "Elija por clase de fuego, agente y capacidad, y arme su pedido de cotización para su empresa, hogar o vehículo.",
+      "texto": "Portátiles y rodantes, cargados o vacíos (para distribuidores). Elija agente y capacidad y arme su pedido de cotización.",
       "imagen": "/images/uploads/pqs-abc.png",
       "imagen_alt": "Extintor de polvo químico seco sobre pedestal con señal de extintor",
-      "boton_texto": "Ver catálogo de productos",
-      "boton_enlace": "/productos/",
-      "boton2_texto": "Certificados UL",
-      "boton2_enlace": "/productos/certificados-ul/",
+      "boton_texto": "Ver extintores portátiles",
+      "boton_enlace": "/productos/extintores-portatiles/",
+      "boton2_texto": "Ver extintores rodantes",
+      "boton2_enlace": "/productos/extintores-rodantes/",
       "icono": "shield-check",
       "etiqueta": "Venta UL e ISO"
     },
@@ -57,7 +57,7 @@
   "servicios_titulo": "Nuestros servicios",
   "servicios_subtitulo": "Venta, recarga y mantenimiento de extintores, instalación de señales de seguridad y capacitación.",
   "productos_titulo": "Nuestros productos",
-  "productos_subtitulo": "Extintores, accesorios y equipos de emergencia.",
+  "productos_subtitulo": "Extintores portátiles y rodantes, accesorios y señalización.",
   "marcas_titulo": "Marcas que trabajamos",
   "marcas": [
     {
@@ -87,7 +87,7 @@
     {
       "icono": "shield-check",
       "titulo": "Nacionales e importados UL e ISO",
-      "texto": "Extintores con certificación para cada exigencia."
+      "texto": "Somos importadores: vendemos extintores cargados y vacíos, y accesorios."
     },
     {
       "icono": "message-circle",

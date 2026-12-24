@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import ClaseFuego from './ClaseFuego.astro';
 import ImagenTarjeta from './ImagenTarjeta.astro';
 import AgregarCotizacion from './AgregarCotizacion.astro';
+import { opcionesProducto } from '../lib/catalogo';
 
 interface Props {
   producto: CollectionEntry<'productos'>;
@@ -57,7 +58,7 @@ const ul = d.certificacion === 'UL';
         tipo="producto"
         slug={producto.id}
         titulo={d.titulo}
-        opciones={d.capacidades ?? []}
+        opciones={opcionesProducto(d.capacidades, d.presentaciones)}
         variante="compacta"
       />
     </div>

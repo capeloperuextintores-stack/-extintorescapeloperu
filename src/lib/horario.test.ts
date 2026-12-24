@@ -42,3 +42,33 @@ test('horario vacío: cerrado y sin días', () => {
   assert.equal(estaAbierto([], lima('2026-12-24T10:00')), false);
   assert.deepEqual(proximosDias([], lima('2026-12-24T10:00'), 5), []);
 });
+
+test('feriado en día hábil: cerrado, y próximos días lo salta', () => {
+  const feriados = ['2026-12-25'];
+  assert.equal(estaAbierto(HORARIO, lima('2026-12-25T10:00'), feriados), false);
+  assert.equal(estaAbierto(HORARIO, lima('2026-12-24T10:00'), feriados), true);
+  assert.deepEqual(dias(proximosDias(HORARIO, lima('2026-12-24T10:00'), 3, feriados)), ['2026-12-24', '2026-12-26', '2026-12-28']);
+  assert.deepEqual(dias(proximosDias(HORARIO, lima('2026-12-25T10:00'), 1, feriados)), ['2026-12-26']);
+});
+
+test('feriado en domingo no cambia nada', () => {
+  const desde = lima('2026-12-26T10:00');
+  assert.deepEqual(proximosDias(HORARIO, desde, 5, ['2026-12-27']), proximosDias(HORARIO, desde, 5));
+});
+
+test('el feriado empieza y termina a medianoche de Lima', () => {
+  const siempre = [{ dias_semana: [1, 2, 3, 4, 5, 6, 7], desde: '00:00', hasta: '24:00' }];
+  const casos: [string, boolean][] = [
+    ['2026-12-24T23:59', true],
+    ['2026-12-25T00:00', false],
+    ['2026-12-25T23:59', false],
+    ['2026-12-26T00:00', true],
+  ];
+  for (const [momento, abierto] of casos) assert.equal(estaAbierto(siempre, lima(momento), ['2026-12-25']), abierto, momento);
+});
+
+test('feriados seguidos no dejan sin días', () => {
+  const soloSabado = [HORARIO[1]];
+  const feriados = ['2026-12-26', '2027-01-02'];
+  assert.deepEqual(dias(proximosDias(soloSabado, lima('2026-12-24T10:00'), 1, feriados)), ['2027-01-09']);
+});

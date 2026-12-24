@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import AgregarCotizacion from '../AgregarCotizacion.astro';
 import ClaseFuego from '../ClaseFuego.astro';
 import ImagenTarjeta from '../ImagenTarjeta.astro';
+import { opcionesProducto } from '../../lib/catalogo';
 
 interface Props {
   producto: CollectionEntry<'productos'>;
@@ -12,6 +13,7 @@ const { producto, categoria } = Astro.props;
 const d = producto.data;
 const href = `/productos/${d.categoria.id}/${producto.id}/`;
 const clases = d.clases_fuego ?? [];
+const ul = d.certificacion === 'UL';
 ---
 
 <article class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-superficie shadow-suave">
@@ -21,10 +23,10 @@ const clases = d.clases_fuego ?? [];
       titulo={d.titulo_corto ?? d.titulo}
       proporcion="1/1"
       ajuste="contain"
-      class={d.categoria.id === 'certificados-ul' ? '[&>div]:pt-12' : undefined}
+      class={ul ? '[&>div]:pt-12' : undefined}
     />
     {
-      d.categoria.id === 'certificados-ul' && (
+      ul && (
         <span class="absolute left-3 top-3 rounded-sm border border-marca bg-superficie px-2 py-0.5 text-sm font-bold text-marca">
           Certificado UL
         </span>
@@ -48,7 +50,7 @@ const clases = d.clases_fuego ?? [];
       Ver ficha<span class="sr-only"> de {d.titulo}</span>
     </a>
     <div class="mt-auto">
-      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={d.capacidades ?? []} />
+      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesProducto(d.capacidades, d.presentaciones)} />
     </div>
   </div>
 </article>

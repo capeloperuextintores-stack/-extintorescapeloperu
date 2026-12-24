@@ -1,8 +1,9 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
-  "en_menu": true,
+  "en_menu": false,
   "titulo": "Extintor portátil americano halotron tipo ABC con certificación UL",
   "titulo_corto": "Halotron",
   "resumen": "Extintor portátil americano de halotron tipo ABC, con certificación UL.",

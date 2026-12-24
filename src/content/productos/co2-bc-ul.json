@@ -1,8 +1,9 @@
 {
-  "categoria": "certificados-ul",
+  "categoria": "extintores-portatiles",
+  "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",
-  "en_menu": true,
+  "en_menu": false,
   "titulo": "Extintor portátil americano CO2-BC con certificación UL",
   "titulo_corto": "CO2-BC UL",
   "resumen": "Extintor portátil americano de gas carbónico CO2-BC, con certificación UL.",

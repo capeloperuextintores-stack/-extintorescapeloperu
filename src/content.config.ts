@@ -5,11 +5,16 @@ import { idYouTube } from './lib/youtube.ts';
 
 const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
+// Sveltia puede guardar "" o null en un opcional vacío: se trata como ausente.
+const opc = <T extends z.ZodType>(s: T) =>
+  z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
+
 const ajustes = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/ajustes' }),
   schema: z.object({
     nombre_comercial: z.string(),
     razon_social: z.string(),
+    ruc: opc(z.string().regex(/^\d{11}$/)),
     lema: z.string(),
     whatsapp: z.string().regex(/^51\d{9}$/),
     saludo_whatsapp: z.string(),
@@ -28,6 +33,8 @@ const ajustes = defineCollection({
         hasta: horaHM,
       }),
     ),
+    // Días sin atención; fecha YYYY-MM-DD, hora de Lima.
+    feriados: z.array(z.object({ fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), nombre: z.string() })).default([]),
     mensajes_barra: z.array(z.string()).default([]),
     redes: z.object({
       facebook: z.string().url().optional(),
@@ -41,10 +48,6 @@ const ajustes = defineCollection({
     seo_descripcion: z.string(),
   }),
 });
-
-// Sveltia puede guardar "" o null en un opcional vacío: se trata como ausente.
-const opc = <T extends z.ZodType>(s: T) =>
-  z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
 
 const conAlt = <T extends { imagen?: string; imagen_alt?: string }>(d: T, ctx: z.RefinementCtx) => {
   if (d.imagen && !d.imagen_alt) {
@@ -88,6 +91,7 @@ const productos = defineCollection({
       certificacion: opc(z.enum(['Sin certificación', 'UL'])),
       origen: opc(z.enum(['Asiático', 'Americano', 'Nacional', 'No aplica'])),
       capacidades: z.array(z.string()).optional(),
+      presentaciones: z.array(z.enum(['Cargado', 'Vacío'])).optional(),
       especificaciones: z
         .array(z.object({ grupo: opc(z.string()), nombre: z.string(), valor: z.string() }))
         .optional(),
