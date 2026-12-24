@@ -50,6 +50,7 @@ const categorias = defineCollection({
       descripcion: opc(z.string()),
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
       orden: z.number(),
     })
     .superRefine(conAlt),
@@ -65,6 +66,7 @@ const productos = defineCollection({
       resumen,
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
       galeria: z.array(z.object({ imagen: z.string(), alt: z.string() })).optional(),
       clases_fuego: z.array(z.enum(['A', 'B', 'C', 'D', 'K'])).optional(),
       agente: opc(
@@ -96,6 +98,7 @@ const servicios = defineCollection({
       resumen,
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
@@ -108,24 +111,66 @@ const servicios = defineCollection({
 const paginaUnica = (archivo: string) =>
   glob({ pattern: archivo, base: './src/content/paginas' });
 
+const logos = z.array(z.object({ nombre: z.string(), logo: opc(z.string()) })).default([]);
+
 const inicio = defineCollection({
   loader: paginaUnica('inicio.json'),
   schema: z
     .object({
       seo_titulo: opc(z.string()),
       seo_descripcion: opc(z.string()),
-      heroe_titulo: z.string(),
-      heroe_apoyo: z.string(),
-      heroe_texto: opc(z.string()),
-      recarga_titulo: z.string(),
-      recarga_texto: z.string(),
-      imagen: opc(z.string()),
-      imagen_alt: opc(z.string()),
-      cotizar_texto: z.string(),
       cierre_titulo: z.string(),
       cierre_texto: opc(z.string()),
+      cierre_imagen: opc(z.string()),
+      cierre_imagen_alt: opc(z.string()),
+      diapositivas: z
+        .array(
+          z
+            .object({
+              titulo: z.string(),
+              titulo_acento: opc(z.string()),
+              texto: opc(z.string()),
+              imagen: opc(z.string()),
+              imagen_alt: opc(z.string()),
+              imagen_referencia: z.boolean().optional(),
+              boton_texto: z.string(),
+              boton_enlace: z.string(),
+              boton2_texto: opc(z.string()),
+              boton2_enlace: opc(z.string()),
+            })
+            .superRefine(conAlt),
+        )
+        .min(1)
+        .max(5),
+      servicios_titulo: z.string(),
+      servicios_subtitulo: opc(z.string()),
+      clientes_titulo: z.string(),
+      clientes_subtitulo: opc(z.string()),
+      clientes: logos,
+      productos_titulo: z.string(),
+      productos_subtitulo: opc(z.string()),
+      marcas_titulo: z.string(),
+      marcas_subtitulo: opc(z.string()),
+      marcas: logos,
+      nosotros_titulo: z.string(),
+      nosotros_texto: z.string(),
+      nosotros_imagen: opc(z.string()),
+      nosotros_imagen_alt: opc(z.string()),
+      nosotros_imagen_referencia: z.boolean().optional(),
+      credenciales_titulo: z.string(),
+      credenciales_subtitulo: opc(z.string()),
+      blog_titulo: z.string(),
+      blog_subtitulo: opc(z.string()),
+      contacto_titulo: z.string(),
+      contacto_subtitulo: opc(z.string()),
     })
-    .superRefine(conAlt),
+    .superRefine((d, ctx) => {
+      for (const campo of ['nosotros_imagen', 'cierre_imagen'] as const) {
+        if (d[campo] && !d[`${campo}_alt`]) {
+          ctx.addIssue({ code: 'custom', path: [`${campo}_alt`], message: `${campo}_alt es obligatorio si hay imagen` });
+        }
+      }
+    }),
 });
 
 const nosotros = defineCollection({

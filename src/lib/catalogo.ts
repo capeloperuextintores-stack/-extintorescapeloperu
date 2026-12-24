@@ -42,6 +42,13 @@ export function agruparPorCategoria<C extends Entrada, P extends Producto>(
   return mapa;
 }
 
+/** Destacados primero y luego el resto, cada bloque en su orden, hasta `n`. */
+export function productosPortada<P extends Entrada & { data: { destacado?: boolean } }>(productos: P[], n = 12): P[] {
+  return ordenar(productos)
+    .sort((a, b) => Number(!!b.data.destacado) - Number(!!a.data.destacado))
+    .slice(0, n);
+}
+
 export function megaMenuProductos(categorias: Entrada[], productos: Producto[]): MegaMenu {
   const grupos = agruparPorCategoria(categorias, productos);
   const columnas: Columna[] = ordenar(categorias).map((c) => ({
@@ -50,6 +57,7 @@ export function megaMenuProductos(categorias: Entrada[], productos: Producto[]):
     enlaces: grupos
       .get(c.id)!
       .filter((p) => p.data.en_menu)
+      .slice(0, 8) // el título de la columna enlaza a la categoría, donde están todos
       .map((p) => ({ texto: p.data.titulo_corto ?? p.data.titulo, href: `/productos/${c.id}/${p.id}/` })),
   }));
   return { columnas, verTodos: { texto: 'Ver todos los productos', href: '/productos/' } };

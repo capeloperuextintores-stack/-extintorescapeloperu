@@ -1,55 +1,125 @@
 ---
-import { obtenerSitio } from '../lib/sitio';
+import { getCollection } from 'astro:content';
+import Icono from './Icono.astro';
+import { ordenar } from '../lib/catalogo';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
 const sitio = await obtenerSitio();
-const redes = [
-  ['Facebook', sitio.redes.facebook],
-  ['Instagram', sitio.redes.instagram],
-  ['TikTok', sitio.redes.tiktok],
-  ['YouTube', sitio.redes.youtube],
-].filter(([, url]) => url) as [string, string][];
-const tel = (t: string) => `tel:+51${t.replace(/\D/g, '')}`;
-const enlace = 'underline underline-offset-4 decoration-white/40 hover:decoration-chispa hover:text-white';
-const titulo = 'mb-3 text-[1.0625rem] font-semibold text-chispa';
+const categorias = ordenar(await getCollection('categorias'));
+const servicios = ordenar(await getCollection('servicios'));
+
+const redes = (
+  [
+    ['facebook', 'Facebook', sitio.redes.facebook],
+    ['instagram', 'Instagram', sitio.redes.instagram],
+    ['tiktok', 'TikTok', sitio.redes.tiktok],
+    ['youtube', 'YouTube', sitio.redes.youtube],
+    ['whatsapp', 'WhatsApp', enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)],
+  ] as const
+).filter(([, , url]) => url);
+
+const columnas = [
+  {
+    titulo: 'Productos',
+    enlaces: [
+      ...categorias.map((c) => [c.data.titulo, `/productos/${c.id}/`]),
+      ['Ver todos', '/productos/'],
+    ],
+  },
+  { titulo: 'Servicios', enlaces: servicios.map((s) => [s.data.titulo_corto ?? s.data.titulo, `/servicios/${s.id}/`]) },
+  {
+    titulo: 'Empresa',
+    enlaces: [
+      ['Nosotros', '/nosotros/'],
+      ['Galería', '/galeria/'],
+      ['Blog', '/blog/'],
+      ['Contacto', '/contacto/'],
+      ['Cotización', '/cotizacion/'],
+    ],
+  },
+];
+
+const principal = sitio.direcciones[0];
+const titulo = 'mb-3 text-lg font-bold text-white';
+// Filas de 44 px para el dedo; más compactas en escritorio.
+const enlace = 'flex min-h-11 items-center gap-2.5 py-1 leading-snug hover:text-white lg:min-h-9';
+const icono = 'size-4 shrink-0 text-llama';
 ---
 
-<footer class="sobre-marca bg-noche pt-16 pb-24 text-white/85 tabular-nums">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
-    <div>
-      <p class="text-h3 font-bold text-white">{sitio.nombre_comercial}</p>
-      <p class="mt-1 text-white">{sitio.lema}</p>
-      <p class="medida mt-6 text-sm">{sitio.credenciales.join(' · ')}</p>
-    </div>
+<footer class="sobre-marca bg-noche pt-16 pb-24 text-sm text-white/70 tabular-nums">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8 xl:grid-cols-[1.3fr_1fr_1fr_1fr_1.3fr] xl:gap-10">
+      <div>
+        <a href="/" class="inline-flex rounded-md bg-white px-3 py-2" aria-label={`${sitio.nombre_comercial}, inicio`}>
+          <img src="/logo-capelo.png" alt="" width="1798" height="738" loading="lazy" class="h-12 w-auto" />
+        </a>
+        <p class="mt-4 font-semibold text-white">{sitio.lema}</p>
+        <p class="mt-1">Desde {sitio.fundacion} en Independencia, Lima.</p>
+        <ul class="mt-5 flex flex-wrap gap-1.5">
+          {redes.map(([name, etiqueta, url]) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener" aria-label={etiqueta} class="flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
+                <Icono name={name} class="size-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-    <div>
-      <h2 class={titulo}>Contacto</h2>
-      <ul class="space-y-1">
-        {sitio.telefonos.map((t) => <li><a class={enlace} href={tel(t)}>{t}</a></li>)}
-        {sitio.correos.map((c) => <li class="break-all"><a class={enlace} href={`mailto:${c}`}>{c}</a></li>)}
-      </ul>
-      {sitio.direcciones.map((d) => (
-        <p class="mt-4 text-sm">
-          <span class="font-semibold text-white">{d.nombre}:</span>
-          {d.maps_url ? <a class={enlace} href={d.maps_url} target="_blank" rel="noopener"> {d.direccion}</a> : ` ${d.direccion}`}
-        </p>
+      {columnas.map((col) => (
+        <nav aria-label={col.titulo}>
+          <h2 class={titulo}>{col.titulo}</h2>
+          <ul>
+            {col.enlaces.map(([texto, href]) => <li><a href={href} class={enlace}>{texto}</a></li>)}
+          </ul>
+        </nav>
       ))}
+
+      <div class="min-w-0 [overflow-wrap:anywhere]">
+        <h2 class={titulo}>Contacto</h2>
+        <ul>
+          {sitio.telefonos.map((t) => (
+            <li>
+              <a class={enlace} href={`tel:+51${t.replace(/\D/g, '')}`}><Icono name="phone" class={icono} />{t}</a>
+            </li>
+          ))}
+          {sitio.correos.map((c) => (
+            <li>
+              <a class={enlace} href={`mailto:${c}`}>
+                <Icono name="mail" class={icono} />
+                {/* el correo largo se parte primero en la arroba */}
+                <span class="min-w-0">{c.split('@')[0]}<wbr />@{c.split('@')[1]}</span>
+              </a>
+            </li>
+          ))}
+          {principal && (
+            <li>
+              {principal.maps_url ? (
+                <a class={enlace} href={principal.maps_url} target="_blank" rel="noopener">
+                  <Icono name="map-pin" class={icono} /><span class="min-w-0">{principal.direccion}</span>
+                </a>
+              ) : (
+                <p class={enlace}><Icono name="map-pin" class={icono} /><span class="min-w-0">{principal.direccion}</span></p>
+              )}
+            </li>
+          )}
+        </ul>
+        <ul class="mt-3 space-y-1">
+          {sitio.horario.map((h) => (
+            <li class="flex gap-2.5"><Icono name="clock" class={`${icono} mt-0.5`} /><span class="min-w-0">{h.dias}: {h.horas}</span></li>
+          ))}
+        </ul>
+      </div>
     </div>
 
-    <div>
-      <h2 class={titulo}>Horario</h2>
-      <ul class="space-y-1">
-        {sitio.horario.map((h) => <li>{h.dias}: {h.horas}</li>)}
-      </ul>
-    </div>
-
-    <div>
-      <h2 class={titulo}>Síguenos</h2>
-      <ul class="space-y-1">
-        {redes.map(([nombre, url]) => <li><a class={enlace} href={url} target="_blank" rel="noopener">{nombre}</a></li>)}
-      </ul>
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs lg:flex-row lg:justify-between lg:gap-12">
+      <div class="shrink-0">
+        <p class="text-sm">&copy; {new Date().getFullYear()} {sitio.razon_social}</p>
+        <p class="mt-1">Todos los derechos reservados.</p>
+      </div>
+      {sitio.credenciales.length > 0 && (
+        <p class="max-w-[68ch] lg:text-right">Credenciales: {sitio.credenciales.join(' · ')}</p>
+      )}
     </div>
   </div>
-
-  <p class="mx-auto mt-12 max-w-7xl border-t border-white/20 px-4 pt-6 text-sm sm:px-6">
-    &copy; {new Date().getFullYear()} {sitio.razon_social}
-  </p>
 </footer>

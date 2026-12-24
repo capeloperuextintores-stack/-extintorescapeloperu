@@ -1,10 +1,59 @@
 {
-  "heroe_titulo": "Extintores, recarga y mantenimiento en Lima",
-  "heroe_apoyo": "Desde 2007 · NTP 350.043 · NFPA 10",
-  "heroe_texto": "Venta, recarga y mantenimiento de extintores para empresas y hogares, con local en Independencia.",
-  "recarga_titulo": "Recarga y mantenimiento de su extintor",
-  "recarga_texto": "Un extintor necesita mantenimiento una vez al año, a cargo de una empresa especializada, y una recarga después de cada uso, aunque haya sido parcial. Así lo establecen la NTP 350.043 y la NFPA 10, y así trabajamos en Capelo.\n\nCada servicio queda registrado en la tarjeta de control del extintor, con la fecha en que se hizo. Esa tarjeta es lo primero que revisa una inspección. Programe su recarga y le indicamos qué necesita su equipo.",
-  "cotizar_texto": "Elija lo que necesita, agréguelo a su lista y envíela por WhatsApp.",
   "cierre_titulo": "¿Tiene una inspección cerca?",
-  "cierre_texto": "Escríbanos por WhatsApp y le ayudamos a revisar qué extintores necesita recargar o reemplazar."
+  "cierre_texto": "Escríbanos por WhatsApp y le ayudamos a revisar qué extintores necesita recargar o reemplazar.",
+  "diapositivas": [
+    {
+      "titulo": "Extintores para",
+      "titulo_acento": "su seguridad",
+      "texto": "Venta, recarga y mantenimiento de extintores para empresas y hogares, con local en Independencia.",
+      "boton_texto": "Ver extintores",
+      "boton_enlace": "/productos/extintores/",
+      "boton2_texto": "Cotizar",
+      "boton2_enlace": "/cotizacion/"
+    },
+    {
+      "titulo": "Recarga y",
+      "titulo_acento": "mantenimiento",
+      "texto": "Recarga anual y después de cada uso, según la NTP 350.043 y la NFPA 10.",
+      "boton_texto": "Programar recarga",
+      "boton_enlace": "/servicios/recarga-de-extintores/",
+      "boton2_texto": "Ver servicios",
+      "boton2_enlace": "/servicios/"
+    },
+    {
+      "titulo": "Capacitación en",
+      "titulo_acento": "uso de extintores",
+      "texto": "Capacitaciones en uso y manejo de extintores y en primeros auxilios para su personal.",
+      "boton_texto": "Ver capacitaciones",
+      "boton_enlace": "/servicios/uso-y-manejo-de-extintores/",
+      "boton2_texto": "Contacto",
+      "boton2_enlace": "/contacto/"
+    }
+  ],
+  "servicios_titulo": "Nuestros servicios",
+  "servicios_subtitulo": "Recarga, mantenimiento y capacitación para su empresa o su hogar.",
+  "clientes_titulo": "Confían en nosotros",
+  "clientes": [],
+  "productos_titulo": "Nuestros productos",
+  "productos_subtitulo": "Extintores, accesorios y equipos de emergencia.",
+  "marcas_titulo": "Marcas que trabajamos",
+  "marcas": [
+    {
+      "nombre": "Amerex"
+    },
+    {
+      "nombre": "Buckeye"
+    },
+    {
+      "nombre": "Badger"
+    }
+  ],
+  "nosotros_titulo": "Extintores Capelo Perú",
+  "nosotros_texto": "Desde 2007 nos dedicamos a la prevención y el control de incendios: vendemos, recargamos y damos mantenimiento a extintores.\n\nTrabajamos con productos que cumplen las normas vigentes y atendemos a cada cliente de forma personalizada.",
+  "credenciales_titulo": "Credenciales",
+  "credenciales_subtitulo": "Registros, afiliaciones y normas con las que trabajamos.",
+  "blog_titulo": "Blog",
+  "blog_subtitulo": "Consejos sobre extintores y prevención de incendios.",
+  "contacto_titulo": "Contáctenos",
+  "contacto_subtitulo": "Escríbanos y le respondemos por WhatsApp."
 }

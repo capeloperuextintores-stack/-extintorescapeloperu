@@ -1,0 +1,42 @@
+---
+import ImagenTarjeta from './ImagenTarjeta.astro';
+import type { ComponentProps } from 'astro/types';
+
+type Imagen = ComponentProps<typeof ImagenTarjeta>;
+interface Props extends Pick<Imagen, 'imagen' | 'titulo' | 'proporcion' | 'ajuste' | 'clases' | 'icono'> {
+  href: string;
+  etiqueta?: string;
+  texto?: string;
+  nivel?: 'h2' | 'h3';
+}
+const { href, titulo, etiqueta, texto, imagen, proporcion, ajuste, clases, icono, nivel: Titulo = 'h3' } = Astro.props;
+const grande = proporcion === '4/3' || proporcion === '16/9';
+---
+
+{/* Imagen y texto comparten celda: si el texto no cabe en la proporción, la tarjeta crece en vez de recortarlo. */}
+<a
+  href={href}
+  class="group relative grid overflow-hidden rounded-xl border border-linea bg-marca shadow-suave transition-shadow duration-500 hover:shadow-lg active:shadow-suave"
+>
+  <ImagenTarjeta
+    {imagen}
+    {titulo}
+    {proporcion}
+    {ajuste}
+    {clases}
+    {icono}
+    sinTitulo
+    class:list={['col-start-1 row-start-1 w-full min-w-0 self-stretch', ajuste === 'contain' && '[&_img]:pb-32']}
+  />
+  <div
+    class:list={[
+      // pt-16: deja libres los pictogramas de respaldo y, con foto, es el tramo en que se desvanece el velo.
+      'relative col-start-1 row-start-1 min-w-0 self-end p-5 pt-16 text-white',
+      imagen && 'bg-linear-to-t from-noche/95 via-noche/80 via-[calc(100%_-_4rem)] to-transparent',
+    ]}
+  >
+    {etiqueta && <p class="mb-1 text-xs font-bold tracking-wide uppercase">{etiqueta}</p>}
+    <Titulo class:list={['leading-tight font-bold wrap-break-word', grande ? 'text-2xl' : 'text-xl']}>{titulo}</Titulo>
+    {texto && <p class="mt-1 line-clamp-2 text-sm text-white/85">{texto}</p>}
+  </div>
+</a>

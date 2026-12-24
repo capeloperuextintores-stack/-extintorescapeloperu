@@ -17,15 +17,19 @@ export interface MegaMenu {
   verTodos: Enlace;
 }
 
-export const menuPrincipal: (Enlace & { megaMenu?: 'productos' | 'servicios' })[] = [
-  { texto: 'Inicio', href: '/' },
-  { texto: 'Productos', href: '/productos/', megaMenu: 'productos' },
-  { texto: 'Servicios', href: '/servicios/', megaMenu: 'servicios' },
-  { texto: 'Nosotros', href: '/nosotros/' },
-  { texto: 'Galería', href: '/galeria/' },
-  { texto: 'Blog', href: '/blog/' },
-  { texto: 'Contacto', href: '/contacto/' },
+export const menuPrincipal: (Enlace & {
+  icono: 'home' | 'package' | 'wrench' | 'users' | 'image' | 'newspaper';
+  megaMenu?: 'productos' | 'servicios';
+})[] = [
+  { texto: 'Inicio', href: '/', icono: 'home' },
+  { texto: 'Productos', href: '/productos/', icono: 'package', megaMenu: 'productos' },
+  { texto: 'Servicios', href: '/servicios/', icono: 'wrench', megaMenu: 'servicios' },
+  { texto: 'Nosotros', href: '/nosotros/', icono: 'users' },
+  { texto: 'Galería', href: '/galeria/', icono: 'image' },
+  { texto: 'Blog', href: '/blog/', icono: 'newspaper' },
 ];
+
+export const enlaceContacto: Enlace = { texto: 'Contacto', href: '/contacto/' };
 
 export async function obtenerMegaMenus() {
   const { getCollection } = await import('astro:content');

@@ -2,31 +2,33 @@
 import MegaMenu from './MegaMenu.astro';
 import MenuMovil from './MenuMovil.astro';
 import Icono from './Icono.astro';
-import { menuPrincipal, obtenerMegaMenus } from '../lib/navegacion';
+import { menuPrincipal, enlaceContacto, obtenerMegaMenus } from '../lib/navegacion';
 
 const megaMenus = await obtenerMegaMenus();
 const ruta = Astro.url.pathname;
 const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
 ---
 
-<header class="sobre-marca sticky top-0 z-40 bg-marca text-white">
-  <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:h-[4.5rem] lg:gap-6">
+<header class="sobre-marca sticky top-0 z-40 bg-noche text-white">
+  <!-- relative: ancla del panel de los mega-menús, centrado en el header -->
+  <div class="relative mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 xl:h-[4.75rem] xl:gap-6">
     <a href="/" class="flex shrink-0 rounded-md bg-white px-2.5 py-1.5" aria-label="Extintores Capelo Perú, inicio">
-      <img src="/logo-capelo.png" alt="" width="1798" height="738" class="h-8 w-auto lg:h-10" />
+      <img src="/logo-capelo.png" alt="" width="1798" height="738" class="h-8 w-auto xl:h-10" />
     </a>
 
-    <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center">
+    <nav aria-label="Principal" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
         {menuPrincipal.map((item) =>
           item.megaMenu ? (
-            <MegaMenu etiqueta={item.texto} datos={megaMenus[item.megaMenu]} actual={esActual(item.href)} />
+            <MegaMenu etiqueta={item.texto} icono={item.icono} datos={megaMenus[item.megaMenu]} actual={esActual(item.href)} />
           ) : (
             <li>
               <a
                 href={item.href}
                 aria-current={esActual(item.href) ? 'page' : undefined}
-                class="inline-flex h-11 items-center border-b-2 border-transparent px-3 font-medium hover:border-white/50 aria-[current=page]:border-llama"
+                class="relative inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium before:absolute before:inset-x-0 before:-inset-y-0.5 hover:bg-white/10 active:bg-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-llama"
               >
+                <Icono name={item.icono} class="size-4" />
                 {item.texto}
               </a>
             </li>
@@ -35,15 +37,21 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWit
       </ul>
     </nav>
 
-    <div class="ml-auto flex items-center gap-1 sm:gap-3">
-      <a href="/cotizacion/" aria-label="Lista de cotización" class="relative inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10">
-        <Icono name="cart" class="size-6" />
-        <span data-cotizacion-contador hidden class="absolute right-0 top-0 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-chispa px-1 text-xs font-bold text-tinta tabular-nums">0</span>
+    <div class="ml-auto flex items-center gap-2 sm:gap-3">
+      <a
+        href={enlaceContacto.href}
+        aria-current={esActual(enlaceContacto.href) ? 'page' : undefined}
+        class="hidden h-11 items-center gap-2 rounded-md bg-accion px-4 text-sm font-semibold text-white hover:bg-accion-hover active:bg-accion-hover xl:inline-flex"
+      >
+        <Icono name="users" class="size-[1.125rem]" />
+        {enlaceContacto.texto}
       </a>
-      <a href="/cotizacion/" class="inline-flex h-11 items-center rounded-md bg-accion px-4 font-semibold text-white hover:bg-accion-hover sm:px-5">
-        Cotizar
+      <a href="/cotizacion/" aria-label="Lista de cotización" class="relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-white text-sm font-semibold text-noche hover:bg-papel active:bg-linea xl:px-4">
+        <Icono name="cart" class="size-5" />
+        <span class="hidden xl:inline">Cotización</span>
+        <span data-cotizacion-contador hidden class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accion px-1 text-xs font-bold text-white tabular-nums">0</span>
       </a>
-      <div class="lg:hidden"><MenuMovil /></div>
+      <div class="xl:hidden"><MenuMovil /></div>
     </div>
   </div>
 </header>

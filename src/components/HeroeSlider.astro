@@ -1,0 +1,175 @@
+---
+import Icono from './Icono.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  diapositivas: CollectionEntry<'inicio'>['data']['diapositivas'];
+}
+const { diapositivas } = Astro.props;
+const n = diapositivas.length;
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-colors';
+const control = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full';
+const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche active:bg-marca-oscuro lg:absolute lg:top-1/2 lg:z-10 lg:-translate-y-1/2`;
+---
+
+<section
+  data-heroe
+  aria-roledescription="carrusel"
+  aria-label="Destacados"
+  class="sobre-marca relative grid min-h-[560px] bg-noche text-white lg:min-h-[600px]"
+>
+  {
+    n > 1 && (
+      // Oculto sin JavaScript; va antes de las diapositivas para que el teclado llegue primero a la pausa.
+      <div data-controles hidden class="absolute inset-x-0 bottom-4 z-10 flex items-center justify-center lg:contents">
+        <button type="button" data-anterior aria-label="Diapositiva anterior" class:list={[flecha, 'lg:left-4']}>
+          <Icono name="chevron-left" />
+        </button>
+        <div class="flex justify-center lg:absolute lg:inset-x-0 lg:bottom-4 lg:z-10 lg:mx-auto lg:w-fit">
+          {diapositivas.map((_, i) => (
+            <button type="button" data-punto aria-label={`Ir a la diapositiva ${i + 1}`} class={`${control} group`}>
+              <span class="h-2.5 w-2.5 rounded-full bg-white/60 group-hover:bg-white group-aria-[current=true]:w-7 group-aria-[current=true]:bg-llama" />
+            </button>
+          ))}
+          <button type="button" data-pausa aria-label="Pausar el carrusel" class={`${control} hover:bg-white/15`}>
+            <span data-icono-pausa><Icono name="pause" /></span>
+            <span data-icono-play hidden><Icono name="play" /></span>
+          </button>
+        </div>
+        <button type="button" data-siguiente aria-label="Diapositiva siguiente" class:list={[flecha, 'lg:right-4']}>
+          <Icono name="chevron-right" />
+        </button>
+      </div>
+    )
+  }
+  <div data-pista aria-live="polite" class="grid">
+    {
+      diapositivas.map((d, i) => {
+        const Titulo = i === 0 ? 'h1' : 'h2';
+        return (
+          <div
+            data-diapositiva
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`${i + 1} de ${n}`}
+            hidden={i > 0}
+            class:list={['relative flex items-center', !d.imagen && 'bg-marca']}
+          >
+            {d.imagen && (
+              <>
+                <img
+                  src={d.imagen}
+                  alt={d.imagen_alt}
+                  width="1920"
+                  height="1080"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  decoding="async"
+                  class="absolute inset-0 size-full object-cover object-right"
+                />
+                {/* En móvil el texto ocupa todo el ancho: velo parejo; el degradado solo desde lg. */}
+                <div class="absolute inset-0 bg-noche/80 lg:bg-transparent lg:bg-linear-to-r lg:from-noche lg:via-noche/80 lg:via-65% lg:to-noche/20" />
+              </>
+            )}
+            <div class="relative mx-auto w-full max-w-7xl px-6 pt-12 pb-24 lg:px-16">
+              <Titulo class="text-display leading-[0.94] font-extrabold uppercase [font-stretch:75%]">
+                {d.titulo} {d.titulo_acento && <span class="block text-llama">{d.titulo_acento}</span>}
+              </Titulo>
+              {d.texto && <p class="mt-5 max-w-xl text-lg text-white/90">{d.texto}</p>}
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a href={d.boton_enlace} class={`${boton} bg-accion hover:bg-accion-hover active:bg-accion-hover`}>
+                  {d.boton_texto}
+                  <Icono name="arrow-right" />
+                </a>
+                {d.boton2_texto && d.boton2_enlace && (
+                  <a href={d.boton2_enlace} class={`${boton} border border-white/40 bg-white/5 hover:bg-white/15 active:bg-white/20`}>
+                    {d.boton2_texto}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const heroe of document.querySelectorAll<HTMLElement>('[data-heroe]')) {
+    const controles = heroe.querySelector<HTMLElement>('[data-controles]');
+    if (!controles) continue;
+    const pista = heroe.querySelector<HTMLElement>('[data-pista]')!;
+    const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
+    const puntos = [...controles.querySelectorAll<HTMLElement>('[data-punto]')];
+    const pausa = controles.querySelector<HTMLElement>('[data-pausa]')!;
+    let actual = 0;
+    let pausado = reducido.matches;
+    let encima = false;
+    let conFoco = false;
+    let reloj: number | undefined;
+
+    const programar = () => {
+      clearInterval(reloj);
+      const avanza = !pausado && !encima && !conFoco;
+      reloj = avanza ? window.setInterval(() => ir(actual + 1), 7000) : undefined;
+      pista.setAttribute('aria-live', avanza ? 'off' : 'polite');
+      pausa.setAttribute('aria-label', pausado ? 'Reproducir el carrusel' : 'Pausar el carrusel');
+      pausa.querySelector<HTMLElement>('[data-icono-pausa]')!.hidden = pausado;
+      pausa.querySelector<HTMLElement>('[data-icono-play]')!.hidden = !pausado;
+    };
+    const marcar = () => puntos.forEach((p, i) => p.setAttribute('aria-current', String(i === actual)));
+    const ir = (i: number) => {
+      const nueva = (i + diapositivas.length) % diapositivas.length;
+      if (nueva === actual) return;
+      actual = nueva;
+      diapositivas.forEach((d, j) => (d.hidden = j !== actual));
+      if (!reducido.matches) diapositivas[actual].animate({ opacity: [0, 1] }, { duration: 400, easing: 'ease-out' });
+      marcar();
+    };
+    // Al navegar a mano, la cuenta de 7 s vuelve a empezar.
+    const irAMano = (i: number) => {
+      ir(i);
+      programar();
+    };
+
+    controles.querySelector('[data-anterior]')!.addEventListener('click', () => irAMano(actual - 1));
+    controles.querySelector('[data-siguiente]')!.addEventListener('click', () => irAMano(actual + 1));
+    puntos.forEach((p, i) => p.addEventListener('click', () => irAMano(i)));
+    pausa.addEventListener('click', () => {
+      pausado = !pausado;
+      programar();
+    });
+    controles.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      irAMano(actual + (e.key === 'ArrowLeft' ? -1 : 1));
+    });
+    heroe.addEventListener('pointerenter', () => {
+      encima = true;
+      programar();
+    });
+    heroe.addEventListener('pointerleave', () => {
+      encima = false;
+      programar();
+    });
+    heroe.addEventListener('focusin', () => {
+      conFoco = true;
+      programar();
+    });
+    heroe.addEventListener('focusout', (e) => {
+      conFoco = heroe.contains(e.relatedTarget as Node | null);
+      programar();
+    });
+    reducido.addEventListener('change', () => {
+      pausado = reducido.matches;
+      programar();
+    });
+
+    controles.hidden = false;
+    marcar();
+    programar();
+  }
+</script>

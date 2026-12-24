@@ -7,6 +7,7 @@ import {
   megaMenuProductos,
   megaMenuServicios,
   ordenar,
+  productosPortada,
   relacionados,
 } from './catalogo.ts';
 
@@ -49,6 +50,25 @@ test('megaMenuProductos: títulos enlazados, solo en_menu, titulo_corto como res
     },
   ]);
   assert.deepEqual(m.verTodos, { texto: 'Ver todos los productos', href: '/productos/' });
+});
+
+test('megaMenuProductos: como mucho 8 productos por columna', () => {
+  const diez = Array.from({ length: 10 }, (_, i) => prod(`p${i}`, 'x', { en_menu: true, orden: i }));
+  const enlaces = megaMenuProductos([cat('x', 'X')], diez).columnas[0].enlaces;
+  assert.equal(enlaces.length, 8);
+  assert.equal(enlaces[7].href, '/productos/x/p7/');
+});
+
+test('productosPortada: destacados primero por orden, sin repetir, tope n (12 por defecto)', () => {
+  const lista = [
+    prod('a', 'x', { orden: 1 }),
+    prod('b', 'x', { orden: 2, destacado: false }),
+    prod('c', 'x', { orden: 4, destacado: true }),
+    prod('d', 'x', { orden: 3, destacado: true }),
+  ];
+  assert.deepEqual(productosPortada(lista).map((p) => p.id), ['d', 'c', 'a', 'b']);
+  assert.deepEqual(productosPortada(lista, 3).map((p) => p.id), ['d', 'c', 'a']);
+  assert.equal(productosPortada(Array.from({ length: 15 }, (_, i) => prod(`p${i}`, 'x'))).length, 12);
 });
 
 test('megaMenuServicios: omite columnas vacías y sigue el orden del enum', () => {

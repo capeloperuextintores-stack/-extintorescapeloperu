@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ImagenTarjeta from './ImagenTarjeta.astro';
 import AgregarCotizacion from './AgregarCotizacion.astro';
 
 interface Props {
@@ -7,42 +8,24 @@ interface Props {
 }
 const { servicio } = Astro.props;
 const d = servicio.data;
+const href = `/servicios/${servicio.id}/`;
 ---
 
 <article
-  class="group flex flex-col gap-5 rounded-md border border-linea bg-superficie p-4 shadow-suave transition-colors hover:border-marca md:flex-row md:items-start md:justify-between md:gap-8 md:p-5"
+  class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-superficie shadow-suave transition-shadow duration-500 hover:shadow-lg"
 >
-  <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row">
-    {
-      d.imagen && (
-        <img
-          src={d.imagen}
-          alt={d.imagen_alt ?? ''}
-          width="800"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          class="aspect-[4/3] w-full rounded-sm object-cover sm:w-48 sm:shrink-0"
-        />
-      )
-    }
-    <div class="min-w-0">
-      <h3 class="text-h3 font-semibold leading-tight">
-        <a href={`/servicios/${servicio.id}/`} class="text-tinta underline-offset-4 hover:text-marca hover:underline">{d.titulo}</a>
-      </h3>
-      <p class="mt-2 text-tinta-suave">{d.resumen}</p>
+  <a href={href} tabindex="-1" aria-hidden="true" class="block border-b border-linea">
+    <ImagenTarjeta imagen={d.imagen} titulo={d.titulo_corto ?? d.titulo} proporcion="4/3" icono="wrench" />
+  </a>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <p class="text-xs font-bold uppercase tracking-wider text-marca">{d.grupo}</p>
+    <h3 class="text-h3 font-semibold leading-tight">
+      <a href={href} class="text-tinta underline-offset-4 hover:text-marca hover:underline active:text-marca-oscuro">{d.titulo}</a>
+    </h3>
+    <p class="text-tinta-suave">{d.resumen}</p>
+    {d.norma && <p class="text-sm tabular-nums"><span class="font-semibold text-marca">Norma:</span> {d.norma}</p>}
+    <div class="mt-auto pt-2">
+      <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="compacta" />
     </div>
-  </div>
-
-  <div class="flex w-full flex-col gap-4 md:w-72 md:shrink-0">
-    {
-      d.norma && (
-        <dl class="grid grid-cols-[auto_1fr] border border-linea">
-          <dt class="border-r border-linea px-3 py-2 text-[1.0625rem] font-semibold text-marca">Norma</dt>
-          <dd class="px-3 py-2 tabular-nums">{d.norma}</dd>
-        </dl>
-      )
-    }
-    <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="compacta" />
   </div>
 </article>

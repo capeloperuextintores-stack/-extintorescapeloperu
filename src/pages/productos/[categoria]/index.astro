@@ -45,7 +45,7 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
     ) : (
       <div data-filtrable class="mt-10">
         {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}
         </div>
       </div>

@@ -1,16 +1,17 @@
 ---
 import Icono from './Icono.astro';
+import type { ComponentProps } from 'astro/types';
 import type { MegaMenu } from '../lib/navegacion';
 
 interface Props {
   etiqueta: string;
   datos: MegaMenu;
+  icono?: ComponentProps<typeof Icono>['name'];
   actual?: boolean;
 }
-const { etiqueta, datos, actual = false } = Astro.props;
+const { etiqueta, datos, icono, actual = false } = Astro.props;
 const id = `megamenu-${etiqueta.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')}`;
-const enlaceCls =
-  'block rounded-sm py-1.5 text-[1.0625rem] text-tinta hover:text-marca hover:underline hover:underline-offset-4 decoration-2';
+const enlaceCls = 'block rounded-md px-2 py-1.5 text-sm text-white/70 hover:bg-white/5 hover:text-white active:bg-white/10';
 ---
 
 <li data-megamenu>
@@ -19,31 +20,33 @@ const enlaceCls =
     aria-expanded="false"
     aria-controls={id}
     class:list={[
-      'group inline-flex h-11 items-center gap-1 border-b-2 px-3 font-medium hover:border-white/50 aria-expanded:border-white/50',
-      actual ? 'border-llama' : 'border-transparent',
+      'group relative inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium before:absolute before:inset-x-0 before:-inset-y-0.5 hover:bg-white/10 aria-expanded:bg-white/10',
+      'after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 aria-expanded:after:bg-llama',
+      actual && 'bg-white/10 after:bg-llama',
     ]}
     aria-current={actual ? 'true' : undefined}
   >
+    {icono && <Icono name={icono} class="size-4" />}
     {etiqueta}
     <Icono
       name="chevron-down"
       class="size-4 transition-transform duration-200 group-aria-expanded:rotate-180"
     />
   </button>
-  <div
-    id={id}
-    hidden
-    class="mm-panel absolute inset-x-0 top-full border-t border-linea bg-superficie text-tinta shadow-suave [&_:focus-visible]:outline-marca"
-  >
-    <div class="mx-auto max-w-7xl px-6 pb-5 pt-7">
+  <div id={id} hidden class="mm-panel absolute left-1/2 top-full -translate-x-1/2 pt-2">
+    <div class="w-max max-w-[min(92vw,60rem)] rounded-xl border border-white/10 bg-noche p-6 text-white shadow-lg">
       <div
-        class="grid gap-x-8 gap-y-6"
-        style={`grid-template-columns: repeat(${datos.columnas.length}, minmax(0, 1fr))`}
+        class="grid gap-8"
+        style={`grid-template-columns: repeat(${datos.columnas.length}, minmax(11rem, 1fr))`}
       >
         {datos.columnas.map((col) => (
           <div>
-            <p class="mb-2 text-[1.0625rem] font-semibold text-marca">
-              {col.href ? <a href={col.href} class="hover:underline underline-offset-4">{col.titulo}</a> : col.titulo}
+            <p class="mb-2 text-xs font-bold uppercase tracking-wider text-llama">
+              {col.href ? (
+                <a href={col.href} class="block rounded-md px-2 py-1 underline-offset-4 hover:underline">{col.titulo}</a>
+              ) : (
+                <span class="block px-2 py-1">{col.titulo}</span>
+              )}
             </p>
             <ul>
               {col.enlaces.map((e) => (
@@ -53,9 +56,10 @@ const enlaceCls =
           </div>
         ))}
       </div>
-      <div class="mt-6 border-t border-linea pt-3">
-        <a href={datos.verTodos.href} class="inline-flex items-center py-2 text-[1.0625rem] font-semibold text-accion hover:text-accion-hover hover:underline underline-offset-4 decoration-2">
-          {datos.verTodos.texto} &rarr;
+      <div class="mt-5 border-t border-white/10 pt-3 text-center">
+        <a href={datos.verTodos.href} class="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.8125rem] text-white/70 hover:bg-white/5 hover:text-white">
+          {datos.verTodos.texto}
+          <Icono name="arrow-right" class="size-4" />
         </a>
       </div>
     </div>
@@ -63,11 +67,13 @@ const enlaceCls =
 </li>
 
 <style>
-  .mm-panel:not([hidden]) {
-    animation: mm-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    .mm-panel:not([hidden]) {
+      animation: mm-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
   }
   @keyframes mm-in {
-    from { transform: translateY(-4px); } /* sin opacity: el panel nunca deja ver el hero */
+    from { opacity: 0; transform: translateY(-8px); }
   }
 </style>
 
