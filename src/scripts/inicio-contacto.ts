@@ -1,4 +1,4 @@
-import { mensajeFormulario } from '../lib/contacto.ts';
+import { mensajeFormulario, telefonoValido } from '../lib/contacto.ts';
 import { franjasDe } from '../lib/franjas.ts';
 import { proximosDias, type Tramo } from '../lib/horario.ts';
 import { iniciarPestanas } from '../lib/pestanas.ts';
@@ -71,23 +71,30 @@ for (const form of raiz.querySelectorAll('form')) {
       datos.urlWeb,
     );
   const faltan = () => campos.filter((c) => c.required && !c.value.trim());
+  const malEscrito = (c: Campo) => c.type === 'tel' && !telefonoValido(c.value);
+  // En el orden del formulario, para llevar el foco al primero.
+  const conError = () => campos.filter((c) => (c.required && !c.value.trim()) || malEscrito(c));
   const marcar = (c: Campo, mal: boolean) => {
     const error = form.querySelector<HTMLElement>(`#${c.id}-error`);
     if (!error) return;
     error.hidden = !mal;
     c.setAttribute('aria-invalid', String(mal));
   };
-  const resumir = (n: number) => {
-    resumen.hidden = n === 0;
-    resumen.textContent = `${n === 1 ? 'Falta 1 dato' : `Faltan ${n} datos`} para enviar. Revise los campos marcados.`;
+  const resumir = () => {
+    const n = faltan().length;
+    const mal = campos.some(malEscrito);
+    resumen.hidden = n === 0 && !mal;
+    resumen.textContent = mal
+      ? 'Revise los campos marcados.'
+      : `${n === 1 ? 'Falta 1 dato' : `Faltan ${n} datos`} para enviar. Revise los campos marcados.`;
   };
 
   const alCambiar = (e: Event) => {
     const c = e.target as Campo;
     vista.textContent = mensaje();
     enviado.hidden = true;
-    if (c.value.trim()) marcar(c, false);
-    if (!resumen.hidden) resumir(faltan().length);
+    if (!conError().includes(c)) marcar(c, false);
+    if (!resumen.hidden) resumir();
   };
   form.addEventListener('input', alCambiar);
   form.addEventListener('change', alCambiar);
@@ -96,11 +103,14 @@ for (const form of raiz.querySelectorAll('form')) {
     e.preventDefault();
     // La página pudo quedar abierta: se descartan los días y franjas ya pasados.
     if (form.contains(dia)) actualizarDias();
-    const vacios = faltan();
-    for (const c of campos) marcar(c, vacios.includes(c));
+    const errores = conError();
+    for (const c of campos) marcar(c, errores.includes(c));
     vista.textContent = mensaje();
-    resumir(vacios.length);
-    if (vacios.length) return vacios[0].focus();
+    resumir();
+    if (errores.length) {
+      enviado.hidden = true;
+      return errores[0].focus();
+    }
     const url = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje())}`;
     window.open(url, '_blank', 'noopener');
     enviado.querySelector('a')!.href = url;

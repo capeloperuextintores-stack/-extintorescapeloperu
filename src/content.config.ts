@@ -21,7 +21,7 @@ const ajustes = defineCollection({
     telefonos: z.array(z.string()),
     correos: z.array(z.string()),
     direcciones: z.array(
-      z.object({ nombre: z.string(), direccion: z.string(), maps_url: z.string().url().optional() }),
+      z.object({ nombre: z.string(), direccion: z.string(), maps_url: opc(z.string().url()) }),
     ),
     horario: z.array(
       z.object({
@@ -37,10 +37,10 @@ const ajustes = defineCollection({
     feriados: z.array(z.object({ fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), nombre: z.string() })).default([]),
     mensajes_barra: z.array(z.string()).default([]),
     redes: z.object({
-      facebook: z.string().url().optional(),
-      instagram: z.string().url().optional(),
-      tiktok: z.string().url().optional(),
-      youtube: z.string().url().optional(),
+      facebook: opc(z.string().url()),
+      instagram: opc(z.string().url()),
+      tiktok: opc(z.string().url()),
+      youtube: opc(z.string().url()),
     }),
     credenciales: z.array(z.string()),
     fundacion: z.number().int(),

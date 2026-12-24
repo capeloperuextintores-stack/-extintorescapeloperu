@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mensajeContacto, mensajeFormulario } from './contacto.ts';
+import { mensajeContacto, mensajeFormulario, telefonoValido } from './contacto.ts';
 import { DISTRITOS } from './distritos.ts';
 
 const URL_WEB = 'https://www.extintorescapeloperu.com.pe/contacto/';
@@ -67,4 +67,15 @@ test('distritos: 50 sin repetir en orden alfabético, más "Fuera de Lima" al fi
   assert.equal(new Set(lista).size, 50);
   assert.deepEqual(lista, [...lista].sort((a, b) => a.localeCompare(b, 'es')));
   assert.equal(DISTRITOS.at(-1), 'Fuera de Lima');
+});
+
+test('sin campos rellenos queda una sola línea en blanco', () => {
+  assert.equal(mensajeFormulario('Hola', [['Nombre', ' ']], URL_WEB), `Hola\n\nEnviado desde: ${URL_WEB}`);
+});
+
+test('telefonoValido: opcional; con texto, de 7 a 15 dígitos', () => {
+  for (const s of ['', '   ', '954 150 054', '+51 (954) 150-054', '1234567', '123456789012345'])
+    assert.ok(telefonoValido(s), s);
+  for (const s of ['abc', '123456', '1234567890123456', '954150054a', '954.150.054', '+ - ( )'])
+    assert.ok(!telefonoValido(s), s);
 });

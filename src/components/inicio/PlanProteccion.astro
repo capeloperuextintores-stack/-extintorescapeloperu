@@ -22,7 +22,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
 ---
 
 <section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-16 text-white md:py-24">
-  <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:px-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
     <header>
       <h2 id="plan-titulo" class="tipo-seccion">{inicio.plan_titulo}</h2>
       <p class="tipo-entradilla mt-3 text-white/85">{inicio.plan_subtitulo}</p>
@@ -123,53 +123,56 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       <h3 class="tipo-tarjeta">Su sugerencia</h3>
       <p data-resumen aria-live="polite" class="mt-2 text-white/85"></p>
 
-      <ul role="list" class="mt-4 flex flex-wrap gap-2">
-        {
-          clases.map((c) => (
-            <li data-clase={c} hidden class="flex items-center gap-2 rounded-md bg-superficie px-3 py-2 text-tinta">
-              <span aria-hidden="true" class="inline-flex">
-                <ClaseFuego clase={c} tamano={26} />
-              </span>
-              <span class="text-base">
-                <strong>Clase {c}</strong> · {CLASES_FUEGO[c]}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      {/* Todo lo de la sugerencia: oculto hasta que se elija algo o se pida. */}
+      <div data-detalle hidden>
+        <ul role="list" class="mt-4 flex flex-wrap gap-2">
+          {
+            clases.map((c) => (
+              <li data-clase={c} hidden class="flex items-center gap-2 rounded-md bg-superficie px-3 py-2 text-tinta">
+                <span aria-hidden="true" class="inline-flex">
+                  <ClaseFuego clase={c} tamano={26} />
+                </span>
+                <span class="text-base">
+                  <strong>Clase {c}</strong> · {CLASES_FUEGO[c]}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
 
-      <ul class="mt-4 divide-y divide-white/20">
-        {
-          productos.map((p) => (
-            <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={opcionesProducto(p.data.capacidades, p.data.presentaciones)[0] ?? ''} hidden>
-              <a
-                href={`/productos/${p.data.categoria.id}/${p.id}/`}
-                class="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold underline-offset-4 hover:underline"
-              >
-                {p.data.titulo_corto ?? p.data.titulo}
-                <Icono name="chevron-right" class="size-5 shrink-0" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+        <ul class="mt-4 divide-y divide-white/20">
+          {
+            productos.map((p) => (
+              <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={opcionesProducto(p.data.capacidades, p.data.presentaciones)[0] ?? ''} hidden>
+                <a
+                  href={`/productos/${p.data.categoria.id}/${p.id}/`}
+                  class="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold underline-offset-4 hover:underline"
+                >
+                  {p.data.titulo_corto ?? p.data.titulo}
+                  <Icono name="chevron-right" class="size-5 shrink-0" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
 
-      <p data-tecnico hidden class="mt-4 font-semibold text-chispa">
-        Para fuegos de metales (clase D) consulte a un técnico.
-      </p>
-      <p class="mt-4 rounded-md bg-superficie p-3 text-base font-semibold text-tinta">{inicio.plan_aviso}</p>
+        <p data-tecnico hidden class="mt-4 font-semibold text-chispa">
+          Para fuegos de metales (clase D) consulte a un técnico.
+        </p>
+        <p class="mt-4 rounded-md bg-superficie p-3 text-base font-semibold text-tinta">{inicio.plan_aviso}</p>
 
-      <div class="mt-4 flex flex-wrap gap-3">
-        <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60`}>
-          <Icono name="cart" class="size-5" />
-          Agregar a mi cotización
-        </button>
-        <button type="button" data-enviar class={`${boton} bg-whatsapp text-[#062E14]`}>
-          <Icono name="whatsapp" class="size-5" />
-          Enviar por WhatsApp
-        </button>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60`}>
+            <Icono name="cart" class="size-5" />
+            Agregar a mi cotización
+          </button>
+          <button type="button" data-enviar class={`${boton} bg-whatsapp text-[#062E14]`}>
+            <Icono name="whatsapp" class="size-5" />
+            Enviar por WhatsApp
+          </button>
+        </div>
+        <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-base"></p>
       </div>
-      <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-base"></p>
     </div>
   </div>
 </section>
@@ -194,6 +197,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
     const agregarBoton = q<HTMLButtonElement>('[data-agregar]');
     const aviso = q('[data-aviso-carrito]');
     let paso = 0;
+    let pedido = false; // se pulsó "Ver mi sugerencia"
 
     const marcados = () => riesgos.filter((r) => r.checked);
     const lugar = () => lugares.find((l) => l.checked)?.dataset.nombre ?? '';
@@ -207,9 +211,17 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       const r = sugerencia();
       const elegidos = [lugar(), marcados().map((x) => x.dataset.nombre).join(', '), tamano.value];
       elegidos.forEach((v, i) => (q(`[data-elegido="${i}"]`).textContent = v || 'Sin elegir'));
-      q('[data-resumen]').textContent = r.usoGeneral
-        ? 'Uso general (sin riesgos marcados): polvo químico seco ABC.'
-        : `Para ${marcados().map((x) => x.dataset.nombre!.toLowerCase()).join(', ')}:`;
+      const vacio = !pedido && elegidos.every((v) => !v);
+      // Sin nada elegido, el panel solo se ve en escritorio y con la invitación.
+      resultado.classList.toggle('max-lg:hidden', vacio);
+      q('[data-detalle]').hidden = vacio;
+      const nombres = marcados().map((x) => x.dataset.nombre!.toLowerCase()).join(', ');
+      let resumen: string;
+      if (vacio) resumen = 'Elija su lugar y sus riesgos: aquí verá qué extintores le convienen.';
+      else if (r.usoGeneral)
+        resumen = `${lugar() ? `${lugar()}, sin` : 'Sin'} riesgos marcados: uso general, polvo químico seco ABC.`;
+      else resumen = lugar() ? `${lugar()} · ${nombres}:` : `Para ${nombres}:`;
+      q('[data-resumen]').textContent = resumen;
       qq('[data-clase]').forEach((c) => (c.hidden = !r.clases.includes(c.dataset.clase!)));
       productos.forEach((p) => (p.hidden = !r.productos.includes(p.dataset.producto!)));
       q('[data-tecnico]').hidden = !r.consultarTecnico;
@@ -233,6 +245,8 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
     });
     q('[data-siguiente]').addEventListener('click', () => {
       if (paso < 2) return irA(paso + 1);
+      pedido = true;
+      pintar();
       resultado.focus();
     });
     raiz.addEventListener('change', pintar);
@@ -262,7 +276,10 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
         sugeridos().map((p) => ({ slug: p.dataset.producto!, titulo: p.dataset.titulo!, opcion: p.dataset.opcion! })),
       );
       const nuevos = items.length - estado.items.length;
-      if (nuevos) guardar({ ...estado, items });
+      if (nuevos && !guardar({ ...estado, items })) {
+        aviso.textContent = 'No se pudo guardar en este navegador. Envíe su plan por WhatsApp.';
+        return;
+      }
       const enlace = document.createElement('a');
       enlace.href = '/cotizacion/';
       enlace.textContent = 'Ver cotización';
@@ -286,8 +303,33 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
         ],
         location.origin + location.pathname,
       );
-      window.open(`https://wa.me/${raiz.dataset.numero}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
+      const url = `https://wa.me/${raiz.dataset.numero}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener');
+      // El navegador puede bloquear la ventana: queda el enlace a mano.
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.target = '_blank';
+      enlace.rel = 'noopener';
+      enlace.textContent = 'este enlace';
+      enlace.className = 'font-semibold underline underline-offset-2';
+      aviso.replaceChildren('Si WhatsApp no se abrió, use ', enlace, '.');
     });
+
+    // Tarjetas de perfil: marcan el lugar sin recargar, para no perder lo ya escrito.
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="?lugar="]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        const elegido = lugares.find((l) => l.value === new URL(a.href).searchParams.get('lugar'));
+        if (!elegido) return;
+        e.preventDefault();
+        elegido.checked = true;
+        irA(1);
+        pintar();
+        history.replaceState(history.state, '', a.href);
+        raiz.closest('#plan')!.scrollIntoView();
+        riesgos[0]?.focus({ preventScroll: true });
+      }),
+    );
 
     // Las tarjetas de perfil llegan con ?lugar=<id>#plan.
     const previo = lugares.find((l) => l.value === new URLSearchParams(location.search).get('lugar'));

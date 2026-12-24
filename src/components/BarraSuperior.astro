@@ -18,7 +18,7 @@ const enlace =
 ---
 
 <div data-barra data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class="hidden bg-accion text-white xl:block">
-  <div class="mx-auto grid h-9 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4">
+  <div class="mx-auto grid h-9 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6 lg:px-8">
     <div class="flex items-center">
       <a href={`tel:+51${tel.replace(/\s/g, '')}`} class={enlace} aria-label={`Llamar al ${tel}`}>
         <Icono name="phone" class="size-4" />

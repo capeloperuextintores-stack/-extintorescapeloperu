@@ -123,11 +123,14 @@ export function cargar(): Estado {
   }
 }
 
-export function guardar(e: Estado): void {
+/** Devuelve false si no se pudo guardar (almacenamiento bloqueado o lleno). */
+export function guardar(e: Estado): boolean {
+  let guardado = true;
   try {
     localStorage.setItem(CLAVE, serializar(e));
   } catch {
-    /* almacenamiento bloqueado o lleno: la lista sigue en pantalla pero no persiste */
+    guardado = false; // la lista sigue en pantalla pero no persiste
   }
   window.dispatchEvent(new CustomEvent(EVENTO));
+  return guardado;
 }

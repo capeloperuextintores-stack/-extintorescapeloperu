@@ -8,6 +8,7 @@ const webp = srcsetWebp(img.src);
 ---
 
 <picture class="contents">
-  {webp && <source type="image/webp" srcset={webp} sizes={sizes} />}
+  {/* Oculto: si no, ocupa un hueco como hijo flex; el WebP se elige igual. */}
+  {webp && <source class="hidden" type="image/webp" srcset={webp} sizes={sizes} />}
   <img decoding="async" {...img} />
 </picture>

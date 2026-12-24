@@ -13,12 +13,11 @@ const { titulo, subtitulo } = Astro.props;
 const servicios = ordenar(Astro.props.servicios);
 const iconos = { Mantenimiento: 'wrench', Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const;
 const paneles = [
-  { id: 'servicios-pedidos', nombre: 'Lo más pedido', lista: servicios.slice(0, 4), contar: false },
+  { id: 'servicios-todos', nombre: 'Todos', lista: servicios },
   ...GRUPOS_SERVICIO.map((g) => ({
     id: `servicios-${g.toLowerCase()}`,
     nombre: g,
     lista: servicios.filter((s) => s.data.grupo === g),
-    contar: true,
   })).filter((p) => p.lista.length > 0),
 ];
 const enlace =
@@ -30,16 +29,16 @@ const enlace =
     <h2 id="titulo-servicios" class="tipo-seccion text-noche">{titulo}</h2>
     {subtitulo && <p class="tipo-entradilla mt-3">{subtitulo}</p>}
 
-    <div data-pestanas aria-label="Grupos de servicios" hidden class="mt-6 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-papel p-1">
+    <div data-pestanas aria-label="Grupos de servicios" hidden class="mt-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-md bg-papel p-1">
       {
         paneles.map((p) => (
           <button
             type="button"
             data-panel={p.id}
-            class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm px-4 font-semibold -outline-offset-4 aria-selected:outline-white text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
           >
             {p.nombre}
-            {p.contar && <span class="rounded-full bg-superficie px-2 text-sm text-tinta tabular-nums">{p.lista.length}</span>}
+            <span class="rounded-full bg-superficie px-2 text-sm text-tinta tabular-nums">{p.lista.length}</span>
           </button>
         ))
       }
@@ -47,7 +46,7 @@ const enlace =
 
     {
       paneles.map((p, i) => (
-        // "Lo más pedido" repite tarjetas: sin JavaScript queda oculto y se ven los grupos.
+        // "Todos" repite tarjetas: sin JavaScript queda oculto y se ven los grupos.
         <div id={p.id} hidden={i === 0} class="mt-6">
           <ul role="list" class="rejilla-centrada [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:4]">
           {p.lista.map((s) => (
@@ -66,7 +65,7 @@ const enlace =
                 />
                 <div
                   class:list={[
-                    'relative col-start-1 row-start-1 flex min-h-[26rem] min-w-0 flex-col items-start justify-end gap-2 p-5 text-white',
+                    'relative col-start-1 row-start-1 flex min-h-80 min-w-0 sm:min-h-[26rem] flex-col items-start justify-end gap-2 p-5 text-white',
                     s.data.imagen && 'bg-linear-to-t from-noche/95 via-noche/70 to-noche/0',
                   ]}
                 >
