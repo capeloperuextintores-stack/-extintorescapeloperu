@@ -9,7 +9,7 @@
 backend:
   name: github
   # Repositorio de GitHub donde el CMS guarda los cambios.
-  repo: capeloperuextintores-stack/web-extintores-capelo
+  repo: capeloperuextintores-stack/-extintorescapeloperu
   branch: main
 
 site_url: https://www.extintorescapeloperu.com.pe
