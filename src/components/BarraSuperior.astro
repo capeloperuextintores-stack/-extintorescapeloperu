@@ -4,10 +4,8 @@ import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
 const tel = sitio.telefonos[0];
-const correo = sitio.correos[0];
 
 const redes = [
-  { name: 'whatsapp', etiqueta: 'WhatsApp', href: enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp) },
   { name: 'facebook', etiqueta: 'Facebook', href: sitio.redes.facebook },
   { name: 'instagram', etiqueta: 'Instagram', href: sitio.redes.instagram },
   { name: 'tiktok', etiqueta: 'TikTok', href: sitio.redes.tiktok },
@@ -16,25 +14,45 @@ const redes = [
 
 // Área táctil de 44 px: el enlace mide 36 y el ::before suma 4 px arriba y abajo.
 const enlace =
-  'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:text-chispa before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]';
+  'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:bg-accion-hover focus-visible:-outline-offset-3 focus-visible:outline-white before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]';
 ---
 
-<div class="sobre-marca hidden bg-marca text-white xl:block">
-  <div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-4">
+<div data-barra data-horario={JSON.stringify(sitio.horario)} class="hidden bg-accion text-white xl:block">
+  <div class="mx-auto grid h-9 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4">
     <div class="flex items-center">
-      {correo && (
-        <a href={`mailto:${correo}`} class={enlace} aria-label={`Escribir a ${correo}`}>
-          <Icono name="mail" class="size-4" />
-          {correo}
-        </a>
-      )}
       <a href={`tel:+51${tel.replace(/\s/g, '')}`} class={enlace} aria-label={`Llamar al ${tel}`}>
         <Icono name="phone" class="size-4" />
         <span class="tabular-nums">{tel}</span>
       </a>
+      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} class={enlace} target="_blank" rel="noopener">
+        <Icono name="whatsapp" class="size-4" />
+        WhatsApp
+      </a>
     </div>
-    <ul class="flex items-center">
-      {redes.map((r) => (
+
+    <div class="flex items-center gap-4 text-sm">
+      <p data-estado hidden class="flex items-center gap-2 font-semibold whitespace-nowrap">
+        <span data-punto class="size-2.5 rounded-full border-2 border-white data-abierto:bg-whatsapp"></span>
+        <span data-texto></span>
+      </p>
+      <!-- Apilados en la misma celda: el ancho es el del mensaje más largo y nada salta al rotar. -->
+      <div class="grid" aria-live="off">
+        {sitio.mensajes_barra.map((mensaje, i) => (
+          <p
+            data-mensaje
+            class:list={[
+              'col-start-1 row-start-1 text-center transition-[opacity,translate,visibility] duration-300 ease-out',
+              i > 0 && 'invisible translate-y-1 opacity-0',
+            ]}
+          >
+            {mensaje}
+          </p>
+        ))}
+      </div>
+    </div>
+
+    <ul class="flex items-center justify-self-end">
+      {redes.map((r) => r.href && (
         <li>
           <a href={r.href} class={enlace} aria-label={r.etiqueta} target="_blank" rel="noopener">
             <Icono name={r.name} class="size-[1.125rem]" />
@@ -44,3 +62,36 @@ const enlace =
     </ul>
   </div>
 </div>
+
+<script>
+  import { estaAbierto, horaCorta, type Tramo } from '../lib/horario.ts';
+
+  const barra = document.querySelector<HTMLElement>('[data-barra]')!;
+  const horario: Tramo[] = JSON.parse(barra.dataset.horario!);
+  const estado = barra.querySelector<HTMLElement>('[data-estado]')!;
+
+  function pintarEstado() {
+    const tramo = horario.find((t) => estaAbierto([t], new Date()));
+    estado.querySelector('[data-punto]')!.toggleAttribute('data-abierto', !!tramo);
+    estado.querySelector('[data-texto]')!.textContent = tramo
+      ? `Abierto ahora · hasta las ${horaCorta(tramo.hasta)}`
+      : 'Cerrado ahora';
+    estado.hidden = false;
+  }
+  pintarEstado();
+  setInterval(pintarEstado, 60_000);
+
+  const mensajes = barra.querySelectorAll('[data-mensaje]');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+  const fuera = ['invisible', 'translate-y-1', 'opacity-0'];
+  let actual = 0;
+
+  if (mensajes.length > 1) {
+    setInterval(() => {
+      if (reducir.matches || barra.matches(':hover, :focus-within')) return;
+      mensajes[actual].classList.add(...fuera);
+      actual = (actual + 1) % mensajes.length;
+      mensajes[actual].classList.remove(...fuera);
+    }, 5000);
+  }
+</script>

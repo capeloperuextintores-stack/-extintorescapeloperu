@@ -1,346 +1,98 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
-import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
-import ClaseFuego from '../components/ClaseFuego.astro';
-import FichaDatos from '../components/FichaDatos.astro';
-import FormularioContacto from '../components/FormularioContacto.astro';
 import HeroeSlider from '../components/HeroeSlider.astro';
 import Icono from '../components/Icono.astro';
-import ImagenTarjeta from '../components/ImagenTarjeta.astro';
-import TarjetaPortada from '../components/TarjetaPortada.astro';
-import { agruparPorCategoria, ordenar, productosPortada } from '../lib/catalogo';
-import { fechaLarga } from '../lib/fecha';
+import Beneficios from '../components/inicio/Beneficios.astro';
+import Contacto from '../components/inicio/Contacto.astro';
+import Franja from '../components/inicio/Franja.astro';
+import IndicePagina from '../components/inicio/IndicePagina.astro';
+import Marcas from '../components/inicio/Marcas.astro';
+import Nosotros from '../components/inicio/Nosotros.astro';
+import Opiniones from '../components/inicio/Opiniones.astro';
+import Perfiles from '../components/inicio/Perfiles.astro';
+import PlanProteccion from '../components/inicio/PlanProteccion.astro';
+import Preguntas from '../components/inicio/Preguntas.astro';
+import Proceso from '../components/inicio/Proceso.astro';
+import Productos from '../components/inicio/Productos.astro';
+import Servicios from '../components/inicio/Servicios.astro';
+import { agruparPorCategoria } from '../lib/catalogo';
 import { jsonLd, localBusiness } from '../lib/seo';
 import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
 const inicio = (await getEntry('inicio', 'inicio'))!.data;
-const categorias = await getCollection('categorias');
 const productos = await getCollection('productos');
-const servicios = ordenar(await getCollection('servicios'));
-const posts = (await getCollection('blog'))
-  .filter((p) => !p.data.borrador)
-  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
-  .slice(0, 3);
-
-const porCategoria = agruparPorCategoria(categorias, productos);
-const banda = ordenar(categorias).filter((c) => porCategoria.get(c.id)!.length > 0);
-const tituloCategoria = new Map(categorias.map((c) => [c.id, c.data.titulo]));
-
-const datos = [
-  { valor: new Date().getFullYear() - sitio.fundacion, texto: `años desde ${sitio.fundacion}` },
-  { valor: productos.length, texto: 'productos en catálogo' },
-  { valor: servicios.length, texto: 'servicios' },
-];
-const nosotrosTexto = marked.parse(inicio.nosotros_texto, { async: false }) as string;
-
-const dir = sitio.direcciones[0];
-const redes = Object.entries(sitio.redes).filter(([, url]) => url) as [keyof typeof sitio.redes, string][];
-const nombreRed = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+const servicios = await getCollection('servicios');
+const porCategoria = agruparPorCategoria(await getCollection('categorias'), productos);
+const categoriasConProductos = [...porCategoria.values()].filter((p) => p.length > 0).length;
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
-
-const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
-const blanca = 'border-y border-linea bg-superficie py-16';
-const gris = 'bg-papel py-16';
-// Título centrado con la raya corta roja debajo, como en la referencia.
-const h2 =
-  "text-center text-[2.25rem] leading-tight font-bold text-noche after:mx-auto after:mt-3 after:block after:h-1 after:w-16 after:rounded-full after:bg-accion after:content-['']";
-const subtitulo = 'mx-auto mt-4 max-w-2xl text-center text-lg text-tinta-suave';
-const verTodos =
-  'inline-flex min-h-11 items-center font-semibold text-accion underline-offset-4 hover:underline active:text-accion-hover';
-const boton =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-colors';
 ---
 
 <Base titulo={inicio.seo_titulo} descripcion={inicio.seo_descripcion} completo>
   <HeroeSlider diapositivas={inicio.diapositivas} intervalo={inicio.intervalo_segundos} whatsapp={wa} />
+  <Beneficios beneficios={inicio.beneficios} />
+  <Perfiles antetitulo={inicio.perfiles_antetitulo} titulo={inicio.perfiles_titulo} perfiles={inicio.perfiles} />
+  <IndicePagina />
+  <Servicios
+    antetitulo={inicio.servicios_antetitulo}
+    titulo={inicio.servicios_titulo}
+    subtitulo={inicio.servicios_subtitulo}
+    servicios={servicios}
+  />
+  <Productos inicio={inicio} />
+  <PlanProteccion inicio={inicio} />
+  <Marcas
+    antetitulo={inicio.marcas_antetitulo}
+    titulo={inicio.marcas_titulo}
+    subtitulo={inicio.marcas_subtitulo}
+    marcas={inicio.marcas}
+  />
+  <Proceso
+    antetitulo={inicio.proceso_antetitulo}
+    titulo={inicio.proceso_titulo}
+    pasos={inicio.proceso_pasos}
+    whatsappTitulo={inicio.proceso_whatsapp_titulo}
+    whatsappTexto={inicio.proceso_whatsapp_texto}
+    whatsapp={wa}
+    horario={sitio.horario}
+  />
+  <Opiniones titulo={inicio.opiniones_titulo} antetitulo={inicio.opiniones_antetitulo} opiniones={inicio.opiniones} />
+  <Franja
+    fundacion={sitio.fundacion}
+    productos={productos.length}
+    servicios={servicios.length}
+    categorias={categoriasConProductos}
+  />
+  <Nosotros
+    antetitulo={inicio.nosotros_antetitulo}
+    titulo={inicio.nosotros_titulo}
+    imagen={inicio.nosotros_imagen}
+    imagenAlt={inicio.nosotros_imagen_alt}
+    pestanas={inicio.nosotros_pestanas}
+    credenciales={sitio.credenciales}
+  />
+  <Preguntas titulo={inicio.faq_titulo} antetitulo={inicio.faq_antetitulo} preguntas={inicio.faq} whatsapp={wa} />
+  <Contacto antetitulo={inicio.contacto_antetitulo} titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
 
-  <section aria-label="Categorías de productos">
-    <ul class="grid grid-cols-2 gap-0.5 bg-superficie lg:grid-cols-4 [&_a]:rounded-none [&_a]:border-0">
-      {
-        banda.map((c) => (
-          <li class="grid">
-            <TarjetaPortada
-              href={`/productos/${c.id}/`}
-              titulo={c.data.titulo}
-              imagen={c.data.imagen}
-              proporcion="3/2"
-              icono="package"
-              nivel="h2"
-            />
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class={blanca} aria-labelledby="titulo-servicios">
-    <div class={contenedor}>
-      <h2 id="titulo-servicios" class={h2}>{inicio.servicios_titulo}</h2>
-      {inicio.servicios_subtitulo && <p class={subtitulo}>{inicio.servicios_subtitulo}</p>}
-      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          servicios.map((s) => (
-            <li class="grid">
-              <TarjetaPortada
-                href={`/servicios/${s.id}/`}
-                titulo={s.data.titulo}
-                etiqueta={s.data.grupo}
-                texto={s.data.resumen}
-                imagen={s.data.imagen}
-                proporcion="1/1"
-                icono="wrench"
-              />
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-8 text-center"><a href="/servicios/" class={verTodos}>Ver todos los servicios</a></p>
-    </div>
-  </section>
-
-  {
-    inicio.clientes.length > 0 && (
-      <section class={gris} aria-labelledby="titulo-clientes">
-        <div class={contenedor}>
-          <h2 id="titulo-clientes" class={h2}>{inicio.clientes_titulo}</h2>
-          {inicio.clientes_subtitulo && <p class={subtitulo}>{inicio.clientes_subtitulo}</p>}
-          <ul class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {inicio.clientes.map((c) => (
-              <li class="text-xl font-bold text-tinta-suave">
-                {c.logo ? <img src={c.logo} alt={c.nombre} loading="lazy" decoding="async" class="h-12 w-auto grayscale" /> : c.nombre}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section class={blanca} aria-labelledby="titulo-productos">
-    <div class={contenedor}>
-      <h2 id="titulo-productos" class={h2}>{inicio.productos_titulo}</h2>
-      {inicio.productos_subtitulo && <p class={subtitulo}>{inicio.productos_subtitulo}</p>}
-      <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label="Productos por clase de fuego">
-        {
-          (['A', 'B', 'C', 'K'] as const).map((c) => (
-            <li>
-              <a
-                href={`/productos/?clase=${c}`}
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo px-4 font-medium transition-colors hover:border-marca hover:bg-papel active:bg-linea"
-              >
-                <span aria-hidden="true" class="inline-flex">
-                  <ClaseFuego clase={c} tamano={28} />
-                </span>
-                Clase {c}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          productosPortada(productos).map((p) => (
-            <li class="grid">
-              <TarjetaPortada
-                href={`/productos/${p.data.categoria.id}/${p.id}/`}
-                titulo={p.data.titulo_corto ?? p.data.titulo}
-                etiqueta={tituloCategoria.get(p.data.categoria.id)}
-                texto={p.data.resumen}
-                imagen={p.data.imagen}
-                proporcion="1/1"
-                clases={p.data.clases_fuego}
-                ajuste="contain"
-                icono="package"
-              />
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-8 text-center"><a href="/productos/" class={verTodos}>Ver todos los productos</a></p>
-    </div>
-  </section>
-
-  {
-    inicio.marcas.length > 0 && (
-      <section class={gris} aria-labelledby="titulo-marcas">
-        <div class={contenedor}>
-          <h2 id="titulo-marcas" class={h2}>{inicio.marcas_titulo}</h2>
-          {inicio.marcas_subtitulo && <p class={subtitulo}>{inicio.marcas_subtitulo}</p>}
-          <ul class="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {inicio.marcas.map((m) => (
-              <li class="text-xl font-bold text-tinta-suave">
-                {m.logo ? <img src={m.logo} alt={m.nombre} loading="lazy" decoding="async" class="h-12 w-auto grayscale" /> : m.nombre}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  <section class={blanca} aria-labelledby="titulo-nosotros">
-    <div class={contenedor}>
-      <h2 id="titulo-nosotros" class={h2}>{inicio.nosotros_titulo}</h2>
-      <div class="mt-10 grid items-center gap-10 lg:grid-cols-2">
-        {
-          inicio.nosotros_imagen ? (
-            <img
-              src={inicio.nosotros_imagen}
-              alt={inicio.nosotros_imagen_alt}
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/3] w-full rounded-xl object-cover"
-            />
-          ) : (
-            <ImagenTarjeta titulo={inicio.nosotros_titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-xl" />
-          )
-        }
-        <div>
-          <h3 class="text-2xl font-bold text-noche">Nuestra historia</h3>
-          <div class="prosa mt-4 text-tinta-suave" set:html={nosotrosTexto} />
-          <ul class="mt-8 grid grid-cols-3 gap-4 border-t border-linea pt-6 text-center">
-            {
-              datos.map((d) => (
-                <li>
-                  <strong class="block text-[2.5rem] leading-none font-extrabold text-marca tabular-nums [font-stretch:75%]">
-                    {d.valor}
-                  </strong>
-                  <span class="mt-2 block text-sm leading-snug text-tinta-suave">{d.texto}</span>
-                </li>
-              ))
-            }
-          </ul>
-          <a href="/nosotros/" class={`${verTodos} mt-4`}>Conozca la empresa</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class={gris} aria-labelledby="titulo-credenciales">
-    <div class={contenedor}>
-      <h2 id="titulo-credenciales" class={h2}>{inicio.credenciales_titulo}</h2>
-      {inicio.credenciales_subtitulo && <p class={subtitulo}>{inicio.credenciales_subtitulo}</p>}
-      <ul class="mx-auto mt-10 grid max-w-5xl gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          sitio.credenciales.map((c) => (
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0 text-marca" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <span>{c}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  {
-    posts.length > 0 && (
-      <section class={blanca} aria-labelledby="titulo-blog">
-        <div class={contenedor}>
-          <h2 id="titulo-blog" class={h2}>{inicio.blog_titulo}</h2>
-          {inicio.blog_subtitulo && <p class={subtitulo}>{inicio.blog_subtitulo}</p>}
-          <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((p) => (
-              <li class="grid">
-                <TarjetaPortada
-                  href={`/blog/${p.id}/`}
-                  titulo={p.data.titulo}
-                  etiqueta={fechaLarga(p.data.fecha)}
-                  imagen={p.data.imagen}
-                  proporcion="16/9"
-                  icono="newspaper"
-                />
-              </li>
-            ))}
-          </ul>
-          <p class="mt-8 text-center">
-            <a href="/blog/" class={verTodos}>Ver el blog</a>
-          </p>
-        </div>
-      </section>
-    )
-  }
-
-  <section class={gris} aria-labelledby="titulo-contacto">
-    <div class={contenedor}>
-      <h2 id="titulo-contacto" class={h2}>{inicio.contacto_titulo}</h2>
-      {inicio.contacto_subtitulo && <p class={subtitulo}>{inicio.contacto_subtitulo}</p>}
-      <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div class="min-w-0 rounded-xl border border-linea bg-superficie p-6 shadow-suave lg:col-span-5">
-          <h3 class="mb-4 text-h3 font-semibold">Contacto directo</h3>
-          <div class="max-sm:[&_dl>div]:grid-cols-1">
-          <FichaDatos
-            filas={[
-              {
-                etiqueta: 'Teléfonos',
-                valor: sitio.telefonos,
-                href: sitio.telefonos.map((t) => `tel:+51${t.replace(/\s/g, '')}`),
-              },
-              { etiqueta: 'Horario', valor: sitio.horario.map((h) => `${h.dias}: ${h.horas}`) },
-              { etiqueta: 'Correo', valor: sitio.correos[0], href: `mailto:${sitio.correos[0]}` },
-              { etiqueta: 'Dirección', valor: dir.direccion, ...(dir.maps_url && { href: dir.maps_url }) },
-            ]}
-          />
-          </div>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {
-              redes.map(([red, url]) => (
-                <li>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={nombreRed[red]}
-                    class="grid size-11 place-items-center rounded-full border border-linea text-marca transition-colors hover:bg-papel active:bg-linea"
-                  >
-                    <Icono name={red} class="size-5" />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener"
-            class={`${boton} mt-5 w-full bg-whatsapp text-[#062E14] hover:brightness-95 active:brightness-90`}
-          >
-            <Icono name="whatsapp" class="size-6" />
-            Contactar por WhatsApp
-          </a>
-        </div>
-        <div class="min-w-0 lg:col-span-7">
-          <FormularioContacto />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sobre-marca relative overflow-hidden bg-marca py-20 text-center text-white" aria-labelledby="titulo-cierre">
-    {
-      inicio.cierre_imagen && (
-        <>
-          <img src={inicio.cierre_imagen} alt={inicio.cierre_imagen_alt} width="1920" height="820" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
-          <div class="absolute inset-0 bg-noche/80" />
-        </>
-      )
-    }
-    <div class={`relative ${contenedor}`}>
-      <h2 id="titulo-cierre" class="text-display leading-[1.02] font-extrabold [font-stretch:75%]">{inicio.cierre_titulo}</h2>
-      {inicio.cierre_texto && <p class="mx-auto mt-4 max-w-2xl text-xl text-white/90">{inicio.cierre_texto}</p>}
-      <a href={wa} target="_blank" rel="noopener" class={`${boton} mt-8 min-h-14 bg-accion text-lg text-white hover:bg-accion-hover active:bg-accion-hover`}>
-        <Icono name="whatsapp" class="size-6" />
-        Cotizar por WhatsApp
-      </a>
-    </div>
-  </section>
+  <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->
+  <a
+    href="#contenido"
+    data-subir
+    hidden
+    aria-label="Volver arriba"
+    class="fixed right-5 bottom-22 z-40 flex size-12 items-center justify-center rounded-full border border-borde-campo bg-superficie text-noche shadow-suave hover:border-marca hover:text-marca active:bg-papel [&[hidden]]:hidden"
+  >
+    <Icono name="arrow-up" class="size-6" />
+  </a>
 
   <script is:inline type="application/ld+json" set:html={ld} />
 </Base>
+
+<script>
+  const subir = document.querySelector<HTMLElement>('[data-subir]')!;
+  const alDesplazar = () => (subir.hidden = window.scrollY < 600);
+  addEventListener('scroll', alDesplazar, { passive: true });
+  alDesplazar();
+</script>

@@ -1,6 +1,4 @@
 {
-  "cierre_titulo": "¿Tiene una inspección cerca?",
-  "cierre_texto": "Escríbanos por WhatsApp y le ayudamos a revisar qué extintores necesita recargar o reemplazar.",
   "intervalo_segundos": 6,
   "diapositivas": [
     {
@@ -12,7 +10,9 @@
       "boton_texto": "Ver servicios",
       "boton_enlace": "/servicios/",
       "boton2_texto": "Programar recarga",
-      "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores"
+      "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
+      "icono": "wrench",
+      "etiqueta": "Recarga"
     },
     {
       "titulo": "Capacitación en uso y manejo",
@@ -23,7 +23,9 @@
       "boton_texto": "Ver capacitaciones",
       "boton_enlace": "/servicios/uso-y-manejo-de-extintores/",
       "boton2_texto": "Cotizar por WhatsApp",
-      "boton2_enlace": "whatsapp"
+      "boton2_enlace": "whatsapp",
+      "icono": "graduation-cap",
+      "etiqueta": "Capacitación"
     },
     {
       "titulo": "Venta de extintores nacionales e importados",
@@ -34,7 +36,9 @@
       "boton_texto": "Ver catálogo de productos",
       "boton_enlace": "/productos/",
       "boton2_texto": "Certificados UL",
-      "boton2_enlace": "/productos/certificados-ul/"
+      "boton2_enlace": "/productos/certificados-ul/",
+      "icono": "shield-check",
+      "etiqueta": "Venta UL e ISO"
     },
     {
       "titulo": "Instalación de",
@@ -45,13 +49,13 @@
       "boton_texto": "Ver señalización",
       "boton_enlace": "/productos/senalizacion-y-emergencia/",
       "boton2_texto": "Cotizar por WhatsApp",
-      "boton2_enlace": "whatsapp"
+      "boton2_enlace": "whatsapp",
+      "icono": "signpost",
+      "etiqueta": "Señales"
     }
   ],
   "servicios_titulo": "Nuestros servicios",
-  "servicios_subtitulo": "Recarga, mantenimiento y capacitación para su empresa o su hogar.",
-  "clientes_titulo": "Confían en nosotros",
-  "clientes": [],
+  "servicios_subtitulo": "Venta, recarga y mantenimiento de extintores, instalación de señales de seguridad y capacitación.",
   "productos_titulo": "Nuestros productos",
   "productos_subtitulo": "Extintores, accesorios y equipos de emergencia.",
   "marcas_titulo": "Marcas que trabajamos",
@@ -67,11 +71,219 @@
     }
   ],
   "nosotros_titulo": "Extintores Capelo Perú",
-  "nosotros_texto": "Desde 2007 nos dedicamos a la prevención y el control de incendios: vendemos, recargamos y damos mantenimiento a extintores.\n\nTrabajamos con productos que cumplen las normas vigentes y atendemos a cada cliente de forma personalizada.",
-  "credenciales_titulo": "Credenciales",
-  "credenciales_subtitulo": "Registros, afiliaciones y normas con las que trabajamos.",
-  "blog_titulo": "Blog",
-  "blog_subtitulo": "Consejos sobre extintores y prevención de incendios.",
-  "contacto_titulo": "Contáctenos",
-  "contacto_subtitulo": "Escríbanos y le respondemos por WhatsApp."
+  "contacto_titulo": "Cotice o agende su visita",
+  "contacto_subtitulo": "Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.",
+  "beneficios": [
+    {
+      "icono": "clipboard-check",
+      "titulo": "Normas NTP 350.043 y NFPA 10",
+      "texto": "Recargamos y damos mantenimiento según estas normas."
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Empresa formal desde 2007",
+      "texto": "Con constancia RNP vigente y afiliada a la Cámara de Comercio de Lima."
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "Nacionales e importados UL e ISO",
+      "texto": "Extintores con certificación para cada exigencia."
+    },
+    {
+      "icono": "message-circle",
+      "titulo": "Cotización por WhatsApp",
+      "texto": "Arme su lista y envíela en un solo mensaje."
+    }
+  ],
+  "perfiles_antetitulo": "Para cada lugar",
+  "perfiles_titulo": "¿Dónde necesita protección?",
+  "perfiles": [
+    {
+      "icono": "home",
+      "titulo": "Hogar",
+      "texto": "Para su cocina, su sala o su cochera.",
+      "lugar": "hogar"
+    },
+    {
+      "icono": "store",
+      "titulo": "Negocio",
+      "texto": "Tiendas, restaurantes y locales de atención al público.",
+      "lugar": "tienda"
+    },
+    {
+      "icono": "building",
+      "titulo": "Empresa e industria",
+      "texto": "Oficinas, almacenes y plantas que pasan inspecciones.",
+      "lugar": "industria"
+    },
+    {
+      "icono": "truck",
+      "titulo": "Vehículo",
+      "texto": "Autos, camionetas y unidades de transporte.",
+      "lugar": "vehiculo"
+    }
+  ],
+  "servicios_antetitulo": "Lo que hacemos",
+  "productos_antetitulo": "Catálogo",
+  "plan_banda_titulo": "Arme su plan de protección en 3 pasos",
+  "plan_banda_texto": "Indique su lugar y sus riesgos, y vea qué tipos de extintor le convienen.",
+  "plan_antetitulo": "Plan de protección",
+  "plan_titulo": "¿Qué extintor le conviene?",
+  "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
+  "plan_lugares": [
+    {
+      "id": "hogar",
+      "nombre": "Hogar",
+      "icono": "home"
+    },
+    {
+      "id": "oficina",
+      "nombre": "Oficina",
+      "icono": "building"
+    },
+    {
+      "id": "tienda",
+      "nombre": "Tienda o restaurante",
+      "icono": "store"
+    },
+    {
+      "id": "industria",
+      "nombre": "Almacén o industria",
+      "icono": "package"
+    },
+    {
+      "id": "vehiculo",
+      "nombre": "Vehículo",
+      "icono": "truck"
+    }
+  ],
+  "plan_riesgos": [
+    {
+      "id": "cocina",
+      "nombre": "Cocina con aceites",
+      "clase": "K",
+      "productos": [
+        "acetato-de-potasio-k"
+      ]
+    },
+    {
+      "id": "electricos",
+      "nombre": "Tableros eléctricos o servidores",
+      "clase": "C",
+      "productos": [
+        "co2-bc",
+        "co2-bc-ul"
+      ]
+    },
+    {
+      "id": "combustibles",
+      "nombre": "Combustibles",
+      "clase": "B",
+      "productos": [
+        "pqs-abc",
+        "pqs-abc-ul"
+      ]
+    },
+    {
+      "id": "papel",
+      "nombre": "Papel y madera",
+      "clase": "A",
+      "productos": [
+        "agua-presurizada",
+        "pqs-abc"
+      ]
+    }
+  ],
+  "plan_tamanos": [
+    "Hasta 50 m²",
+    "De 50 a 150 m²",
+    "De 150 a 500 m²",
+    "Más de 500 m²"
+  ],
+  "plan_aviso": "Sugerencia orientativa: la cantidad se define en la visita técnica.",
+  "marcas_antetitulo": "Marcas",
+  "proceso_antetitulo": "Paso a paso",
+  "proceso_titulo": "Cómo trabajamos",
+  "proceso_pasos": [
+    {
+      "titulo": "Cuéntenos qué necesita",
+      "texto": "Escríbanos por WhatsApp o envíe su lista de cotización."
+    },
+    {
+      "titulo": "Revisamos su caso",
+      "texto": "Si hace falta, hacemos una visita técnica."
+    },
+    {
+      "titulo": "Le cotizamos",
+      "texto": "Le enviamos una cotización clara."
+    },
+    {
+      "titulo": "Entregamos, recargamos o instalamos",
+      "texto": "Cada recarga o mantenimiento lleva su tarjeta de control."
+    },
+    {
+      "titulo": "Seguimiento",
+      "texto": "Le ayudamos con la próxima recarga y con lo que pida su inspección."
+    }
+  ],
+  "proceso_whatsapp_titulo": "¿Prefiere hablarnos directamente?",
+  "proceso_whatsapp_texto": "Escríbanos por WhatsApp en nuestro horario de atención.",
+  "opiniones_antetitulo": "Opiniones",
+  "opiniones_titulo": "Lo que dicen nuestros clientes",
+  "opiniones": [],
+  "nosotros_antetitulo": "Sobre nosotros",
+  "nosotros_pestanas": [
+    {
+      "titulo": "Qué hacemos",
+      "texto": "Vendemos, recargamos y damos mantenimiento a extintores, instalamos señales de seguridad y capacitamos en uso y manejo de extintores y en primeros auxilios."
+    },
+    {
+      "titulo": "Nuestro compromiso",
+      "texto": "Trabajamos con profesionalismo, puntualidad, seguridad y confianza, según la NTP 350.043 y la NFPA 10."
+    },
+    {
+      "titulo": "A quién atendemos",
+      "texto": "Empresas e industrias, tiendas, restaurantes, oficinas, almacenes, hogares y conductores."
+    }
+  ],
+  "faq_antetitulo": "Preguntas frecuentes",
+  "faq_titulo": "Resuelva sus dudas",
+  "faq": [
+    {
+      "categoria": "Recarga y mantenimiento",
+      "pregunta": "¿Cada cuánto se recarga un extintor?",
+      "respuesta": "Se recomienda mantenimiento al menos una vez al año, y recarga después de cada uso, aunque sea parcial, o si el manómetro sale del verde. La NTP 350.043-1 y la NFPA 10 piden además revisiones mensuales y pruebas periódicas según el tipo."
+    },
+    {
+      "categoria": "Recarga y mantenimiento",
+      "pregunta": "¿Qué es la prueba hidrostática?",
+      "respuesta": "Un ensayo de presión del cilindro que comprueba que sigue siendo seguro. Su frecuencia depende del tipo: según la NFPA 10, en general cada 5 años para CO2 y agua y cada 12 para polvo químico."
+    },
+    {
+      "categoria": "Recarga y mantenimiento",
+      "pregunta": "¿Entregan tarjeta de control?",
+      "respuesta": "Sí, con cada recarga o mantenimiento."
+    },
+    {
+      "categoria": "Tipos y certificaciones",
+      "pregunta": "¿Qué extintor necesito?",
+      "respuesta": "PQS ABC para uso general; CO2 para equipos eléctricos y electrónicos; acetato de potasio (clase K) para cocinas con aceites; agua para fuegos de clase A. Si tiene dudas, le asesoramos."
+    },
+    {
+      "categoria": "Tipos y certificaciones",
+      "pregunta": "¿Qué significan las letras A, B, C y K?",
+      "respuesta": "A: sólidos como papel o madera. B: líquidos inflamables. C: equipos eléctricos energizados. K: aceites y grasas de cocina."
+    },
+    {
+      "categoria": "Tipos y certificaciones",
+      "pregunta": "¿Qué diferencia hay entre UL e ISO?",
+      "respuesta": "UL indica que ese modelo de extintor fue probado y listado por Underwriters Laboratories. ISO 9001 indica que el fabricante tiene un sistema de calidad certificado."
+    },
+    {
+      "categoria": "Cotización",
+      "pregunta": "¿Por qué no hay precios?",
+      "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp."
+    }
+  ],
+  "contacto_antetitulo": "Contacto"
 }

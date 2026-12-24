@@ -4,6 +4,15 @@ const DIAS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday
 const SEMANA = [1, 2, 3, 4, 5, 6, 0];
 
 const quitarTildes = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Para buscar sin tildes ni mayúsculas. */
+export const normalizar = (s: string) => quitarTildes(s.toLowerCase()).trim();
+
+/** Todas las palabras de la consulta deben aparecer en el texto. */
+export const coincide = (texto: string, consulta: string) => {
+  const t = normalizar(texto);
+  return normalizar(consulta).split(/\s+/).every((palabra) => t.includes(palabra));
+};
+
 const indiceDia = (s: string) => DIAS.map(quitarTildes).indexOf(quitarTildes(s.trim().toLowerCase()));
 
 function hora(h: string, m: string, ampm: string): string {
@@ -66,6 +75,18 @@ export function localBusiness(sitio: SitioSeo, url: string): Record<string, unkn
     },
     openingHoursSpecification: horarioSchema(sitio.horario),
     sameAs: Object.values(sitio.redes).filter(Boolean),
+  };
+}
+
+export function faqPage(preguntas: { pregunta: string; respuesta: string }[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preguntas.map((p) => ({
+      '@type': 'Question',
+      name: p.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+    })),
   };
 }
 

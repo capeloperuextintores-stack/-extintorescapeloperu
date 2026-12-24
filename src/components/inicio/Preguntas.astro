@@ -1,0 +1,128 @@
+---
+// Sin JavaScript se ven todas las preguntas y el buscador queda oculto.
+import Icono from '../Icono.astro';
+import { faqPage, jsonLd } from '../../lib/seo';
+
+interface Props {
+  titulo: string;
+  antetitulo?: string;
+  preguntas: { categoria: string; pregunta: string; respuesta: string }[];
+  /** Enlace wa.me para cuando no hay resultados. */
+  whatsapp: string;
+}
+const { titulo, antetitulo, preguntas, whatsapp } = Astro.props;
+const categorias = [...new Set(preguntas.map((p) => p.categoria))];
+const filtros = [
+  { valor: '', nombre: 'Todas', total: preguntas.length },
+  ...categorias.map((c) => ({ valor: c, nombre: c, total: preguntas.filter((p) => p.categoria === c).length })),
+];
+---
+
+{
+  preguntas.length > 0 && (
+    <section id="preguntas" class="bg-papel py-16" aria-labelledby="titulo-preguntas" data-preguntas>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {antetitulo && <p class="mb-2 text-sm font-bold text-tinta-suave">{antetitulo}</p>}
+        <h2 id="titulo-preguntas" class="text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">
+          {titulo}
+        </h2>
+
+        <div class="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
+          <div data-controles hidden>
+            <label for="buscar-pregunta" class="mb-2 block font-semibold">Buscar en las preguntas</label>
+            <div class="relative">
+              <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
+              <input
+                id="buscar-pregunta"
+                type="search"
+                autocomplete="off"
+                class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie pr-3 pl-11"
+              />
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 lg:flex-col" role="group" aria-label="Filtrar por categoría">
+              {filtros.map((f, i) => (
+                <button
+                  type="button"
+                  data-categoria={f.valor}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  class="flex min-h-11 items-center justify-between gap-3 rounded-md border border-linea bg-superficie px-4 text-left font-semibold transition-colors hover:border-marca active:bg-linea aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white"
+                >
+                  {f.nombre}
+                  <span class="text-sm tabular-nums">{f.total}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <p class="mb-2 text-sm text-tinta-suave" role="status" data-conteo></p>
+            <ul class="border-t border-linea">
+              {preguntas.map((p) => (
+                <li class="border-b border-linea" data-item={p.categoria}>
+                  <details class="group">
+                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold hover:text-marca [&::-webkit-details-marker]:hidden">
+                      {p.pregunta}
+                      <Icono name="chevron-down" class="size-5 shrink-0 group-open:rotate-180" />
+                    </summary>
+                    <p class="medida pb-5 text-tinta-suave">{p.respuesta}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+            <div class="py-6" data-vacio hidden>
+              <p class="font-semibold">Sin resultados. Pruebe con otra palabra o consúltenos.</p>
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener"
+                class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-[#062E14] hover:brightness-95 active:brightness-90"
+              >
+                <Icono name="whatsapp" class="size-6" />
+                Preguntar por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script is:inline type="application/ld+json" set:html={jsonLd(faqPage(preguntas))} />
+    </section>
+  )
+}
+
+<script>
+  import { coincide } from '../../lib/seo';
+
+  const raiz = document.querySelector<HTMLElement>('[data-preguntas]');
+  if (raiz) {
+    const buscador = raiz.querySelector('input')!;
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('button[data-categoria]')];
+    const items = [...raiz.querySelectorAll<HTMLElement>('[data-item]')];
+    const conteo = raiz.querySelector('[data-conteo]')!;
+    const vacio = raiz.querySelector<HTMLElement>('[data-vacio]')!;
+    let categoria = '';
+
+    const filtrar = () => {
+      let n = 0;
+      for (const item of items) {
+        const visible =
+          (!categoria || item.dataset.item === categoria) &&
+          coincide(`${item.dataset.item} ${item.textContent}`, buscador.value);
+        item.hidden = !visible;
+        if (visible) n++;
+      }
+      conteo.textContent = n === 1 ? '1 pregunta' : `${n} preguntas`;
+      vacio.hidden = n > 0;
+    };
+
+    buscador.addEventListener('input', filtrar);
+    botones.forEach((boton) =>
+      boton.addEventListener('click', () => {
+        categoria = boton.dataset.categoria!;
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+        filtrar();
+      }),
+    );
+    filtrar();
+    raiz.querySelector('[data-controles]')!.removeAttribute('hidden');
+  }
+</script>

@@ -1,0 +1,32 @@
+---
+// Solo valores calculados en el build y las normas con las que trabaja la empresa.
+interface Props {
+  fundacion: number;
+  productos: number;
+  servicios: number;
+  categorias: number;
+}
+const { fundacion, productos, servicios, categorias } = Astro.props;
+const datos = [
+  { valor: new Date().getFullYear() - fundacion, texto: `años desde ${fundacion}` },
+  { valor: productos, texto: 'productos en catálogo' },
+  { valor: categorias, texto: 'categorías de productos' },
+  { valor: servicios, texto: 'servicios' },
+];
+---
+
+<section class="bg-noche py-10 text-white" aria-label="La empresa en datos">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <ul role="list" class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      {
+        datos.map((d) => (
+          <li>
+            <strong class="block text-5xl leading-none font-extrabold tabular-nums [font-stretch:75%]">{d.valor}</strong>
+            <span class="mt-2 block text-white/80">{d.texto}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 border-t border-white/20 pt-4 font-semibold">Trabajamos con la NTP 350.043 y la NFPA 10</p>
+  </div>
+</section>

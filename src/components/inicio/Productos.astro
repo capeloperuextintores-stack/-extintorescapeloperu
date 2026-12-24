@@ -1,0 +1,92 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Icono from '../Icono.astro';
+import TarjetaDestacada from './TarjetaDestacada.astro';
+import { agruparPorCategoria, ordenar, productosPortada } from '../../lib/catalogo';
+
+interface Props {
+  inicio: CollectionEntry<'inicio'>['data'];
+}
+const { inicio } = Astro.props;
+const categorias = ordenar(await getCollection('categorias'));
+const productos = await getCollection('productos');
+const porCategoria = agruparPorCategoria(categorias, productos);
+const nombre = new Map(categorias.map((c) => [c.id, c.data.titulo]));
+const grupos = [
+  { id: 'destacados', titulo: 'Destacados', lista: productosPortada(productos, 8) },
+  ...categorias.map((c) => ({ id: c.id, titulo: c.data.titulo, lista: porCategoria.get(c.id)! })),
+].filter((g) => g.lista.length > 0);
+const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
+---
+
+<section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
+  <div class="mx-auto max-w-7xl px-4" data-productos>
+    {inicio.productos_antetitulo && <p class="mb-2 text-sm font-bold text-tinta-suave">{inicio.productos_antetitulo}</p>}
+    <h2 id="productos-titulo" class={`text-h2 ${titular}`}>{inicio.productos_titulo}</h2>
+    <p class="medida mt-3 text-tinta-suave">{inicio.productos_subtitulo}</p>
+
+    <div
+      data-pestanas
+      aria-label="Filtrar productos"
+      hidden
+      class="mt-8 flex max-w-full gap-1 overflow-x-auto rounded-xl border border-linea bg-superficie p-2 md:w-fit"
+    >
+      {
+        grupos.map((g) => (
+          <button
+            type="button"
+            data-panel={`productos-${g.id}`}
+            class="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 font-semibold text-tinta-suave -outline-offset-4 hover:bg-papel hover:text-tinta aria-selected:bg-accion aria-selected:text-white aria-selected:outline-white"
+          >
+            {g.titulo}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      grupos.map((g) => (
+        <div id={`productos-${g.id}`} class="mt-8">
+          <p class="sr-only">{g.titulo}</p>
+          <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {g.lista.map((p) => (
+              <li class="grid">
+                <TarjetaDestacada producto={p} categoria={nombre.get(p.data.categoria.id)!} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <p class="mt-10 text-center">
+      <a
+        href="/productos/"
+        class="inline-flex min-h-12 items-center gap-2 rounded-full border border-marca px-6 font-semibold text-marca hover:bg-marca hover:text-white"
+      >
+        Ver el catálogo completo ({productos.length} productos)
+        <Icono name="arrow-right" class="size-5" />
+      </a>
+    </p>
+
+    <div class="sobre-marca mt-14 flex flex-col gap-6 rounded-xl bg-marca p-6 text-white md:flex-row md:items-center md:justify-between md:p-10">
+      <div>
+        <p class={`text-2xl md:text-3xl ${titular}`}>{inicio.plan_banda_titulo}</p>
+        <p class="medida mt-2 text-white/85">{inicio.plan_banda_texto}</p>
+      </div>
+      <a
+        href="#plan"
+        class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-accion px-6 font-semibold text-white hover:bg-accion-hover"
+      >
+        Armar mi plan
+        <Icono name="arrow-right" class="size-5" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarPestanas } from '../../lib/pestanas.ts';
+
+  document.querySelectorAll<HTMLElement>('[data-productos]').forEach(iniciarPestanas);
+</script>

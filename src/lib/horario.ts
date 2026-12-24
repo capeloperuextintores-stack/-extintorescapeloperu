@@ -1,0 +1,48 @@
+/** `dias_semana`: 1 = lunes … 7 = domingo. `desde` y `hasta`: "HH:MM" con cero inicial, hora de Lima. */
+export interface Tramo { dias_semana: number[]; desde: string; hasta: string }
+
+const formato = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Lima',
+  weekday: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+const DIAS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const UN_DIA = 86_400_000;
+
+function enLima(fecha: Date) {
+  const p = Object.fromEntries(formato.formatToParts(fecha).map((x) => [x.type, x.value]));
+  return { dia: DIAS.indexOf(p.weekday) + 1, hora: `${p.hour}:${p.minute}` };
+}
+
+/** Abierto desde la hora de apertura (incluida) hasta la de cierre (excluida). */
+export function estaAbierto(horario: Tramo[], fecha: Date): boolean {
+  const { dia, hora } = enLima(fecha);
+  return horario.some((t) => t.dias_semana.includes(dia) && hora >= t.desde && hora < t.hasta);
+}
+
+/**
+ * Los próximos `n` días con atención; hoy cuenta solo si aún no se ha cerrado.
+ * Cada fecha cae a mediodía de Lima: formatéela con `timeZone: 'America/Lima'`.
+ */
+export function proximosDias(horario: Tramo[], desde: Date, n: number): Date[] {
+  const ahora = enLima(desde);
+  // Perú no cambia de hora: Lima es siempre UTC-5.
+  const hoyLima = new Date(desde.getTime() - 5 * 3_600_000).toISOString().slice(0, 10);
+  const mediodia = Date.parse(`${hoyLima}T12:00:00-05:00`);
+  const dias: Date[] = [];
+  // El tope evita un bucle sin fin si el horario no tiene días.
+  for (let i = 0; dias.length < n && i <= n * 7; i++) {
+    const fecha = new Date(mediodia + i * UN_DIA);
+    const { dia } = enLima(fecha);
+    if (horario.some((t) => t.dias_semana.includes(dia) && (i > 0 || ahora.hora < t.hasta))) dias.push(fecha);
+  }
+  return dias;
+}
+
+/** "18:00" → "6 p. m." (con espacios duros, para que no se parta). */
+export function horaCorta(hhmm: string): string {
+  const [h, m] = hhmm.split(':');
+  return `${Number(h) % 12 || 12}${m === '00' ? '' : `:${m}`}\u00a0${Number(h) < 12 ? 'a.' : 'p.'}\u00a0m.`;
+}

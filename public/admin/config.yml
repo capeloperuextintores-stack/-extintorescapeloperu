@@ -191,6 +191,25 @@ collections:
             fields:
               - { name: dias, label: Días, widget: string }
               - { name: horas, label: Horas, widget: string }
+              - name: dias_semana
+                label: Días de atención (para "Abierto ahora")
+                widget: select
+                multiple: true
+                options:
+                  - { label: Lunes, value: 1 }
+                  - { label: Martes, value: 2 }
+                  - { label: Miércoles, value: 3 }
+                  - { label: Jueves, value: 4 }
+                  - { label: Viernes, value: 5 }
+                  - { label: Sábado, value: 6 }
+                  - { label: Domingo, value: 7 }
+              - { name: desde, label: Abre (24 h), widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Formato HH:MM, p. ej. 08:30'] }
+              - { name: hasta, label: Cierra (24 h), widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Formato HH:MM, p. ej. 18:00'] }
+          - name: mensajes_barra
+            label: Mensajes de la barra superior
+            widget: list
+            required: false
+            field: { name: mensaje, label: Mensaje, widget: string }
           - name: redes
             label: Redes sociales
             widget: object
@@ -217,10 +236,6 @@ collections:
         fields:
           - { name: seo_titulo, label: Título SEO, widget: string, required: false }
           - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
-          - { name: cierre_titulo, label: Título de cierre, widget: string }
-          - { name: cierre_texto, label: Texto de cierre, widget: string, required: false }
-          - { name: cierre_imagen, label: Imagen de cierre, widget: image, required: false, hint: "21:9, 1920×820 px" }
-          - { name: cierre_imagen_alt, label: Texto alternativo de la imagen de cierre, widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: intervalo_segundos, label: Segundos por diapositiva, widget: number, value_type: int, min: 4, max: 15, default: 6, hint: "Tiempo que se ve cada diapositiva de la portada antes de pasar a la siguiente (de 4 a 15 segundos)." }
           - name: diapositivas
             label: Diapositivas de portada
@@ -235,24 +250,64 @@ collections:
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px. Se muestra entera sobre fondo blanco; sin foto sale una gráfica de marca." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
+              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "16:9, 1920×1080 px. Sin foto sale un fondo gráfico." }
+              - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
               - { name: boton2_enlace, label: Enlace del segundo botón, widget: string, required: false, hint: 'Ruta o la palabra whatsapp' }
+          - name: beneficios
+            label: Beneficios
+            widget: list
+            collapsed: true
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: perfiles_antetitulo, label: "Perfiles: antetítulo", widget: string, required: false }
+          - { name: perfiles_titulo, label: Título de perfiles, widget: string }
+          - name: perfiles
+            label: Perfiles (dónde necesita protección)
+            widget: list
+            collapsed: true
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
+          - { name: servicios_antetitulo, label: "Servicios: antetítulo", widget: string, required: false }
           - { name: servicios_titulo, label: Título de servicios, widget: string }
           - { name: servicios_subtitulo, label: Subtítulo de servicios, widget: string, required: false }
-          - { name: clientes_titulo, label: Título de clientes, widget: string }
-          - { name: clientes_subtitulo, label: Subtítulo de clientes, widget: string, required: false }
-          - name: clientes
-            label: Clientes
-            widget: list
-            required: false
-            hint: Si la lista está vacía, la sección no se muestra
-            fields:
-              - { name: nombre, label: Nombre, widget: string }
-              - { name: logo, label: Logo, widget: image, required: false }
+          - { name: productos_antetitulo, label: "Productos: antetítulo", widget: string, required: false }
           - { name: productos_titulo, label: Título de productos, widget: string }
           - { name: productos_subtitulo, label: Subtítulo de productos, widget: string, required: false }
+          - { name: plan_banda_titulo, label: Título de la banda del plan, widget: string }
+          - { name: plan_banda_texto, label: Texto de la banda del plan, widget: string, required: false }
+          - { name: plan_antetitulo, label: "Plan: antetítulo", widget: string, required: false }
+          - { name: plan_titulo, label: Título del plan, widget: string }
+          - { name: plan_subtitulo, label: Subtítulo del plan, widget: string, required: false }
+          - name: plan_lugares
+            label: "Plan: lugares"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: id, label: Identificador, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+          - name: plan_riesgos
+            label: "Plan: riesgos"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: id, label: Identificador, widget: string, hint: "Corto y sin espacios, p. ej. cocina" }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: clase, label: Clase de fuego, widget: select, options: [A, B, C, D, K] }
+              - { name: productos, label: Productos sugeridos, widget: relation, collection: productos, multiple: true, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
+          - { name: plan_tamanos, label: "Plan: tamaños", widget: list, collapsed: true, field: { name: tamano, label: Tamaño, widget: string } }
+          - { name: plan_aviso, label: "Plan: aviso", widget: string }
+          - { name: marcas_antetitulo, label: "Marcas: antetítulo", widget: string, required: false }
           - { name: marcas_titulo, label: Título de marcas, widget: string }
           - { name: marcas_subtitulo, label: Subtítulo de marcas, widget: string, required: false }
           - name: marcas
@@ -263,15 +318,51 @@ collections:
             fields:
               - { name: nombre, label: Nombre, widget: string }
               - { name: logo, label: Logo, widget: image, required: false }
+          - { name: proceso_antetitulo, label: "Cómo trabajamos: antetítulo", widget: string, required: false }
+          - { name: proceso_titulo, label: Título de cómo trabajamos, widget: string }
+          - name: proceso_pasos
+            label: Pasos de cómo trabajamos
+            widget: list
+            collapsed: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: proceso_whatsapp_titulo, label: Título del panel de WhatsApp, widget: string }
+          - { name: proceso_whatsapp_texto, label: Texto del panel de WhatsApp, widget: string }
+          - { name: opiniones_antetitulo, label: "Opiniones: antetítulo", widget: string, required: false }
+          - { name: opiniones_titulo, label: Título de opiniones, widget: string }
+          - name: opiniones
+            label: Opiniones
+            widget: list
+            collapsed: true
+            required: false
+            hint: Solo reseñas reales. Si la lista está vacía, la sección no se muestra
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: texto, label: Reseña, widget: text }
+              - { name: fuente, label: Fuente, widget: string, hint: "p. ej. Google" }
+          - { name: nosotros_antetitulo, label: "Nosotros: antetítulo", widget: string, required: false }
           - { name: nosotros_titulo, label: Título de nosotros, widget: string }
-          - { name: nosotros_texto, label: Texto de nosotros, widget: richtext }
+          - name: nosotros_pestanas
+            label: Pestañas de nosotros
+            widget: list
+            collapsed: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: richtext }
           - { name: nosotros_imagen, label: Imagen de nosotros, widget: image, required: false, hint: "4:3, 1200×900 px" }
           - { name: nosotros_imagen_alt, label: Texto alternativo de la imagen de nosotros, widget: string, required: false, hint: Obligatorio si hay imagen }
-          - { name: nosotros_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: credenciales_titulo, label: Título de credenciales, widget: string }
-          - { name: credenciales_subtitulo, label: Subtítulo de credenciales, widget: string, required: false }
-          - { name: blog_titulo, label: Título de blog, widget: string }
-          - { name: blog_subtitulo, label: Subtítulo de blog, widget: string, required: false }
+          - { name: faq_antetitulo, label: "Preguntas: antetítulo", widget: string, required: false }
+          - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
+          - name: faq
+            label: Preguntas frecuentes
+            widget: list
+            collapsed: true
+            fields:
+              - { name: categoria, label: Categoría, widget: string }
+              - { name: pregunta, label: Pregunta, widget: string }
+              - { name: respuesta, label: Respuesta, widget: text }
+          - { name: contacto_antetitulo, label: "Contacto: antetítulo", widget: string, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
       - name: nosotros

@@ -1,0 +1,221 @@
+---
+// Una sola vez por página. Los ids llevan prefijo "inicio-" para no chocar con FormularioContacto.
+import { getCollection } from 'astro:content';
+import Icono from '../Icono.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
+import { ordenar } from '../../lib/catalogo';
+import { DISTRITOS } from '../../lib/distritos';
+
+interface Props {
+  antetitulo?: string;
+  titulo?: string;
+  subtitulo?: string;
+  id?: string;
+}
+const {
+  antetitulo,
+  titulo = 'Cotice o agende su visita',
+  subtitulo = 'Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.',
+  id = 'contacto',
+} = Astro.props;
+
+const sitio = await obtenerSitio();
+const servicios = [
+  ...ordenar(await getCollection('servicios')).map((s) => s.data.titulo),
+  'Otro',
+];
+const direccion = sitio.direcciones[0];
+const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
+const datos = JSON.stringify({
+  whatsapp: sitio.whatsapp,
+  urlWeb: new URL('/', Astro.site).href,
+  horario: sitio.horario,
+}).replace(/</g, '\\u003c');
+
+interface Campo {
+  nombre: string;
+  etiqueta: string;
+  rotulo?: string;
+  tipo?: 'tel' | 'select' | 'textarea';
+  obligatorio?: boolean;
+  opciones?: readonly string[];
+  ancho?: boolean;
+  max?: number;
+  auto?: string;
+}
+const nombre: Campo = { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true, max: 80, auto: 'name' };
+const servicio: Campo = { nombre: 'servicio', etiqueta: 'Servicio', tipo: 'select', obligatorio: true, opciones: servicios };
+const distrito: Campo = { nombre: 'distrito', etiqueta: 'Distrito', tipo: 'select', obligatorio: true, opciones: DISTRITOS };
+
+const formularios: { clave: string; icono: 'clipboard-check' | 'calendar'; pestana: string; ayuda: string; titulo: string; saludo: string; campos: Campo[] }[] = [
+  {
+    clave: 'cotizar',
+    icono: 'clipboard-check',
+    pestana: 'Cotizar',
+    ayuda: 'Extintores, recarga o capacitación',
+    titulo: 'Cotizar por WhatsApp',
+    saludo: 'Hola, Extintores Capelo. Quiero cotizar.',
+    campos: [
+      nombre,
+      { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', max: 20, auto: 'tel' },
+      servicio,
+      distrito,
+      { nombre: 'detalle', etiqueta: 'Detalle', tipo: 'textarea', ancho: true, max: 500 },
+    ],
+  },
+  {
+    clave: 'agendar',
+    icono: 'calendar',
+    pestana: 'Agendar visita',
+    ayuda: 'Elija día y franja',
+    titulo: 'Agendar visita técnica',
+    saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.',
+    campos: [
+      { ...nombre, ancho: true },
+      { ...servicio, ancho: true },
+      { nombre: 'dia', etiqueta: 'Día', tipo: 'select', obligatorio: true },
+      { nombre: 'franja', etiqueta: 'Franja', tipo: 'select', obligatorio: true },
+      distrito,
+      { nombre: 'referencia', etiqueta: 'Referencia', rotulo: 'Dirección o referencia', max: 160, auto: 'street-address' },
+    ],
+  },
+];
+const pasos = ['Complete sus datos', 'Se abre WhatsApp con su mensaje listo', 'Le respondemos y confirmamos por ahí'];
+
+const campo =
+  'w-full min-h-11 rounded-md border border-borde-campo bg-superficie px-3 font-normal text-tinta hover:border-marca aria-[invalid=true]:border-2 aria-[invalid=true]:border-error';
+const enlace = 'font-semibold underline decoration-2 underline-offset-4';
+---
+
+<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-16 md:py-24">
+  <div class="sobre-marca mx-auto grid max-w-6xl gap-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
+    <div class="flex min-w-0 flex-col gap-6">
+      <div>
+        {antetitulo && <p class="mb-2 text-sm font-bold text-white/80">{antetitulo}</p>}
+        <h2 id="inicio-contacto-titulo" class="text-h2 font-extrabold uppercase leading-[1.05] [font-stretch:75%]">{titulo}</h2>
+        <p class="medida mt-3 text-white/80">{subtitulo}</p>
+      </div>
+
+      <div data-pestanas hidden aria-label="Tipo de solicitud" aria-orientation="vertical" class="flex flex-col gap-3">
+        {formularios.map((f) => (
+          <button type="button" data-panel={`inicio-${f.clave}`} class="group flex cursor-pointer items-center gap-3 rounded-xl border border-white/20 p-3 text-left transition-colors hover:bg-white/10 aria-selected:border-llama aria-selected:bg-white/15">
+            <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10 group-aria-selected:bg-accion">
+              <Icono name={f.icono} />
+            </span>
+            <span class="min-w-0 flex-1 leading-snug">
+              <span class="block font-bold">{f.pestana}</span>
+              <span class="block text-sm text-white/80">{f.ayuda}</span>
+            </span>
+            <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 group-aria-selected:border-[5px] group-aria-selected:border-llama" />
+          </button>
+        ))}
+      </div>
+
+      <ol role="list" class="flex flex-col gap-2">
+        {pasos.map((p, i) => (
+          <li class="flex items-center gap-3">
+            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold tabular-nums" aria-hidden="true">{i + 1}</span>
+            {p}
+          </li>
+        ))}
+      </ol>
+
+      <a href={wa} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-whatsapp p-4 text-noche">
+        <Icono name="whatsapp" class="size-8 shrink-0" />
+        <span class="flex-1 leading-snug">
+          <span class="block text-sm font-semibold">Escríbanos por WhatsApp</span>
+          <span class="block text-h3 font-extrabold tabular-nums">{sitio.telefonos[0]}</span>
+        </span>
+        <Icono name="arrow-right" />
+      </a>
+
+      <div class="flex flex-col gap-4 text-sm">
+        <div class="flex gap-3">
+          <Icono name="clock" class="size-5 shrink-0 text-llama" />
+          <p>
+            <strong class="block">Horario de atención</strong>
+            {sitio.horario.map((h) => <span class="block text-white/80">{h.dias}: {h.horas}</span>)}
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <Icono name="map-pin" class="size-5 shrink-0 text-llama" />
+          <p>
+            <strong class="block">Dónde estamos</strong>
+            <span class="block text-white/80">{direccion.direccion}</span>
+            {direccion.maps_url && <a href={direccion.maps_url} target="_blank" rel="noopener" class={enlace}>Ver en el mapa</a>}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-6">
+      <noscript>
+        <p>
+          Los formularios necesitan JavaScript. Puede escribirnos directamente por
+          <a href={wa} target="_blank" rel="noopener" class={enlace}>WhatsApp</a>.
+        </p>
+      </noscript>
+      {formularios.map((f) => (
+        <div id={`inicio-${f.clave}`} class="rounded-xl bg-superficie p-4 text-tinta sm:p-6 [&_:focus-visible]:outline-marca">
+          <h3 class="mb-4 flex items-center gap-3 text-h3 font-bold">
+            <Icono name={f.icono} class="size-6 text-accion" />
+            {f.titulo}
+          </h3>
+          <form novalidate data-saludo={f.saludo} class="grid gap-4 sm:grid-cols-2">
+            {f.campos.map((c) => {
+              const cid = `inicio-${f.clave}-${c.nombre}`;
+              const comunes = {
+                id: cid,
+                name: c.nombre,
+                class: campo,
+                required: c.obligatorio,
+                'data-etiqueta': c.etiqueta,
+                'aria-describedby': c.obligatorio ? `${cid}-error` : undefined,
+              };
+              const texto = c.rotulo ?? c.etiqueta;
+              return (
+                <div class:list={['flex min-w-0 flex-col gap-1', c.ancho && 'sm:col-span-2']}>
+                  <label for={cid} class="text-sm font-semibold">
+                    {texto}
+                    {!c.obligatorio && <span class="font-normal text-tinta-suave"> (opcional)</span>}
+                  </label>
+                  {c.tipo === 'select' ? (
+                    <select {...comunes}>
+                      <option value="">Elija una opción</option>
+                      {c.opciones?.map((o) => <option value={o}>{o}</option>)}
+                    </select>
+                  ) : c.tipo === 'textarea' ? (
+                    <textarea {...comunes} rows="3" maxlength={c.max} class={`${campo} py-2`} />
+                  ) : (
+                    <input {...comunes} type={c.tipo ?? 'text'} maxlength={c.max} autocomplete={c.auto} />
+                  )}
+                  {c.obligatorio && (
+                    <p id={`${cid}-error`} hidden class="text-sm font-semibold text-error">Complete: {texto.toLowerCase()}.</p>
+                  )}
+                </div>
+              );
+            })}
+            <div class="rounded-md bg-papel p-3 sm:col-span-2">
+              <p class="mb-2 text-sm font-semibold text-tinta-suave">Así llegará su mensaje</p>
+              <p data-vista class="ml-auto w-fit max-w-full whitespace-pre-wrap rounded-md bg-whatsapp/15 px-3 py-2 text-sm [overflow-wrap:anywhere]"></p>
+            </div>
+            <p data-resumen role="alert" hidden class="text-sm font-semibold text-error sm:col-span-2"></p>
+            <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2">
+              <Icono name="whatsapp" class="size-6" />
+              Enviar por WhatsApp
+            </button>
+            <p class="text-sm text-tinta-suave sm:col-span-2">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
+            <p data-enviado role="status" hidden class="text-sm sm:col-span-2">
+              Si WhatsApp no se abrió, <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>use este enlace</a>.
+            </p>
+          </form>
+        </div>
+      ))}
+    </div>
+  </div>
+  <script type="application/json" data-datos set:html={datos} />
+</section>
+
+<script>
+  import '../../scripts/inicio-contacto.ts';
+</script>

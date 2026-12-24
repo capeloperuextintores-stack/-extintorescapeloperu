@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fechaLarga } from './fecha.ts';
-import { horarioSchema, jsonLd, localBusiness, type SitioSeo } from './seo.ts';
+import { coincide, faqPage, horarioSchema, jsonLd, localBusiness, type SitioSeo } from './seo.ts';
 
 test('horarioSchema: lunes a viernes y sábado', () => {
   const r = horarioSchema([
@@ -49,4 +49,18 @@ test('jsonLd escapa </script>', () => {
 
 test('fechaLarga no se desfasa un día', () => {
   assert.match(fechaLarga(new Date('2026-12-24')), /24 de diciembre de 2026/);
+});
+
+test('faqPage: una Question por pregunta, con su respuesta', () => {
+  const r = faqPage([{ pregunta: '¿Entregan tarjeta?', respuesta: 'Sí.' }]) as any;
+  assert.equal(r['@type'], 'FAQPage');
+  assert.equal(r.mainEntity.length, 1);
+  assert.equal(r.mainEntity[0].name, '¿Entregan tarjeta?');
+  assert.equal(r.mainEntity[0].acceptedAnswer.text, 'Sí.');
+});
+
+test('coincide: sin tildes ni mayúsculas, todas las palabras', () => {
+  assert.ok(coincide('¿Qué es la prueba hidrostática?', 'HIDROSTATICA prueba'));
+  assert.ok(coincide('Recarga', '  '));
+  assert.ok(!coincide('Recarga y mantenimiento', 'recarga precio'));
 });

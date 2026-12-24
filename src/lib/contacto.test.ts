@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mensajeContacto } from './contacto.ts';
+import { mensajeContacto, mensajeFormulario } from './contacto.ts';
+import { DISTRITOS } from './distritos.ts';
 
 const URL_WEB = 'https://www.extintorescapeloperu.com.pe/contacto/';
 
@@ -39,4 +40,31 @@ test('espacios se omiten y los valores se recortan', () => {
 test('el mensaje conserva sus saltos de línea', () => {
   const m = mensajeContacto({ nombre: 'Ana', telefono: '', interes: '', mensaje: 'línea 1\nlínea 2' }, URL_WEB);
   assert.match(m, /Mensaje: línea 1\nlínea 2\n/);
+});
+
+test('formulario de cotización: formato de la propuesta', () => {
+  const m = mensajeFormulario(
+    'Hola, Extintores Capelo. Quiero cotizar.',
+    [['Nombre', 'Ana'], ['Teléfono', ''], ['Servicio', 'Recarga de extintores'], ['Distrito', 'Miraflores'], ['Detalle', '  ']],
+    URL_WEB,
+  );
+  assert.equal(
+    m,
+    `Hola, Extintores Capelo. Quiero cotizar.\n\nNombre: Ana\n` +
+      `Servicio: Recarga de extintores\nDistrito: Miraflores\n\nEnviado desde: ${URL_WEB}`,
+  );
+});
+
+test('el distrito enviado es exactamente el elegido', () => {
+  for (const distrito of DISTRITOS) {
+    const m = mensajeFormulario('Hola', [['Distrito', distrito]], URL_WEB);
+    assert.equal(m.split('\n')[2], `Distrito: ${distrito}`);
+  }
+});
+
+test('distritos: 50 sin repetir en orden alfabético, más "Fuera de Lima" al final', () => {
+  const lista = DISTRITOS.slice(0, -1);
+  assert.equal(new Set(lista).size, 50);
+  assert.deepEqual(lista, [...lista].sort((a, b) => a.localeCompare(b, 'es')));
+  assert.equal(DISTRITOS.at(-1), 'Fuera de Lima');
 });

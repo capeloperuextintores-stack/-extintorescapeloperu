@@ -1,0 +1,73 @@
+---
+import { marked } from 'marked';
+import Icono from '../Icono.astro';
+import ImagenTarjeta from '../ImagenTarjeta.astro';
+
+interface Props {
+  antetitulo?: string;
+  titulo: string;
+  imagen?: string;
+  imagenAlt?: string;
+  pestanas: { titulo: string; texto: string }[];
+  credenciales: string[];
+}
+const { antetitulo, titulo, imagen, imagenAlt = '', pestanas, credenciales } = Astro.props;
+const paneles = pestanas.map((p, i) => ({
+  id: `nosotros-panel-${i + 1}`,
+  titulo: p.titulo,
+  html: marked.parse(p.texto, { async: false }) as string,
+}));
+---
+
+<section id="nosotros" class="bg-superficie py-16" aria-labelledby="titulo-nosotros">
+  <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <ImagenTarjeta {imagen} alt={imagenAlt} {titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-md [&_svg]:size-16" />
+    <div class="min-w-0" data-nosotros>
+      {antetitulo && <p class="text-sm font-bold text-tinta-suave">{antetitulo}</p>}
+      <h2 id="titulo-nosotros" class="mt-1 text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">{titulo}</h2>
+
+      <div data-pestanas aria-label="Sobre la empresa" hidden class="mt-6 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-papel p-1">
+        {
+          paneles.map((p) => (
+            <button
+              type="button"
+              data-panel={p.id}
+              class="min-h-11 cursor-pointer rounded-sm px-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
+            >
+              {p.titulo}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        paneles.map((p) => (
+          <div id={p.id} class="mt-5">
+            {/* Con las pestañas activas el título ya se ve en ellas. */}
+            <h3 class="mb-2 text-h3 font-bold text-noche [[data-pestanas]:not([hidden])~div_&]:sr-only">{p.titulo}</h3>
+            <div class="prosa text-tinta-suave" set:html={p.html} />
+          </div>
+        ))
+      }
+
+      <ul role="list" class="mt-8 grid gap-x-6 gap-y-3 border-t border-linea pt-6 sm:grid-cols-2">
+        {
+          credenciales.map((c) => (
+            <li class="flex items-start gap-3">
+              <Icono name="badge-check" class="mt-0.5 size-5 shrink-0 text-marca" />
+              <span>{c}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/nosotros/" class="mt-4 inline-flex min-h-11 items-center font-semibold text-accion-hover underline-offset-4 hover:underline">
+        Conozca la empresa
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarPestanas } from '../../lib/pestanas';
+  document.querySelectorAll<HTMLElement>('[data-nosotros]').forEach(iniciarPestanas);
+</script>

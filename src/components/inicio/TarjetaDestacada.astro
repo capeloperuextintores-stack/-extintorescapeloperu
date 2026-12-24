@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AgregarCotizacion from '../AgregarCotizacion.astro';
+import ClaseFuego from '../ClaseFuego.astro';
+import ImagenTarjeta from '../ImagenTarjeta.astro';
+
+interface Props {
+  producto: CollectionEntry<'productos'>;
+  categoria: string;
+}
+const { producto, categoria } = Astro.props;
+const d = producto.data;
+const href = `/productos/${d.categoria.id}/${producto.id}/`;
+const clases = d.clases_fuego ?? [];
+---
+
+<article class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-superficie shadow-suave">
+  <div class="relative border-b border-linea">
+    <ImagenTarjeta
+      imagen={d.imagen}
+      titulo={d.titulo_corto ?? d.titulo}
+      proporcion="1/1"
+      ajuste="contain"
+      class={d.categoria.id === 'certificados-ul' ? '[&>div]:pt-12' : undefined}
+    />
+    {
+      d.categoria.id === 'certificados-ul' && (
+        <span class="absolute left-3 top-3 rounded-sm border border-marca bg-superficie px-2 py-0.5 text-sm font-bold text-marca">
+          Certificado UL
+        </span>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <p class="text-sm font-semibold text-tinta-suave">{categoria}</p>
+    <h3 class="text-base font-bold leading-snug">{d.titulo}</h3>
+    {
+      clases.length > 0 && (
+        <p class="flex gap-1">
+          {clases.map((c) => <ClaseFuego clase={c} tamano={26} />)}
+        </p>
+      )
+    }
+    <a
+      href={href}
+      class="inline-flex min-h-11 items-center self-start font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro"
+    >
+      Ver ficha<span class="sr-only"> de {d.titulo}</span>
+    </a>
+    <div class="mt-auto">
+      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={d.capacidades ?? []} />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,302 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ClaseFuego from '../ClaseFuego.astro';
+import Icono from '../Icono.astro';
+import { CLASES_FUEGO, type ClaseFuegoId } from '../../lib/clases-fuego';
+import { enlaceWhatsApp, obtenerSitio } from '../../lib/sitio';
+
+interface Props {
+  inicio: CollectionEntry<'inicio'>['data'];
+}
+const { inicio } = Astro.props;
+const sitio = await obtenerSitio();
+const productos = await getCollection('productos');
+const reglas = inicio.plan_riesgos.map((r) => ({ id: r.id, clase: r.clase, productos: r.productos.map((p) => p.id) }));
+const clases = Object.keys(CLASES_FUEGO) as ClaseFuegoId[];
+const pasos = ['Lugar', 'Riesgos', 'Tamaño'];
+const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
+const opcion =
+  'flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-3 font-semibold hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
+const tecla = 'ml-auto hidden rounded-sm border border-current px-2 text-sm tabular-nums pointer-fine:inline';
+const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-semibold';
+---
+
+<section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-16 text-white md:py-24">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
+    <header>
+      {inicio.plan_antetitulo && <p class="mb-2 text-sm font-bold text-white/80">{inicio.plan_antetitulo}</p>}
+      <h2 id="plan-titulo" class={`text-h2 ${titular}`}>{inicio.plan_titulo}</h2>
+      <p class="medida mt-3 text-white/85">{inicio.plan_subtitulo}</p>
+    </header>
+
+    {/* Sin JavaScript solo queda esta salida; el script la oculta. */}
+    <p data-sin-js class="sobre-marca lg:col-start-1">
+      <a
+        href={enlaceWhatsApp(sitio.whatsapp, 'Hola, Extintores Capelo. Quiero asesoría para mi plan de protección.')}
+        target="_blank"
+        rel="noopener"
+        class={`${boton} bg-whatsapp text-[#062E14]`}
+      >
+        <Icono name="whatsapp" class="size-5" />
+        Pedir asesoría por WhatsApp
+      </a>
+    </p>
+
+    <div hidden data-asistente class="self-start rounded-xl bg-superficie p-4 text-tinta sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <ol role="list" class="grid grid-cols-3 gap-2">
+        {
+          pasos.map((p, i) => (
+            <li class="grid">
+              <button
+                type="button"
+                data-ir={i}
+                class="group min-h-14 min-w-0 cursor-pointer rounded-md border border-linea px-2 py-1 text-left hover:border-marca aria-[current=step]:border-accion aria-[current=step]:bg-papel"
+              >
+                <span class="block text-sm font-bold">
+                  {i + 1}. {p}
+                </span>
+                <span data-elegido={i} class="block truncate text-sm text-tinta-suave">
+                  Sin elegir
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <fieldset data-paso="0" class="mt-6">
+        <legend class={`mb-4 text-2xl ${titular}`}>¿Qué lugar va a proteger?</legend>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {
+            inicio.plan_lugares.map((l, i) => (
+              <label class="relative">
+                <input type="radio" name="plan-lugar" value={l.id} data-nombre={l.nombre} class="peer sr-only" />
+                <span class={opcion}>
+                  <Icono name={l.icono} class="size-6 shrink-0 text-marca" />
+                  {l.nombre}
+                  <span aria-hidden="true" class={tecla}>{i + 1}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset data-paso="1" hidden class="mt-6">
+        <legend class={`mb-1 text-2xl ${titular}`}>¿Qué riesgos hay?</legend>
+        <p class="mb-4 text-tinta-suave">Marque todos los que correspondan.</p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {
+            inicio.plan_riesgos.map((r, i) => (
+              <label class="relative">
+                <input type="checkbox" name="plan-riesgo" value={r.id} data-nombre={r.nombre} class="peer sr-only" />
+                <span class={opcion}>
+                  <Icono name="flame" class="size-6 shrink-0 text-marca" />
+                  {r.nombre}
+                  <span aria-hidden="true" class={tecla}>{i + 1}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div data-paso="2" hidden class="mt-6">
+        <label class="flex flex-col gap-4">
+          <span class={`text-2xl ${titular}`}>¿Qué tamaño tiene?</span>
+          <select data-tamano class="min-h-12 rounded-md border border-borde-campo bg-superficie px-3 hover:border-marca">
+            <option value="">Elija un tamaño</option>
+            {inicio.plan_tamanos.map((t) => <option>{t}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="mt-6 flex justify-between gap-3">
+        <button type="button" data-atras class={`${boton} border border-marca text-marca hover:bg-papel disabled:invisible`}>
+          Atrás
+        </button>
+        <button type="button" data-siguiente class={`${boton} bg-marca text-white hover:bg-marca-oscuro`}>Siguiente</button>
+      </div>
+      <p class="mt-3 hidden text-right text-sm text-tinta-suave pointer-fine:block">También puede elegir con las teclas numéricas.</p>
+    </div>
+
+    <div hidden data-resultado tabindex="-1" class="sobre-marca self-start rounded-xl border border-white/25 p-5 lg:col-start-1">
+      <h3 class={`text-2xl ${titular}`}>Su sugerencia</h3>
+      <p data-resumen aria-live="polite" class="mt-2 text-white/85"></p>
+
+      <ul role="list" class="mt-4 flex flex-wrap gap-2">
+        {
+          clases.map((c) => (
+            <li data-clase={c} hidden class="flex items-center gap-2 rounded-md bg-superficie px-3 py-2 text-tinta">
+              <span aria-hidden="true" class="inline-flex">
+                <ClaseFuego clase={c} tamano={26} />
+              </span>
+              <span class="text-sm">
+                <strong>Clase {c}</strong> · {CLASES_FUEGO[c]}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="mt-4 divide-y divide-white/20">
+        {
+          productos.map((p) => (
+            <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={p.data.capacidades?.[0] ?? ''} hidden>
+              <a
+                href={`/productos/${p.data.categoria.id}/${p.id}/`}
+                class="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold underline-offset-4 hover:underline"
+              >
+                {p.data.titulo_corto ?? p.data.titulo}
+                <Icono name="chevron-right" class="size-5 shrink-0" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p data-tecnico hidden class="mt-4 font-semibold text-chispa">
+        Para fuegos de metales (clase D) consulte a un técnico.
+      </p>
+      <p class="mt-4 rounded-md bg-superficie p-3 text-sm font-semibold text-tinta">{inicio.plan_aviso}</p>
+
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60`}>
+          <Icono name="cart" class="size-5" />
+          Agregar a mi cotización
+        </button>
+        <button type="button" data-enviar class={`${boton} bg-whatsapp text-[#062E14]`}>
+          <Icono name="whatsapp" class="size-5" />
+          Enviar por WhatsApp
+        </button>
+      </div>
+      <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-sm"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { cargar, guardar } from '../../lib/carrito.ts';
+  import { mensajeFormulario } from '../../lib/contacto.ts';
+  import { recomendar, type Regla } from '../../lib/plan.ts';
+  import { agregarSugeridos } from '../../lib/plan-envio.ts';
+
+  document.querySelectorAll<HTMLElement>('[data-plan]').forEach((raiz) => {
+    const q = <T extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
+    const qq = <T extends HTMLElement = HTMLElement>(s: string) => [...raiz.querySelectorAll<T>(s)];
+
+    const reglas: Regla[] = JSON.parse(raiz.dataset.reglas!);
+    const productos = qq('[data-producto]');
+    const catalogo = productos.map((p) => p.dataset.producto!);
+    const lugares = qq<HTMLInputElement>('input[name="plan-lugar"]');
+    const riesgos = qq<HTMLInputElement>('input[name="plan-riesgo"]');
+    const tamano = q<HTMLSelectElement>('[data-tamano]');
+    const resultado = q('[data-resultado]');
+    const agregarBoton = q<HTMLButtonElement>('[data-agregar]');
+    const aviso = q('[data-aviso-carrito]');
+    let paso = 0;
+
+    const marcados = () => riesgos.filter((r) => r.checked);
+    const lugar = () => lugares.find((l) => l.checked)?.dataset.nombre ?? '';
+    const sugerencia = () => recomendar(marcados().map((r) => r.value), reglas, catalogo);
+    const sugeridos = () => {
+      const slugs = sugerencia().productos;
+      return slugs.map((s) => productos.find((p) => p.dataset.producto === s)!);
+    };
+
+    function pintar() {
+      const r = sugerencia();
+      const elegidos = [lugar(), marcados().map((x) => x.dataset.nombre).join(', '), tamano.value];
+      elegidos.forEach((v, i) => (q(`[data-elegido="${i}"]`).textContent = v || 'Sin elegir'));
+      q('[data-resumen]').textContent = r.usoGeneral
+        ? 'Uso general (sin riesgos marcados): polvo químico seco ABC.'
+        : `Para ${marcados().map((x) => x.dataset.nombre!.toLowerCase()).join(', ')}:`;
+      qq('[data-clase]').forEach((c) => (c.hidden = !r.clases.includes(c.dataset.clase!)));
+      productos.forEach((p) => (p.hidden = !r.productos.includes(p.dataset.producto!)));
+      q('[data-tecnico]').hidden = !r.consultarTecnico;
+      agregarBoton.disabled = r.productos.length === 0;
+      aviso.textContent = '';
+    }
+
+    function irA(n: number) {
+      paso = n;
+      qq('[data-paso]').forEach((p, i) => (p.hidden = i !== n));
+      qq('[data-ir]').forEach((b, i) => (i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+      q<HTMLButtonElement>('[data-atras]').disabled = n === 0;
+      q('[data-siguiente]').textContent = n === 2 ? 'Ver mi sugerencia' : 'Siguiente';
+    }
+
+    qq('[data-ir]').forEach((b, i) => b.addEventListener('click', () => irA(i)));
+    q('[data-atras]').addEventListener('click', () => {
+      irA(paso - 1);
+      // El botón se oculta en el primer paso: el foco pasa a "Siguiente" para no perderse.
+      if (paso === 0) q('[data-siguiente]').focus();
+    });
+    q('[data-siguiente]').addEventListener('click', () => {
+      if (paso < 2) return irA(paso + 1);
+      resultado.focus();
+    });
+    raiz.addEventListener('change', pintar);
+
+    // Atajos numéricos: solo con el foco dentro del plan; el select conserva su teclado.
+    raiz.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement) return;
+      const i = Number(e.key) - 1;
+      if (!Number.isInteger(i) || i < 0) return;
+      if (paso === 2) {
+        if (i + 1 >= tamano.options.length) return;
+        tamano.selectedIndex = i + 1;
+      } else {
+        const campo = (paso === 0 ? lugares : riesgos)[i];
+        if (!campo) return;
+        campo.checked = paso === 0 || !campo.checked;
+        campo.focus();
+      }
+      e.preventDefault();
+      pintar();
+    });
+
+    agregarBoton.addEventListener('click', () => {
+      const estado = cargar();
+      const items = agregarSugeridos(
+        estado.items,
+        sugeridos().map((p) => ({ slug: p.dataset.producto!, titulo: p.dataset.titulo!, opcion: p.dataset.opcion! })),
+      );
+      const nuevos = items.length - estado.items.length;
+      if (nuevos) guardar({ ...estado, items });
+      const enlace = document.createElement('a');
+      enlace.href = '/cotizacion/';
+      enlace.textContent = 'Ver cotización';
+      enlace.className = 'font-semibold underline underline-offset-2';
+      aviso.replaceChildren(nuevos ? 'Productos agregados. ' : 'Ya estaban en su cotización. ', enlace);
+    });
+
+    q('[data-enviar]').addEventListener('click', () => {
+      const r = sugerencia();
+      const sugerido = [
+        ...sugeridos().map((p) => p.textContent!.trim()),
+        ...(r.consultarTecnico ? ['consultar a un técnico (clase D)'] : []),
+      ].join(', ');
+      const mensaje = mensajeFormulario(
+        'Hola, Extintores Capelo. Quiero asesoría para mi plan de protección.',
+        [
+          ['Lugar', lugar()],
+          ['Riesgos', marcados().map((x) => x.dataset.nombre).join(', ')],
+          ['Tamaño', tamano.value],
+          ['Sugerencia', sugerido],
+        ],
+        location.origin + location.pathname,
+      );
+      window.open(`https://wa.me/${raiz.dataset.numero}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
+    });
+
+    // Las tarjetas de perfil llegan con ?lugar=<id>#plan.
+    const previo = lugares.find((l) => l.value === new URLSearchParams(location.search).get('lugar'));
+    if (previo) previo.checked = true;
+    irA(previo ? 1 : 0);
+    pintar();
+    q('[data-sin-js]').hidden = true;
+    q('[data-asistente]').hidden = false;
+    resultado.hidden = false;
+  });
+</script>

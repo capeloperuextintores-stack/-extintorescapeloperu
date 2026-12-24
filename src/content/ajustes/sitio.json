@@ -4,7 +4,11 @@
   "lema": "Velando por su Seguridad",
   "whatsapp": "51954150054",
   "saludo_whatsapp": "Hola, Extintores Capelo. Quisiera información.",
-  "telefonos": ["954 150 054", "994 015 129", "981 013 666"],
+  "telefonos": [
+    "954 150 054",
+    "994 015 129",
+    "981 013 666"
+  ],
   "correos": [
     "ventas@extintorescapeloperu.com",
     "extintores@extintorescapeloperu.com",
@@ -22,8 +26,28 @@
     }
   ],
   "horario": [
-    { "dias": "Lunes a viernes", "horas": "8:30 am – 6:00 pm" },
-    { "dias": "Sábado", "horas": "8:30 am – 4:00 pm" }
+    {
+      "dias": "Lunes a viernes",
+      "horas": "8:30 am – 6:00 pm",
+      "dias_semana": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "desde": "08:30",
+      "hasta": "18:00"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "8:30 am – 4:00 pm",
+      "dias_semana": [
+        6
+      ],
+      "desde": "08:30",
+      "hasta": "16:00"
+    }
   ],
   "redes": {
     "facebook": "https://www.facebook.com/capeloperu/",
@@ -40,5 +64,10 @@
   ],
   "fundacion": 2007,
   "seo_titulo": "Extintores Capelo Perú | Venta, recarga y mantenimiento de extintores",
-  "seo_descripcion": "Venta, recarga y mantenimiento de extintores en Lima desde 2007. Capacitaciones y señalización de seguridad. Cotice por WhatsApp."
+  "seo_descripcion": "Venta, recarga y mantenimiento de extintores en Lima desde 2007. Capacitaciones y señalización de seguridad. Cotice por WhatsApp.",
+  "mensajes_barra": [
+    "Desde 2007 en protección contra incendios",
+    "Trabajamos con la NTP 350.043 y la NFPA 10",
+    "Empresa formal: RNP, Cámara de Comercio de Lima y ASNEEX"
+  ]
 }
