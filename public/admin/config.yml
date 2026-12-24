@@ -221,6 +221,7 @@ collections:
           - { name: cierre_texto, label: Texto de cierre, widget: string, required: false }
           - { name: cierre_imagen, label: Imagen de cierre, widget: image, required: false, hint: "21:9, 1920×820 px" }
           - { name: cierre_imagen_alt, label: Texto alternativo de la imagen de cierre, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: intervalo_segundos, label: Segundos por diapositiva, widget: number, value_type: int, min: 4, max: 15, default: 6, hint: "Tiempo que se ve cada diapositiva de la portada antes de pasar a la siguiente (de 4 a 15 segundos)." }
           - name: diapositivas
             label: Diapositivas de portada
             label_singular: Diapositiva
@@ -231,13 +232,13 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: titulo_acento, label: Palabras destacadas del título, widget: string, required: false }
               - { name: texto, label: Texto, widget: text, required: false }
-              - { name: imagen, label: Imagen, widget: image, required: false, hint: "16:9, 1920×1080 px (mínimo 1280×720)" }
+              - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px. Se muestra entera sobre fondo blanco; sin foto sale una gráfica de marca." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
               - { name: boton_texto, label: Texto del botón, widget: string }
-              - { name: boton_enlace, label: Enlace del botón, widget: string }
+              - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
-              - { name: boton2_enlace, label: Enlace del segundo botón, widget: string, required: false }
+              - { name: boton2_enlace, label: Enlace del segundo botón, widget: string, required: false, hint: 'Ruta o la palabra whatsapp' }
           - { name: servicios_titulo, label: Título de servicios, widget: string }
           - { name: servicios_subtitulo, label: Subtítulo de servicios, widget: string, required: false }
           - { name: clientes_titulo, label: Título de clientes, widget: string }

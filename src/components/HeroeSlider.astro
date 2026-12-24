@@ -1,11 +1,19 @@
 ---
 import Icono from './Icono.astro';
+import ImagenTarjeta from './ImagenTarjeta.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   diapositivas: CollectionEntry<'inicio'>['data']['diapositivas'];
+  intervalo: number;
+  /** Destino de los botones cuyo enlace es la palabra "whatsapp". */
+  whatsapp: string;
 }
-const { diapositivas } = Astro.props;
+const { diapositivas, intervalo, whatsapp } = Astro.props;
+const enlace = (href: string) =>
+  href === 'whatsapp' ? { href: whatsapp, target: '_blank', rel: 'noopener' } : { href };
+// Sin foto: gráfica de marca con un icono según la posición.
+const iconos = ['wrench', 'users', 'package', 'map-pin'] as const;
 const n = diapositivas.length;
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-colors';
 const control = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full';
@@ -14,6 +22,7 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
 
 <section
   data-heroe
+  data-intervalo={intervalo}
   aria-roledescription="carrusel"
   aria-label="Destacados"
   class="sobre-marca relative grid min-h-[560px] bg-noche text-white lg:min-h-[600px]"
@@ -47,52 +56,57 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
       diapositivas.map((d, i) => {
         const Titulo = i === 0 ? 'h1' : 'h2';
         return (
+          // Todas en la misma celda: el alto no salta y el cambio es un fundido.
           <div
             data-diapositiva
+            data-activa={i === 0 ? '' : undefined}
             role="group"
             aria-roledescription="diapositiva"
             aria-label={`${i + 1} de ${n}`}
-            hidden={i > 0}
-            class:list={['relative flex items-center', !d.imagen && 'bg-marca']}
+            class="flex items-center [grid-area:1/1] not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200"
           >
-            {d.imagen && (
-              <>
-                <img
-                  src={d.imagen}
-                  alt={d.imagen_alt}
-                  width="1920"
-                  height="1080"
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={i === 0 ? 'high' : undefined}
-                  decoding="async"
-                  class="absolute inset-0 size-full object-cover object-right"
-                />
-                {/* En móvil el texto ocupa todo el ancho: velo parejo; el degradado solo desde lg. */}
-                <div class="absolute inset-0 bg-noche/80 lg:bg-transparent lg:bg-linear-to-r lg:from-noche lg:via-noche/80 lg:via-65% lg:to-noche/20" />
-              </>
-            )}
-            <div class="relative mx-auto w-full max-w-7xl px-6 pt-12 pb-24 lg:px-16">
-              <Titulo class="text-display leading-[0.94] font-extrabold uppercase [font-stretch:75%]">
-                {d.titulo} {d.titulo_acento && <span class="block text-llama">{d.titulo_acento}</span>}
-              </Titulo>
-              {d.texto && <p class="mt-5 max-w-xl text-lg text-white/90">{d.texto}</p>}
-              <div class="mt-8 flex flex-wrap gap-3">
-                <a href={d.boton_enlace} class={`${boton} bg-accion hover:bg-accion-hover active:bg-accion-hover`}>
-                  {d.boton_texto}
-                  <Icono name="arrow-right" />
-                </a>
-                {d.boton2_texto && d.boton2_enlace && (
-                  <a href={d.boton2_enlace} class={`${boton} border border-white/40 bg-white/5 hover:bg-white/15 active:bg-white/20`}>
-                    {d.boton2_texto}
+            <div class="mx-auto grid w-full max-w-7xl items-center gap-8 px-6 pt-10 pb-24 lg:grid-cols-2 lg:gap-12 lg:px-20">
+              <div>
+                <Titulo class="text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-extrabold uppercase [font-stretch:75%]">
+                  {d.titulo} {d.titulo_acento && <span class="block text-llama">{d.titulo_acento}</span>}
+                </Titulo>
+                {d.texto && <p class="mt-5 max-w-xl text-lg text-white/90">{d.texto}</p>}
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <a {...enlace(d.boton_enlace)} class={`${boton} bg-accion hover:bg-accion-hover active:bg-accion-hover`}>
+                    {d.boton_texto}
+                    <Icono name="arrow-right" />
                   </a>
-                )}
+                  {d.boton2_texto && d.boton2_enlace && (
+                    <a {...enlace(d.boton2_enlace)} class={`${boton} border border-white/40 bg-white/5 hover:bg-white/15 active:bg-white/20`}>
+                      {d.boton2_texto}
+                    </a>
+                  )}
+                </div>
               </div>
+              <ImagenTarjeta
+                imagen={d.imagen}
+                alt={d.imagen_alt}
+                titulo={d.titulo}
+                proporcion="3/2"
+                ajuste="contain"
+                icono={iconos[i % iconos.length]}
+                sinTitulo
+                cargar={i === 0 ? 'eager' : 'lazy'}
+                class="rounded-xl [&>div]:items-center [&>div]:justify-center [&>div>svg]:size-28"
+              />
             </div>
           </div>
         );
       })
     }
   </div>
+  {
+    n > 1 && (
+      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-1 bg-white/15 motion-reduce:hidden">
+        <div data-progreso class="h-full origin-left scale-x-0 bg-llama" />
+      </div>
+    )
+  }
 </section>
 
 <script>
@@ -105,16 +119,26 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
     const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
     const puntos = [...controles.querySelectorAll<HTMLElement>('[data-punto]')];
     const pausa = controles.querySelector<HTMLElement>('[data-pausa]')!;
+    const progreso = heroe.querySelector<HTMLElement>('[data-progreso]')!;
+    const duracion = Number(heroe.dataset.intervalo) * 1000;
     let actual = 0;
     let pausado = reducido.matches;
     let encima = false;
     let conFoco = false;
-    let reloj: number | undefined;
+    let cuenta: Animation;
+
+    // La barra de progreso es el reloj: al llenarse pasa a la siguiente.
+    const reiniciar = () => {
+      cuenta?.cancel();
+      cuenta = progreso.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: duracion, fill: 'forwards' });
+      cuenta.onfinish = () => ir(actual + 1);
+      programar();
+    };
 
     const programar = () => {
-      clearInterval(reloj);
       const avanza = !pausado && !encima && !conFoco;
-      reloj = avanza ? window.setInterval(() => ir(actual + 1), 7000) : undefined;
+      if (avanza) cuenta.play();
+      else cuenta.pause();
       pista.setAttribute('aria-live', avanza ? 'off' : 'polite');
       pausa.setAttribute('aria-label', pausado ? 'Reproducir el carrusel' : 'Pausar el carrusel');
       pausa.querySelector<HTMLElement>('[data-icono-pausa]')!.hidden = pausado;
@@ -125,19 +149,13 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
       actual = nueva;
-      diapositivas.forEach((d, j) => (d.hidden = j !== actual));
-      if (!reducido.matches) diapositivas[actual].animate({ opacity: [0, 1] }, { duration: 400, easing: 'ease-out' });
+      diapositivas.forEach((d, j) => d.toggleAttribute('data-activa', j === actual));
       marcar();
+      reiniciar();
     };
-    // Al navegar a mano, la cuenta de 7 s vuelve a empezar.
-    const irAMano = (i: number) => {
-      ir(i);
-      programar();
-    };
-
-    controles.querySelector('[data-anterior]')!.addEventListener('click', () => irAMano(actual - 1));
-    controles.querySelector('[data-siguiente]')!.addEventListener('click', () => irAMano(actual + 1));
-    puntos.forEach((p, i) => p.addEventListener('click', () => irAMano(i)));
+    controles.querySelector('[data-anterior]')!.addEventListener('click', () => ir(actual - 1));
+    controles.querySelector('[data-siguiente]')!.addEventListener('click', () => ir(actual + 1));
+    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
     pausa.addEventListener('click', () => {
       pausado = !pausado;
       programar();
@@ -145,7 +163,7 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
     controles.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      irAMano(actual + (e.key === 'ArrowLeft' ? -1 : 1));
+      ir(actual + (e.key === 'ArrowLeft' ? -1 : 1));
     });
     heroe.addEventListener('pointerenter', () => {
       encima = true;
@@ -170,6 +188,6 @@ const flecha = `${control} border border-white/40 bg-noche/70 hover:bg-noche act
 
     controles.hidden = false;
     marcar();
-    programar();
+    reiniciar();
   }
 </script>

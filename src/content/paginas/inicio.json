@@ -1,33 +1,51 @@
 {
   "cierre_titulo": "¿Tiene una inspección cerca?",
   "cierre_texto": "Escríbanos por WhatsApp y le ayudamos a revisar qué extintores necesita recargar o reemplazar.",
+  "intervalo_segundos": 6,
   "diapositivas": [
     {
-      "titulo": "Extintores para",
-      "titulo_acento": "su seguridad",
-      "texto": "Venta, recarga y mantenimiento de extintores para empresas y hogares, con local en Independencia.",
-      "boton_texto": "Ver extintores",
-      "boton_enlace": "/productos/extintores/",
-      "boton2_texto": "Cotizar",
-      "boton2_enlace": "/cotizacion/"
+      "titulo": "Mantenimiento y recarga de extintores",
+      "titulo_acento": "nacionales e importados",
+      "texto": "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10, y le entregamos su extintor con tarjeta de control.",
+      "imagen_alt": "Técnico realizando el mantenimiento de un extintor",
+      "imagen_referencia": true,
+      "boton_texto": "Ver servicios",
+      "boton_enlace": "/servicios/",
+      "boton2_texto": "Programar recarga",
+      "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores"
     },
     {
-      "titulo": "Recarga y",
-      "titulo_acento": "mantenimiento",
-      "texto": "Recarga anual y después de cada uso, según la NTP 350.043 y la NFPA 10.",
-      "boton_texto": "Programar recarga",
-      "boton_enlace": "/servicios/recarga-de-extintores/",
-      "boton2_texto": "Ver servicios",
-      "boton2_enlace": "/servicios/"
-    },
-    {
-      "titulo": "Capacitación en",
-      "titulo_acento": "uso de extintores",
-      "texto": "Capacitaciones en uso y manejo de extintores y en primeros auxilios para su personal.",
+      "titulo": "Capacitación en uso y manejo",
+      "titulo_acento": "de extintores",
+      "texto": "Preparamos a su personal para reconocer el tipo de fuego y usar el extintor correcto ante un amago de incendio.",
+      "imagen_alt": "Personal practicando el uso de un extintor",
+      "imagen_referencia": true,
       "boton_texto": "Ver capacitaciones",
       "boton_enlace": "/servicios/uso-y-manejo-de-extintores/",
-      "boton2_texto": "Contacto",
-      "boton2_enlace": "/contacto/"
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp"
+    },
+    {
+      "titulo": "Venta de extintores nacionales e importados",
+      "titulo_acento": "con certificación UL e ISO",
+      "texto": "Elija por clase de fuego, agente y capacidad, y arme su pedido de cotización para su empresa, hogar o vehículo.",
+      "imagen": "/images/uploads/pqs-abc.png",
+      "imagen_alt": "Extintor de polvo químico seco sobre pedestal con señal de extintor",
+      "boton_texto": "Ver catálogo de productos",
+      "boton_enlace": "/productos/",
+      "boton2_texto": "Certificados UL",
+      "boton2_enlace": "/productos/certificados-ul/"
+    },
+    {
+      "titulo": "Instalación de",
+      "titulo_acento": "señales de seguridad",
+      "texto": "Instalamos todo tipo de señalización para que las rutas de evacuación, los extintores y las zonas de riesgo se identifiquen a la vista.",
+      "imagen": "/images/uploads/conos-de-seguridad.png",
+      "imagen_alt": "Conos de seguridad",
+      "boton_texto": "Ver señalización",
+      "boton_enlace": "/productos/senalizacion-y-emergencia/",
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp"
     }
   ],
   "servicios_titulo": "Nuestros servicios",

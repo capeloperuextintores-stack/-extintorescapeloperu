@@ -123,6 +123,7 @@ const inicio = defineCollection({
       cierre_texto: opc(z.string()),
       cierre_imagen: opc(z.string()),
       cierre_imagen_alt: opc(z.string()),
+      intervalo_segundos: z.number().int().min(4).max(15).default(6),
       diapositivas: z
         .array(
           z

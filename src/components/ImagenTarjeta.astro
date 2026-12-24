@@ -9,6 +9,8 @@ const altos = { '1/1': 800, '3/2': 533, '4/3': 600, '16/9': 450 };
 
 interface Props {
   imagen?: string;
+  /** Solo cuando la foto no repite un título que ya está en la tarjeta. */
+  alt?: string;
   titulo: string;
   proporcion: keyof typeof altos;
   ajuste?: 'cover' | 'contain';
@@ -21,6 +23,7 @@ interface Props {
 }
 const {
   imagen,
+  alt = '',
   titulo,
   proporcion,
   ajuste = 'cover',
@@ -38,7 +41,7 @@ const {
     imagen ? (
       <img
         src={imagen}
-        alt=""
+        alt={alt}
         width="800"
         height={altos[proporcion]}
         loading={cargar}
