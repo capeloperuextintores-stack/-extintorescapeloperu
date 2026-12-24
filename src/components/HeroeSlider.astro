@@ -1,5 +1,6 @@
 ---
 import Icono from './Icono.astro';
+import Foto from './Foto.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -47,7 +48,7 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                 >
                   {d.fondo && (
                     <>
-                      <img src={d.fondo} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+                      <Foto src={d.fondo} sizes="144px" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
                       <span class="absolute inset-0 bg-noche/75" />
                     </>
                   )}
@@ -80,12 +81,12 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
             >
               {d.fondo ? (
                 <>
-                  <img
+                  <Foto
+                    sizes="(max-width: 640px) 360px, 100vw"
                     src={d.fondo}
                     alt={d.fondo_alt}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchpriority={i === 0 ? 'high' : undefined}
-                    decoding="async"
                     class="absolute inset-0 size-full object-cover"
                   />
                   {/* Velo: AA también sobre una foto blanca. */}
@@ -128,13 +129,13 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                   </div>
                 </div>
                 {d.imagen && !d.fondo && (
-                  <img
+                  <Foto
+                    sizes="224px"
                     src={d.imagen}
                     alt={d.imagen_alt}
                     width="800"
                     height="800"
                     loading={i === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
                     class="hidden aspect-square w-56 shrink-0 rounded-lg bg-superficie object-contain p-4 lg:block"
                   />
                 )}
@@ -152,6 +153,10 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
 </section>
 
 <style>
+  /* Sin caja no se descarga: las fotos de diapositivas aún no vistas esperan su turno. */
+  [data-diapositiva]:not([data-activa], [data-vista]) :global(img) {
+    display: none;
+  }
   /* Fondo generado por código cuando no hay foto. */
   .heroe-fondo {
     background-image: linear-gradient(115deg, var(--color-noche) 35%, var(--color-marca));
@@ -204,16 +209,22 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
     };
     const marcar = () => {
       miniaturas.forEach((m, i) => m.setAttribute('aria-pressed', String(i === actual)));
-      // En la fila móvil, la activa queda a la vista sin desplazar la página.
+    };
+    // En la fila móvil, la activa queda a la vista sin desplazar la página.
+    // Solo al cambiar: medir al cargar forzaría un layout de toda la página.
+    const centrar = () => {
       const item = miniaturas[actual].parentElement!;
       lista.scrollTo({ left: item.offsetLeft - lista.offsetLeft - 4, behavior: reducido.matches ? 'auto' : 'smooth' });
     };
     const ir = (i: number) => {
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
+      // La que sale conserva su foto durante el fundido.
+      diapositivas[actual].setAttribute('data-vista', '');
       actual = nueva;
       diapositivas.forEach((d, j) => d.toggleAttribute('data-activa', j === actual));
       marcar();
+      centrar();
       reiniciar();
     };
     miniaturas.forEach((m, i) => m.addEventListener('click', () => ir(i)));

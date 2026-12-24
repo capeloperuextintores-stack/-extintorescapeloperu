@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/categoria-rodantes.jpg",
+  "imagen_alt": "Extintor rodante rojo sobre ruedas junto a un armario rojo, en exterior",
+  "imagen_referencia": true,
   "titulo": "Extintor rodante presurizado",
   "titulo_corto": "Presurizado",
   "categoria": "extintores-rodantes",

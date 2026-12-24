@@ -12,7 +12,9 @@
       "boton2_texto": "Programar recarga",
       "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
       "icono": "wrench",
-      "etiqueta": "Recarga"
+      "etiqueta": "Recarga",
+      "fondo": "/images/uploads/ref/fondo-industrial.jpg",
+      "fondo_alt": "Varios extintores rojos apilados en una nave industrial en penumbra"
     },
     {
       "titulo": "Capacitación en uso y manejo",
@@ -25,7 +27,9 @@
       "boton2_texto": "Cotizar por WhatsApp",
       "boton2_enlace": "whatsapp",
       "icono": "graduation-cap",
-      "etiqueta": "Capacitación"
+      "etiqueta": "Capacitación",
+      "fondo": "/images/uploads/ref/heroe-capacitacion.jpg",
+      "fondo_alt": "Personas practicando con un extintor sobre fuego real al aire libre"
     },
     {
       "titulo": "Venta de extintores nacionales e importados",
@@ -51,7 +55,10 @@
       "boton2_texto": "Cotizar por WhatsApp",
       "boton2_enlace": "whatsapp",
       "icono": "signpost",
-      "etiqueta": "Señales"
+      "etiqueta": "Señales",
+      "fondo": "/images/uploads/ref/heroe-senales.jpg",
+      "fondo_alt": "Señal verde de salida (EXIT) iluminada en una pared",
+      "imagen_referencia": true
     }
   ],
   "servicios_titulo": "Nuestros servicios",
@@ -127,6 +134,9 @@
   "productos_antetitulo": "Catálogo",
   "plan_banda_titulo": "Arme su plan de protección en 3 pasos",
   "plan_banda_texto": "Indique su lugar y sus riesgos, y vea qué tipos de extintor le convienen.",
+  "plan_banda_imagen": "/images/uploads/ref/categoria-accesorios.jpg",
+  "plan_banda_imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "plan_banda_imagen_referencia": true,
   "plan_antetitulo": "Plan de protección",
   "plan_titulo": "¿Qué extintor le conviene?",
   "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
@@ -204,6 +214,9 @@
   "marcas_antetitulo": "Marcas",
   "proceso_antetitulo": "Paso a paso",
   "proceso_titulo": "Cómo trabajamos",
+  "proceso_imagen": "/images/uploads/ref/fondo-industrial.jpg",
+  "proceso_imagen_alt": "Varios extintores rojos apilados en una nave industrial en penumbra",
+  "proceso_imagen_referencia": true,
   "proceso_pasos": [
     {
       "titulo": "Cuéntenos qué necesita",
@@ -232,6 +245,9 @@
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
   "nosotros_antetitulo": "Sobre nosotros",
+  "nosotros_imagen": "/images/uploads/ref/heroe-capacitacion.jpg",
+  "nosotros_imagen_alt": "Personas practicando con un extintor sobre fuego real al aire libre",
+  "nosotros_imagen_referencia": true,
   "nosotros_pestanas": [
     {
       "titulo": "Qué hacemos",

@@ -20,7 +20,7 @@ const campo =
   <input type="hidden" name="titulo" value={titulo} />
   {
     opciones.length >= 2 && (
-      <label class="flex flex-col gap-1 text-sm font-semibold">
+      <label class="flex flex-col gap-1 text-base font-semibold">
         Capacidad u opción
         <select name="opcion" class={`${campo} font-normal`}>
           {opciones.map((o, i) => (
@@ -34,7 +34,7 @@ const campo =
   }
   {
     opciones.length === 1 && (
-      <p class="text-sm">
+      <p class="text-base">
         <span class="font-semibold">Capacidad u opción: </span>
         {opciones[0]}
         <input type="hidden" name="opcion" value={opciones[0]} />
@@ -42,7 +42,7 @@ const campo =
     )
   }
   <div class={`flex flex-wrap items-end gap-3`}>
-    <label class="flex w-20 shrink-0 flex-col gap-1 text-sm font-semibold">
+    <label class="flex w-20 shrink-0 flex-col gap-1 text-base font-semibold">
       Cantidad
       <input
         type="number"
@@ -63,7 +63,7 @@ const campo =
       Agregar a cotización<span class="sr-only"> {titulo}</span>
     </button>
   </div>
-  <p role="status" data-cotizar-aviso class="min-h-5 text-sm"></p>
+  <p role="status" data-cotizar-aviso class="min-h-5 text-base"></p>
 </form>
 
 <script>

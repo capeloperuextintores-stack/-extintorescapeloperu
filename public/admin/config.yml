@@ -294,6 +294,9 @@ collections:
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
               - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
+              - { name: imagen, label: Imagen, widget: image, required: false, hint: "16:9, 960×540 px. Sin foto queda solo el icono." }
+              - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: servicios_antetitulo, label: "Servicios: antetítulo", widget: string, required: false }
           - { name: servicios_titulo, label: Título de servicios, widget: string }
           - { name: servicios_subtitulo, label: Subtítulo de servicios, widget: string, required: false }
@@ -302,6 +305,9 @@ collections:
           - { name: productos_subtitulo, label: Subtítulo de productos, widget: string, required: false }
           - { name: plan_banda_titulo, label: Título de la banda del plan, widget: string }
           - { name: plan_banda_texto, label: Texto de la banda del plan, widget: string, required: false }
+          - { name: plan_banda_imagen, label: "Imagen de la banda del plan", widget: image, required: false, hint: "3:2, 1280×853 px. Se ve como fondo, con velo de color." }
+          - { name: plan_banda_imagen_alt, label: 'Texto alternativo: "imagen de la banda del plan"', widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: plan_banda_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: plan_antetitulo, label: "Plan: antetítulo", widget: string, required: false }
           - { name: plan_titulo, label: Título del plan, widget: string }
           - { name: plan_subtitulo, label: Subtítulo del plan, widget: string, required: false }
@@ -337,6 +343,9 @@ collections:
               - { name: logo, label: Logo, widget: image, required: false }
           - { name: proceso_antetitulo, label: "Cómo trabajamos: antetítulo", widget: string, required: false }
           - { name: proceso_titulo, label: Título de cómo trabajamos, widget: string }
+          - { name: proceso_imagen, label: "Imagen de fondo de cómo trabajamos", widget: image, required: false, hint: "16:9, 1280×720 px. Se ve muy oscurecida." }
+          - { name: proceso_imagen_alt, label: 'Texto alternativo: "imagen de fondo de cómo trabajamos"', widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: proceso_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - name: proceso_pasos
             label: Pasos de cómo trabajamos
             widget: list
@@ -369,6 +378,7 @@ collections:
               - { name: texto, label: Texto, widget: richtext }
           - { name: nosotros_imagen, label: Imagen de nosotros, widget: image, required: false, hint: "4:3, 1200×900 px" }
           - { name: nosotros_imagen_alt, label: Texto alternativo de la imagen de nosotros, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: nosotros_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: faq_antetitulo, label: "Preguntas: antetítulo", widget: string, required: false }
           - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
           - name: faq
@@ -399,6 +409,7 @@ collections:
             field: { name: valor, label: Valor, widget: string }
           - { name: imagen, label: Imagen, widget: image, required: false }
           - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
 
   - name: blog
     label: Blog
@@ -420,6 +431,7 @@ collections:
         pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres']
       - { name: imagen, label: Imagen, widget: image, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
+      - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - { name: autor, label: Autor, widget: string, required: false }
       - { name: cuerpo, label: Cuerpo, widget: richtext }
       - { name: borrador, label: Borrador (no se publica), widget: boolean, required: false, default: false }

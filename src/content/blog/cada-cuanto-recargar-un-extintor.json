@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/producto-co2.jpg",
+  "imagen_alt": "Extintor de CO2 rojo con boquilla en forma de cono y tarjeta de mantenimiento",
+  "imagen_referencia": true,
   "titulo": "Cada cuánto recargar un extintor",
   "fecha": "2026-12-08",
   "resumen": "Inspección mensual, mantenimiento anual, recarga tras cada uso y prueba hidrostática: qué piden la NFPA 10 y la NTP 350.043.",

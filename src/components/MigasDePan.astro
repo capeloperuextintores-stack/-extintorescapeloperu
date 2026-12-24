@@ -17,17 +17,17 @@ const ultimo = items.length - 1;
 ---
 
 <nav aria-label="Migas de pan">
-  <ol class="flex items-center text-sm text-tinta-suave">
+  <ol class="flex flex-wrap items-center text-base text-tinta-suave">
     {
       items.map((it, i) => (
-        <li class={`flex min-w-0 items-center ${i === ultimo ? 'shrink' : 'shrink-0'}`}>
+        <li class={`flex items-center ${i === ultimo ? 'min-w-24 flex-1' : 'shrink-0'}`}>
           {i === ultimo ? (
-            <span aria-current="page" class="block min-h-11 truncate py-3 font-semibold text-tinta">
+            <span aria-current="page" class="block min-h-11 min-w-0 truncate py-3 font-semibold text-tinta">
               {it.texto}
             </span>
           ) : (
             <>
-              <a href={it.href} class="flex min-h-11 items-center underline-offset-4 hover:text-marca hover:underline">
+              <a href={it.href} class="flex min-h-11 min-w-11 items-center justify-center underline-offset-4 hover:text-marca hover:underline">
                 {it.texto}
               </a>
               <span aria-hidden="true" class="px-2">›</span>

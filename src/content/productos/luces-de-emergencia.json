@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
+  "imagen_alt": "Señal luminosa verde de salida de emergencia encendida",
+  "imagen_referencia": true,
   "titulo": "Luces de emergencia",
   "titulo_corto": "Luces de emergencia",
   "categoria": "senalizacion-y-emergencia",

@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/servicio-senales.jpg",
+  "imagen_alt": "Señal verde de escaleras de emergencia sobre un muro texturizado",
+  "imagen_referencia": true,
   "titulo": "Instalación de señales de seguridad",
   "titulo_corto": "Señales de seguridad",
   "grupo": "Instalaciones",

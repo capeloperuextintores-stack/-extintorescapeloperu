@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/categoria-portatiles.jpg",
+  "imagen_alt": "Extintor rojo portátil apoyado contra una pared gris",
+  "imagen_referencia": true,
   "categoria": "extintores-portatiles",
   "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",

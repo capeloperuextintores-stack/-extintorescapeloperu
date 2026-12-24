@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { srcsetWebp } from '../lib/fotos';
+
+type Props = HTMLAttributes<'img'> & { src: string };
+const { sizes = '100vw', ...img } = Astro.props;
+const webp = srcsetWebp(img.src);
+---
+
+<picture class="contents">
+  {webp && <source type="image/webp" srcset={webp} sizes={sizes} />}
+  <img decoding="async" {...img} />
+</picture>

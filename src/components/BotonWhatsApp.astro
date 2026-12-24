@@ -9,7 +9,64 @@ const sitio = await obtenerSitio();
   target="_blank"
   rel="noopener"
   aria-label="Escríbenos por WhatsApp"
-  class="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-whatsapp text-[#062E14] shadow-suave transition-transform hover:scale-105"
+  data-flotante
+  class="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-whatsapp text-[#062E14] shadow-suave hover:scale-105"
 >
   <Icono name="whatsapp" class="size-7" />
 </a>
+
+<style is:global>
+  @media (max-width: 1023px) {
+    [data-flotante][data-oculto]:not(:focus-visible) {
+      opacity: 0;
+      pointer-events: none;
+      translate: 0 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-flotante] {
+      transition: opacity 0.2s, translate 0.2s, scale 0.15s;
+    }
+  }
+</style>
+
+<script>
+  import { mostrarFlotante } from '../lib/flotante.ts';
+
+  const estrecho = matchMedia('(max-width: 1023px)');
+  const controles = 'a[href]:not([tabindex="-1"], [data-flotante]), button, input, select, textarea, summary';
+  let anterior = scrollY;
+  let visible = true;
+  let espera = 0;
+
+  const flotantes = () => document.querySelectorAll<HTMLElement>('[data-flotante]');
+  const pintar = (el: HTMLElement, ver: boolean) => el.toggleAttribute('data-oculto', !ver);
+
+  // Al detenerse: aunque toque mostrarlo, se aparta si quedaría encima de un control.
+  function revisar() {
+    if (!estrecho.matches) return;
+    // Lo que content-visibility aún no pintó no está en pantalla: medirlo forzaría su layout.
+    const cajas = [...document.querySelectorAll(controles)]
+      .filter((c) => c.checkVisibility?.({ contentVisibilityAuto: true }) ?? true)
+      .map((c) => c.getBoundingClientRect());
+    for (const el of flotantes()) {
+      // offset*: posición sin contar el desplazamiento de la animación
+      const { offsetLeft: x, offsetTop: y, offsetWidth: an, offsetHeight: al } = el;
+      const tapa = cajas.some((r) => r.width > 0 && r.left < x + an && r.right > x && r.top < y + al && r.bottom > y);
+      pintar(el, visible && !tapa);
+    }
+  }
+
+  function alDesplazar() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    visible = mostrarFlotante(scrollY, anterior, max, visible);
+    anterior = scrollY;
+    if (!visible) flotantes().forEach((el) => pintar(el, false));
+    clearTimeout(espera);
+    espera = window.setTimeout(revisar, 150);
+  }
+
+  addEventListener('scroll', alDesplazar, { passive: true });
+  addEventListener('resize', alDesplazar);
+  addEventListener('load', revisar);
+</script>

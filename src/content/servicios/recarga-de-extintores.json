@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/producto-co2.jpg",
+  "imagen_alt": "Extintor de CO2 rojo con boquilla en forma de cono y tarjeta de mantenimiento",
+  "imagen_referencia": true,
   "titulo": "Recarga de extintores",
   "grupo": "Mantenimiento",
   "resumen": "Recarga de extintores portátiles: inspección, descarga, limpieza, llenado, pruebas, etiquetado y revisión final.",

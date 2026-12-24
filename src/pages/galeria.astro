@@ -60,7 +60,7 @@ const redes = Object.entries({
         {albumes.map((a) => (
           <section id={a.id} class="mt-12 scroll-mt-24">
             <h2 class="text-h3 font-semibold">{a.data.titulo}</h2>
-            <p class="mt-1 text-sm text-tinta-suave">
+            <p class="mt-1 text-base text-tinta-suave">
               <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>
             </p>
             {a.data.descripcion && <p class="medida mt-3">{a.data.descripcion}</p>}
@@ -82,7 +82,7 @@ const redes = Object.entries({
                           class="aspect-[4/3] w-full object-cover"
                         />
                       </a>
-                      {f.pie && <figcaption class="mt-2 text-sm text-tinta-suave">{f.pie}</figcaption>}
+                      {f.pie && <figcaption class="mt-2 text-base text-tinta-suave">{f.pie}</figcaption>}
                     </figure>
                   </li>
                 ))}

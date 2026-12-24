@@ -62,17 +62,17 @@ const boton = 'flex min-h-12 w-full items-center justify-center gap-2 rounded-md
                   <div id={`acordeon-${item.megaMenu}`} hidden class="pb-4">
                     {mega.columnas.map((col) => (
                       <div class="mt-3 first:mt-0">
-                        <p class="text-[0.9375rem] font-semibold text-llama">
+                        <p class="text-base font-semibold text-llama">
                           {col.href ? <a href={col.href} class="flex min-h-11 items-center underline-offset-4 hover:underline active:underline">{col.titulo}</a> : col.titulo}
                         </p>
                         <ul>
                           {col.enlaces.map((e) => (
-                            <li><a href={e.href} class="flex min-h-11 items-center pl-7 text-[0.9375rem] text-white/80 hover:text-white active:text-white">{e.texto}</a></li>
+                            <li><a href={e.href} class="flex min-h-11 items-center pl-7 text-base text-white/80 hover:text-white active:text-white">{e.texto}</a></li>
                           ))}
                         </ul>
                       </div>
                     ))}
-                    <a href={mega.verTodos.href} class="mt-3 flex min-h-11 items-center text-[0.9375rem] font-semibold underline underline-offset-4 hover:text-llama active:text-llama">
+                    <a href={mega.verTodos.href} class="mt-3 flex min-h-11 items-center text-base font-semibold underline underline-offset-4 hover:text-llama active:text-llama">
                       {mega.verTodos.texto}
                     </a>
                   </div>
@@ -100,7 +100,7 @@ const boton = 'flex min-h-12 w-full items-center justify-center gap-2 rounded-md
       </div>
     </div>
 
-    <div class="space-y-1 px-6 pb-8 pt-4 text-[0.9375rem] tabular-nums text-white/80">
+    <div class="space-y-1 px-6 pb-8 pt-4 text-base tabular-nums text-white/80">
       <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class="flex min-h-11 items-center gap-3 hover:text-white active:text-white">
         <Icono name="whatsapp" class="size-5" /> WhatsApp
       </a>

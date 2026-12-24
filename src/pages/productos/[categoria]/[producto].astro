@@ -122,7 +122,7 @@ const enlaceAccion =
         )
       }
       <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesProducto(d.capacidades, d.presentaciones)} variante="amplia" />
-      {d.presentaciones?.includes('Vacío') && <p class="text-sm text-tinta-suave">La presentación vacía se vende a distribuidores.</p>}
+      {d.presentaciones?.includes('Vacío') && <p class="text-base text-tinta-suave">La presentación vacía se vende a distribuidores.</p>}
       {
         d.ficha_tecnica && (
           <a href={d.ficha_tecnica} class={enlaceAccion} target="_blank" rel="noopener">

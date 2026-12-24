@@ -46,12 +46,12 @@ const enlace = 'flex min-h-11 items-center gap-2.5 py-1 leading-snug hover:text-
 const icono = 'size-4 shrink-0 text-llama';
 ---
 
-<footer class="sobre-marca bg-noche pt-16 pb-24 text-sm text-white/70 tabular-nums">
+<footer class="sobre-marca bg-noche pt-16 pb-40 text-base text-white/70 tabular-nums">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8 xl:grid-cols-[1.3fr_1fr_1fr_1fr_1.3fr] xl:gap-10">
       <div>
         <a href="/" class="inline-flex rounded-md bg-white px-3 py-2" aria-label={`${sitio.nombre_comercial}, inicio`}>
-          <img src="/logo-capelo.png" alt="" width="1798" height="738" loading="lazy" class="h-12 w-auto" />
+          <img src="/logo-capelo-320.webp" alt="" width="1798" height="738" loading="lazy" class="h-12 w-auto" />
         </a>
         <p class="mt-4 font-semibold text-white">{sitio.lema}</p>
         <p class="mt-1">Desde {sitio.fundacion} en Independencia, Lima.</p>
@@ -112,7 +112,7 @@ const icono = 'size-4 shrink-0 text-llama';
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs lg:flex-row lg:justify-between lg:gap-12">
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm lg:flex-row lg:justify-between lg:gap-12">
       <div class="shrink-0">
         <p class="text-sm">&copy; {new Date().getFullYear()} {sitio.razon_social}{sitio.ruc && ` · RUC ${sitio.ruc}`}</p>
         <p class="mt-1">Todos los derechos reservados.</p>

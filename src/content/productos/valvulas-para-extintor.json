@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
+  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "imagen_referencia": true,
   "titulo": "Válvulas para extintor",
   "titulo_corto": "Válvulas",
   "categoria": "accesorios",

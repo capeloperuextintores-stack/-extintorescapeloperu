@@ -16,7 +16,7 @@ const datos = JSON.stringify({
 const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
 const campo =
   'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
-const etiqueta = 'flex flex-col gap-1 text-sm font-semibold';
+const etiqueta = 'flex flex-col gap-1 text-base font-semibold';
 const boton =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-borde-campo bg-superficie font-semibold text-marca hover:border-marca hover:bg-papel';
 const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
@@ -32,7 +32,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
     </p>
   </noscript>
 
-  <p role="status" data-cot-estado class="mt-2 min-h-6 text-sm text-tinta-suave"></p>
+  <p role="status" data-cot-estado class="mt-2 min-h-6 text-base text-tinta-suave"></p>
 
   <div data-cot-vacia hidden>
     <p class="medida mt-2">Su lista está vacía.</p>
@@ -80,7 +80,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
             class={`${campo} font-normal`}
           />
         </label>
-        <p id="cot-nombre-error" role="alert" hidden class="-mt-2 text-sm font-semibold text-error"></p>
+        <p id="cot-nombre-error" role="alert" hidden class="-mt-2 text-base font-semibold text-error"></p>
         <label class={etiqueta}>
           <span>Empresa o RUC <span class="font-normal text-tinta-suave">(opcional)</span></span>
           <input id="cot-empresa" name="empresa" type="text" maxlength="120" autocomplete="organization" class={`${campo} font-normal`} />
@@ -94,11 +94,11 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
           <textarea id="cot-comentario" name="comentario" rows="4" maxlength="500" class={`${campo} py-2 font-normal`}></textarea>
         </label>
 
-        <div data-cot-largo hidden class="flex flex-col gap-2 rounded-md bg-papel p-3 text-sm">
+        <div data-cot-largo hidden class="flex flex-col gap-2 rounded-md bg-papel p-3 text-base">
           <p>
             La lista es muy larga para enviarla en un solo enlace. Copie el mensaje y péguelo en el chat de WhatsApp que se abrirá.
           </p>
-          <textarea readonly rows="6" aria-label="Mensaje completo" class={`${campo} py-2 text-sm`}></textarea>
+          <textarea readonly rows="6" aria-label="Mensaje completo" class={`${campo} py-2`}></textarea>
           <button type="button" data-copiar class={boton}>Copiar mensaje</button>
         </div>
 
@@ -109,11 +109,11 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
           <Icono name="whatsapp" class="size-6" />
           Enviar cotización por WhatsApp
         </button>
-        <p class="text-sm text-tinta-suave">
+        <p class="text-base text-tinta-suave">
           Su lista y sus datos se guardan solo en este navegador. No se envían a ningún servidor; salen de aquí únicamente cuando usted pulsa Enviar.
         </p>
 
-        <div data-cot-enviado hidden class="flex flex-col gap-2 border-t border-linea pt-4 text-sm">
+        <div data-cot-enviado hidden class="flex flex-col gap-2 border-t border-linea pt-4 text-base">
           <p>
             Si WhatsApp no se abrió,
             <a href="/cotizacion/" data-enlace-wa target="_blank" rel="noopener" class={enlace}>use este enlace</a>.
@@ -131,8 +131,8 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
     <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-linea py-4 first:border-t sm:grid-cols-[1fr_auto_auto]">
       <div class="col-span-2 flex flex-col gap-1 sm:col-span-1">
         <a data-titulo href="/" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro"></a>
-        <span data-opcion-texto class="text-sm tabular-nums text-tinta-suave"></span>
-        <label data-opcion-etiqueta class="flex flex-col gap-1 text-sm font-semibold">
+        <span data-opcion-texto class="text-base tabular-nums text-tinta-suave"></span>
+        <label data-opcion-etiqueta class="flex flex-col gap-1 text-base font-semibold">
           Capacidad u opción
           <select data-opcion-select class={`${campo} max-w-xs font-normal tabular-nums`}></select>
         </label>

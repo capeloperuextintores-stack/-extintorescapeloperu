@@ -9,3 +9,8 @@ Thumbs.db
 referencias/
 .claude/settings.local.json
 *.local
+
+# Copias generadas por `npm run imagenes`
+public/images/uploads/**/*-640.webp
+public/images/uploads/**/*-1280.webp
+public/logo-capelo-320.webp

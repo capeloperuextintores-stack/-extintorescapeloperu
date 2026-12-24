@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FiltroClases from '../components/FiltroClases.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
+import ImagenTarjeta from '../components/ImagenTarjeta.astro';
 import { agruparPorCategoria } from '../lib/catalogo';
 import { obtenerSitio } from '../lib/sitio';
 
@@ -28,12 +29,17 @@ const secciones = categorias
       {
         secciones.map(({ c, lista }) => (
           <section data-seccion aria-labelledby={`cat-${c.id}`}>
-            <h2 id={`cat-${c.id}`} class="mb-6 text-h2 font-bold leading-tight">
-              <a href={`/productos/${c.id}/`} class="underline-offset-4 hover:text-marca hover:underline">
-                {c.data.titulo}
-              </a>
-            </h2>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div class="mb-6 flex items-center gap-4">
+              {c.data.imagen && (
+                <ImagenTarjeta imagen={c.data.imagen} alt={c.data.imagen_alt} titulo={c.data.titulo} proporcion="3/2" sizes="160px" class="w-24 shrink-0 rounded-md sm:w-40" />
+              )}
+              <h2 id={`cat-${c.id}`} class="min-w-0 text-h2 font-bold leading-tight">
+                <a href={`/productos/${c.id}/`} class="underline-offset-4 hover:text-marca hover:underline">
+                  {c.data.titulo}
+                </a>
+              </h2>
+            </div>
+            <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
               {lista.map((p) => <TarjetaProducto producto={p} categoria={c.id} />)}
             </div>
           </section>

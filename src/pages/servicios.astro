@@ -10,7 +10,7 @@ const servicios = ordenar(await getCollection('servicios'));
 <Base titulo="Servicios | Extintores Capelo Perú" descripcion="Recarga, mantenimiento y capacitaciones en extintores. Cotice sin compromiso por WhatsApp.">
   <h1 class="text-h2 font-bold leading-tight text-marca">Servicios</h1>
   <h2 class="sr-only">Lista de servicios</h2>
-  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="rejilla-centrada mt-10 sm:[--columnas:2] xl:[--columnas:4]">
     {servicios.map((s) => <TarjetaServicio servicio={s} />)}
   </div>
 </Base>

@@ -14,7 +14,7 @@ const datos = JSON.stringify({ whatsapp: sitio.whatsapp, urlWeb }).replace(/</g,
 
 const campo =
   'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 font-normal hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
-const etiqueta = 'flex flex-col gap-1 text-sm font-semibold';
+const etiqueta = 'flex flex-col gap-1 text-base font-semibold';
 const opcional = 'font-normal text-tinta-suave';
 const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
 ---
@@ -40,7 +40,7 @@ const enlace = 'font-semibold text-marca underline underline-offset-4 decoration
             class={campo}
           />
         </label>
-        <p id="contacto-nombre-error" role="alert" hidden class="-mt-2 text-sm font-semibold text-error"></p>
+        <p id="contacto-nombre-error" role="alert" hidden class="-mt-2 text-base font-semibold text-error"></p>
         <label class={etiqueta}>
           <span>Teléfono <span class={opcional}>(opcional)</span></span>
           <input id="contacto-telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" class={campo} />
@@ -69,9 +69,9 @@ const enlace = 'font-semibold text-marca underline underline-offset-4 decoration
           <Icono name="whatsapp" class="size-6" />
           Enviar por WhatsApp
         </button>
-        <p class="text-sm text-tinta-suave">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
-        <p role="status" data-contacto-estado class="text-sm text-tinta-suave"></p>
-        <div data-contacto-enviado hidden class="border-t border-linea pt-4 text-sm">
+        <p class="text-base text-tinta-suave">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
+        <p role="status" data-contacto-estado class="text-base text-tinta-suave"></p>
+        <div data-contacto-enviado hidden class="border-t border-linea pt-4 text-base">
           <p>
             Si WhatsApp no se abrió,
             <a href="/contacto/" data-enlace-wa target="_blank" rel="noopener" class={enlace}>use este enlace</a>.

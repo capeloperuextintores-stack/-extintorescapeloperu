@@ -171,9 +171,16 @@ const inicio = defineCollection({
         .max(5),
       beneficios: z.array(z.object(tarjeta)),
       perfiles_titulo: z.string(),
-      perfiles: z.array(z.object({ ...tarjeta, lugar })),
+      perfiles: z.array(
+        z
+          .object({ ...tarjeta, lugar, imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() })
+          .superRefine(conAlt),
+      ),
       plan_banda_titulo: z.string(),
       plan_banda_texto: opc(z.string()),
+      plan_banda_imagen: opc(z.string()),
+      plan_banda_imagen_alt: opc(z.string()),
+      plan_banda_imagen_referencia: z.boolean().optional(),
       plan_titulo: z.string(),
       plan_subtitulo: opc(z.string()),
       plan_lugares: z.array(z.object({ id: lugar, nombre: z.string(), icono })).min(1),
@@ -190,6 +197,9 @@ const inicio = defineCollection({
       plan_tamanos: z.array(z.string()).min(1),
       plan_aviso: z.string(),
       proceso_titulo: z.string(),
+      proceso_imagen: opc(z.string()),
+      proceso_imagen_alt: opc(z.string()),
+      proceso_imagen_referencia: z.boolean().optional(),
       proceso_pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })),
       proceso_whatsapp_titulo: z.string(),
       proceso_whatsapp_texto: z.string(),
@@ -218,11 +228,12 @@ const inicio = defineCollection({
       nosotros_titulo: z.string(),
       nosotros_imagen: opc(z.string()),
       nosotros_imagen_alt: opc(z.string()),
+      nosotros_imagen_referencia: z.boolean().optional(),
       contacto_titulo: z.string(),
       contacto_subtitulo: opc(z.string()),
     })
     .superRefine((d, ctx) => {
-      for (const campo of ['nosotros_imagen'] as const) {
+      for (const campo of ['nosotros_imagen', 'plan_banda_imagen', 'proceso_imagen'] as const) {
         if (d[campo] && !d[`${campo}_alt`]) {
           ctx.addIssue({ code: 'custom', path: [`${campo}_alt`], message: `${campo}_alt es obligatorio si hay imagen` });
         }
@@ -242,6 +253,7 @@ const nosotros = defineCollection({
       valores: z.array(z.string()).min(1),
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
     })
     .superRefine(conAlt),
 });
@@ -255,6 +267,7 @@ const blog = defineCollection({
       resumen: z.string().max(160),
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
       cuerpo: z.string(),
       borrador: z.boolean().optional(),

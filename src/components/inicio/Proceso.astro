@@ -1,22 +1,31 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
+import Foto from '../Foto.astro';
 
 interface Props {
   antetitulo?: string;
   titulo: string;
+  imagen?: string;
+  imagenAlt?: string;
   pasos: CollectionEntry<'inicio'>['data']['proceso_pasos'];
   whatsappTitulo: string;
   whatsappTexto: string;
   whatsapp: string;
   horario: { dias: string; horas: string }[];
 }
-const { antetitulo, titulo, pasos, whatsappTitulo, whatsappTexto, whatsapp, horario } = Astro.props;
+const { antetitulo, titulo, imagen, imagenAlt, pasos, whatsappTitulo, whatsappTexto, whatsapp, horario } = Astro.props;
 ---
 
-<section id="proceso" aria-labelledby="titulo-proceso" class="sobre-marca bg-noche py-16 text-white">
+<section id="proceso" aria-labelledby="titulo-proceso" class="sobre-marca relative isolate bg-noche py-16 text-white">
+  {imagen && (
+    <>
+      <Foto src={imagen} sizes="(max-width: 640px) 360px, 100vw" alt={imagenAlt} loading="lazy" class="absolute inset-0 -z-10 size-full object-cover" />
+      <span aria-hidden="true" class="absolute inset-0 -z-10 bg-noche/85" />
+    </>
+  )}
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    {antetitulo && <p class="text-sm font-bold text-white/80">{antetitulo}</p>}
+    {antetitulo && <p class="text-base font-bold text-white/80">{antetitulo}</p>}
     <h2 id="titulo-proceso" class="text-h2 leading-tight font-extrabold uppercase [font-stretch:75%]">{titulo}</h2>
     <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
       <ol role="list" class="grid gap-3">
@@ -28,7 +37,7 @@ const { antetitulo, titulo, pasos, whatsappTitulo, whatsappTexto, whatsapp, hora
               </span>
               <div class="min-w-0">
                 <h3 class="leading-snug font-bold">{p.titulo}</h3>
-                <p class="mt-1 text-sm leading-normal text-white/80">{p.texto}</p>
+                <p class="mt-1 text-base leading-normal text-white/80">{p.texto}</p>
               </div>
             </li>
           ))
@@ -37,7 +46,7 @@ const { antetitulo, titulo, pasos, whatsappTitulo, whatsappTexto, whatsapp, hora
       <aside class="rounded-md border border-white/15 bg-white/5 p-6">
         <h3 class="text-h3 leading-snug font-bold">{whatsappTitulo}</h3>
         <p class="mt-2 text-white/80">{whatsappTexto}</p>
-        <dl class="mt-5 grid gap-3 border-t border-white/15 pt-5 text-sm">
+        <dl class="mt-5 grid gap-3 border-t border-white/15 pt-5 text-base">
           {
             horario.map((h) => (
               <div>

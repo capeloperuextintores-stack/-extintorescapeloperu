@@ -14,7 +14,7 @@ const redes = [
 
 // Área táctil de 44 px: el enlace mide 36 y el ::before suma 4 px arriba y abajo.
 const enlace =
-  'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:bg-accion-hover focus-visible:-outline-offset-3 focus-visible:outline-white before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]';
+  'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:bg-accion-hover focus-visible:-outline-offset-3 focus-visible:outline-white before:absolute before:inset-x-0 before:top-0 before:-bottom-2 before:z-50 before:content-[""]';
 ---
 
 <div data-barra data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class="hidden bg-accion text-white xl:block">

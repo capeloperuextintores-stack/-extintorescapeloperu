@@ -52,6 +52,8 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   <Proceso
     antetitulo={inicio.proceso_antetitulo}
     titulo={inicio.proceso_titulo}
+    imagen={inicio.proceso_imagen}
+    imagenAlt={inicio.proceso_imagen_alt}
     pasos={inicio.proceso_pasos}
     whatsappTitulo={inicio.proceso_whatsapp_titulo}
     whatsappTexto={inicio.proceso_whatsapp_texto}
@@ -80,6 +82,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   <a
     href="#contenido"
     data-subir
+    data-flotante
     hidden
     aria-label="Volver arriba"
     class="fixed right-5 bottom-22 z-40 flex size-12 items-center justify-center rounded-full border border-borde-campo bg-superficie text-noche shadow-suave hover:border-marca hover:text-marca active:bg-papel [&[hidden]]:hidden"
@@ -89,6 +92,14 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 
   <script is:inline type="application/ld+json" set:html={ld} />
 </Base>
+
+<style is:global>
+  /* Lo que está bajo la primera pantalla no se maqueta hasta acercarse (baja el bloqueo en móvil). */
+  #contenido:has([data-indice]) > section:nth-of-type(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+</style>
 
 <script>
   const subir = document.querySelector<HTMLElement>('[data-subir]')!;

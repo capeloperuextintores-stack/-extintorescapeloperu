@@ -38,6 +38,36 @@ El orquestador **no escribe código ni explora archivos por su cuenta**: delega.
 
 7. **Cerrar**: marca las tareas hechas en `tasks.md` y responde al usuario en pocas líneas: qué se hizo, qué se verificó y qué falta.
 
+## Verificación obligatoria: toda la web, en todos los tamaños
+Ninguna tarea de UI se da por terminada, ni se hace commit, sin esto. Lo hace el revisor o el explorador con navegador sobre `npx astro preview`:
+- **Viewports**: 360×800 (móvil), 768×1024 (tablet vertical), 1024×768 (tablet horizontal), 1366×800 (escritorio) y 1920×1080 (escritorio grande).
+- **Páginas**: el inicio y **una de cada tipo**: listado de productos, categoría, ficha de producto, listado de servicios, ficha de servicio, nosotros, contacto, cotización, blog, artículo, galería y 404. Si el cambio toca un componente compartido (header, footer, tarjetas o Base), **todas** las páginas que lo usan.
+- **Qué se comprueba en cada combinación**: sin scroll horizontal (`scrollWidth === clientWidth`), nada cortado ni solapado (los botones flotantes no tapan controles), áreas táctiles de 44 px como mínimo en móvil y tablet, texto legible (16 px o más en el cuerpo), imágenes que no se deforman ni se recortan mal, el menú adecuado a cada ancho (móvil por debajo del corte y mega-menú por encima), y tarjetas en una rejilla que se adapta (1 columna en móvil, 2 en tablet, 3 o 4 en escritorio).
+- **Pruebas de herramientas**: axe sin violaciones serias o críticas, y Lighthouse móvil ≥ 90 en rendimiento, accesibilidad y SEO en el inicio y en una ficha.
+- **Evidencia**: capturas por viewport (fuera del proyecto), que se miran con Read antes de aprobar.
+
+## Imágenes
+- **Toda imagen visible debe poder cambiarse desde el CMS** (Sveltia): héroe, secciones del inicio, categorías, productos, servicios, nosotros, blog, galería y fondos. Ninguna imagen queda fija en el código, salvo el logo y los iconos.
+- Mientras no haya fotos reales, se usan **imágenes de referencia relacionadas con extintores y seguridad**, de bancos con licencia libre para uso comercial (Pexels, Unsplash o Wikimedia CC0). Se marcan con `imagen_referencia: true` y se anota su origen en `referencias/imagenes-referencia.md`. Antes de usar una imagen, hay que mirarla con Read; nunca se usan fotos con marcas o logos de terceros visibles.
+- **Todo producto y todo servicio tiene tarjeta con imagen** (foto o respaldo gráfico con la misma proporción).
+
+## Skills instaladas que hay que usar (inventario)
+Antes de cada fase, el orquestador comprueba qué skills aplican y las nombra en el prompt de cada agente. Las del proyecto:
+
+| Skill | Quién la usa | Para qué |
+|---|---|---|
+| Impeccable (`craft-floor`, `new-work`, `adapt`, `audit`, `polish`, `harden`, `optimize`) | planificador, programador, revisor | diseño, responsive (`adapt`), revisión (`audit`), rendimiento (`optimize`) |
+| `ui-ux-pro-max` | programador, revisor | accesibilidad, responsive y checklist antes de entregar |
+| `frontend-design` | programador | dirección visual |
+| `design-system` | planificador | tokens |
+| `site-architecture` | planificador | menús, URLs y mapa del sitio |
+| `webapp-testing` / `agent-browser` | revisor, explorador | pruebas en navegador en varios viewports |
+| `seo-audit`, `schema`, `ai-seo` | revisor (por fase) | SEO técnico, datos estructurados y SEO para IA |
+| `cro`, `copywriting`, `copy-editing` | planificador | conversión a cotización y textos |
+| `image`, `banner-design` | explorador | imágenes de referencia y banners |
+| `code-review` | revisor | revisar los cambios antes del commit |
+Si aparece una skill nueva útil para la web, se añade a esta tabla.
+
 ## Reglas de costo
 - Opus orquesta y entra como `planificador` solo en los pasos 3 y 6. Nunca lee archivos a mano, ni revisa, ni escribe código rutinario.
 - Pasa contexto en resúmenes: ningún agente debe releer lo que otro ya resumió.

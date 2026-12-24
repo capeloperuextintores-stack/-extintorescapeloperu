@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/servicio-primeros-auxilios.jpg",
+  "imagen_alt": "Manos con guantes practicando RCP sobre un maniquí",
+  "imagen_referencia": true,
   "titulo": "Capacitación en primeros auxilios",
   "titulo_corto": "Primeros auxilios",
   "grupo": "Capacitaciones",

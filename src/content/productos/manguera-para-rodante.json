@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
+  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "imagen_referencia": true,
   "titulo": "Manguera para extintor rodante contra incendio",
   "titulo_corto": "Manguera para rodante",
   "categoria": "accesorios",

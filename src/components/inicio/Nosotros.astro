@@ -23,7 +23,7 @@ const paneles = pestanas.map((p, i) => ({
   <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
     <ImagenTarjeta {imagen} alt={imagenAlt} {titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-md [&_svg]:size-16" />
     <div class="min-w-0" data-nosotros>
-      {antetitulo && <p class="text-sm font-bold text-tinta-suave">{antetitulo}</p>}
+      {antetitulo && <p class="text-base font-bold text-tinta-suave">{antetitulo}</p>}
       <h2 id="titulo-nosotros" class="mt-1 text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">{titulo}</h2>
 
       <div data-pestanas aria-label="Sobre la empresa" hidden class="mt-6 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-papel p-1">

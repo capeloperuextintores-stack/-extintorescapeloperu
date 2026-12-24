@@ -1,6 +1,7 @@
 ---
 import ClaseFuego from './ClaseFuego.astro';
 import Icono from './Icono.astro';
+import Foto from './Foto.astro';
 import type { ClaseFuegoId } from '../lib/clases-fuego';
 import type { ComponentProps } from 'astro/types';
 
@@ -19,6 +20,8 @@ interface Props {
   /** La gráfica de respaldo deja solo pictogramas (cuando el título va superpuesto). */
   sinTitulo?: boolean;
   cargar?: 'lazy' | 'eager';
+  /** Ancho al que se ve la foto, para elegir la copia WebP. */
+  sizes?: string;
   class?: string;
 }
 const {
@@ -31,6 +34,7 @@ const {
   icono,
   sinTitulo = false,
   cargar = 'lazy',
+  sizes = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw',
   class: clase,
 } = Astro.props;
 ---
@@ -39,13 +43,13 @@ const {
 <div class:list={['relative overflow-hidden', clase]} style={`aspect-ratio: ${proporcion}`}>
   {
     imagen ? (
-      <img
+      <Foto
+        sizes={sizes}
         src={imagen}
         alt={alt}
         width="800"
         height={altos[proporcion]}
         loading={cargar}
-        decoding="async"
         class:list={[
           'absolute inset-0 size-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]',
           // Fondo blanco: las fotos PNG con transparencia se pierden sobre azul o velo.

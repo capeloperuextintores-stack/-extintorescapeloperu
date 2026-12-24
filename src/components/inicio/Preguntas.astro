@@ -22,7 +22,7 @@ const filtros = [
   preguntas.length > 0 && (
     <section id="preguntas" class="bg-papel py-16" aria-labelledby="titulo-preguntas" data-preguntas>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {antetitulo && <p class="mb-2 text-sm font-bold text-tinta-suave">{antetitulo}</p>}
+        {antetitulo && <p class="mb-2 text-base font-bold text-tinta-suave">{antetitulo}</p>}
         <h2 id="titulo-preguntas" class="text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">
           {titulo}
         </h2>
@@ -55,7 +55,7 @@ const filtros = [
           </div>
 
           <div class="min-w-0">
-            <p class="mb-2 text-sm text-tinta-suave" role="status" data-conteo></p>
+            <p class="mb-2 text-base text-tinta-suave" role="status" data-conteo></p>
             <ul class="border-t border-linea">
               {preguntas.map((p) => (
                 <li class="border-b border-linea" data-item={p.categoria}>

@@ -51,8 +51,8 @@ const ul = d.certificacion === 'UL';
     <h3 class="line-clamp-2 text-base font-semibold leading-snug">
       <a href={href} class="text-tinta underline-offset-4 hover:text-marca hover:underline active:text-marca-oscuro">{d.titulo}</a>
     </h3>
-    {d.origen && d.origen !== 'No aplica' && <p class="text-sm text-tinta-suave">{d.origen}</p>}
-    <p class="line-clamp-2 text-sm text-tinta-suave">{d.resumen}</p>
+    {d.origen && d.origen !== 'No aplica' && <p class="text-base text-tinta-suave">{d.origen}</p>}
+    <p class="line-clamp-2 text-base text-tinta-suave">{d.resumen}</p>
     <div class="mt-auto pt-2">
       <AgregarCotizacion
         tipo="producto"

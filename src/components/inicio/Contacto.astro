@@ -92,7 +92,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
   <div class="sobre-marca mx-auto grid max-w-6xl gap-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
     <div class="flex min-w-0 flex-col gap-6">
       <div>
-        {antetitulo && <p class="mb-2 text-sm font-bold text-white/80">{antetitulo}</p>}
+        {antetitulo && <p class="mb-2 text-base font-bold text-white/80">{antetitulo}</p>}
         <h2 id="inicio-contacto-titulo" class="text-h2 font-extrabold uppercase leading-[1.05] [font-stretch:75%]">{titulo}</h2>
         <p class="medida mt-3 text-white/80">{subtitulo}</p>
       </div>
@@ -105,7 +105,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
             </span>
             <span class="min-w-0 flex-1 leading-snug">
               <span class="block font-bold">{f.pestana}</span>
-              <span class="block text-sm text-white/80">{f.ayuda}</span>
+              <span class="block text-base text-white/80">{f.ayuda}</span>
             </span>
             <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 group-aria-selected:border-[5px] group-aria-selected:border-llama" />
           </button>
@@ -124,13 +124,13 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
       <a href={wa} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-whatsapp p-4 text-noche">
         <Icono name="whatsapp" class="size-8 shrink-0" />
         <span class="flex-1 leading-snug">
-          <span class="block text-sm font-semibold">Escríbanos por WhatsApp</span>
+          <span class="block text-base font-semibold">Escríbanos por WhatsApp</span>
           <span class="block text-h3 font-extrabold tabular-nums">{sitio.telefonos[0]}</span>
         </span>
         <Icono name="arrow-right" />
       </a>
 
-      <div class="flex flex-col gap-4 text-sm">
+      <div class="flex flex-col gap-4 text-base">
         <div class="flex gap-3">
           <Icono name="clock" class="size-5 shrink-0 text-llama" />
           <p>
@@ -176,7 +176,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
               const texto = c.rotulo ?? c.etiqueta;
               return (
                 <div class:list={['flex min-w-0 flex-col gap-1', c.ancho && 'sm:col-span-2']}>
-                  <label for={cid} class="text-sm font-semibold">
+                  <label for={cid} class="text-base font-semibold">
                     {texto}
                     {!c.obligatorio && <span class="font-normal text-tinta-suave"> (opcional)</span>}
                   </label>
@@ -191,22 +191,22 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                     <input {...comunes} type={c.tipo ?? 'text'} maxlength={c.max} autocomplete={c.auto} />
                   )}
                   {c.obligatorio && (
-                    <p id={`${cid}-error`} hidden class="text-sm font-semibold text-error">Complete: {texto.toLowerCase()}.</p>
+                    <p id={`${cid}-error`} hidden class="text-base font-semibold text-error">Complete: {texto.toLowerCase()}.</p>
                   )}
                 </div>
               );
             })}
             <div class="rounded-md bg-papel p-3 sm:col-span-2">
-              <p class="mb-2 text-sm font-semibold text-tinta-suave">Así llegará su mensaje</p>
-              <p data-vista class="ml-auto w-fit max-w-full whitespace-pre-wrap rounded-md bg-whatsapp/15 px-3 py-2 text-sm [overflow-wrap:anywhere]"></p>
+              <p class="mb-2 text-base font-semibold text-tinta-suave">Así llegará su mensaje</p>
+              <p data-vista class="ml-auto w-fit max-w-full whitespace-pre-wrap rounded-md bg-whatsapp/15 px-3 py-2 text-base [overflow-wrap:anywhere]"></p>
             </div>
-            <p data-resumen role="alert" hidden class="text-sm font-semibold text-error sm:col-span-2"></p>
+            <p data-resumen role="alert" hidden class="text-base font-semibold text-error sm:col-span-2"></p>
             <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2">
               <Icono name="whatsapp" class="size-6" />
               Enviar por WhatsApp
             </button>
-            <p class="text-sm text-tinta-suave sm:col-span-2">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
-            <p data-enviado role="status" hidden class="text-sm sm:col-span-2">
+            <p class="text-base text-tinta-suave sm:col-span-2">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
+            <p data-enviado role="status" hidden class="text-base sm:col-span-2">
               Si WhatsApp no se abrió, <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>use este enlace</a>.
             </p>
           </form>

@@ -28,7 +28,7 @@ const enlace =
 
 <section id="servicios" class="bg-superficie py-16" aria-labelledby="titulo-servicios">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-servicios>
-    {antetitulo && <p class="text-sm font-bold text-tinta-suave">{antetitulo}</p>}
+    {antetitulo && <p class="text-base font-bold text-tinta-suave">{antetitulo}</p>}
     <h2 id="titulo-servicios" class="mt-1 text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">{titulo}</h2>
     {subtitulo && <p class="medida mt-3 text-tinta-suave">{subtitulo}</p>}
 
@@ -41,7 +41,7 @@ const enlace =
             class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
           >
             {p.nombre}
-            {p.contar && <span class="rounded-full bg-superficie px-2 text-xs text-tinta tabular-nums">{p.lista.length}</span>}
+            {p.contar && <span class="rounded-full bg-superficie px-2 text-sm text-tinta tabular-nums">{p.lista.length}</span>}
           </button>
         ))
       }
@@ -51,7 +51,7 @@ const enlace =
       paneles.map((p, i) => (
         // "Lo más pedido" repite tarjetas: sin JavaScript queda oculto y se ven los grupos.
         <div id={p.id} hidden={i === 0} class="mt-6">
-          <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul role="list" class="rejilla-centrada [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:4]">
           {p.lista.map((s) => (
             <li class="grid">
               <a
@@ -72,9 +72,9 @@ const enlace =
                     s.data.imagen && 'bg-linear-to-t from-noche/95 via-noche/80 to-transparent',
                   ]}
                 >
-                  <span class="rounded-full bg-accion px-3 py-1 text-xs font-bold uppercase">{s.data.grupo}</span>
+                  <span class="rounded-full bg-accion px-3 py-1 text-sm font-bold uppercase">{s.data.grupo}</span>
                   <h3 class="text-2xl leading-tight font-extrabold wrap-break-word [font-stretch:75%]">{s.data.titulo}</h3>
-                  <p class="text-sm text-white/90">{s.data.resumen}</p>
+                  <p class="text-base text-white/90">{s.data.resumen}</p>
                 </div>
               </a>
             </li>

@@ -11,7 +11,7 @@ const enlaces = [
 <!-- top = alto de la cabecera fija (h-16, xl:h-[4.75rem]) -->
 <nav data-indice aria-label="En esta página" class="sticky top-16 z-30 border-b border-linea bg-superficie xl:top-[4.75rem]">
   <div class="mx-auto flex max-w-7xl items-center gap-4 px-4">
-    <p class="shrink-0 text-xs font-bold tracking-wide whitespace-nowrap text-tinta-suave uppercase max-md:hidden">
+    <p class="shrink-0 text-sm font-bold tracking-wide whitespace-nowrap text-tinta-suave uppercase max-md:hidden">
       En esta página<span data-cuenta hidden> · <span class="text-accion-hover tabular-nums"></span></span>
     </p>
     <!-- py-2: deja sitio al anillo de foco dentro del scroll horizontal -->
@@ -56,16 +56,26 @@ const enlaces = [
       if (seccion && seccion.getBoundingClientRect().top <= linea) nueva = i;
     });
     if (nueva === actual) return;
+    const primera = actual === -1;
     actual = nueva;
     enlaces.forEach((a, i) => (i === actual ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
     cuenta.lastElementChild!.textContent = `${actual + 1} de ${enlaces.length}`;
     cuenta.hidden = false;
-    // Solo desplaza la fila (móvil), nunca la página.
+    // Solo desplaza la fila (móvil), nunca la página. Al cargar, la primera ya está a la vista.
+    if (primera && actual === 0) return;
     const li = enlaces[actual].parentElement!;
     lista.scrollTo({ left: li.offsetLeft - (lista.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
   }
 
-  addEventListener('scroll', pintar, { passive: true });
-  addEventListener('resize', pintar);
-  pintar();
+  // Una medición por fotograma, y la primera después del primer pintado.
+  let pendiente = 0;
+  const programar = () => {
+    pendiente ||= requestAnimationFrame(() => {
+      pendiente = 0;
+      pintar();
+    });
+  };
+  addEventListener('scroll', programar, { passive: true });
+  addEventListener('resize', programar);
+  programar();
 </script>

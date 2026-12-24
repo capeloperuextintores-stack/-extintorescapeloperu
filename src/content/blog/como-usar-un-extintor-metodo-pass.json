@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/blog-pass.jpg",
+  "imagen_alt": "Hombre apagando un fuego en un cilindro con un extintor durante una práctica",
+  "imagen_referencia": true,
   "titulo": "Cómo usar un extintor: el método PASS",
   "fecha": "2026-12-15",
   "resumen": "Los cuatro pasos del método PASS para usar un extintor portátil y qué hacer si el fuego crece.",

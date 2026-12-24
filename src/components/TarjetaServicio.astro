@@ -18,12 +18,12 @@ const href = `/servicios/${servicio.id}/`;
     <ImagenTarjeta imagen={d.imagen} titulo={d.titulo_corto ?? d.titulo} proporcion="4/3" icono="wrench" />
   </a>
   <div class="flex flex-1 flex-col gap-2 p-4">
-    <p class="text-xs font-bold uppercase tracking-wider text-marca">{d.grupo}</p>
+    <p class="text-sm font-bold uppercase tracking-wider text-marca">{d.grupo}</p>
     <h3 class="text-h3 font-semibold leading-tight">
       <a href={href} class="text-tinta underline-offset-4 hover:text-marca hover:underline active:text-marca-oscuro">{d.titulo}</a>
     </h3>
     <p class="text-tinta-suave">{d.resumen}</p>
-    {d.norma && <p class="text-sm tabular-nums"><span class="font-semibold text-marca">Norma:</span> {d.norma}</p>}
+    {d.norma && <p class="tabular-nums"><span class="font-semibold text-marca">Norma:</span> {d.norma}</p>}
     <div class="mt-auto pt-2">
       <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="compacta" />
     </div>

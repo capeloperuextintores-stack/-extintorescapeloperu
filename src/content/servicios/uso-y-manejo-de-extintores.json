@@ -1,4 +1,7 @@
 {
+  "imagen": "/images/uploads/ref/blog-pass.jpg",
+  "imagen_alt": "Hombre apagando un fuego en un cilindro con un extintor durante una práctica",
+  "imagen_referencia": true,
   "titulo": "Capacitación en uso y manejo de extintores",
   "titulo_corto": "Uso y manejo de extintores",
   "grupo": "Capacitaciones",

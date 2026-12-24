@@ -40,6 +40,17 @@
   max-width: 68ch;
 }
 
+/* Rejilla cuya última fila incompleta queda centrada. */
+@utility rejilla-centrada {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hueco, 1.5rem);
+  & > * {
+    width: calc((100% - (var(--columnas, 1) - 1) * var(--hueco, 1.5rem)) / var(--columnas, 1));
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-papel);

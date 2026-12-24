@@ -25,7 +25,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
 <section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-16 text-white md:py-24">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
     <header>
-      {inicio.plan_antetitulo && <p class="mb-2 text-sm font-bold text-white/80">{inicio.plan_antetitulo}</p>}
+      {inicio.plan_antetitulo && <p class="mb-2 text-base font-bold text-white/80">{inicio.plan_antetitulo}</p>}
       <h2 id="plan-titulo" class={`text-h2 ${titular}`}>{inicio.plan_titulo}</h2>
       <p class="medida mt-3 text-white/85">{inicio.plan_subtitulo}</p>
     </header>
@@ -53,10 +53,10 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
                 data-ir={i}
                 class="group min-h-14 min-w-0 cursor-pointer rounded-md border border-linea px-2 py-1 text-left hover:border-marca aria-[current=step]:border-accion aria-[current=step]:bg-papel"
               >
-                <span class="block text-sm font-bold">
+                <span class="block text-base font-bold">
                   {i + 1}. {p}
                 </span>
-                <span data-elegido={i} class="block truncate text-sm text-tinta-suave">
+                <span data-elegido={i} class="block truncate text-base text-tinta-suave">
                   Sin elegir
                 </span>
               </button>
@@ -118,7 +118,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
         </button>
         <button type="button" data-siguiente class={`${boton} bg-marca text-white hover:bg-marca-oscuro`}>Siguiente</button>
       </div>
-      <p class="mt-3 hidden text-right text-sm text-tinta-suave pointer-fine:block">También puede elegir con las teclas numéricas.</p>
+      <p class="mt-3 hidden text-right text-base text-tinta-suave pointer-fine:block">También puede elegir con las teclas numéricas.</p>
     </div>
 
     <div hidden data-resultado tabindex="-1" class="sobre-marca self-start rounded-xl border border-white/25 p-5 lg:col-start-1">
@@ -132,7 +132,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
               <span aria-hidden="true" class="inline-flex">
                 <ClaseFuego clase={c} tamano={26} />
               </span>
-              <span class="text-sm">
+              <span class="text-base">
                 <strong>Clase {c}</strong> · {CLASES_FUEGO[c]}
               </span>
             </li>
@@ -159,7 +159,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       <p data-tecnico hidden class="mt-4 font-semibold text-chispa">
         Para fuegos de metales (clase D) consulte a un técnico.
       </p>
-      <p class="mt-4 rounded-md bg-superficie p-3 text-sm font-semibold text-tinta">{inicio.plan_aviso}</p>
+      <p class="mt-4 rounded-md bg-superficie p-3 text-base font-semibold text-tinta">{inicio.plan_aviso}</p>
 
       <div class="mt-4 flex flex-wrap gap-3">
         <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60`}>
@@ -171,7 +171,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
           Enviar por WhatsApp
         </button>
       </div>
-      <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-sm"></p>
+      <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-base"></p>
     </div>
   </div>
 </section>
