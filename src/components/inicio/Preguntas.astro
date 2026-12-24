@@ -5,12 +5,11 @@ import { faqPage, jsonLd } from '../../lib/seo';
 
 interface Props {
   titulo: string;
-  antetitulo?: string;
   preguntas: { categoria: string; pregunta: string; respuesta: string }[];
   /** Enlace wa.me para cuando no hay resultados. */
   whatsapp: string;
 }
-const { titulo, antetitulo, preguntas, whatsapp } = Astro.props;
+const { titulo, preguntas, whatsapp } = Astro.props;
 const categorias = [...new Set(preguntas.map((p) => p.categoria))];
 const filtros = [
   { valor: '', nombre: 'Todas', total: preguntas.length },
@@ -22,8 +21,7 @@ const filtros = [
   preguntas.length > 0 && (
     <section id="preguntas" class="bg-papel py-16" aria-labelledby="titulo-preguntas" data-preguntas>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {antetitulo && <p class="mb-2 text-base font-bold text-tinta-suave">{antetitulo}</p>}
-        <h2 id="titulo-preguntas" class="text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">
+        <h2 id="titulo-preguntas" class="tipo-seccion text-noche">
           {titulo}
         </h2>
 
@@ -48,7 +46,7 @@ const filtros = [
                   class="flex min-h-11 items-center justify-between gap-3 rounded-md border border-linea bg-superficie px-4 text-left font-semibold transition-colors hover:border-marca active:bg-linea aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white"
                 >
                   {f.nombre}
-                  <span class="text-sm tabular-nums">{f.total}</span>
+                  <span class="cifras text-sm">{f.total}</span>
                 </button>
               ))}
             </div>
@@ -60,7 +58,7 @@ const filtros = [
               {preguntas.map((p) => (
                 <li class="border-b border-linea" data-item={p.categoria}>
                   <details class="group">
-                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold hover:text-marca [&::-webkit-details-marker]:hidden">
+                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 tipo-tarjeta hover:text-marca [&::-webkit-details-marker]:hidden">
                       {p.pregunta}
                       <Icono name="chevron-down" class="size-5 shrink-0 group-open:rotate-180" />
                     </summary>

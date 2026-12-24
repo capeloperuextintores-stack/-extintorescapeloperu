@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import ImagenTarjeta from './ImagenTarjeta.astro';
 import AgregarCotizacion from './AgregarCotizacion.astro';
+import Icono from './Icono.astro';
+import { puntosIncluye, rotuloIncluye } from '../lib/catalogo';
 
 interface Props {
   servicio: CollectionEntry<'servicios'>;
@@ -9,23 +11,44 @@ interface Props {
 const { servicio } = Astro.props;
 const d = servicio.data;
 const href = `/servicios/${servicio.id}/`;
+const puntos = puntosIncluye(d.descripcion);
+const icono = ({ Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const)[d.grupo as string] ?? 'wrench';
 ---
 
-<article
-  class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-superficie shadow-suave transition-shadow duration-500 hover:shadow-lg"
->
-  <a href={href} tabindex="-1" aria-hidden="true" class="block border-b border-linea">
-    <ImagenTarjeta imagen={d.imagen} titulo={d.titulo_corto ?? d.titulo} proporcion="4/3" icono="wrench" />
-  </a>
-  <div class="flex flex-1 flex-col gap-2 p-4">
-    <p class="text-sm font-bold uppercase tracking-wider text-marca">{d.grupo}</p>
-    <h3 class="text-h3 font-semibold leading-tight">
-      <a href={href} class="text-tinta underline-offset-4 hover:text-marca hover:underline active:text-marca-oscuro">{d.titulo}</a>
+{/* Sin h-full: la rejilla y el flex ya estiran la tarjeta a la altura de la fila. */}
+<article class="group relative flex flex-col overflow-hidden rounded-lg border border-linea bg-superficie shadow-suave transition-[box-shadow,translate,border-color] duration-300 ease-salida hover:-translate-y-1 hover:border-marca/30 hover:shadow-elevada has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca">
+  <div class="relative">
+    <ImagenTarjeta imagen={d.imagen} titulo={d.titulo_corto ?? d.titulo} proporcion="4/3" icono={icono} sinTitulo />
+    <div class="absolute inset-0 flex items-end bg-linear-to-t from-noche/70 to-noche/0 to-60% p-3">
+      <span class="tipo-etiqueta inline-flex items-center gap-1.5 rounded-sm bg-accion px-2.5 py-1.5 text-white">
+        <Icono name={icono} class="size-4" />
+        {d.grupo}
+      </span>
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <h3 class="tipo-tarjeta">
+      <a href={href} data-estirado class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
     </h3>
     <p class="text-tinta-suave">{d.resumen}</p>
-    {d.norma && <p class="tabular-nums"><span class="font-semibold text-marca">Norma:</span> {d.norma}</p>}
-    <div class="mt-auto pt-2">
-      <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="compacta" />
-    </div>
+    {puntos.length > 0 && (
+      <div class="border-t border-linea pt-3">
+        <p class="tipo-etiqueta text-tinta-suave">{rotuloIncluye(d.descripcion)}</p>
+        <ul class="mt-2 flex flex-col gap-1.5 text-base leading-snug">
+          {puntos.map((p) => (
+            <li class="flex gap-2">
+              <Icono name="check" class="mt-0.5 size-4 shrink-0 text-marca" />
+              <span class="line-clamp-2">{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+  <div class="mx-4 flex flex-wrap items-start gap-2 border-t border-linea pt-4 pb-2">
+    <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" />
+    <a href={href} class="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white active:bg-marca-oscuro active:text-white">
+      Ver servicio<span class="sr-only">: {d.titulo}</span>
+    </a>
   </div>
 </article>

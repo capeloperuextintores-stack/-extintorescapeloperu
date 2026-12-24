@@ -22,22 +22,24 @@ const secciones = categorias
   titulo={`Productos | ${sitio.nombre_comercial}`}
   descripcion="Extintores portátiles, rodantes y automáticos, certificados UL, accesorios y señalización. Cotice sin compromiso por WhatsApp."
 >
-  <h1 class="text-display font-bold text-marca" style="font-stretch: 75%; font-weight: 800;">Productos</h1>
+  <h1 class="tipo-titulo text-marca">Productos</h1>
   <div data-filtrable class="mt-10">
     <FiltroClases clases={clases} total={productos.length} />
     <div class="flex flex-col gap-14">
       {
         secciones.map(({ c, lista }) => (
           <section data-seccion aria-labelledby={`cat-${c.id}`}>
-            <div class="mb-6 flex items-center gap-4">
+            <div class="group relative mb-6 flex items-center gap-3 rounded-lg border border-linea bg-superficie p-3 shadow-suave transition-colors hover:border-marca/30 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-marca sm:gap-5">
               {c.data.imagen && (
-                <ImagenTarjeta imagen={c.data.imagen} alt={c.data.imagen_alt} titulo={c.data.titulo} proporcion="3/2" sizes="160px" class="w-24 shrink-0 rounded-md sm:w-40" />
+                <ImagenTarjeta imagen={c.data.imagen} alt={c.data.imagen_alt} titulo={c.data.titulo} proporcion="3/2" sizes="176px" class="w-20 shrink-0 rounded-md sm:w-44" />
               )}
-              <h2 id={`cat-${c.id}`} class="min-w-0 text-h2 font-bold leading-tight">
-                <a href={`/productos/${c.id}/`} class="underline-offset-4 hover:text-marca hover:underline">
-                  {c.data.titulo}
-                </a>
-              </h2>
+              <div class="min-w-0 flex-1">
+                <h2 id={`cat-${c.id}`} class="tipo-seccion text-noche">
+                  <a href={`/productos/${c.id}/`} class="enlace-estirado">{c.data.titulo}</a>
+                </h2>
+                <p class="cifras mt-1 text-tinta-suave">{lista.length} {lista.length === 1 ? 'producto' : 'productos'}</p>
+              </div>
+              <span aria-hidden="true" class="hidden shrink-0 pr-2 font-semibold text-marca group-hover:underline sm:block">Ver categoría →</span>
             </div>
             <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
               {lista.map((p) => <TarjetaProducto producto={p} categoria={c.id} />)}

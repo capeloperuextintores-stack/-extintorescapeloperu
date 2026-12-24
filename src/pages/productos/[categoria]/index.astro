@@ -33,9 +33,9 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
   />
   <div class:list={[cat.data.imagen && 'grid items-center gap-x-10 md:grid-cols-[minmax(0,1fr)_20rem]']}>
     <div>
-      <h1 class="mt-4 text-display font-bold text-marca" style="font-stretch: 75%; font-weight: 800;">{cat.data.titulo}</h1>
-    {cat.data.descripcion && <p class="medida mt-4 text-cuerpo text-tinta-suave">{cat.data.descripcion}</p>}
-    <p class="mt-4 tabular-nums font-medium">{cuenta}</p>
+      <h1 class="tipo-titulo mt-4 text-marca">{cat.data.titulo}</h1>
+    {cat.data.descripcion && <p class="tipo-entradilla mt-4">{cat.data.descripcion}</p>}
+    <p class="cifras mt-4 font-medium">{cuenta}</p>
     </div>
     {cat.data.imagen && (
       <ImagenTarjeta imagen={cat.data.imagen} alt={cat.data.imagen_alt} titulo={cat.data.titulo} proporcion="3/2" cargar="eager" class="mt-6 rounded-md md:mt-4" />
@@ -52,6 +52,7 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
       </div>
     ) : (
       <div data-filtrable class="mt-10">
+        <h2 class="sr-only">Productos de la categoría</h2>
         {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
         <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
           {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}

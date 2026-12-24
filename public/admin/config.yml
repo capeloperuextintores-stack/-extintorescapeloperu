@@ -283,7 +283,6 @@ collections:
               - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
-          - { name: perfiles_antetitulo, label: "Perfiles: antetítulo", widget: string, required: false }
           - { name: perfiles_titulo, label: Título de perfiles, widget: string }
           - name: perfiles
             label: Perfiles (dónde necesita protección)
@@ -297,10 +296,8 @@ collections:
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "16:9, 960×540 px. Sin foto queda solo el icono." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: servicios_antetitulo, label: "Servicios: antetítulo", widget: string, required: false }
           - { name: servicios_titulo, label: Título de servicios, widget: string }
           - { name: servicios_subtitulo, label: Subtítulo de servicios, widget: string, required: false }
-          - { name: productos_antetitulo, label: "Productos: antetítulo", widget: string, required: false }
           - { name: productos_titulo, label: Título de productos, widget: string }
           - { name: productos_subtitulo, label: Subtítulo de productos, widget: string, required: false }
           - { name: plan_banda_titulo, label: Título de la banda del plan, widget: string }
@@ -308,7 +305,6 @@ collections:
           - { name: plan_banda_imagen, label: "Imagen de la banda del plan", widget: image, required: false, hint: "3:2, 1280×853 px. Se ve como fondo, con velo de color." }
           - { name: plan_banda_imagen_alt, label: 'Texto alternativo: "imagen de la banda del plan"', widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: plan_banda_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: plan_antetitulo, label: "Plan: antetítulo", widget: string, required: false }
           - { name: plan_titulo, label: Título del plan, widget: string }
           - { name: plan_subtitulo, label: Subtítulo del plan, widget: string, required: false }
           - name: plan_lugares
@@ -330,7 +326,6 @@ collections:
               - { name: productos, label: Productos sugeridos, widget: relation, collection: productos, multiple: true, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
           - { name: plan_tamanos, label: "Plan: tamaños", widget: list, collapsed: true, field: { name: tamano, label: Tamaño, widget: string } }
           - { name: plan_aviso, label: "Plan: aviso", widget: string }
-          - { name: marcas_antetitulo, label: "Marcas: antetítulo", widget: string, required: false }
           - { name: marcas_titulo, label: Título de marcas, widget: string }
           - { name: marcas_subtitulo, label: Subtítulo de marcas, widget: string, required: false }
           - name: marcas
@@ -341,7 +336,6 @@ collections:
             fields:
               - { name: nombre, label: Nombre, widget: string }
               - { name: logo, label: Logo, widget: image, required: false }
-          - { name: proceso_antetitulo, label: "Cómo trabajamos: antetítulo", widget: string, required: false }
           - { name: proceso_titulo, label: Título de cómo trabajamos, widget: string }
           - { name: proceso_imagen, label: "Imagen de fondo de cómo trabajamos", widget: image, required: false, hint: "16:9, 1280×720 px. Se ve muy oscurecida." }
           - { name: proceso_imagen_alt, label: 'Texto alternativo: "imagen de fondo de cómo trabajamos"', widget: string, required: false, hint: Obligatorio si hay imagen }
@@ -355,7 +349,6 @@ collections:
               - { name: texto, label: Texto, widget: text }
           - { name: proceso_whatsapp_titulo, label: Título del panel de WhatsApp, widget: string }
           - { name: proceso_whatsapp_texto, label: Texto del panel de WhatsApp, widget: string }
-          - { name: opiniones_antetitulo, label: "Opiniones: antetítulo", widget: string, required: false }
           - { name: opiniones_titulo, label: Título de opiniones, widget: string }
           - name: opiniones
             label: Opiniones
@@ -367,7 +360,6 @@ collections:
               - { name: nombre, label: Nombre, widget: string }
               - { name: texto, label: Reseña, widget: text }
               - { name: fuente, label: Fuente, widget: string, hint: "p. ej. Google" }
-          - { name: nosotros_antetitulo, label: "Nosotros: antetítulo", widget: string, required: false }
           - { name: nosotros_titulo, label: Título de nosotros, widget: string }
           - name: nosotros_pestanas
             label: Pestañas de nosotros
@@ -379,7 +371,6 @@ collections:
           - { name: nosotros_imagen, label: Imagen de nosotros, widget: image, required: false, hint: "4:3, 1200×900 px" }
           - { name: nosotros_imagen_alt, label: Texto alternativo de la imagen de nosotros, widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: nosotros_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: faq_antetitulo, label: "Preguntas: antetítulo", widget: string, required: false }
           - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
           - name: faq
             label: Preguntas frecuentes
@@ -389,7 +380,6 @@ collections:
               - { name: categoria, label: Categoría, widget: string }
               - { name: pregunta, label: Pregunta, widget: string }
               - { name: respuesta, label: Respuesta, widget: text }
-          - { name: contacto_antetitulo, label: "Contacto: antetítulo", widget: string, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
       - name: nosotros

@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ClaseFuego from './ClaseFuego.astro';
+import Icono from './Icono.astro';
 import ImagenTarjeta from './ImagenTarjeta.astro';
 import AgregarCotizacion from './AgregarCotizacion.astro';
-import { opcionesProducto } from '../lib/catalogo';
+import { fichaCorta, opcionesProducto } from '../lib/catalogo';
 
 interface Props {
   producto: CollectionEntry<'productos'>;
@@ -14,53 +15,75 @@ const d = producto.data;
 const href = `/productos/${categoria}/${producto.id}/`;
 const clases = d.clases_fuego ?? [];
 const ul = d.certificacion === 'UL';
+const ficha = fichaCorta(d);
 ---
 
 <article
   data-clases={clases.join(' ')}
-  class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-superficie shadow-suave transition-shadow duration-500 hover:shadow-lg"
+  class="group relative flex flex-col overflow-hidden rounded-lg border border-linea bg-superficie shadow-suave transition-[box-shadow,translate,border-color] duration-300 ease-salida hover:border-marca/30 hover:shadow-elevada motion-safe:hover:-translate-y-1 has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
 >
-  {/* Enlace repetido del título: fuera del orden de tabulación y del lector. */}
-  <a href={href} tabindex="-1" aria-hidden="true" class="relative block border-b border-linea">
+  <div class="relative border-b border-linea">
+    {/* El padding deja libres los sellos de arriba y la bandeja de abajo. */}
     <ImagenTarjeta
       imagen={d.imagen}
       titulo={d.titulo_corto ?? d.titulo}
-      proporcion="1/1"
+      proporcion="4/3"
       ajuste="contain"
       clases={clases}
-      class:list={[ul && '[&>div]:pt-12', clases.length > 0 && '[&>img]:pb-12']}
+      class={d.imagen ? '[&_img]:pt-11 [&_img]:pb-3' : '[&>div]:pt-14'}
     />
     {
       ul && (
-        <span class="absolute left-3 top-3 rounded-sm border border-marca bg-superficie px-2 py-0.5 text-sm font-bold text-marca">
-          UL
+        <span class="tipo-etiqueta absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm border border-marca bg-superficie px-2 py-1 text-marca">
+          <Icono name="badge-check" class="size-4" />
+          Certificado UL
         </span>
       )
     }
-  </a>
-  {/* Sin foto, los pictogramas ya salen en la tarjeta gráfica. */}
-  {
-    d.imagen && clases.length > 0 && (
-      <div class="relative -mt-11 flex h-11 items-center gap-1 px-3">
-        {clases.map((c) => <ClaseFuego clase={c} tamano={26} />)}
-      </div>
-    )
-  }
+    <span class="tipo-etiqueta absolute right-3 top-3 rounded-sm bg-bruma px-2 py-1 text-tinta">{d.tipo}</span>
+    {/* Sin foto, los pictogramas ya salen en la tarjeta gráfica. */}
+    {
+      d.imagen && clases.length > 0 && (
+        <p class="absolute bottom-3 left-3 flex gap-1 rounded-md border border-linea bg-superficie p-1">
+          {clases.map((c) => <ClaseFuego clase={c} tamano={24} />)}
+        </p>
+      )
+    }
+  </div>
 
-  <div class="flex flex-1 flex-col gap-2 p-4">
-    <h3 class="line-clamp-2 text-base font-semibold leading-snug">
-      <a href={href} class="text-tinta underline-offset-4 hover:text-marca hover:underline active:text-marca-oscuro">{d.titulo}</a>
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <h3 class="tipo-tarjeta">
+      <a data-estirado href={href} class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
     </h3>
-    {d.origen && d.origen !== 'No aplica' && <p class="text-base text-tinta-suave">{d.origen}</p>}
-    <p class="line-clamp-2 text-base text-tinta-suave">{d.resumen}</p>
-    <div class="mt-auto pt-2">
-      <AgregarCotizacion
-        tipo="producto"
-        slug={producto.id}
-        titulo={d.titulo}
-        opciones={opcionesProducto(d.capacidades, d.presentaciones)}
-        variante="compacta"
-      />
-    </div>
+    {
+      ficha.length > 0 ? (
+        <dl class="divide-y divide-linea border-t border-linea">
+          {ficha.map((f) => (
+            <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-2 py-2">
+              <dt class="tipo-etiqueta text-tinta-suave">{f.nombre}</dt>
+              <dd class="cifras line-clamp-2 font-semibold leading-snug">{f.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p class="line-clamp-3 text-tinta-suave">{d.resumen}</p>
+      )
+    }
+  </div>
+
+  <div class="flex items-start gap-2 border-t border-linea px-4 pt-4 pb-2">
+    <AgregarCotizacion
+      tipo="producto"
+      slug={producto.id}
+      titulo={d.titulo}
+      opciones={opcionesProducto(d.capacidades, d.presentaciones)}
+      variante="boton"
+    />
+    <a
+      href={href}
+      class="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white"
+    >
+      Ver ficha<span class="sr-only"> de {d.titulo}</span>
+    </a>
   </div>
 </article>

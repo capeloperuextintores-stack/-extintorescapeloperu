@@ -15,19 +15,17 @@ const productos = await getCollection('productos');
 const reglas = inicio.plan_riesgos.map((r) => ({ id: r.id, clase: r.clase, productos: r.productos.map((p) => p.id) }));
 const clases = Object.keys(CLASES_FUEGO) as ClaseFuegoId[];
 const pasos = ['Lugar', 'Riesgos', 'Tamaño'];
-const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
 const opcion =
   'flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-3 font-semibold hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
-const tecla = 'ml-auto hidden rounded-sm border border-current px-2 text-sm tabular-nums pointer-fine:inline';
+const tecla = 'ml-auto hidden rounded-sm border border-current px-2 text-sm cifras pointer-fine:inline';
 const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-semibold';
 ---
 
 <section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-16 text-white md:py-24">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
     <header>
-      {inicio.plan_antetitulo && <p class="mb-2 text-base font-bold text-white/80">{inicio.plan_antetitulo}</p>}
-      <h2 id="plan-titulo" class={`text-h2 ${titular}`}>{inicio.plan_titulo}</h2>
-      <p class="medida mt-3 text-white/85">{inicio.plan_subtitulo}</p>
+      <h2 id="plan-titulo" class="tipo-seccion">{inicio.plan_titulo}</h2>
+      <p class="tipo-entradilla mt-3 text-white/85">{inicio.plan_subtitulo}</p>
     </header>
 
     {/* Sin JavaScript solo queda esta salida; el script la oculta. */}
@@ -53,7 +51,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
                 data-ir={i}
                 class="group min-h-14 min-w-0 cursor-pointer rounded-md border border-linea px-2 py-1 text-left hover:border-marca aria-[current=step]:border-accion aria-[current=step]:bg-papel"
               >
-                <span class="block text-base font-bold">
+                <span class="cifras block text-base font-bold">
                   {i + 1}. {p}
                 </span>
                 <span data-elegido={i} class="block truncate text-base text-tinta-suave">
@@ -66,7 +64,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       </ol>
 
       <fieldset data-paso="0" class="mt-6">
-        <legend class={`mb-4 text-2xl ${titular}`}>¿Qué lugar va a proteger?</legend>
+        <legend class="tipo-tarjeta mb-4">¿Qué lugar va a proteger?</legend>
         <div class="grid gap-3 sm:grid-cols-2">
           {
             inicio.plan_lugares.map((l, i) => (
@@ -84,7 +82,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       </fieldset>
 
       <fieldset data-paso="1" hidden class="mt-6">
-        <legend class={`mb-1 text-2xl ${titular}`}>¿Qué riesgos hay?</legend>
+        <legend class="tipo-tarjeta mb-1">¿Qué riesgos hay?</legend>
         <p class="mb-4 text-tinta-suave">Marque todos los que correspondan.</p>
         <div class="grid gap-3 sm:grid-cols-2">
           {
@@ -104,7 +102,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
 
       <div data-paso="2" hidden class="mt-6">
         <label class="flex flex-col gap-4">
-          <span class={`text-2xl ${titular}`}>¿Qué tamaño tiene?</span>
+          <span class="tipo-tarjeta">¿Qué tamaño tiene?</span>
           <select data-tamano class="min-h-12 rounded-md border border-borde-campo bg-superficie px-3 hover:border-marca">
             <option value="">Elija un tamaño</option>
             {inicio.plan_tamanos.map((t) => <option>{t}</option>)}
@@ -122,7 +120,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
     </div>
 
     <div hidden data-resultado tabindex="-1" class="sobre-marca self-start rounded-xl border border-white/25 p-5 lg:col-start-1">
-      <h3 class={`text-2xl ${titular}`}>Su sugerencia</h3>
+      <h3 class="tipo-tarjeta">Su sugerencia</h3>
       <p data-resumen aria-live="polite" class="mt-2 text-white/85"></p>
 
       <ul role="list" class="mt-4 flex flex-wrap gap-2">

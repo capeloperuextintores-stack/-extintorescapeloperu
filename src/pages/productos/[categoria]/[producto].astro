@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import Base from '../../../layouts/Base.astro';
 import MigasDePan from '../../../components/MigasDePan.astro';
+import Foto from '../../../components/Foto.astro';
 import ClaseFuego from '../../../components/ClaseFuego.astro';
 import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
@@ -26,7 +27,6 @@ const { producto, cat, rel } = Astro.props;
 const d = producto.data;
 const sitio = await obtenerSitio();
 const nombre = d.titulo_corto ?? d.titulo;
-const condensado = 'font-stretch: 75%; font-weight: 800;';
 const clases = d.clases_fuego ?? [];
 const tablas = agruparEspecificaciones(d.especificaciones ?? []);
 const html = d.descripcion ? (marked.parse(d.descripcion, { async: false }) as string) : '';
@@ -59,7 +59,8 @@ const enlaceAccion =
       {
         d.imagen ? (
           <div class="relative rounded-md border border-linea bg-superficie">
-            <img
+            <Foto
+              sizes="(min-width: 1024px) 700px, 100vw"
               src={d.imagen}
               alt={d.imagen_alt}
               width="1200"
@@ -71,7 +72,7 @@ const enlaceAccion =
           </div>
         ) : (
           <div aria-hidden="true" class="flex aspect-[4/3] flex-col justify-between rounded-md bg-papel p-8 ring-1 ring-linea">
-            <span class="text-display leading-none text-marca" style={condensado}>
+            <span class="tipo-display cifras text-marca">
               {nombre}
             </span>
             {clases.length > 0 && (
@@ -88,7 +89,7 @@ const enlaceAccion =
             {d.galeria.map((g) => (
               <li>
                 <a href={g.imagen} class="block rounded-md border border-linea bg-superficie hover:border-marca">
-                  <img src={g.imagen} alt={g.alt} width="96" height="96" loading="lazy" class="size-20 object-contain p-1" />
+                  <Foto sizes="80px" src={g.imagen} alt={g.alt} width="96" height="96" loading="lazy" class="size-20 object-contain p-1" />
                 </a>
               </li>
             ))}
@@ -98,7 +99,7 @@ const enlaceAccion =
     </div>
 
     <div class="flex flex-col gap-6 lg:col-span-5">
-      <h1 class="text-display leading-[0.95] font-bold text-marca text-balance" style={condensado}>{d.titulo}</h1>
+      <h1 class="tipo-titulo text-marca">{d.titulo}</h1>
       {
         (d.certificacion === 'UL' || origen) && (
           <p class="flex flex-wrap items-center gap-3 font-medium">
@@ -109,7 +110,7 @@ const enlaceAccion =
           </p>
         )
       }
-      <p class="text-cuerpo">{d.resumen}</p>
+      <p class="tipo-entradilla">{d.resumen}</p>
       {
         clases.length > 0 && (
           <ul class="flex flex-col gap-2">
@@ -136,7 +137,7 @@ const enlaceAccion =
   {
     tablas.length > 0 && (
       <section class="mt-16" aria-labelledby="especificaciones">
-        <h2 id="especificaciones" class="mb-6 text-h2 font-bold leading-tight">Especificaciones</h2>
+        <h2 id="especificaciones" class="tipo-seccion mb-6 text-noche">Especificaciones</h2>
         <div class="flex flex-col gap-8 lg:max-w-4xl">
           {tablas.map((t) => (
             <table class="tabla-control">
@@ -161,7 +162,7 @@ const enlaceAccion =
   {
     rel.length > 0 && (
       <section class="mt-16" aria-labelledby="relacionados">
-        <h2 id="relacionados" class="mb-6 text-h2 font-bold leading-tight">Otros productos</h2>
+        <h2 id="relacionados" class="tipo-seccion mb-6 text-noche">Otros productos</h2>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rel.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
         </div>

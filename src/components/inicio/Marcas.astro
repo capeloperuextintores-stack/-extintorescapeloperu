@@ -1,25 +1,23 @@
 ---
 interface Props {
-  antetitulo?: string;
   titulo: string;
   subtitulo?: string;
   marcas: { nombre: string }[];
 }
-const { antetitulo, titulo, subtitulo, marcas } = Astro.props;
+const { titulo, subtitulo, marcas } = Astro.props;
 ---
 
 {
   marcas.length > 0 && (
     <section id="marcas" aria-labelledby="titulo-marcas" class="bg-papel py-16">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {antetitulo && <p class="text-base font-bold text-tinta-suave">{antetitulo}</p>}
-        <h2 id="titulo-marcas" class="text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">
+        <h2 id="titulo-marcas" class="tipo-seccion text-noche">
           {titulo}
         </h2>
-        {subtitulo && <p class="medida mt-3 text-tinta-suave">{subtitulo}</p>}
+        {subtitulo && <p class="tipo-entradilla mt-3">{subtitulo}</p>}
         <ul role="list" class="mt-8 flex flex-wrap items-baseline gap-x-14 gap-y-4 border-t border-linea pt-8">
           {marcas.map((m) => (
-            <li class="text-4xl font-extrabold text-marca uppercase [font-stretch:75%] sm:text-6xl">{m.nombre}</li>
+            <li class="tipo-seccion text-4xl! text-marca sm:text-6xl!">{m.nombre}</li>
           ))}
         </ul>
       </div>

@@ -6,20 +6,42 @@ interface Props {
   slug: string;
   titulo: string;
   opciones?: string[];
-  variante?: 'compacta' | 'amplia';
+  /** "boton": solo "Cotizar", 1 unidad de la primera opción (para tarjetas). */
+  variante?: 'compacta' | 'amplia' | 'boton';
 }
 const { tipo, slug, titulo, opciones = [], variante = 'compacta' } = Astro.props;
 const amplia = variante === 'amplia';
+const boton = variante === 'boton';
 const campo =
   'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca disabled:cursor-not-allowed disabled:opacity-60';
 ---
 
-<form method="get" action="/cotizacion/" data-cotizar class="flex flex-col gap-3">
+<form
+  method="get"
+  action="/cotizacion/"
+  data-cotizar={variante}
+  class:list={['flex flex-col', boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
+>
   <input type="hidden" name="tipo" value={tipo} />
   <input type="hidden" name="slug" value={slug} />
   <input type="hidden" name="titulo" value={titulo} />
   {
-    opciones.length >= 2 && (
+    boton && (
+      <>
+        <input type="hidden" name="opcion" value={opciones[0] ?? ''} />
+        <input type="hidden" name="cantidad" value="1" />
+        <button
+          type="submit"
+          class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accion px-4 font-semibold text-white transition-[background-color,translate] hover:bg-accion-hover active:translate-y-px active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <Icono name="cart" class="size-5" />
+          Cotizar<span class="sr-only"> {titulo}</span>
+        </button>
+      </>
+    )
+  }
+  {
+    !boton && opciones.length >= 2 && (
       <label class="flex flex-col gap-1 text-base font-semibold">
         Capacidad u opción
         <select name="opcion" class={`${campo} font-normal`}>
@@ -33,7 +55,7 @@ const campo =
     )
   }
   {
-    opciones.length === 1 && (
+    !boton && opciones.length === 1 && (
       <p class="text-base">
         <span class="font-semibold">Capacidad u opción: </span>
         {opciones[0]}
@@ -41,7 +63,8 @@ const campo =
       </p>
     )
   }
-  <div class={`flex flex-wrap items-end gap-3`}>
+  {!boton && (
+  <div class="flex flex-wrap items-end gap-3">
     <label class="flex w-20 shrink-0 flex-col gap-1 text-base font-semibold">
       Cantidad
       <input
@@ -63,7 +86,8 @@ const campo =
       Agregar a cotización<span class="sr-only"> {titulo}</span>
     </button>
   </div>
-  <p role="status" data-cotizar-aviso class="min-h-5 text-base"></p>
+  )}
+  <p role="status" data-cotizar-aviso class:list={['min-h-5', boton ? 'text-sm' : 'text-base']}></p>
 </form>
 
 <script>
@@ -91,8 +115,17 @@ const campo =
       enlace.href = '/cotizacion/';
       enlace.textContent = 'Ver cotización';
       enlace.className = 'font-semibold text-marca underline underline-offset-2';
-      const texto = `Agregado: ${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}. ${total === MAX ? `Cantidad máxima: ${MAX}. ` : ''}`;
-      aviso.replaceChildren(texto, enlace);
+      const detalle = `${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}`;
+      const maximo = total === MAX ? `Cantidad máxima: ${MAX}. ` : '';
+      if (form.dataset.cotizar === 'boton') {
+        // En la tarjeta solo cabe una línea: el detalle queda para el lector de pantalla.
+        const oculto = document.createElement('span');
+        oculto.className = 'sr-only';
+        oculto.textContent = `: ${detalle}`;
+        aviso.replaceChildren('Agregado', oculto, `. ${maximo}`, enlace);
+      } else {
+        aviso.replaceChildren(`Agregado: ${detalle}. ${maximo}`, enlace);
+      }
     }
     const campoCantidad = form.querySelector<HTMLInputElement>('input[name="cantidad"]');
     if (campoCantidad) campoCantidad.value = '1';

@@ -23,7 +23,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
 ---
 
 <Base titulo="Lista de cotización | Extintores Capelo Perú">
-  <h1 tabindex="-1" class="text-h2 font-bold text-marca focus:outline-none">Lista de cotización</h1>
+  <h1 tabindex="-1" class="tipo-titulo text-marca focus:outline-none">Lista de cotización</h1>
 
   <noscript>
     <p class="medida mt-4">
@@ -56,18 +56,18 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
   <div class="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
     <div data-cot-lista hidden class="flex flex-col gap-8 lg:col-span-7 xl:col-span-8">
       <section data-cot-bloque="producto" hidden aria-labelledby="cot-h-productos">
-        <h2 id="cot-h-productos" class="mb-3 text-h3 font-semibold">Productos</h2>
+        <h2 id="cot-h-productos" class="tipo-tarjeta mb-3">Productos</h2>
         <ul class="flex flex-col"></ul>
       </section>
       <section data-cot-bloque="servicio" hidden aria-labelledby="cot-h-servicios">
-        <h2 id="cot-h-servicios" class="mb-3 text-h3 font-semibold">Servicios</h2>
+        <h2 id="cot-h-servicios" class="tipo-tarjeta mb-3">Servicios</h2>
         <ul class="flex flex-col"></ul>
       </section>
     </div>
 
     <div data-cot-form hidden class="lg:sticky lg:top-28 lg:col-span-5 xl:col-span-4">
-      <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-5">
-        <h2 class="text-h3 font-semibold">Sus datos</h2>
+      <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-5">
+        <h2 class="tipo-tarjeta">Sus datos</h2>
         <label class={etiqueta}>
           Nombre
           <input
@@ -104,10 +104,10 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
 
         <button
           type="submit"
-          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accion px-2 text-lg font-semibold sm:px-4 text-white transition-colors hover:bg-accion-hover active:bg-accion-hover"
         >
-          <Icono name="whatsapp" class="size-6" />
-          Enviar cotización por WhatsApp
+          <Icono name="whatsapp" class="size-5 shrink-0 sm:size-6" />
+          <span>Enviar <span class="max-sm:sr-only">cotización</span> por WhatsApp</span>
         </button>
         <p class="text-base text-tinta-suave">
           Su lista y sus datos se guardan solo en este navegador. No se envían a ningún servidor; salen de aquí únicamente cuando usted pulsa Enviar.
@@ -131,7 +131,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
     <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-linea py-4 first:border-t sm:grid-cols-[1fr_auto_auto]">
       <div class="col-span-2 flex flex-col gap-1 sm:col-span-1">
         <a data-titulo href="/" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro"></a>
-        <span data-opcion-texto class="text-base tabular-nums text-tinta-suave"></span>
+        <span data-opcion-texto class="cifras text-base text-tinta-suave"></span>
         <label data-opcion-etiqueta class="flex flex-col gap-1 text-base font-semibold">
           Capacidad u opción
           <select data-opcion-select class={`${campo} max-w-xs font-normal tabular-nums`}></select>

@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Foto from '../Foto.astro';
-import TarjetaDestacada from './TarjetaDestacada.astro';
+import TarjetaProducto from '../TarjetaProducto.astro';
 import { agruparPorCategoria, ordenar, productosPortada } from '../../lib/catalogo';
 
 interface Props {
@@ -12,19 +12,16 @@ const { inicio } = Astro.props;
 const categorias = ordenar(await getCollection('categorias'));
 const productos = await getCollection('productos');
 const porCategoria = agruparPorCategoria(categorias, productos);
-const nombre = new Map(categorias.map((c) => [c.id, c.data.titulo]));
 const grupos = [
   { id: 'destacados', titulo: 'Destacados', lista: productosPortada(productos, 8) },
   ...categorias.map((c) => ({ id: c.id, titulo: c.data.titulo, lista: porCategoria.get(c.id)! })),
 ].filter((g) => g.lista.length > 0);
-const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
 ---
 
 <section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
   <div class="mx-auto max-w-7xl px-4" data-productos>
-    {inicio.productos_antetitulo && <p class="mb-2 text-base font-bold text-tinta-suave">{inicio.productos_antetitulo}</p>}
-    <h2 id="productos-titulo" class={`text-h2 ${titular}`}>{inicio.productos_titulo}</h2>
-    <p class="medida mt-3 text-tinta-suave">{inicio.productos_subtitulo}</p>
+    <h2 id="productos-titulo" class="tipo-seccion text-noche">{inicio.productos_titulo}</h2>
+    <p class="tipo-entradilla mt-3">{inicio.productos_subtitulo}</p>
 
     <div
       data-pestanas
@@ -52,7 +49,7 @@ const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
           <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {g.lista.map((p) => (
               <li class="grid">
-                <TarjetaDestacada producto={p} categoria={nombre.get(p.data.categoria.id)!} />
+                <TarjetaProducto producto={p} categoria={p.data.categoria.id} />
               </li>
             ))}
           </ul>
@@ -79,7 +76,7 @@ const titular = 'font-extrabold uppercase leading-tight [font-stretch:75%]';
         </>
       )}
       <div>
-        <p class={`text-2xl md:text-3xl ${titular}`}>{inicio.plan_banda_titulo}</p>
+        <p class="tipo-seccion text-2xl! md:text-3xl!">{inicio.plan_banda_titulo}</p>
         <p class="medida mt-2 text-white/85">{inicio.plan_banda_texto}</p>
       </div>
       <a

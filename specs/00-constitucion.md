@@ -56,14 +56,25 @@ Escena física: un jefe de mantenimiento, un administrador de tienda o un dueño
 Anillo de foco: `outline: 3px solid var(--color-marca); outline-offset: 2px` sobre claro; dentro de superficies azules (clase `.sobre-marca`) se cambia a `--color-llama`. Caret: `accion`. Scrollbar: pulgar `marca`, carril `papel`.
 
 ### Tipografía
-- Familia única: **Archivo** variable (ejes `wght` y `wdth`). El display usa ancho estrecho (`wdth` 75, peso 800), como el "EXTINTORES" condensado del logo; el cuerpo usa ancho normal (100, peso 400). Si el paquete no trae el eje `wdth`, usar Archivo Narrow para el display.
-- Escala: cuerpo `1.0625rem`/1.6; h3 `1.25rem`; h2 `clamp(1.75rem, 3.5vw, 2.75rem)`; display `clamp(2.5rem, 6vw, 5rem)` (tope 6rem). Tracking del display -0.02em (mínimo -0.04em). Medida del cuerpo: `max-width: 68ch`.
+- Familia única: **Archivo** variable (ejes `wght` y `wdth`), como el "EXTINTORES" condensado del logo. Cada rol es una clase de `global.css` y combina ancho, peso, caja y tamaño; no se arman títulos con clases sueltas.
+
+| Clase | Tamaño (360 → 1920 px) | Peso / ancho | Uso |
+|---|---|---|---|
+| `tipo-display` | 40 → 86 px | 850 / 72 %, mayúsculas | héroe |
+| `tipo-titulo` | 36 → 76 px | 800 / 75 % | h1 de página |
+| `tipo-seccion` | 28 → 52 px | 800 / 75 %, mayúsculas | h2 de sección |
+| `tipo-tarjeta` | 19 → 24 px | 700 / 87.5 % | título de tarjeta y subsección |
+| `tipo-entradilla` | 18 → 21 px | 400 / 100 %, `tinta-suave`, 60ch | subtítulo bajo h1/h2 |
+| cuerpo (`text-cuerpo`) | 17 px / 1.6 | 400 / 100 % | texto corrido |
+| `tipo-etiqueta` | 14 px | 650, mayúsculas, 0.04em | chips, sellos, nombre de dato (nunca antetítulo) |
+
+- Capacidades, teléfonos, horarios, kg y psi llevan `cifras` (tabulares). Negritas: `strong` 650, `h1`-`h3` 700 como base. Medida del cuerpo: `max-width: 68ch`. Token extra de superficie: `bruma` `#E9EAF6` (chips y escaparate de la foto).
 - Más aire encima de cada título que debajo (`margin-top` ≈ 2× `margin-bottom`).
 
 ### Espaciado y radios
 - Escala de 4 px: usar los pasos de Tailwind (1 = 0.25rem). Secciones: `py-16` en móvil y `py-24` en escritorio. Contenedor: `max-w-7xl` y `px-4 sm:px-6 lg:px-8`.
-- Radios: `--radius-sm: 4px` (inputs, badges), `--radius-md: 8px` (botones y tarjetas), `--radius-full` solo para el contador y el botón flotante.
-- Sombras: una sola, suave (`0 1px 2px rgb(18 19 46 / .06), 0 4px 12px rgb(18 19 46 / .06)`), en tarjetas y en el panel del mega-menú.
+- Radios: `--radius-sm: 4px` (inputs, badges, chips), `--radius-md: 8px` (botones), `--radius-lg: 12px` (tarjetas), `--radius-full` solo para el contador y el botón flotante.
+- Sombras: dos, suaves y del color `tinta`. `shadow-suave` (`0 1px 2px / .06, 0 4px 12px / .06`) en reposo (tarjetas y mega-menú); `shadow-elevada` (`0 2px 4px / .06, 0 14px 28px -8px / .18`) en el hover de tarjeta. Curva de salida: `ease-salida`.
 
 ## 4. Reglas de diseño
 1. **Impeccable primero** (`~/.claude/plugins/marketplaces/impeccable/plugin/skills/impeccable/`), modo **Persuade** en las páginas públicas. Después, ui-ux-pro-max para dudas puntuales.

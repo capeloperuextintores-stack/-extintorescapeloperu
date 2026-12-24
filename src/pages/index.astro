@@ -33,10 +33,9 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 <Base titulo={inicio.seo_titulo} descripcion={inicio.seo_descripcion} completo>
   <HeroeSlider diapositivas={inicio.diapositivas} intervalo={inicio.intervalo_segundos} whatsapp={wa} />
   <Beneficios beneficios={inicio.beneficios} />
-  <Perfiles antetitulo={inicio.perfiles_antetitulo} titulo={inicio.perfiles_titulo} perfiles={inicio.perfiles} />
+  <Perfiles titulo={inicio.perfiles_titulo} perfiles={inicio.perfiles} />
   <IndicePagina />
   <Servicios
-    antetitulo={inicio.servicios_antetitulo}
     titulo={inicio.servicios_titulo}
     subtitulo={inicio.servicios_subtitulo}
     servicios={servicios}
@@ -44,13 +43,11 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   <Productos inicio={inicio} />
   <PlanProteccion inicio={inicio} />
   <Marcas
-    antetitulo={inicio.marcas_antetitulo}
     titulo={inicio.marcas_titulo}
     subtitulo={inicio.marcas_subtitulo}
     marcas={inicio.marcas}
   />
   <Proceso
-    antetitulo={inicio.proceso_antetitulo}
     titulo={inicio.proceso_titulo}
     imagen={inicio.proceso_imagen}
     imagenAlt={inicio.proceso_imagen_alt}
@@ -60,7 +57,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     whatsapp={wa}
     horario={sitio.horario}
   />
-  <Opiniones titulo={inicio.opiniones_titulo} antetitulo={inicio.opiniones_antetitulo} opiniones={inicio.opiniones} />
+  <Opiniones titulo={inicio.opiniones_titulo} opiniones={inicio.opiniones} />
   <Franja
     fundacion={sitio.fundacion}
     productos={productos.length}
@@ -68,15 +65,14 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     categorias={categoriasConProductos}
   />
   <Nosotros
-    antetitulo={inicio.nosotros_antetitulo}
     titulo={inicio.nosotros_titulo}
     imagen={inicio.nosotros_imagen}
     imagenAlt={inicio.nosotros_imagen_alt}
     pestanas={inicio.nosotros_pestanas}
     credenciales={sitio.credenciales}
   />
-  <Preguntas titulo={inicio.faq_titulo} antetitulo={inicio.faq_antetitulo} preguntas={inicio.faq} whatsapp={wa} />
-  <Contacto antetitulo={inicio.contacto_antetitulo} titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
+  <Preguntas titulo={inicio.faq_titulo} preguntas={inicio.faq} whatsapp={wa} />
+  <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
 
   <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->
   <a

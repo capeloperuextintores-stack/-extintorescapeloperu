@@ -4,10 +4,9 @@ import Icono from '../Icono.astro';
 
 interface Props {
   titulo: string;
-  antetitulo?: string;
   opiniones: { nombre: string; texto: string; fuente: string }[];
 }
-const { titulo, antetitulo, opiniones } = Astro.props;
+const { titulo, opiniones } = Astro.props;
 const dos = (n: number) => String(n).padStart(2, '0');
 const iniciales = (nombre: string) =>
   nombre.split(/\s+/).filter((p) => !p.endsWith('.')).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
@@ -21,14 +20,13 @@ const flecha =
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            {antetitulo && <p class="mb-2 text-base font-bold text-tinta-suave">{antetitulo}</p>}
-            <h2 id="titulo-opiniones" class="text-h2 leading-tight font-extrabold text-noche uppercase [font-stretch:75%]">
+            <h2 id="titulo-opiniones" class="tipo-seccion text-noche">
               {titulo}
             </h2>
           </div>
           {opiniones.length > 1 && (
             <div class="flex items-center gap-3" data-controles hidden>
-              <p class="text-tinta-suave tabular-nums">
+              <p class="cifras text-tinta-suave">
                 <strong class="text-xl text-noche" data-actual>01</strong> / {dos(opiniones.length)}
               </p>
               <button type="button" class={flecha} data-paso="-1" aria-label="Reseña anterior">

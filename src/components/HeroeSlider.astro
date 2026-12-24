@@ -102,16 +102,17 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                   )}
                 </>
               )}
-              <div class="relative flex w-full items-center justify-between gap-6 px-6 py-10 sm:px-10 lg:px-12">
+              <div class="relative flex w-full items-center justify-between gap-6 px-5 py-10 sm:px-10 lg:px-12">
                 <div class="max-w-3xl">
-                  <p class="inline-flex items-center gap-2 rounded-sm bg-accion px-3 py-1 text-sm font-bold">
+                  <p class="tipo-etiqueta inline-flex items-center gap-2 rounded-sm bg-accion px-3 py-1">
                     <Icono name={d.icono} class="size-4" />
                     {d.etiqueta}
                   </p>
-                  <Titulo class="mt-5 text-[clamp(2.125rem,3.4vw,3rem)] leading-[0.98] font-extrabold uppercase [font-stretch:75%]">
+                  {/* Con imagen al lado la columna es angosta: el titular baja un paso para no pasar de 3 líneas. */}
+                  <Titulo class:list={['tipo-titulo mt-5 [font-stretch:62%]! [font-weight:850]! max-md:text-[2rem]! md:text-[3.5rem]! md:uppercase lg:text-[3.125rem]!', d.imagen && !d.fondo ? 'xl:text-[3.5rem]!' : 'xl:text-[4.5rem]!']}>
                     {d.titulo} {d.titulo_acento && <span class="block text-[color-mix(in_oklab,var(--color-accion),white_25%)]">{d.titulo_acento}</span>}
                   </Titulo>
-                  {d.texto && <p class="mt-5 max-w-xl text-lg text-white/90">{d.texto}</p>}
+                  {d.texto && <p class="tipo-entradilla mt-5 text-white/90!">{d.texto}</p>}
                   <div class="mt-8 flex flex-wrap items-center gap-3">
                     <a href={whatsapp} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14] hover:brightness-95 active:brightness-90`}>
                       <Icono name="whatsapp" />
@@ -130,13 +131,13 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                 </div>
                 {d.imagen && !d.fondo && (
                   <Foto
-                    sizes="224px"
+                    sizes="176px"
                     src={d.imagen}
                     alt={d.imagen_alt}
                     width="800"
                     height="800"
                     loading={i === 0 ? 'eager' : 'lazy'}
-                    class="hidden aspect-square w-56 shrink-0 rounded-lg bg-superficie object-contain p-4 lg:block"
+                    class="hidden aspect-square w-44 shrink-0 rounded-lg bg-superficie object-contain p-4 xl:block"
                   />
                 )}
               </div>

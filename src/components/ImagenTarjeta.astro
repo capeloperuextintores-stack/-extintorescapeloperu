@@ -37,10 +37,15 @@ const {
   sizes = '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw',
   class: clase,
 } = Astro.props;
+// Se mira la ruta y no imagen_referencia: el CMS conserva la marca al reemplazar la foto.
+const deReferencia = imagen?.includes('/uploads/ref/');
+// shortcut: toda foto propia en "contain" se asume sobre fondo blanco o transparente; si se suben
+// fotos con fondo de escena, hará falta un campo en el CMS.
+const contener = ajuste === 'contain';
 ---
 
 {/* alt vacío y gráfica oculta al lector: la tarjeta ya lleva el título en texto. */}
-<div class:list={['relative overflow-hidden', clase]} style={`aspect-ratio: ${proporcion}`}>
+<div class:list={['relative overflow-hidden', contener && 'escaparate', clase]} style={`aspect-ratio: ${proporcion}`}>
   {
     imagen ? (
       <Foto
@@ -51,16 +56,16 @@ const {
         height={altos[proporcion]}
         loading={cargar}
         class:list={[
-          'absolute inset-0 size-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]',
-          // Fondo blanco: las fotos PNG con transparencia se pierden sobre azul o velo.
-          'bg-superficie',
-          ajuste === 'contain' ? 'object-contain p-4' : 'object-cover',
+          'absolute inset-0 size-full ease-salida motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]',
+          // multiply funde el blanco de la foto con el escaparate; a una foto de escena la oscurecería.
+          // En cover, fondo blanco: las PNG transparentes se pierden sobre azul o velo.
+          contener ? ['object-contain p-5', !deReferencia && 'mix-blend-multiply'] : 'bg-superficie object-cover',
         ]}
       />
     ) : (
-      <div aria-hidden="true" class="sobre-marca absolute inset-0 flex flex-col justify-between gap-2 bg-marca p-4">
+      <div aria-hidden="true" class="sobre-marca absolute inset-0 flex flex-col justify-between gap-2 bg-marca bg-[radial-gradient(120%_100%_at_100%_0%,var(--color-marca-oscuro),transparent_60%)] p-4">
         {!sinTitulo && (
-          <span class="line-clamp-3 text-2xl leading-tight font-extrabold text-white uppercase [font-stretch:75%]">
+          <span class="tipo-seccion line-clamp-3 text-2xl! text-white">
             {titulo}
           </span>
         )}

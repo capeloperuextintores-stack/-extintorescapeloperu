@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import BarraSuperior from '../components/BarraSuperior.astro';
 import Cabecera from '../components/Cabecera.astro';
 import PiePagina from '../components/PiePagina.astro';
@@ -30,6 +31,7 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0004A8" />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="icon" type="image/png" href="/favicon.png" />

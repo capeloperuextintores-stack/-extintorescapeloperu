@@ -22,7 +22,7 @@ const redes = Object.entries({
   descripcion="Fotos y videos de Extintores Capelo Perú: manejo de extintores, presentación de la empresa y catálogo de productos."
 >
   <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Galería', href: '/galeria/' }]} />
-  <h1 class="mt-4 text-h2 font-bold leading-tight text-marca">Galería</h1>
+  <h1 class="tipo-titulo mt-4 text-marca">Galería</h1>
 
   {
     albumes.length === 0 ? (
@@ -59,8 +59,8 @@ const redes = Object.entries({
         )}
         {albumes.map((a) => (
           <section id={a.id} class="mt-12 scroll-mt-24">
-            <h2 class="text-h3 font-semibold">{a.data.titulo}</h2>
-            <p class="mt-1 text-base text-tinta-suave">
+            <h2 class="tipo-tarjeta">{a.data.titulo}</h2>
+            <p class="cifras mt-1 text-base text-tinta-suave">
               <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>
             </p>
             {a.data.descripcion && <p class="medida mt-3">{a.data.descripcion}</p>}

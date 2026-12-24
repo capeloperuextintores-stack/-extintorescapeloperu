@@ -102,7 +102,6 @@
       "texto": "Arme su lista y envíela en un solo mensaje."
     }
   ],
-  "perfiles_antetitulo": "Para cada lugar",
   "perfiles_titulo": "¿Dónde necesita protección?",
   "perfiles": [
     {
@@ -130,14 +129,11 @@
       "lugar": "vehiculo"
     }
   ],
-  "servicios_antetitulo": "Lo que hacemos",
-  "productos_antetitulo": "Catálogo",
   "plan_banda_titulo": "Arme su plan de protección en 3 pasos",
   "plan_banda_texto": "Indique su lugar y sus riesgos, y vea qué tipos de extintor le convienen.",
   "plan_banda_imagen": "/images/uploads/ref/categoria-accesorios.jpg",
   "plan_banda_imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
   "plan_banda_imagen_referencia": true,
-  "plan_antetitulo": "Plan de protección",
   "plan_titulo": "¿Qué extintor le conviene?",
   "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
   "plan_lugares": [
@@ -211,8 +207,6 @@
     "Más de 500 m²"
   ],
   "plan_aviso": "Sugerencia orientativa: la cantidad se define en la visita técnica.",
-  "marcas_antetitulo": "Marcas",
-  "proceso_antetitulo": "Paso a paso",
   "proceso_titulo": "Cómo trabajamos",
   "proceso_imagen": "/images/uploads/ref/fondo-industrial.jpg",
   "proceso_imagen_alt": "Varios extintores rojos apilados en una nave industrial en penumbra",
@@ -241,10 +235,8 @@
   ],
   "proceso_whatsapp_titulo": "¿Prefiere hablarnos directamente?",
   "proceso_whatsapp_texto": "Escríbanos por WhatsApp en nuestro horario de atención.",
-  "opiniones_antetitulo": "Opiniones",
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
-  "nosotros_antetitulo": "Sobre nosotros",
   "nosotros_imagen": "/images/uploads/ref/heroe-capacitacion.jpg",
   "nosotros_imagen_alt": "Personas practicando con un extintor sobre fuego real al aire libre",
   "nosotros_imagen_referencia": true,
@@ -262,7 +254,6 @@
       "texto": "Empresas e industrias, tiendas, restaurantes, oficinas, almacenes, hogares y conductores."
     }
   ],
-  "faq_antetitulo": "Preguntas frecuentes",
   "faq_titulo": "Resuelva sus dudas",
   "faq": [
     {
@@ -300,6 +291,5 @@
       "pregunta": "¿Por qué no hay precios?",
       "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp."
     }
-  ],
-  "contacto_antetitulo": "Contacto"
+  ]
 }

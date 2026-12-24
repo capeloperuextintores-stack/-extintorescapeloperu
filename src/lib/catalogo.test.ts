@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   agruparEspecificaciones,
   agruparPorCategoria,
+  fichaCorta,
   indiceCotizacion,
   megaMenuProductos,
   megaMenuServicios,
   opcionesProducto,
   ordenar,
   productosPortada,
+  puntosIncluye,
+  rotuloIncluye,
   relacionados,
 } from './catalogo.ts';
 
@@ -127,4 +131,38 @@ test('opcionesProducto: cruza ambas listas o devuelve la que haya', () => {
 test('indiceCotizacion: las opciones incluyen la presentación', () => {
   const idx = indiceCotizacion([prod('pqs', 'x', { capacidades: ['6 kg'], presentaciones: ['Vacío'] })], []);
   assert.deepEqual(idx['producto:pqs'].opciones, ['6 kg · Vacío']);
+});
+
+const json = (ruta: string) => JSON.parse(readFileSync(new URL(`../content/${ruta}.json`, import.meta.url), 'utf8'));
+
+test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {
+  assert.deepEqual(fichaCorta(json('productos/pqs-abc')), [
+    { nombre: 'Capacidad', valor: '2 kg · 4 kg' },
+    { nombre: 'Agente', valor: 'PQS' },
+    { nombre: 'Presentación', valor: 'Cargado / Vacío' },
+  ]);
+  assert.deepEqual(fichaCorta(json('productos/manometros')), []);
+  assert.deepEqual(fichaCorta({ agente: 'No aplica', origen: 'Nacional', capacidades: [] }), [
+    { nombre: 'Origen', valor: 'Nacional' },
+  ]);
+  assert.deepEqual(fichaCorta({ tipo: 'Accesorio', capacidades: ['De piso'], origen: 'No aplica' }), []);
+});
+
+test('puntosIncluye: primeros ítems de la primera lista, sin inventar', () => {
+  assert.deepEqual(puntosIncluye(json('servicios/instalacion-de-senales-de-seguridad').descripcion), [
+    'Ubicación de extintores y equipos contra incendio',
+    'Evacuación y salida',
+    'Advertencia de riesgos',
+  ]);
+  assert.deepEqual(puntosIncluye('Sin lista.\n\n**Duración:** 1 h.'), []);
+  assert.deepEqual(puntosIncluye(undefined), []);
+  assert.deepEqual(puntosIncluye('- **Uno**.\r\n- Dos\r\n\r\n- Otra lista'), ['Uno', 'Dos']);
+});
+
+test('rotuloIncluye: el título de la primera lista', () => {
+  assert.equal(rotuloIncluye(json('servicios/recarga-de-extintores').descripcion), 'Incluye');
+  assert.equal(rotuloIncluye(json('servicios/primeros-auxilios').descripcion), 'Temas');
+  assert.equal(rotuloIncluye('## Tipos:\r\n\r\n- Uno'), 'Tipos');
+  assert.equal(rotuloIncluye('Texto suelto.\n\n- Uno'), 'Incluye');
+  assert.equal(rotuloIncluye(undefined), 'Incluye');
 });

@@ -119,3 +119,42 @@ export function agruparEspecificaciones(filas: Fila[]): { grupo?: string; filas:
   for (const f of filas) if (f.grupo) grupos.set(f.grupo, [...(grupos.get(f.grupo) ?? []), f]);
   return [...(sin.length ? [{ filas: sin }] : []), ...[...grupos].map(([grupo, filas]) => ({ grupo, filas }))];
 }
+
+/** Hasta 3 datos clave de la tarjeta, en orden fijo; lo vacío o "No aplica" no sale. */
+export function fichaCorta(d: {
+  tipo?: string;
+  capacidades?: string[];
+  agente?: string;
+  presentaciones?: string[];
+  origen?: string;
+}): { nombre: string; valor: string }[] {
+  // En accesorios y señalización, "capacidades" son modelos o medidas, no capacidad.
+  const sinCapacidad = d.tipo === 'Accesorio' || d.tipo === 'Señalización';
+  const dato = (v?: string) => (v === 'No aplica' ? '' : (v ?? ''));
+  return [
+    { nombre: 'Capacidad', valor: sinCapacidad ? '' : (d.capacidades?.join(' · ') ?? '') },
+    { nombre: 'Agente', valor: dato(d.agente) },
+    { nombre: 'Presentación', valor: d.presentaciones?.join(' / ') ?? '' },
+    { nombre: 'Origen', valor: dato(d.origen) },
+  ]
+    .filter((f) => f.valor)
+    .slice(0, 3);
+}
+
+/** Primeros ítems de la primera lista markdown, sin negritas ni punto final. */
+export function puntosIncluye(md = '', max = 3): string[] {
+  const lista = md.match(/(?:^[-*] .*(?:\r?\n|$))+/m)?.[0] ?? '';
+  return lista
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(0, max)
+    .map((l) => l.slice(2).replaceAll('**', '').trim().replace(/\.$/, ''));
+}
+
+/** Rótulo de esa lista: la línea en negrita o el encabezado que la precede; si no hay, "Incluye". */
+export function rotuloIncluye(md = ''): string {
+  const antes = md.slice(0, Math.max(md.search(/^[-*] /m), 0)).trimEnd();
+  const rotulo = /(?:^|\n)(?:\*\*|#{2,4} )([^\n]*)$/.exec(antes)?.[1].replaceAll('*', '').replace(/[:.]$/, '').trim();
+  return !rotulo || rotulo === 'Qué incluye' ? 'Incluye' : rotulo;
+}
