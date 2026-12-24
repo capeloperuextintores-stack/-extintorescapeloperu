@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { fechaLarga } from '../lib/fecha';
+import { obtenerSitio } from '../lib/sitio';
+
+const sitio = await obtenerSitio();
+// shortcut: sin paginación; paginar cuando haya más de 24 posts.
+const posts = (await getCollection('blog', ({ data }) => !data.borrador)).sort(
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
+);
+const [reciente, ...resto] = posts;
+---
+
+<Base titulo={`Blog | ${sitio.nombre_comercial}`} descripcion="Guías breves sobre extintores: clases de fuego, mantenimiento, recarga y cómo usarlos.">
+  <h1 class="text-h2 font-bold leading-tight text-marca">Blog</h1>
+  <p class="medida mt-3 text-tinta-suave">Guías breves para elegir, mantener y usar bien un extintor.</p>
+
+  {
+    !reciente ? (
+      <p class="mt-10">Pronto publicaremos guías sobre extintores.</p>
+    ) : (
+      <>
+        <article class="mt-10 grid gap-6 border-t border-linea pt-8 lg:grid-cols-12 lg:gap-12">
+          {
+            reciente.data.imagen && (
+              <img
+                src={reciente.data.imagen}
+                alt={reciente.data.imagen_alt ?? ''}
+                width="800"
+                height="600"
+                loading="eager"
+                class="aspect-[4/3] w-full rounded-md object-cover lg:col-span-5"
+              />
+            )
+          }
+          <div class:list={[reciente.data.imagen ? 'lg:col-span-7' : 'lg:col-span-9']}>
+            <time datetime={reciente.data.fecha.toISOString().slice(0, 10)} class="text-tinta-suave">
+              {fechaLarga(reciente.data.fecha)}
+            </time>
+            <h2 class="mt-2 text-h2 font-bold leading-tight">
+              <a href={`/blog/${reciente.id}/`} class="text-marca underline-offset-4 hover:underline">
+                {reciente.data.titulo}
+              </a>
+            </h2>
+            <p class="medida mt-3">{reciente.data.resumen}</p>
+          </div>
+        </article>
+        {resto.length > 0 && (
+          <ul class="mt-10 border-t border-linea">
+            {resto.map((p) => (
+              <li class="grid gap-1 border-b border-linea py-6 sm:grid-cols-[11rem_1fr] sm:gap-x-8">
+                <time datetime={p.data.fecha.toISOString().slice(0, 10)} class="tabular-nums text-tinta-suave">
+                  {fechaLarga(p.data.fecha)}
+                </time>
+                <div>
+                  <h2 class="text-h3 font-semibold">
+                    <a href={`/blog/${p.id}/`} class="text-marca underline-offset-4 hover:underline">
+                      {p.data.titulo}
+                    </a>
+                  </h2>
+                  <p class="medida mt-1">{p.data.resumen}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    )
+  }
+</Base>

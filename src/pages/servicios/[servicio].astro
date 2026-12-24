@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import MigasDePan from '../../components/MigasDePan.astro';
+import AgregarCotizacion from '../../components/AgregarCotizacion.astro';
+import TarjetaServicio from '../../components/TarjetaServicio.astro';
+import { relacionados } from '../../lib/catalogo';
+import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
+
+export async function getStaticPaths() {
+  const todos = await getCollection('servicios');
+  return todos.map((servicio) => ({
+    params: { servicio: servicio.id },
+    props: { servicio, relacionados: relacionados(servicio, todos, 3) },
+  }));
+}
+
+interface Props {
+  servicio: CollectionEntry<'servicios'>;
+  relacionados: CollectionEntry<'servicios'>[];
+}
+const { servicio, relacionados: otros } = Astro.props;
+const d = servicio.data;
+const sitio = await obtenerSitio();
+const html = d.descripcion ? await marked.parse(d.descripcion) : '';
+const wa = enlaceWhatsApp(sitio.whatsapp, `Hola, tengo una consulta sobre el servicio: ${d.titulo}`);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.titulo,
+  description: d.resumen,
+  serviceType: d.grupo,
+  url: new URL(`/servicios/${servicio.id}/`, Astro.site).href,
+  ...(d.imagen && { image: new URL(d.imagen, Astro.site).href }),
+  provider: { '@type': 'LocalBusiness', name: sitio.nombre_comercial },
+};
+---
+
+<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen}>
+  <MigasDePan
+    items={[
+      { texto: 'Inicio', href: '/' },
+      { texto: 'Servicios', href: '/servicios/' },
+      { texto: d.titulo_corto ?? d.titulo, href: `/servicios/${servicio.id}/` },
+    ]}
+  />
+  <div class="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-7">
+      <h1 class="text-h2 font-bold leading-tight text-marca">{d.titulo}</h1>
+      <p class="mt-3 text-tinta-suave">{d.resumen}</p>
+      {
+        d.imagen && (
+          <img
+            src={d.imagen}
+            alt={d.imagen_alt ?? ''}
+            width="800"
+            height="600"
+            loading="eager"
+            fetchpriority="high"
+            class="mt-6 aspect-[4/3] w-full rounded-md object-cover"
+          />
+        )
+      }
+      {html && <div class="prosa mt-8" set:html={html} />}
+    </div>
+    <aside class="lg:col-span-5">
+      <div class="flex flex-col gap-5 rounded-md border border-linea bg-superficie p-5 shadow-suave lg:sticky lg:top-24">
+        {
+          d.norma && (
+            <dl class="grid grid-cols-[auto_1fr] border border-linea">
+              <dt class="border-r border-linea px-3 py-2 text-[1.0625rem] font-semibold text-marca">Norma</dt>
+              <dd class="px-3 py-2 tabular-nums">{d.norma}</dd>
+            </dl>
+          )
+        }
+        <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="amplia" />
+        <p class="text-tinta-suave">
+          ¿Dudas? <a href={wa} class="font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Escríbanos por WhatsApp</a>
+        </p>
+      </div>
+    </aside>
+  </div>
+  {
+    otros.length > 0 && (
+      <section class="mt-16">
+        <h2 class="text-h3 font-semibold">Otros servicios</h2>
+        <div class="mt-4 flex flex-col gap-4">
+          {otros.map((s) => (
+            <TarjetaServicio servicio={s} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />
+</Base>

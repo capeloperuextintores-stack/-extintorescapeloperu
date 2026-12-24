@@ -1,0 +1,9 @@
+{
+  "titulo": "Capacitación en primeros auxilios",
+  "titulo_corto": "Primeros auxilios",
+  "grupo": "Capacitaciones",
+  "resumen": "Curso intensivo de primeros auxilios básicos y soporte básico de vida.",
+  "descripcion": "Curso intensivo de primeros auxilios básicos y soporte básico de vida.\n\n**Temas**\n\n- Evaluación inicial.\n- RCP.\n- Control de hemorragias.\n- Fracturas y luxaciones.\n- Tratamiento de quemaduras.\n- Manejo de asfixias (maniobra de Heimlich).\n- Emergencias respiratorias.\n- Heridas y contusiones.\n- Quemaduras y congelaciones.\n- Lesiones de huesos y articulaciones.\n\n**Objetivos**\n\n- Definir los primeros auxilios básicos y sus objetivos.\n- Proporcionar soporte básico de vida.",
+  "en_menu": true,
+  "orden": 2
+}

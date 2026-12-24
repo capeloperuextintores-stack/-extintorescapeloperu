@@ -1,0 +1,77 @@
+---
+import ClaseFuego from './ClaseFuego.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
+interface Props {
+  clases: string[];
+  total: number;
+}
+const { clases, total } = Astro.props;
+const sitio = await obtenerSitio();
+const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
+const chip =
+  'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
+---
+
+<fieldset hidden data-filtro data-total={total} class="mb-8 border-0 p-0">
+  <legend class="mb-3 text-[1.0625rem] font-semibold">Filtrar por clase de fuego</legend>
+  <div class="flex flex-wrap gap-2">
+    <label class="relative">
+      <input type="radio" name="clase" value="" checked class="peer sr-only" />
+      <span class={chip}>Todas</span>
+    </label>
+    {
+      clases.map((c) => (
+        <label class="relative">
+          <input type="radio" name="clase" value={c} class="peer sr-only" />
+          <span class={chip}>
+            <span aria-hidden="true" class="inline-flex"><ClaseFuego clase={c as 'A'} tamano={22} /></span>
+            Clase {c}
+          </span>
+        </label>
+      ))
+    }
+  </div>
+  <p aria-live="polite" data-conteo class="mt-3 tabular-nums text-tinta-suave">Mostrando {total} de {total} productos</p>
+  <p data-vacio hidden class="mt-3 font-medium">
+    Ningún producto coincide con esa clase.
+    <a href={wa} target="_blank" rel="noopener" class="font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Consúltenos por WhatsApp</a>
+  </p>
+</fieldset>
+
+<script>
+  const VALIDAS = ['A', 'B', 'C', 'D', 'K'];
+  document.querySelectorAll<HTMLFieldSetElement>('[data-filtro]').forEach((fs) => {
+    fs.hidden = false;
+    const raiz = fs.closest<HTMLElement>('[data-filtrable]') ?? document;
+    const tarjetas = [...raiz.querySelectorAll<HTMLElement>('[data-clases]')];
+    const secciones = [...raiz.querySelectorAll<HTMLElement>('[data-seccion]')];
+    const conteo = fs.querySelector<HTMLElement>('[data-conteo]')!;
+    const vacio = fs.querySelector<HTMLElement>('[data-vacio]')!;
+    const radios = [...fs.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+
+    function aplicar(clase: string, url: boolean) {
+      let n = 0;
+      tarjetas.forEach((t) => {
+        const ok = !clase || t.dataset.clases!.split(' ').includes(clase);
+        t.hidden = !ok;
+        if (ok) n++;
+      });
+      secciones.forEach((s) => (s.hidden = !s.querySelector('[data-clases]:not([hidden])')));
+      conteo.textContent = `Mostrando ${n} de ${tarjetas.length} productos`;
+      vacio.hidden = n > 0;
+      if (url) {
+        const u = new URL(location.href);
+        if (clase) u.searchParams.set('clase', clase);
+        else u.searchParams.delete('clase');
+        history.replaceState(null, '', u);
+      }
+    }
+
+    const inicial = new URL(location.href).searchParams.get('clase') ?? '';
+    const clase0 = VALIDAS.includes(inicial) && radios.some((r) => r.value === inicial) ? inicial : '';
+    radios.forEach((r) => (r.checked = r.value === clase0));
+    aplicar(clase0, false);
+    fs.addEventListener('change', (e) => aplicar((e.target as HTMLInputElement).value, true));
+  });
+</script>

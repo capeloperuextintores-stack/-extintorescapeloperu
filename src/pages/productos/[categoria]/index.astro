@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import MigasDePan from '../../../components/MigasDePan.astro';
+import FiltroClases from '../../../components/FiltroClases.astro';
+import TarjetaProducto from '../../../components/TarjetaProducto.astro';
+import { agruparPorCategoria } from '../../../lib/catalogo';
+import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
+
+export async function getStaticPaths() {
+  const categorias = await getCollection('categorias');
+  const grupos = agruparPorCategoria(categorias, await getCollection('productos'));
+  return categorias.map((c) => ({ params: { categoria: c.id }, props: { cat: c, lista: grupos.get(c.id)! } }));
+}
+
+const { cat, lista } = Astro.props;
+const sitio = await obtenerSitio();
+const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
+const n = lista.length;
+const cuenta = `${n} ${n === 1 ? 'producto' : 'productos'}`;
+const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => lista.some((p) => p.data.clases_fuego?.includes(c as 'A')));
+const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Cotice sin compromiso por WhatsApp.`;
+---
+
+<Base titulo={`${cat.data.titulo} | ${sitio.nombre_comercial}`} descripcion={descripcion}>
+  <MigasDePan
+    items={[
+      { texto: 'Inicio', href: '/' },
+      { texto: 'Productos', href: '/productos/' },
+      { texto: cat.data.titulo, href: `/productos/${cat.id}/` },
+    ]}
+  />
+  <h1 class="mt-4 text-display font-bold text-marca" style="font-stretch: 75%; font-weight: 800;">{cat.data.titulo}</h1>
+  {cat.data.descripcion && <p class="medida mt-4 text-cuerpo text-tinta-suave">{cat.data.descripcion}</p>}
+  <p class="mt-4 tabular-nums font-medium">{cuenta}</p>
+  {
+    n === 0 ? (
+      <div class="mt-10 max-w-xl rounded-md border border-linea bg-superficie p-6">
+        <p class="font-semibold">Aún no hay productos en esta categoría.</p>
+        <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/productos/" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Ver todos los productos</a>
+          <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Consúltenos por WhatsApp</a>
+        </p>
+      </div>
+    ) : (
+      <div data-filtrable class="mt-10">
+        {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}
+        </div>
+      </div>
+    )
+  }
+</Base>

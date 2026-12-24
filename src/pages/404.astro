@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+const sitio = await obtenerSitio();
+const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
+---
+
+<Base titulo="Página no encontrada | Extintores Capelo Perú">
+  <h1 class="text-h2 font-bold text-marca">No encontramos esta página</h1>
+  <p class="medida mt-4">Puede que el enlace haya cambiado. Vuelva al inicio o escríbanos y le ayudamos.</p>
+  <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+    <li><a href="/" class={enlace}>Inicio</a></li>
+    <li><a href="/productos/" class={enlace}>Productos</a></li>
+    <li><a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>WhatsApp</a></li>
+  </ul>
+</Base>

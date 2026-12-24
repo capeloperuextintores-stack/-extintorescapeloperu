@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FichaDatos from '../components/FichaDatos.astro';
+import Icono from '../components/Icono.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+import { ordenar } from '../lib/catalogo';
+import { localBusiness, jsonLd } from '../lib/seo';
+
+const sitio = await obtenerSitio();
+const categorias = ordenar(await getCollection('categorias'));
+const servicios = ordenar(await getCollection('servicios'));
+const urlWeb = new URL('/contacto/', Astro.site).href;
+const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
+const datos = JSON.stringify({ whatsapp: sitio.whatsapp, urlWeb }).replace(/</g, '\\u003c');
+
+const filas = [
+  { etiqueta: 'Teléfonos', valor: sitio.telefonos, href: sitio.telefonos.map((t) => `tel:+51${t.replace(/\s/g, '')}`) },
+  { etiqueta: 'WhatsApp', valor: sitio.telefonos[0], href: wa },
+  { etiqueta: 'Correos', valor: sitio.correos, href: sitio.correos.map((c) => `mailto:${c}`) },
+  ...sitio.direcciones.map((d) => ({
+    etiqueta: d.nombre,
+    valor: d.maps_url ? [d.direccion, 'Ver en Google Maps'] : [d.direccion],
+    href: d.maps_url ? ['', d.maps_url] : [],
+  })),
+  { etiqueta: 'Horario', valor: sitio.horario.map((h) => `${h.dias}: ${h.horas}`) },
+];
+const redes = (Object.entries(sitio.redes) as [keyof typeof sitio.redes, string | undefined][])
+  .filter(([, url]) => url)
+  .map(([nombre, url]) => ({ nombre, url: url! }));
+const etiquetaRed: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+
+const campo =
+  'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 font-normal hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
+const etiqueta = 'flex flex-col gap-1 text-sm font-semibold';
+const opcional = 'font-normal text-tinta-suave';
+const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
+const descripcion = `Llámenos al ${sitio.telefonos[0]} o escríbanos por WhatsApp. ${sitio.direcciones[0].direccion}.`;
+---
+
+<Base titulo={`Contacto | ${sitio.nombre_comercial}`} descripcion={descripcion}>
+  <h1 class="text-h2 font-bold text-marca">Contacto</h1>
+
+  <div class="mt-8 grid gap-x-12 gap-y-12 lg:grid-cols-12 lg:items-start">
+    <div class="lg:col-span-5">
+      <FichaDatos filas={filas} />
+      <ul class="mt-6 flex flex-wrap gap-x-6">
+        {
+          redes.map((r) => (
+            <li>
+              <a href={r.url} target="_blank" rel="noopener" class={`${enlace} inline-flex min-h-11 items-center gap-2`}>
+                <Icono name={r.nombre as 'facebook'} class="size-5" />
+                {etiquetaRed[r.nombre] ?? r.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-7">
+      <noscript>
+        <p class="medida mb-4">
+          El formulario necesita JavaScript. Puede escribirnos directamente por
+          <a href={wa} target="_blank" rel="noopener" class={enlace}>WhatsApp</a>.
+        </p>
+      </noscript>
+      <form id="contacto-form" novalidate class="flex flex-col gap-4">
+        <h2 class="text-h3 font-semibold">Escríbanos</h2>
+        <label class={etiqueta}>
+          Nombre
+          <input
+            id="contacto-nombre"
+            name="nombre"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            aria-describedby="contacto-nombre-error"
+            class={campo}
+          />
+        </label>
+        <p id="contacto-nombre-error" role="alert" hidden class="-mt-2 text-sm font-semibold text-error"></p>
+        <label class={etiqueta}>
+          <span>Teléfono <span class={opcional}>(opcional)</span></span>
+          <input id="contacto-telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" class={campo} />
+        </label>
+        <label class={etiqueta}>
+          <span>Interés <span class={opcional}>(opcional)</span></span>
+          <select id="contacto-interes" name="interes" class={campo}>
+            <option value="">Elija una opción</option>
+            <optgroup label="Productos">
+              {categorias.map((c) => <option value={c.data.titulo}>{c.data.titulo}</option>)}
+            </optgroup>
+            <optgroup label="Servicios">
+              {servicios.map((s) => <option value={s.data.titulo}>{s.data.titulo}</option>)}
+            </optgroup>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label class={etiqueta}>
+          <span>Mensaje <span class={opcional}>(opcional)</span></span>
+          <textarea id="contacto-mensaje" name="mensaje" rows="5" maxlength="500" class={`${campo} py-2`}></textarea>
+        </label>
+        <button
+          type="submit"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover"
+        >
+          <Icono name="whatsapp" class="size-6" />
+          Enviar por WhatsApp
+        </button>
+        <p class="text-sm text-tinta-suave">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
+        <p role="status" data-contacto-estado class="text-sm text-tinta-suave"></p>
+        <div data-contacto-enviado hidden class="border-t border-linea pt-4 text-sm">
+          <p>
+            Si WhatsApp no se abrió,
+            <a href="/contacto/" data-enlace-wa target="_blank" rel="noopener" class={enlace}>use este enlace</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="application/json" id="contacto-datos" set:html={datos} />
+  <script type="application/ld+json" set:html={jsonLd(localBusiness(sitio, urlWeb))} />
+  <script>
+    import '../scripts/contacto.ts';
+  </script>
+</Base>

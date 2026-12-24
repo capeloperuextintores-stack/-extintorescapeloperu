@@ -1,0 +1,13 @@
+{
+  "titulo": "Videos",
+  "fecha": "2026-12-24",
+  "descripcion": "Videos de capacitación, presentación y catálogo del canal de YouTube de Extintores Capelo Perú.",
+  "videos": [
+    { "titulo": "MANEJO EXTINTOR PORTATIL PQS ABC", "url": "https://www.youtube.com/watch?v=xgS4ICx4kBw", "miniatura": "/images/uploads/galeria/xgS4ICx4kBw.jpg" },
+    { "titulo": "MANEJO DE EXTINTOR RODANTE CARGADO CON POLVO QUIMICO SECO TIPO ABC USO MULTIPROPOSITO", "url": "https://www.youtube.com/watch?v=Ga2TmyZaiqo", "miniatura": "/images/uploads/galeria/Ga2TmyZaiqo.jpg" },
+    { "titulo": "MANEJO EXTINTOR PORTATIL PQS ABC USO MULTIPROPOSITO", "url": "https://www.youtube.com/watch?v=6EulyBTMi-o", "miniatura": "/images/uploads/galeria/6EulyBTMi-o.jpg" },
+    { "titulo": "VIDEO PRESENTACION EXTINTORES CAPELO PERU G&D EIRL", "url": "https://www.youtube.com/watch?v=h4i9X8WCNZ8", "miniatura": "/images/uploads/galeria/h4i9X8WCNZ8.jpg" },
+    { "titulo": "Presentacion de Extintores Capelo Peru", "url": "https://www.youtube.com/watch?v=AY9mzi13EqU", "miniatura": "/images/uploads/galeria/AY9mzi13EqU.jpg" },
+    { "titulo": "VIDEO CATALOGO DE PRODUCTOS EXTINTORES Y ACCESORIOS ARTICULOS DE SEGURIDAD INDUSTRIAL", "url": "https://www.youtube.com/watch?v=xTYyI1ufiEU", "miniatura": "/images/uploads/galeria/xTYyI1ufiEU.jpg" }
+  ]
+}

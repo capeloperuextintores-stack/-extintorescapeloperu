@@ -1,0 +1,48 @@
+---
+import Icono from './Icono.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const sitio = await obtenerSitio();
+const tel = sitio.telefonos[0];
+const correo = sitio.correos[0];
+const horario = sitio.horario.map((h) => `${h.dias}: ${h.horas}`).join(' · ');
+
+const redes = [
+  { name: 'whatsapp', etiqueta: 'WhatsApp', href: enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp) },
+  { name: 'facebook', etiqueta: 'Facebook', href: sitio.redes.facebook },
+  { name: 'instagram', etiqueta: 'Instagram', href: sitio.redes.instagram },
+  { name: 'tiktok', etiqueta: 'TikTok', href: sitio.redes.tiktok },
+  { name: 'youtube', etiqueta: 'YouTube', href: sitio.redes.youtube },
+] as const;
+
+// Área táctil de 44 px: el enlace mide 36 y el ::before suma 4 px arriba y abajo.
+const enlace =
+  'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:text-chispa before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]';
+---
+
+<div class="sobre-marca bg-marca-oscuro text-white">
+  <div class="mx-auto flex h-9 max-w-7xl items-center justify-between px-2 sm:px-4">
+    <div class="flex items-center">
+      <a href={`tel:+51${tel.replace(/\s/g, '')}`} class={enlace} aria-label={`Llamar al ${tel}`}>
+        <Icono name="phone" class="size-[1.125rem]" />
+        <span class="hidden tabular-nums sm:inline">{tel}</span>
+      </a>
+      {correo && (
+        <a href={`mailto:${correo}`} class={enlace} aria-label={`Escribir a ${correo}`}>
+          <Icono name="mail" class="size-[1.125rem]" />
+          <span class="hidden md:inline">{correo}</span>
+        </a>
+      )}
+      <p class="ml-3 hidden text-sm text-white/85 tabular-nums lg:block">{horario}</p>
+    </div>
+    <ul class="flex items-center">
+      {redes.map((r) => (
+        <li>
+          <a href={r.href} class={enlace} aria-label={r.etiqueta} target="_blank" rel="noopener">
+            <Icono name={r.name} class="size-[1.125rem]" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

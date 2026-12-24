@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  agruparEspecificaciones,
+  agruparPorCategoria,
+  indiceCotizacion,
+  megaMenuProductos,
+  megaMenuServicios,
+  ordenar,
+  relacionados,
+} from './catalogo.ts';
+
+const cat = (id: string, titulo: string, orden?: number) => ({ id, data: { titulo, orden } });
+const prod = (id: string, categoria: string, extra = {}) => ({
+  id,
+  data: { titulo: `Prod ${id}`, categoria: { id: categoria }, ...extra },
+});
+const serv = (id: string, grupo: string, extra = {}) => ({ id, data: { titulo: `Serv ${id}`, grupo, ...extra } });
+
+test('ordenar: por orden, sin orden al final, luego por título', () => {
+  const r = ordenar([cat('d', 'Zeta'), cat('c', 'Ñu'), cat('b', 'Beta', 2), cat('a', 'Alfa', 1), cat('e', 'Ala')]);
+  assert.deepEqual(r.map((e) => e.id), ['a', 'b', 'e', 'c', 'd']);
+});
+
+test('agruparPorCategoria: incluye categorías vacías y lanza si falta la categoría', () => {
+  const cats = [cat('x', 'X', 1), cat('y', 'Y', 2)];
+  const m = agruparPorCategoria(cats, [prod('p1', 'x')]);
+  assert.deepEqual([...m.keys()], ['x', 'y']);
+  assert.equal(m.get('y')!.length, 0);
+  assert.throws(
+    () => agruparPorCategoria(cats, [prod('p2', 'no-existe')]),
+    { message: 'Producto "p2" apunta a la categoría "no-existe", que no existe' },
+  );
+});
+
+test('megaMenuProductos: títulos enlazados, solo en_menu, titulo_corto como respaldo', () => {
+  const m = megaMenuProductos(
+    [cat('x', 'X', 1)],
+    [prod('a', 'x', { en_menu: true, titulo_corto: 'A', orden: 1 }), prod('b', 'x', { en_menu: true, orden: 2 }), prod('c', 'x')],
+  );
+  assert.deepEqual(m.columnas, [
+    {
+      titulo: 'X',
+      href: '/productos/x/',
+      enlaces: [
+        { texto: 'A', href: '/productos/x/a/' },
+        { texto: 'Prod b', href: '/productos/x/b/' },
+      ],
+    },
+  ]);
+  assert.deepEqual(m.verTodos, { texto: 'Ver todos los productos', href: '/productos/' });
+});
+
+test('megaMenuServicios: omite columnas vacías y sigue el orden del enum', () => {
+  const m = megaMenuServicios([
+    serv('c1', 'Capacitaciones', { en_menu: true }),
+    serv('m1', 'Mantenimiento', { en_menu: true }),
+    serv('i1', 'Instalaciones'),
+  ]);
+  assert.deepEqual(m.columnas.map((c) => c.titulo), ['Mantenimiento', 'Capacitaciones']);
+  assert.equal(m.columnas[0].href, undefined);
+  assert.equal(m.verTodos.href, '/servicios/');
+});
+
+test('relacionados: primero los de la misma clave, sin el actual', () => {
+  const todos = [serv('a', 'M', { orden: 1 }), serv('b', 'C', { orden: 2 }), serv('c', 'M', { orden: 3 }), serv('d', 'C', { orden: 4 })];
+  assert.deepEqual(relacionados(todos[0], todos).map((e) => e.id), ['c', 'b', 'd']);
+  assert.deepEqual(relacionados(todos[0], todos, 1).map((e) => e.id), ['c']);
+});
+
+test('agruparEspecificaciones: sin grupo primero y luego grupos por aparición', () => {
+  const f = (nombre: string, grupo?: string) => ({ nombre, valor: 'v', grupo });
+  const r = agruparEspecificaciones([f('a', '4 kg'), f('b'), f('c', '2 kg'), f('d', '4 kg')]);
+  assert.deepEqual(r.map((g) => [g.grupo, g.filas.map((x) => x.nombre)]), [
+    [undefined, ['b']],
+    ['4 kg', ['a', 'd']],
+    ['2 kg', ['c']],
+  ]);
+});
+
+test('indiceCotizacion: producto con 2 capacidades y servicio sin opciones', () => {
+  const idx = indiceCotizacion(
+    [prod('pqs', 'extintores', { capacidades: ['6 kg', '10 kg'] }), prod('sin', 'extintores')],
+    [serv('recarga', 'Mantenimiento')],
+  );
+  assert.deepEqual(idx['producto:pqs'], {
+    titulo: 'Prod pqs',
+    href: '/productos/extintores/pqs/',
+    opciones: ['6 kg', '10 kg'],
+  });
+  assert.deepEqual(idx['producto:sin'].opciones, []);
+  assert.deepEqual(idx['servicio:recarga'], { titulo: 'Serv recarga', href: '/servicios/recarga/', opciones: [] });
+  assert.equal(Object.keys(idx).length, 3);
+});

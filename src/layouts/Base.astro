@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import BarraSuperior from '../components/BarraSuperior.astro';
+import Cabecera from '../components/Cabecera.astro';
+import PiePagina from '../components/PiePagina.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { obtenerSitio } from '../lib/sitio';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+  tipo?: 'website' | 'article';
+  completo?: boolean;
+}
+const sitio = await obtenerSitio();
+const {
+  titulo = sitio.seo_titulo,
+  descripcion = sitio.seo_descripcion,
+  imagen,
+  tipo = 'website',
+  completo = false,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
+---
+
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0004A8" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagenOg} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={sitio.nombre_comercial} />
+    <meta name="twitter:card" content={imagen ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sobre-marca fixed left-4 top-4 z-[60] -translate-y-[200%] rounded-md bg-marca px-4 py-3 font-semibold text-white focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <BarraSuperior />
+    <Cabecera />
+    <main
+      id="contenido"
+      tabindex="-1"
+      class={completo ? 'focus:outline-none' : 'mx-auto max-w-7xl px-6 py-16 focus:outline-none'}
+    >
+      <slot />
+    </main>
+    <PiePagina />
+    <BotonWhatsApp />
+  </body>
+</html>

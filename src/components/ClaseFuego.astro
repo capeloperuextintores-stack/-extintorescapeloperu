@@ -1,0 +1,58 @@
+---
+import { CLASES_FUEGO, type ClaseFuegoId } from '../lib/clases-fuego';
+
+interface Props {
+  clase: ClaseFuegoId;
+  tamano?: number;
+  etiqueta?: boolean;
+}
+const { clase, tamano = 28, etiqueta = false } = Astro.props;
+const significado = CLASES_FUEGO[clase];
+const formas: Record<ClaseFuegoId, string> = {
+  A: '<path d="M12 2.5 22 21H2z"/>',
+  B: '<rect x="2.5" y="2.5" width="19" height="19" rx="1.5"/>',
+  C: '<circle cx="12" cy="12" r="9.5"/>',
+  D: '<path d="m12 2 2.9 6.6 7.1.7-5.3 4.8 1.5 7-6.2-3.6-6.2 3.6 1.5-7L2 9.3l7.1-.7z"/>',
+  K: '<path d="M8.2 2h7.6L22 8.2v7.6L15.8 22H8.2L2 15.8V8.2z"/>',
+};
+// La letra del triángulo y de la estrella baja un poco para quedar en el centro óptico.
+const y = clase === 'A' ? 17 : clase === 'D' ? 15.5 : 12;
+---
+
+<span class="inline-flex items-center gap-2">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width={tamano}
+    height={tamano}
+    class="shrink-0 text-marca"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linejoin="round"
+    role={etiqueta ? undefined : 'img'}
+    aria-label={etiqueta ? undefined : `Clase ${clase}: ${significado}`}
+    aria-hidden={etiqueta ? 'true' : undefined}
+  >
+    <Fragment set:html={formas[clase]} />
+    <text
+      x="12"
+      y={y}
+      text-anchor="middle"
+      dominant-baseline="central"
+      font-size="11"
+      font-weight="600"
+      fill="currentColor"
+      stroke="none"
+      font-family="'Archivo Variable', system-ui, sans-serif">{clase}</text
+    >
+  </svg>
+  {
+    etiqueta && (
+      <span class="text-sm leading-snug">
+        <strong class="font-semibold">Clase {clase}</strong>
+        <span class="text-tinta-suave"> · {significado}</span>
+      </span>
+    )
+  }
+</span>

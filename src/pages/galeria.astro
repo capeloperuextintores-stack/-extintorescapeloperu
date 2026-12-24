@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MigasDePan from '../components/MigasDePan.astro';
+import VideoYouTube from '../components/VideoYouTube.astro';
+import { obtenerSitio } from '../lib/sitio';
+import { idYouTube } from '../lib/youtube';
+import { fechaLarga } from '../lib/fecha';
+
+const sitio = await obtenerSitio();
+const albumes = (await getCollection('galeria')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+const redes = Object.entries({
+  YouTube: sitio.redes.youtube,
+  Facebook: sitio.redes.facebook,
+  Instagram: sitio.redes.instagram,
+  TikTok: sitio.redes.tiktok,
+}).filter((r): r is [string, string] => !!r[1]);
+---
+
+<Base
+  titulo="Galería | Extintores Capelo Perú"
+  descripcion="Fotos y videos de Extintores Capelo Perú: manejo de extintores, presentación de la empresa y catálogo de productos."
+>
+  <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Galería', href: '/galeria/' }]} />
+  <h1 class="mt-4 text-h2 font-bold leading-tight text-marca">Galería</h1>
+
+  {
+    albumes.length === 0 ? (
+      <div class="mt-8">
+        <p class="medida">Estamos preparando nuestra galería. Mientras tanto, véanos en nuestras redes.</p>
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {redes.map(([nombre, href]) => (
+            <li>
+              <a
+                href={href}
+                rel="noopener"
+                class="flex min-h-11 items-center rounded-md border border-marca px-5 font-semibold text-marca hover:bg-marca hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+              >
+                {nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <>
+        {albumes.length > 1 && (
+          <nav aria-label="Álbumes" class="mt-6">
+            <ul class="flex flex-wrap gap-x-6">
+              {albumes.map((a) => (
+                <li>
+                  <a href={`#${a.id}`} class="flex min-h-11 items-center font-medium text-marca underline underline-offset-4">
+                    {a.data.titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {albumes.map((a) => (
+          <section id={a.id} class="mt-12 scroll-mt-24">
+            <h2 class="text-h3 font-semibold">{a.data.titulo}</h2>
+            <p class="mt-1 text-sm text-tinta-suave">
+              <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>
+            </p>
+            {a.data.descripcion && <p class="medida mt-3">{a.data.descripcion}</p>}
+            {a.data.fotos.length > 0 && (
+              <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {a.data.fotos.map((f) => (
+                  <li>
+                    <figure class="m-0">
+                      <a
+                        href={f.imagen}
+                        class="block overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+                      >
+                        <img
+                          src={f.imagen}
+                          alt={f.alt}
+                          width="800"
+                          height="600"
+                          loading="lazy"
+                          class="aspect-[4/3] w-full object-cover"
+                        />
+                      </a>
+                      {f.pie && <figcaption class="mt-2 text-sm text-tinta-suave">{f.pie}</figcaption>}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {a.data.videos.length > 0 && (
+              <ul class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+                {a.data.videos.map((v) => (
+                  <li>
+                    <VideoYouTube id={idYouTube(v.url)!} titulo={v.titulo} miniatura={v.miniatura} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </>
+    )
+  }
+</Base>

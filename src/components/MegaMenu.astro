@@ -1,0 +1,124 @@
+---
+import Icono from './Icono.astro';
+import type { MegaMenu } from '../lib/navegacion';
+
+interface Props {
+  etiqueta: string;
+  datos: MegaMenu;
+  actual?: boolean;
+}
+const { etiqueta, datos, actual = false } = Astro.props;
+const id = `megamenu-${etiqueta.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')}`;
+const enlaceCls =
+  'block rounded-sm py-1.5 text-[1.0625rem] text-tinta hover:text-marca hover:underline hover:underline-offset-4 decoration-2';
+---
+
+<li data-megamenu>
+  <button
+    type="button"
+    aria-expanded="false"
+    aria-controls={id}
+    class:list={[
+      'group inline-flex h-11 items-center gap-1 border-b-2 px-3 font-medium hover:border-white/50 aria-expanded:border-white/50',
+      actual ? 'border-llama' : 'border-transparent',
+    ]}
+    aria-current={actual ? 'true' : undefined}
+  >
+    {etiqueta}
+    <Icono
+      name="chevron-down"
+      class="size-4 transition-transform duration-200 group-aria-expanded:rotate-180"
+    />
+  </button>
+  <div
+    id={id}
+    hidden
+    class="mm-panel absolute inset-x-0 top-full border-t border-linea bg-superficie text-tinta shadow-suave [&_:focus-visible]:outline-marca"
+  >
+    <div class="mx-auto max-w-7xl px-6 pb-5 pt-7">
+      <div
+        class="grid gap-x-8 gap-y-6"
+        style={`grid-template-columns: repeat(${datos.columnas.length}, minmax(0, 1fr))`}
+      >
+        {datos.columnas.map((col) => (
+          <div>
+            <p class="mb-2 text-[1.0625rem] font-semibold text-marca">
+              {col.href ? <a href={col.href} class="hover:underline underline-offset-4">{col.titulo}</a> : col.titulo}
+            </p>
+            <ul>
+              {col.enlaces.map((e) => (
+                <li><a href={e.href} class={enlaceCls}>{e.texto}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 border-t border-linea pt-3">
+        <a href={datos.verTodos.href} class="inline-flex items-center py-2 text-[1.0625rem] font-semibold text-accion hover:text-accion-hover hover:underline underline-offset-4 decoration-2">
+          {datos.verTodos.texto} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</li>
+
+<style>
+  .mm-panel:not([hidden]) {
+    animation: mm-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes mm-in {
+    from { transform: translateY(-4px); } /* sin opacity: el panel nunca deja ver el hero */
+  }
+</style>
+
+<script>
+  const raices = [...document.querySelectorAll<HTMLElement>('[data-megamenu]')];
+  const temporizadores = new WeakMap<HTMLElement, number>();
+  const boton = (r: HTMLElement) => r.querySelector('button')!;
+  const panel = (r: HTMLElement) => r.querySelector<HTMLElement>('[id]')!;
+  const abierto = (r: HTMLElement) => boton(r).getAttribute('aria-expanded') === 'true';
+
+  function fijar(r: HTMLElement, abrir: boolean) {
+    clearTimeout(temporizadores.get(r));
+    boton(r).setAttribute('aria-expanded', String(abrir));
+    panel(r).hidden = !abrir;
+  }
+  function abrir(r: HTMLElement) {
+    raices.forEach((o) => o !== r && fijar(o, false)); // abrir uno cierra el otro
+    fijar(r, true);
+  }
+  function tras(r: HTMLElement, ms: number, f: () => void) {
+    clearTimeout(temporizadores.get(r));
+    temporizadores.set(r, window.setTimeout(f, ms));
+  }
+
+  for (const r of raices) {
+    boton(r).addEventListener('click', () => {
+      // el clic siempre alterna: si el hover lo abrió, el clic lo cierra
+      abierto(r) ? fijar(r, false) : abrir(r);
+    });
+    r.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tras(r, 150, () => {
+        if (!abierto(r)) abrir(r);
+      });
+    });
+    r.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') tras(r, 300, () => fijar(r, false));
+    });
+    r.addEventListener('focusout', (e) => {
+      if (!r.contains(e.relatedTarget as Node | null) && e.relatedTarget) fijar(r, false);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    raices.forEach((r) => !r.contains(e.target as Node) && fijar(r, false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const r of raices) {
+      if (!abierto(r)) continue;
+      fijar(r, false);
+      boton(r).focus();
+    }
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+interface Fila {
+  etiqueta: string;
+  valor: string | string[];
+  href?: string | string[];
+}
+interface Props {
+  titulo?: string;
+  filas: Fila[];
+  horizontal?: boolean;
+  oscuro?: boolean;
+}
+const { titulo, filas, horizontal = false, oscuro = false } = Astro.props;
+
+const lista = (v?: string | string[]): (string | undefined)[] => (Array.isArray(v) ? v : [v]);
+const linea = oscuro ? 'border-white/25' : 'border-linea';
+const etiqueta = oscuro ? 'text-llama' : 'text-marca';
+const texto = oscuro ? 'text-white' : 'text-tinta';
+---
+
+<div class:list={[oscuro && 'sobre-marca', texto]}>
+  {titulo && <h2 class="mb-3 text-xl font-bold">{titulo}</h2>}
+  <dl class:list={['grid border-y', linea, horizontal && 'lg:grid-flow-col lg:auto-cols-fr lg:border-y-0']}>
+    {
+      filas.map((fila) => {
+        const hrefs = lista(fila.href);
+        return (
+          <div
+            class:list={[
+              'grid grid-cols-[minmax(6rem,9rem)_minmax(0,1fr)] gap-x-4 border-t py-3 first:border-t-0',
+              linea,
+              horizontal &&
+                'lg:grid-cols-1 lg:gap-y-1 lg:border-l lg:border-t-0 lg:content-start lg:px-6 lg:py-2 lg:first:border-l-0 lg:first:pl-0',
+            ]}
+          >
+            <dt class:list={['text-[1.0625rem] font-semibold', etiqueta]}>{fila.etiqueta}</dt>
+            <dd class="min-w-0 [overflow-wrap:anywhere] tabular-nums">
+              {lista(fila.valor).map((v, i) =>
+                hrefs[i] ? (
+                  <a
+                    href={hrefs[i]}
+                    class="flex min-h-11 items-center underline underline-offset-4"
+                    {...(/^https?:/.test(hrefs[i]!) ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {v}
+                  </a>
+                ) : (
+                  <span class="block">{v}</span>
+                ),
+              )}
+            </dd>
+          </div>
+        );
+      })
+    }
+  </dl>
+</div>

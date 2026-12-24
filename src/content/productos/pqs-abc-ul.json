@@ -1,0 +1,17 @@
+{
+  "categoria": "certificados-ul",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "en_menu": true,
+  "titulo": "Extintor portátil americano PQS-ABC con certificación UL",
+  "titulo_corto": "PQS-ABC UL",
+  "resumen": "Extintor portátil americano de polvo químico seco PQS-ABC, con certificación UL.",
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "orden": 1
+}

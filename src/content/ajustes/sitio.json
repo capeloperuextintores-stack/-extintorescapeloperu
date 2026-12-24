@@ -1,0 +1,44 @@
+{
+  "nombre_comercial": "Extintores Capelo Perú",
+  "razon_social": "EXTINTORES CAPELO PERU G&D E.I.R.L.",
+  "lema": "Velando por su Seguridad",
+  "whatsapp": "51954150054",
+  "saludo_whatsapp": "Hola, Extintores Capelo. Quisiera información.",
+  "telefonos": ["954 150 054", "994 015 129", "981 013 666"],
+  "correos": [
+    "ventas@extintorescapeloperu.com",
+    "extintores@extintorescapeloperu.com",
+    "extintorescapeloperu@hotmail.com"
+  ],
+  "direcciones": [
+    {
+      "nombre": "Principal",
+      "direccion": "Av. Gerardo Unger 4511, Urb. Naranjal, Zona Industrial, Independencia, Lima 15311 (CC. Rodeo I)",
+      "maps_url": "https://maps.google.com/?cid=16202393125233264282"
+    },
+    {
+      "nombre": "Sucursal",
+      "direccion": "Calle Las Prensas Nro. 149, Dpto. 4–5, Int. 1, Urb. Naranjal Industrial, Independencia"
+    }
+  ],
+  "horario": [
+    { "dias": "Lunes a viernes", "horas": "8:30 am – 6:00 pm" },
+    { "dias": "Sábado", "horas": "8:30 am – 4:00 pm" }
+  ],
+  "redes": {
+    "facebook": "https://www.facebook.com/capeloperu/",
+    "instagram": "https://www.instagram.com/capeloperu/",
+    "tiktok": "https://www.tiktok.com/@capeloextintoresp",
+    "youtube": "https://www.youtube.com/@capeloextintoresperu1049"
+  },
+  "credenciales": [
+    "Inscrita en el Ministerio de la Producción",
+    "Constancia RNP vigente",
+    "Afiliada a la Cámara de Comercio de Lima",
+    "Socia de ASNEEX",
+    "Norma Indecopi NTP 350.043-1998 y NFPA 10"
+  ],
+  "fundacion": 2007,
+  "seo_titulo": "Extintores Capelo Perú | Venta, recarga y mantenimiento de extintores",
+  "seo_descripcion": "Venta, recarga y mantenimiento de extintores en Lima desde 2007. Capacitaciones y señalización de seguridad. Cotice por WhatsApp."
+}

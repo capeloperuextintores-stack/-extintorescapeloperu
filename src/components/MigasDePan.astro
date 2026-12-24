@@ -1,0 +1,41 @@
+---
+interface Props {
+  items: { texto: string; href: string }[];
+}
+const { items } = Astro.props;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.texto,
+    item: new URL(it.href, Astro.site).href,
+  })),
+};
+const ultimo = items.length - 1;
+---
+
+<nav aria-label="Migas de pan">
+  <ol class="flex items-center text-sm text-tinta-suave">
+    {
+      items.map((it, i) => (
+        <li class={`flex min-w-0 items-center ${i === ultimo ? 'shrink' : 'shrink-0'}`}>
+          {i === ultimo ? (
+            <span aria-current="page" class="block min-h-11 truncate py-3 font-semibold text-tinta">
+              {it.texto}
+            </span>
+          ) : (
+            <>
+              <a href={it.href} class="flex min-h-11 items-center underline-offset-4 hover:text-marca hover:underline">
+                {it.texto}
+              </a>
+              <span aria-hidden="true" class="px-2">›</span>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />

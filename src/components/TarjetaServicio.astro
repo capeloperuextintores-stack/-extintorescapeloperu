@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AgregarCotizacion from './AgregarCotizacion.astro';
+
+interface Props {
+  servicio: CollectionEntry<'servicios'>;
+}
+const { servicio } = Astro.props;
+const d = servicio.data;
+---
+
+<article
+  class="group flex flex-col gap-5 rounded-md border border-linea bg-superficie p-4 shadow-suave transition-colors hover:border-marca md:flex-row md:items-start md:justify-between md:gap-8 md:p-5"
+>
+  <div class="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row">
+    {
+      d.imagen && (
+        <img
+          src={d.imagen}
+          alt={d.imagen_alt ?? ''}
+          width="800"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/3] w-full rounded-sm object-cover sm:w-48 sm:shrink-0"
+        />
+      )
+    }
+    <div class="min-w-0">
+      <h3 class="text-h3 font-semibold leading-tight">
+        <a href={`/servicios/${servicio.id}/`} class="text-tinta underline-offset-4 hover:text-marca hover:underline">{d.titulo}</a>
+      </h3>
+      <p class="mt-2 text-tinta-suave">{d.resumen}</p>
+    </div>
+  </div>
+
+  <div class="flex w-full flex-col gap-4 md:w-72 md:shrink-0">
+    {
+      d.norma && (
+        <dl class="grid grid-cols-[auto_1fr] border border-linea">
+          <dt class="border-r border-linea px-3 py-2 text-[1.0625rem] font-semibold text-marca">Norma</dt>
+          <dd class="px-3 py-2 tabular-nums">{d.norma}</dd>
+        </dl>
+      )
+    }
+    <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="compacta" />
+  </div>
+</article>

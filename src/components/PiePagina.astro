@@ -1,0 +1,55 @@
+---
+import { obtenerSitio } from '../lib/sitio';
+const sitio = await obtenerSitio();
+const redes = [
+  ['Facebook', sitio.redes.facebook],
+  ['Instagram', sitio.redes.instagram],
+  ['TikTok', sitio.redes.tiktok],
+  ['YouTube', sitio.redes.youtube],
+].filter(([, url]) => url) as [string, string][];
+const tel = (t: string) => `tel:+51${t.replace(/\D/g, '')}`;
+const enlace = 'underline underline-offset-4 decoration-white/40 hover:decoration-chispa hover:text-white';
+const titulo = 'mb-3 text-[1.0625rem] font-semibold text-chispa';
+---
+
+<footer class="sobre-marca bg-noche pt-16 pb-24 text-white/85 tabular-nums">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
+    <div>
+      <p class="text-h3 font-bold text-white">{sitio.nombre_comercial}</p>
+      <p class="mt-1 text-white">{sitio.lema}</p>
+      <p class="medida mt-6 text-sm">{sitio.credenciales.join(' · ')}</p>
+    </div>
+
+    <div>
+      <h2 class={titulo}>Contacto</h2>
+      <ul class="space-y-1">
+        {sitio.telefonos.map((t) => <li><a class={enlace} href={tel(t)}>{t}</a></li>)}
+        {sitio.correos.map((c) => <li class="break-all"><a class={enlace} href={`mailto:${c}`}>{c}</a></li>)}
+      </ul>
+      {sitio.direcciones.map((d) => (
+        <p class="mt-4 text-sm">
+          <span class="font-semibold text-white">{d.nombre}:</span>
+          {d.maps_url ? <a class={enlace} href={d.maps_url} target="_blank" rel="noopener"> {d.direccion}</a> : ` ${d.direccion}`}
+        </p>
+      ))}
+    </div>
+
+    <div>
+      <h2 class={titulo}>Horario</h2>
+      <ul class="space-y-1">
+        {sitio.horario.map((h) => <li>{h.dias}: {h.horas}</li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class={titulo}>Síguenos</h2>
+      <ul class="space-y-1">
+        {redes.map(([nombre, url]) => <li><a class={enlace} href={url} target="_blank" rel="noopener">{nombre}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <p class="mx-auto mt-12 max-w-7xl border-t border-white/20 px-4 pt-6 text-sm sm:px-6">
+    &copy; {new Date().getFullYear()} {sitio.razon_social}
+  </p>
+</footer>

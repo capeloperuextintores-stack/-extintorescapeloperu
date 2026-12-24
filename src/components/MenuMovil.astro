@@ -1,0 +1,149 @@
+---
+import Icono from './Icono.astro';
+import { menuPrincipal, obtenerMegaMenus } from '../lib/navegacion';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const megaMenus = await obtenerMegaMenus();
+const sitio = await obtenerSitio();
+const fila = 'flex min-h-12 items-center rounded-sm py-2 text-lg font-medium hover:text-chispa';
+---
+
+<div data-menu-movil>
+  <button
+    type="button"
+    data-abrir
+    aria-expanded="false"
+    aria-controls="menu-movil"
+    aria-label="Abrir menú"
+    class="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
+  >
+    <Icono name="menu" class="size-6" />
+  </button>
+
+  <div
+    id="menu-movil"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú principal"
+    class="sobre-marca fixed inset-0 z-50 flex flex-col overflow-y-auto bg-marca text-white"
+  >
+    <div class="flex h-16 shrink-0 items-center justify-end px-4">
+      <button
+        type="button"
+        data-cerrar
+        aria-label="Cerrar menú"
+        class="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
+      >
+        <Icono name="x" class="size-6" />
+      </button>
+    </div>
+
+    <nav aria-label="Principal" class="px-6">
+      <ul class="divide-y divide-white/20">
+        {menuPrincipal.map((item) => {
+          const mega = item.megaMenu ? megaMenus[item.megaMenu] : null;
+          return (
+            <li>
+              {mega ? (
+                <>
+                  <button
+                    type="button"
+                    data-acordeon
+                    aria-expanded="false"
+                    aria-controls={`acordeon-${item.megaMenu}`}
+                    class={`group w-full justify-between ${fila}`}
+                  >
+                    {item.texto}
+                    <Icono name="chevron-down" class="size-5 transition-transform duration-200 group-aria-expanded:rotate-180" />
+                  </button>
+                  <div id={`acordeon-${item.megaMenu}`} hidden class="pb-4">
+                    {mega.columnas.map((col) => (
+                      <div class="mt-3 first:mt-0">
+                        <p class="text-[1.0625rem] font-semibold text-chispa">
+                          {col.href ? <a href={col.href} class="flex min-h-11 items-center hover:underline underline-offset-4">{col.titulo}</a> : col.titulo}
+                        </p>
+                        <ul>
+                          {col.enlaces.map((e) => (
+                            <li><a href={e.href} class="flex min-h-11 items-center pl-3 text-base hover:text-chispa">{e.texto}</a></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <a href={mega.verTodos.href} class="mt-3 flex min-h-11 items-center text-base font-semibold underline underline-offset-4 hover:text-chispa">
+                      {mega.verTodos.texto}
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <a href={item.href} class={fila}>{item.texto}</a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="mt-auto space-y-1 px-6 pb-8 pt-8 text-base tabular-nums">
+      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class="flex min-h-11 items-center gap-3 hover:text-chispa">
+        <Icono name="whatsapp" class="size-5" /> WhatsApp
+      </a>
+      {sitio.telefonos.map((t) => (
+        <a href={`tel:+51${t.replace(/\s/g, '')}`} class="flex min-h-11 items-center gap-3 hover:text-chispa">
+          <Icono name="phone" class="size-5" /> {t}
+        </a>
+      ))}
+      <a href={`mailto:${sitio.correos[0]}`} class="flex min-h-11 items-center gap-3 break-all hover:text-chispa">
+        <Icono name="mail" class="size-5 shrink-0" /> {sitio.correos[0]}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-menu-movil]')!;
+  const abrirBtn = raiz.querySelector<HTMLButtonElement>('[data-abrir]')!;
+  const panel = raiz.querySelector<HTMLElement>('#menu-movil')!;
+  const FOCOS = 'a[href], button:not([disabled])';
+
+  function fijar(abrir: boolean) {
+    panel.hidden = !abrir;
+    abrirBtn.setAttribute('aria-expanded', String(abrir));
+    document.body.style.overflow = abrir ? 'hidden' : '';
+    if (abrir) panel.querySelector<HTMLElement>('[data-cerrar]')!.focus();
+    else abrirBtn.focus();
+  }
+
+  abrirBtn.addEventListener('click', () => fijar(true));
+  panel.querySelector('[data-cerrar]')!.addEventListener('click', () => fijar(false));
+  panel.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) fijar(false); // enlaces a la misma página
+  });
+
+  panel.querySelectorAll<HTMLButtonElement>('[data-acordeon]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(abrir));
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !abrir;
+    }),
+  );
+
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return fijar(false);
+    if (e.key !== 'Tab') return;
+    // foco atrapado: solo los elementos visibles (los acordeones cerrados tienen hidden)
+    const f = [...panel.querySelectorAll<HTMLElement>(FOCOS)].filter((el) => el.offsetParent !== null);
+    const primero = f[0], ultimo = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  });
+
+  // al pasar a escritorio con el menú abierto, ciérralo sin robar el foco
+  matchMedia('(min-width: 64rem)').addEventListener('change', (m) => {
+    if (m.matches && !panel.hidden) {
+      panel.hidden = true;
+      abrirBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+</script>

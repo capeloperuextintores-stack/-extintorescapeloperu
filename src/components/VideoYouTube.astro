@@ -1,0 +1,55 @@
+---
+import Icono from './Icono.astro';
+
+interface Props {
+  id: string;
+  titulo: string;
+  miniatura?: string;
+}
+const { id, titulo, miniatura } = Astro.props;
+---
+
+<figure class="m-0">
+  <a
+    href={`https://www.youtube.com/watch?v=${id}`}
+    data-video={id}
+    data-titulo={titulo}
+    aria-label={`Reproducir video: ${titulo}`}
+    class="group relative block aspect-video w-full overflow-hidden rounded-md bg-noche focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+  >
+    {
+      miniatura ? (
+        <img src={miniatura} alt="" width="480" height="360" loading="lazy" class="size-full object-cover" />
+      ) : (
+        <span class="flex size-full items-center bg-marca p-6 text-xl font-bold leading-tight text-white sobre-marca">
+          <span class="line-clamp-4">{titulo}</span>
+        </span>
+      )
+    }
+    <span class="absolute inset-0 flex items-center justify-center">
+      <span
+        class="flex size-16 items-center justify-center rounded-full bg-accion text-white shadow-lg transition-colors duration-200 group-hover:bg-accion-hover"
+      >
+        <Icono name="play" class="size-7 fill-current" />
+      </span>
+    </span>
+  </a>
+  <figcaption class="mt-2 text-base font-medium text-tinta">{titulo}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((enlace) => {
+    enlace.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${enlace.dataset.video}?autoplay=1`;
+      iframe.title = enlace.dataset.titulo ?? '';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'aspect-video w-full rounded-md';
+      enlace.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>

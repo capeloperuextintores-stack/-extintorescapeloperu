@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../../../layouts/Base.astro';
+import MigasDePan from '../../../components/MigasDePan.astro';
+import ClaseFuego from '../../../components/ClaseFuego.astro';
+import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
+import TarjetaProducto from '../../../components/TarjetaProducto.astro';
+import { agruparPorCategoria, agruparEspecificaciones, relacionados } from '../../../lib/catalogo';
+import { obtenerSitio } from '../../../lib/sitio';
+
+export async function getStaticPaths() {
+  const categorias = await getCollection('categorias');
+  const productos = await getCollection('productos');
+  const grupos = agruparPorCategoria(categorias, productos);
+  return [...grupos].flatMap(([id, lista]) => {
+    const cat = categorias.find((c) => c.id === id)!;
+    return lista.map((p) => ({
+      params: { categoria: id, producto: p.id },
+      props: { producto: p, cat, rel: relacionados(p, productos, 3) },
+    }));
+  });
+}
+
+const { producto, cat, rel } = Astro.props;
+const d = producto.data;
+const sitio = await obtenerSitio();
+const nombre = d.titulo_corto ?? d.titulo;
+const condensado = 'font-stretch: 75%; font-weight: 800;';
+const clases = d.clases_fuego ?? [];
+const tablas = agruparEspecificaciones(d.especificaciones ?? []);
+const html = d.descripcion ? (marked.parse(d.descripcion, { async: false }) as string) : '';
+const origen = d.origen && d.origen !== 'No aplica' ? d.origen : undefined;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: d.titulo,
+  description: d.resumen,
+  ...(d.imagen && { image: new URL(d.imagen, Astro.site).href }),
+  category: cat.data.titulo,
+  url: new URL(`/productos/${cat.id}/${producto.id}/`, Astro.site).href,
+};
+const enlaceAccion =
+  'inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+---
+
+<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen}>
+  <MigasDePan
+    items={[
+      { texto: 'Inicio', href: '/' },
+      { texto: 'Productos', href: '/productos/' },
+      { texto: cat.data.titulo, href: `/productos/${cat.id}/` },
+      { texto: nombre, href: `/productos/${cat.id}/${producto.id}/` },
+    ]}
+  />
+
+  <div class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      {
+        d.imagen ? (
+          <div class="relative rounded-md border border-linea bg-superficie">
+            <img
+              src={d.imagen}
+              alt={d.imagen_alt}
+              width="1200"
+              height="1200"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-square w-full object-contain p-6"
+            />
+          </div>
+        ) : (
+          <div aria-hidden="true" class="flex aspect-[4/3] flex-col justify-between rounded-md bg-papel p-8 ring-1 ring-linea">
+            <span class="text-display leading-none text-marca" style={condensado}>
+              {nombre}
+            </span>
+            {clases.length > 0 && (
+              <span class="flex flex-wrap gap-3">
+                {clases.map((c) => <ClaseFuego clase={c} tamano={56} />)}
+              </span>
+            )}
+          </div>
+        )
+      }
+      {
+        d.galeria && d.galeria.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-3">
+            {d.galeria.map((g) => (
+              <li>
+                <a href={g.imagen} class="block rounded-md border border-linea bg-superficie hover:border-marca">
+                  <img src={g.imagen} alt={g.alt} width="96" height="96" loading="lazy" class="size-20 object-contain p-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="flex flex-col gap-6 lg:col-span-5">
+      <h1 class="text-display leading-[0.95] font-bold text-marca text-balance" style={condensado}>{d.titulo}</h1>
+      {
+        (d.certificacion === 'UL' || origen) && (
+          <p class="flex flex-wrap items-center gap-3 font-medium">
+            {d.certificacion === 'UL' && (
+              <span class="rounded-sm border border-marca px-2 py-0.5 text-sm font-bold text-marca">UL</span>
+            )}
+            {origen && <span class="text-tinta-suave">Origen {origen.toLowerCase()}</span>}
+          </p>
+        )
+      }
+      <p class="text-cuerpo">{d.resumen}</p>
+      {
+        clases.length > 0 && (
+          <ul class="flex flex-col gap-2">
+            {clases.map((c) => (
+              <li>
+                <ClaseFuego clase={c} tamano={28} etiqueta />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={d.capacidades ?? []} variante="amplia" />
+      {
+        d.ficha_tecnica && (
+          <a href={d.ficha_tecnica} class={enlaceAccion} target="_blank" rel="noopener">
+            Descargar ficha técnica (PDF)
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    tablas.length > 0 && (
+      <section class="mt-16" aria-labelledby="especificaciones">
+        <h2 id="especificaciones" class="mb-6 text-h2 font-bold leading-tight">Especificaciones</h2>
+        <div class="flex flex-col gap-8 lg:max-w-4xl">
+          {tablas.map((t) => (
+            <table class="tabla-control">
+              {t.grupo && <caption>{t.grupo}</caption>}
+              <tbody>
+                {t.filas.map((f) => (
+                  <tr>
+                    <th scope="row" class="w-2/5">{f.nombre}</th>
+                    <td>{f.valor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {html && <section class="prosa mt-16" set:html={html} />}
+
+  {
+    rel.length > 0 && (
+      <section class="mt-16" aria-labelledby="relacionados">
+        <h2 id="relacionados" class="mb-6 text-h2 font-bold leading-tight">Otros productos</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {rel.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\u003c')} />
+</Base>

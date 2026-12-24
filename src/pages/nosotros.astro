@@ -1,0 +1,88 @@
+---
+import { getEntry } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import MigasDePan from '../components/MigasDePan.astro';
+import FichaDatos from '../components/FichaDatos.astro';
+import { obtenerSitio } from '../lib/sitio';
+
+const pagina = await getEntry('nosotros', 'nosotros');
+if (!pagina) throw new Error("Falta src/content/paginas/nosotros.json");
+const d = pagina.data;
+const sitio = await obtenerSitio();
+const [presentacion, mision, vision] = await Promise.all(
+  [d.presentacion, d.mision, d.vision].map((t) => marked.parse(t)),
+);
+const plano = d.presentacion.replace(/[*_#>`[\]]|\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+const descripcion = d.seo_descripcion ?? plano.slice(0, 155);
+const filas = [
+  { etiqueta: 'Desde', valor: String(sitio.fundacion) },
+  ...sitio.credenciales.map((c) => ({ etiqueta: 'Credencial', valor: c })),
+  { etiqueta: 'Razón social', valor: sitio.razon_social },
+];
+---
+
+<Base titulo={`Nosotros | ${sitio.nombre_comercial}`} descripcion={descripcion}>
+  <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Nosotros', href: '/nosotros/' }]} />
+  <div class="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h1 class="text-h2 font-bold leading-tight text-marca">{d.titulo}</h1>
+      <div class="prosa mt-6" set:html={presentacion} />
+      {
+        d.imagen && (
+          <img
+            src={d.imagen}
+            alt={d.imagen_alt ?? ''}
+            width="800"
+            height="600"
+            loading="lazy"
+            class="mt-8 aspect-[4/3] w-full rounded-md object-cover"
+          />
+        )
+      }
+    </div>
+    <aside class="lg:col-span-5">
+      <FichaDatos titulo="Credenciales" filas={filas} />
+    </aside>
+  </div>
+
+  <section class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <h2 class="text-h2 font-bold leading-tight text-marca">Misión</h2>
+      <div class="prosa mt-4" set:html={mision} />
+    </div>
+    <div class="lg:col-span-4 lg:col-start-9 lg:pt-16">
+      <h2 class="text-h3 font-semibold text-marca">Visión</h2>
+      <div class="prosa mt-3" set:html={vision} />
+    </div>
+  </section>
+
+  <section class="mt-16 border-t border-linea pt-8 lg:mt-24" aria-labelledby="valores">
+    <h2 id="valores" class="text-h3 font-semibold text-marca">Valores</h2>
+    <ul class="mt-3 flex flex-wrap text-h3 font-bold">
+      {
+        d.valores.map((v, i) => (
+          <li class="flex items-center">
+            {i > 0 && <span aria-hidden="true" class="px-3 text-llama">·</span>}
+            {v}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-16 flex flex-wrap items-center gap-4 lg:mt-24">
+    <a
+      href="/cotizacion/"
+      class="sobre-marca inline-flex min-h-12 items-center rounded-md bg-accion px-6 font-semibold text-white hover:bg-accion-hover"
+    >
+      Pedir cotización
+    </a>
+    <a
+      href="/contacto/"
+      class="inline-flex min-h-12 items-center rounded-md border-2 border-marca px-6 font-semibold text-marca hover:bg-marca hover:text-white"
+    >
+      Contacto
+    </a>
+  </section>
+</Base>

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+/* wdth.css trae los ejes wght y wdth de Archivo */
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --color-marca: #0004a8;
+  --color-marca-oscuro: #383086;
+  --color-noche: #0b0c3a;
+  --color-accion: #e61b22;
+  --color-accion-hover: #c4141a;
+  --color-llama: #f6980c;
+  --color-chispa: #ffe201;
+  --color-papel: #f7f7fb;
+  --color-superficie: #ffffff;
+  --color-linea: #d9dae8;
+  --color-borde-campo: #8a8ca8;
+  --color-tinta: #12132e;
+  --color-tinta-suave: #4a4c6b;
+  --color-error: #b3261e;
+  --color-whatsapp: #25d366;
+
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  --shadow-suave: 0 1px 2px rgb(18 19 46 / 0.06), 0 4px 12px rgb(18 19 46 / 0.06);
+
+  --text-cuerpo: 1.0625rem;
+  --text-cuerpo--line-height: 1.6;
+  --text-h3: 1.25rem;
+  --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+  --text-display--letter-spacing: -0.02em;
+}
+
+/* Medida de lectura (constitución §3): se aplica solo al texto corrido, con class="medida" */
+@utility medida {
+  max-width: 68ch;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+
+  ::selection {
+    background-color: var(--color-chispa);
+    color: var(--color-tinta);
+  }
+
+  input, textarea, select {
+    caret-color: var(--color-accion);
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: var(--color-marca) var(--color-papel);
+  }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-papel); }
+  ::-webkit-scrollbar-thumb { background: var(--color-marca); border-radius: var(--radius-sm); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 2px;
+  }
+  .sobre-marca :focus-visible {
+    outline-color: var(--color-llama);
+  }
+}
+
+/* Las utilidades de display (flex, grid) no deben anular el atributo hidden */
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Texto en markdown (HTML de marked) */
+@layer components {
+  .prosa { max-width: 68ch; }
+  .prosa > * + * { margin-top: 1rem; }
+  .prosa h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; font-size: var(--text-h2); font-weight: 700; line-height: 1.15; }
+  .prosa h3 { margin-top: 2rem; margin-bottom: 0.5rem; font-size: var(--text-h3); font-weight: 600; line-height: 1.25; }
+  .prosa ul { list-style: disc; padding-left: 1.5rem; }
+  .prosa ol { list-style: decimal; padding-left: 1.5rem; }
+  .prosa li + li { margin-top: 0.25rem; }
+  .prosa a { color: var(--color-marca); text-decoration: underline; text-underline-offset: 3px; }
+  .prosa a:hover { color: var(--color-marca-oscuro); }
+  .prosa table { width: 100%; border-collapse: collapse; }
+  .prosa th, .prosa td { border: 1px solid var(--color-linea); padding: 0.5rem 0.75rem; text-align: left; }
+
+  /* Tarjeta de control: especificaciones */
+  .tabla-control { width: 100%; border-collapse: collapse; background: var(--color-superficie); }
+  .tabla-control caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+  .tabla-control th, .tabla-control td { border: 1px solid var(--color-linea); padding: 0.625rem 0.875rem; text-align: left; vertical-align: top; }
+  .tabla-control th { font-size: 1.0625rem; font-weight: 600; color: var(--color-marca); }
+  .tabla-control td { font-variant-numeric: tabular-nums; }
+}

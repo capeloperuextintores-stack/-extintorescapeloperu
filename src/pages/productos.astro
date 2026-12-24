@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FiltroClases from '../components/FiltroClases.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import { agruparPorCategoria } from '../lib/catalogo';
+import { obtenerSitio } from '../lib/sitio';
+
+const sitio = await obtenerSitio();
+const categorias = await getCollection('categorias');
+const productos = await getCollection('productos');
+const grupos = agruparPorCategoria(categorias, productos);
+const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => productos.some((p) => p.data.clases_fuego?.includes(c as 'A')));
+const secciones = categorias
+  .map((c) => ({ c, lista: grupos.get(c.id)! }))
+  .filter((s) => s.lista.length > 0)
+  .sort((a, b) => a.c.data.orden - b.c.data.orden);
+---
+
+<Base
+  titulo={`Productos | ${sitio.nombre_comercial}`}
+  descripcion="Extintores portátiles, rodantes y automáticos, certificados UL, accesorios y señalización. Cotice sin compromiso por WhatsApp."
+>
+  <h1 class="text-display font-bold text-marca" style="font-stretch: 75%; font-weight: 800;">Productos</h1>
+  <div data-filtrable class="mt-10">
+    <FiltroClases clases={clases} total={productos.length} />
+    <div class="flex flex-col gap-14">
+      {
+        secciones.map(({ c, lista }) => (
+          <section data-seccion aria-labelledby={`cat-${c.id}`}>
+            <h2 id={`cat-${c.id}`} class="mb-6 text-h2 font-bold leading-tight">
+              <a href={`/productos/${c.id}/`} class="underline-offset-4 hover:text-marca hover:underline">
+                {c.data.titulo}
+              </a>
+            </h2>
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {lista.map((p) => <TarjetaProducto producto={p} categoria={c.id} />)}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>

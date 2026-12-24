@@ -1,0 +1,13 @@
+{
+  "titulo": "Extintor automático asiático PQS-ABC",
+  "titulo_corto": "Automático PQS-ABC",
+  "categoria": "extintores",
+  "resumen": "Extintor automático de polvo químico seco PQS-ABC, de procedencia asiática.",
+  "clases_fuego": ["A", "B", "C"],
+  "agente": "PQS",
+  "tipo": "Automático",
+  "certificacion": "Sin certificación",
+  "origen": "Asiático",
+  "en_menu": true,
+  "orden": 3
+}

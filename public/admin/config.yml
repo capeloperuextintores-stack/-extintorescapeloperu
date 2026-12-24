@@ -1,0 +1,303 @@
+# Cómo entrar al administrador:
+# - En local: abrir `npm run dev` y entrar en Chrome o Edge a
+#   http://localhost:4321/admin/index.html -> "Work with Local Repository"
+#   y elegir la carpeta del proyecto. Los cambios se guardan en los archivos.
+# - Online: entrar con un token de acceso personal de GitHub (con permiso
+#   de escritura sobre el repositorio).
+# Los campos de `ajustes` deben coincidir con el schema de src/content.config.ts.
+
+backend:
+  name: github
+  # Repositorio de GitHub donde el CMS guarda los cambios.
+  repo: capeloperuextintores-stack/web-extintores-capelo
+  branch: main
+
+site_url: https://www.extintorescapeloperu.com.pe
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: categorias
+    label: Categorías
+    label_singular: Categoría
+    folder: src/content/categorias
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: descripcion, label: Descripción, widget: text, required: false }
+      - { name: imagen, label: Imagen, widget: image, required: false }
+      - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+      - { name: orden, label: Orden, widget: number, value_type: int }
+
+  - name: productos
+    label: Productos
+    label_singular: Producto
+    folder: src/content/productos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: titulo_corto, label: Título corto (menú), widget: string, required: false }
+      - name: categoria
+        label: Categoría
+        widget: relation
+        collection: categorias
+        value_field: '{{slug}}'
+        search_fields: [titulo]
+        display_fields: [titulo]
+        hint: Si borra una categoría con productos, la web no se actualiza hasta corregirlos
+      - name: resumen
+        label: Resumen
+        widget: text
+        pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
+      - { name: imagen, label: Imagen, widget: image, required: false }
+      - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+      - name: galeria
+        label: Galería
+        widget: list
+        required: false
+        fields:
+          - { name: imagen, label: Imagen, widget: image }
+          - { name: alt, label: Texto alternativo, widget: string }
+      - name: clases_fuego
+        label: Clases de fuego
+        widget: select
+        multiple: true
+        required: false
+        options: [A, B, C, D, K]
+      - name: agente
+        label: Agente
+        widget: select
+        required: false
+        options: [PQS, CO2, Agua, Agua pulverizada, Espuma, Halotron, Acetato de potasio, No aplica]
+      - name: tipo
+        label: Tipo
+        widget: select
+        required: false
+        options: [Portátil, Rodante, Automático, Accesorio, Señalización]
+      - name: certificacion
+        label: Certificación
+        widget: select
+        required: false
+        options: [Sin certificación, UL]
+      - name: origen
+        label: Origen
+        widget: select
+        required: false
+        options: [Asiático, Americano, Nacional, No aplica]
+      - name: capacidades
+        label: Capacidades o modelos (se eligen al cotizar)
+        widget: list
+        required: false
+        field: { name: capacidad, label: Capacidad o modelo, widget: string }
+      - name: especificaciones
+        label: Especificaciones
+        widget: list
+        required: false
+        fields:
+          - { name: grupo, label: Grupo (p. ej. una capacidad), widget: string, required: false }
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: valor, label: Valor, widget: string }
+      - { name: descripcion, label: Descripción, widget: richtext, required: false }
+      - { name: ficha_tecnica, label: Ficha técnica (PDF), widget: file, required: false }
+      - { name: en_menu, label: Mostrar en el menú, widget: boolean, required: false }
+      - { name: destacado, label: Destacado, widget: boolean, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, required: false }
+
+  - name: servicios
+    label: Servicios
+    label_singular: Servicio
+    folder: src/content/servicios
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    sortable_fields: [orden, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: titulo_corto, label: Título corto (menú), widget: string, required: false }
+      - { name: grupo, label: Grupo, widget: select, options: [Mantenimiento, Capacitaciones, Instalaciones] }
+      - name: resumen
+        label: Resumen
+        widget: text
+        pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
+      - { name: imagen, label: Imagen, widget: image, required: false }
+      - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+      - name: opciones
+        label: Opciones (se eligen al cotizar)
+        widget: list
+        required: false
+        field: { name: opcion, label: Opción, widget: string }
+      - { name: descripcion, label: Descripción, widget: richtext, required: false }
+      - { name: norma, label: Norma, widget: string, required: false }
+      - { name: en_menu, label: Mostrar en el menú, widget: boolean, required: false }
+      - { name: orden, label: Orden, widget: number, value_type: int, required: false }
+
+  - name: ajustes
+    label: Ajustes
+    files:
+      - name: sitio
+        label: Datos del sitio
+        file: src/content/ajustes/sitio.json
+        format: json
+        fields:
+          - { name: nombre_comercial, label: Nombre comercial, widget: string }
+          - { name: razon_social, label: Razón social, widget: string }
+          - { name: lema, label: Lema, widget: string }
+          - name: whatsapp
+            label: WhatsApp
+            widget: string
+            pattern: ['^51\d{9}$', 'Código 51 + 9 dígitos, sin espacios']
+          - { name: saludo_whatsapp, label: Saludo de WhatsApp, widget: string }
+          - name: telefonos
+            label: Teléfonos
+            widget: list
+            field: { name: telefono, label: Teléfono, widget: string }
+          - name: correos
+            label: Correos
+            widget: list
+            field: { name: correo, label: Correo, widget: string }
+          - name: direcciones
+            label: Direcciones
+            widget: list
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: direccion, label: Dirección, widget: string }
+              - { name: maps_url, label: Enlace de Google Maps, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+          - name: horario
+            label: Horario
+            widget: list
+            fields:
+              - { name: dias, label: Días, widget: string }
+              - { name: horas, label: Horas, widget: string }
+          - name: redes
+            label: Redes sociales
+            widget: object
+            fields:
+              - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+              - { name: instagram, label: Instagram, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+              - { name: tiktok, label: TikTok, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+              - { name: youtube, label: YouTube, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+          - name: credenciales
+            label: Credenciales
+            widget: list
+            field: { name: credencial, label: Credencial, widget: string }
+          - { name: fundacion, label: Año de fundación, widget: number, value_type: int }
+          - { name: seo_titulo, label: Título SEO, widget: string }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text }
+
+  - name: paginas
+    label: Páginas
+    files:
+      - name: inicio
+        label: Inicio
+        file: src/content/paginas/inicio.json
+        format: json
+        fields:
+          - { name: seo_titulo, label: Título SEO, widget: string, required: false }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
+          - { name: heroe_titulo, label: Título principal, widget: string }
+          - { name: heroe_apoyo, label: Línea de apoyo del título, widget: string }
+          - { name: heroe_texto, label: Texto de presentación, widget: text, required: false }
+          - { name: recarga_titulo, label: Título de recarga, widget: string }
+          - { name: recarga_texto, label: Texto de recarga, widget: richtext }
+          - { name: imagen, label: Imagen, widget: image, required: false }
+          - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: cotizar_texto, label: Texto de cómo cotizar, widget: string }
+          - { name: cierre_titulo, label: Título de cierre, widget: string }
+          - { name: cierre_texto, label: Texto de cierre, widget: string, required: false }
+      - name: nosotros
+        label: Nosotros
+        file: src/content/paginas/nosotros.json
+        format: json
+        fields:
+          - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
+          - { name: titulo, label: Título, widget: string }
+          - { name: presentacion, label: Presentación, widget: richtext }
+          - { name: mision, label: Misión, widget: text }
+          - { name: vision, label: Visión, widget: text }
+          - name: valores
+            label: Valores
+            widget: list
+            min: 1
+            field: { name: valor, label: Valor, widget: string }
+          - { name: imagen, label: Imagen, widget: image, required: false }
+          - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+
+  - name: blog
+    label: Blog
+    label_singular: Artículo
+    folder: src/content/blog
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    sortable_fields: [fecha, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - name: resumen
+        label: Resumen
+        widget: text
+        pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres']
+      - { name: imagen, label: Imagen, widget: image, required: false }
+      - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
+      - { name: autor, label: Autor, widget: string, required: false }
+      - { name: cuerpo, label: Cuerpo, widget: richtext }
+      - { name: borrador, label: Borrador (no se publica), widget: boolean, required: false, default: false }
+
+  - name: galeria
+    label: Galería
+    label_singular: Álbum
+    folder: src/content/galeria
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: '{{slug}}'
+    sortable_fields: [fecha, titulo]
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { name: descripcion, label: Descripción, widget: text, required: false }
+      - name: fotos
+        label: Fotos
+        widget: list
+        required: false
+        fields:
+          - { name: imagen, label: Imagen, widget: image }
+          - { name: alt, label: Texto alternativo, widget: string, hint: Describa la foto para quien no la ve }
+          - { name: pie, label: Pie de foto, widget: string, required: false }
+      - name: videos
+        label: Videos de YouTube
+        widget: list
+        required: false
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - name: url
+            label: Enlace de YouTube
+            widget: string
+            hint: Pegue el enlace del video de YouTube
+            pattern: ['^https://(www\.|m\.)?(youtube\.com|youtu\.be)/', 'Enlace de YouTube']
+          - { name: miniatura, label: Miniatura, widget: image, required: false, hint: "Si no sube miniatura, se muestra una tarjeta con el título" }

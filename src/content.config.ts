@@ -1,0 +1,187 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { idYouTube } from './lib/youtube.ts';
+
+const ajustes = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/ajustes' }),
+  schema: z.object({
+    nombre_comercial: z.string(),
+    razon_social: z.string(),
+    lema: z.string(),
+    whatsapp: z.string().regex(/^51\d{9}$/),
+    saludo_whatsapp: z.string(),
+    telefonos: z.array(z.string()),
+    correos: z.array(z.string()),
+    direcciones: z.array(
+      z.object({ nombre: z.string(), direccion: z.string(), maps_url: z.string().url().optional() }),
+    ),
+    horario: z.array(z.object({ dias: z.string(), horas: z.string() })),
+    redes: z.object({
+      facebook: z.string().url().optional(),
+      instagram: z.string().url().optional(),
+      tiktok: z.string().url().optional(),
+      youtube: z.string().url().optional(),
+    }),
+    credenciales: z.array(z.string()),
+    fundacion: z.number().int(),
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+  }),
+});
+
+// Sveltia puede guardar "" o null en un opcional vacío: se trata como ausente.
+const opc = <T extends z.ZodType>(s: T) =>
+  z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
+
+const conAlt = <T extends { imagen?: string; imagen_alt?: string }>(d: T, ctx: z.RefinementCtx) => {
+  if (d.imagen && !d.imagen_alt) {
+    ctx.addIssue({ code: 'custom', path: ['imagen_alt'], message: 'imagen_alt es obligatorio si hay imagen' });
+  }
+};
+
+const resumen = z.string().max(140);
+
+const categorias = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/categorias' }),
+  schema: z
+    .object({
+      titulo: z.string(),
+      descripcion: opc(z.string()),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      orden: z.number(),
+    })
+    .superRefine(conAlt),
+});
+
+const productos = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/productos' }),
+  schema: z
+    .object({
+      titulo: z.string(),
+      titulo_corto: opc(z.string()),
+      categoria: reference('categorias'),
+      resumen,
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      galeria: z.array(z.object({ imagen: z.string(), alt: z.string() })).optional(),
+      clases_fuego: z.array(z.enum(['A', 'B', 'C', 'D', 'K'])).optional(),
+      agente: opc(
+        z.enum(['PQS', 'CO2', 'Agua', 'Agua pulverizada', 'Espuma', 'Halotron', 'Acetato de potasio', 'No aplica']),
+      ),
+      tipo: opc(z.enum(['Portátil', 'Rodante', 'Automático', 'Accesorio', 'Señalización'])),
+      certificacion: opc(z.enum(['Sin certificación', 'UL'])),
+      origen: opc(z.enum(['Asiático', 'Americano', 'Nacional', 'No aplica'])),
+      capacidades: z.array(z.string()).optional(),
+      especificaciones: z
+        .array(z.object({ grupo: opc(z.string()), nombre: z.string(), valor: z.string() }))
+        .optional(),
+      descripcion: opc(z.string()),
+      ficha_tecnica: opc(z.string()),
+      en_menu: z.boolean().optional(),
+      destacado: z.boolean().optional(),
+      orden: opc(z.number()),
+    })
+    .superRefine(conAlt),
+});
+
+const servicios = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/servicios' }),
+  schema: z
+    .object({
+      titulo: z.string(),
+      titulo_corto: opc(z.string()),
+      grupo: z.enum(['Mantenimiento', 'Capacitaciones', 'Instalaciones']),
+      resumen,
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      opciones: z.array(z.string()).optional(),
+      descripcion: opc(z.string()),
+      norma: opc(z.string()),
+      en_menu: z.boolean().optional(),
+      orden: opc(z.number()),
+    })
+    .superRefine(conAlt),
+});
+
+const paginaUnica = (archivo: string) =>
+  glob({ pattern: archivo, base: './src/content/paginas' });
+
+const inicio = defineCollection({
+  loader: paginaUnica('inicio.json'),
+  schema: z
+    .object({
+      seo_titulo: opc(z.string()),
+      seo_descripcion: opc(z.string()),
+      heroe_titulo: z.string(),
+      heroe_apoyo: z.string(),
+      heroe_texto: opc(z.string()),
+      recarga_titulo: z.string(),
+      recarga_texto: z.string(),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      cotizar_texto: z.string(),
+      cierre_titulo: z.string(),
+      cierre_texto: opc(z.string()),
+    })
+    .superRefine(conAlt),
+});
+
+const nosotros = defineCollection({
+  loader: paginaUnica('nosotros.json'),
+  schema: z
+    .object({
+      seo_descripcion: opc(z.string()),
+      titulo: z.string(),
+      presentacion: z.string(),
+      mision: z.string(),
+      vision: z.string(),
+      valores: z.array(z.string()).min(1),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+    })
+    .superRefine(conAlt),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/blog' }),
+  schema: z
+    .object({
+      titulo: z.string(),
+      fecha: z.coerce.date(),
+      resumen: z.string().max(160),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      autor: opc(z.string()),
+      cuerpo: z.string(),
+      borrador: z.boolean().optional(),
+    })
+    .superRefine(conAlt),
+});
+
+const galeria = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/galeria' }),
+  schema: z
+    .object({
+      titulo: z.string(),
+      fecha: z.coerce.date(),
+      descripcion: opc(z.string()),
+      fotos: z
+        .array(z.object({ imagen: z.string(), alt: z.string().min(1), pie: opc(z.string()) }))
+        .default([]),
+      videos: z.array(z.object({ titulo: z.string(), url: z.string(), miniatura: opc(z.string()) })).default([]),
+    })
+    .superRefine((d, ctx) => {
+      if (d.fotos.length === 0 && d.videos.length === 0) {
+        ctx.addIssue({ code: 'custom', message: 'Agregue al menos una foto o un video' });
+      }
+      d.videos.forEach((v, i) => {
+        if (idYouTube(v.url) === null) {
+          ctx.addIssue({ code: 'custom', path: ['videos', i, 'url'], message: 'Enlace de YouTube no válido' });
+        }
+      });
+    }),
+});
+
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, blog, galeria };

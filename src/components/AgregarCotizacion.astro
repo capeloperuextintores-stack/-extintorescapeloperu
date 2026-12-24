@@ -1,0 +1,100 @@
+---
+import Icono from './Icono.astro';
+
+interface Props {
+  tipo: 'producto' | 'servicio';
+  slug: string;
+  titulo: string;
+  opciones?: string[];
+  variante?: 'compacta' | 'amplia';
+}
+const { tipo, slug, titulo, opciones = [], variante = 'compacta' } = Astro.props;
+const amplia = variante === 'amplia';
+const campo =
+  'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca disabled:cursor-not-allowed disabled:opacity-60';
+---
+
+<form method="get" action="/cotizacion/" data-cotizar class="flex flex-col gap-3">
+  <input type="hidden" name="tipo" value={tipo} />
+  <input type="hidden" name="slug" value={slug} />
+  <input type="hidden" name="titulo" value={titulo} />
+  {
+    opciones.length >= 2 && (
+      <label class="flex flex-col gap-1 text-sm font-semibold">
+        Capacidad u opción
+        <select name="opcion" class={`${campo} font-normal`}>
+          {opciones.map((o, i) => (
+            <option value={o} selected={i === 0}>
+              {o}
+            </option>
+          ))}
+        </select>
+      </label>
+    )
+  }
+  {
+    opciones.length === 1 && (
+      <p class="text-sm">
+        <span class="font-semibold">Capacidad u opción: </span>
+        {opciones[0]}
+        <input type="hidden" name="opcion" value={opciones[0]} />
+      </p>
+    )
+  }
+  <div class={`flex items-end gap-3 ${amplia ? 'flex-wrap' : ''}`}>
+    <label class="flex w-20 shrink-0 flex-col gap-1 text-sm font-semibold">
+      Cantidad
+      <input
+        type="number"
+        name="cantidad"
+        value="1"
+        min="1"
+        max="999"
+        required
+        inputmode="numeric"
+        class={`${campo} font-normal tabular-nums`}
+      />
+    </label>
+    <button
+      type="submit"
+      class={`inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-accion px-4 font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 ${amplia ? 'min-h-12 text-lg' : 'min-h-11'}`}
+    >
+      <Icono name="cart" class="size-5" />
+      Agregar a cotización<span class="sr-only"> {titulo}</span>
+    </button>
+  </div>
+  <p role="status" data-cotizar-aviso class="min-h-5 text-sm"></p>
+</form>
+
+<script>
+  import { agregar, cargar, guardar, limitar, MAX } from '../lib/carrito.ts';
+
+  // Un solo listener delegado: el componente se repite muchas veces por página.
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches('form[data-cotizar]')) return;
+    e.preventDefault();
+    const d = new FormData(form);
+    const tipo = d.get('tipo') === 'servicio' ? 'servicio' : 'producto';
+    const slug = String(d.get('slug') ?? '');
+    const titulo = String(d.get('titulo') ?? '');
+    const opcion = String(d.get('opcion') ?? '');
+    const cantidad = limitar(d.get('cantidad'));
+    const estado = cargar();
+    const items = agregar(estado.items, { tipo, slug, titulo, opcion, cantidad });
+    guardar({ ...estado, items });
+    const total = items.find((i) => i.tipo === tipo && i.slug === slug && i.opcion === opcion)?.cantidad;
+
+    const aviso = form.querySelector('[data-cotizar-aviso]');
+    if (aviso) {
+      const enlace = document.createElement('a');
+      enlace.href = '/cotizacion/';
+      enlace.textContent = 'Ver cotización';
+      enlace.className = 'font-semibold text-marca underline underline-offset-2';
+      const texto = `Agregado: ${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}. ${total === MAX ? `Cantidad máxima: ${MAX}. ` : ''}`;
+      aviso.replaceChildren(texto, enlace);
+    }
+    const campoCantidad = form.querySelector<HTMLInputElement>('input[name="cantidad"]');
+    if (campoCantidad) campoCantidad.value = '1';
+  });
+</script>

@@ -1,0 +1,17 @@
+{
+  "categoria": "certificados-ul",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "en_menu": true,
+  "titulo": "Extintor rodante americano PQS-ABC con certificación UL",
+  "titulo_corto": "Rodante UL",
+  "resumen": "Extintor rodante americano de polvo químico seco PQS-ABC, con certificación UL.",
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Rodante",
+  "orden": 3
+}

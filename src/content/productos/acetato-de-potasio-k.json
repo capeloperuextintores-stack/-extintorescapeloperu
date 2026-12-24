@@ -1,0 +1,35 @@
+{
+  "categoria": "certificados-ul",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "en_menu": true,
+  "titulo": "Extintor portátil americano de acetato de potasio clase K con certificación UL",
+  "titulo_corto": "Acetato de potasio K",
+  "resumen": "Extintor de químicos húmedos para grasas y aceites de cocina, clases K y A, con boquilla pulverizadora.",
+  "clases_fuego": [
+    "K",
+    "A"
+  ],
+  "agente": "Acetato de potasio",
+  "tipo": "Portátil",
+  "especificaciones": [
+    {
+      "nombre": "Agente",
+      "valor": "Acetato de potasio con citrato de potasio (solución acuosa)"
+    },
+    {
+      "nombre": "Normas y aprobaciones",
+      "valor": "ANSI UL/8, ANSI/UL 711, ISO 9001, ISO 14001, NFPA 10; certificado UL para grasas y aceites comestibles; cumple NTP 350.043-1, 833.030 y 350.062"
+    },
+    {
+      "nombre": "Descarga",
+      "valor": "10 a 20 s"
+    },
+    {
+      "nombre": "Alcance",
+      "valor": "2 a 3 m"
+    }
+  ],
+  "descripcion": "Extintor de químicos húmedos (acetato y citrato de potasio) para grasas y aceites de cocina, de clases K y A. Su boquilla pulverizadora evita las salpicaduras y está diseñado para complementar sistemas de campanas.\n\n**Usos recomendados**\n\n- Restaurantes y cafeterías.\n- Cocinas comerciales.\n- Hogares con freidoras, planchas y parrillas.\n- Hospitales y escuelas con cocinas.\n\n**Marcas**\n\n- Buckeye: cuerpo de acero inoxidable o latón chapado, válvulas de latón, código de barras y número de serie, instrucciones en español.\n- Amerex.\n- Badger.\n- Asiático.",
+  "orden": 5
+}
