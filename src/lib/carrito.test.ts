@@ -6,6 +6,8 @@ import {
   cambiarOpcion,
   construirMensaje,
   enlaceCotizacion,
+  EVENTO,
+  guardar,
   leer,
   limitar,
   quitar,
@@ -163,4 +165,15 @@ test('enlaceCotizacion: wa.me, codificación y límite de 4000', () => {
   assert.equal(largo.excede, true);
   assert.ok(largo.url.startsWith('https://wa.me/51954150054?text='));
   assert.ok(largo.url.length < 4000 && largo.mensaje.includes('producto-79') === false && largo.mensaje.includes('- 10 ×'));
+});
+
+test('guardar: false si localStorage falla, y el evento se emite igual', () => {
+  const g = globalThis as Record<string, any>;
+  const eventos: string[] = [];
+  g.window = { dispatchEvent: (e: Event) => eventos.push(e.type) };
+  g.localStorage = { setItem() {} };
+  assert.equal(guardar({ items: [], cliente: cli() }), true);
+  g.localStorage = { setItem() { throw new Error('lleno'); } };
+  assert.equal(guardar({ items: [], cliente: cli() }), false);
+  assert.deepEqual(eventos, [EVENTO, EVENTO]);
 });

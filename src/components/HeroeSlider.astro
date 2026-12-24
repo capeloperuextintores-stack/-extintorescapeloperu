@@ -22,7 +22,7 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
   aria-label="Destacados"
   class="sobre-marca bg-noche py-3 text-white lg:py-5"
 >
-  <div class="mx-auto flex max-w-7xl flex-col-reverse gap-3 px-3 sm:px-6 lg:flex-row-reverse lg:gap-4 lg:px-8">
+  <div class="mx-auto flex max-w-7xl flex-col-reverse gap-3 px-4 sm:px-6 lg:flex-row-reverse lg:gap-4 lg:px-8">
     {
       n > 1 && (
         // Va antes en el DOM para que el teclado llegue a la pausa antes que a las diapositivas.
@@ -49,8 +49,12 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                   {d.fondo && (
                     <>
                       <Foto src={d.fondo} sizes="144px" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
-                      <span class="absolute inset-0 bg-noche/75" />
+                      <span class="absolute inset-0 bg-linear-to-t from-noche/90 to-noche/35" />
                     </>
+                  )}
+                  {/* Sin foto de fondo: el producto a la derecha, sin pisar icono ni texto. */}
+                  {!d.fondo && d.imagen && (
+                    <Foto src={d.imagen} sizes="80px" alt="" loading="lazy" class="absolute top-1 right-2 size-11 rounded bg-superficie object-contain p-0.5 lg:top-2 lg:h-[calc(100%-1rem)] lg:w-20" />
                   )}
                   <Icono name={d.icono} class="relative size-6 text-white/75 group-aria-pressed:text-llama" />
                   <span class="relative text-sm leading-tight font-bold">{d.etiqueta}</span>
@@ -90,7 +94,7 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                     class="absolute inset-0 size-full object-cover"
                   />
                   {/* Velo: AA también sobre una foto blanca. */}
-                  <div class="absolute inset-0 bg-noche/85 lg:bg-transparent lg:bg-linear-to-r lg:from-noche/95 lg:via-noche/85 lg:to-noche/40" />
+                  <div class="absolute inset-0 bg-noche/80 lg:bg-transparent lg:bg-linear-to-r lg:from-noche/95 lg:via-noche/80 lg:via-88% lg:to-noche/25" />
                 </>
               ) : (
                 <>
@@ -102,14 +106,14 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                   )}
                 </>
               )}
-              <div class="relative flex w-full items-center justify-between gap-6 px-5 py-10 sm:px-10 lg:px-12">
+              <div class:list={['relative flex w-full items-center justify-between px-5 py-10 sm:px-10', d.imagen && !d.fondo ? 'gap-4 lg:px-8 xl:gap-6 xl:px-12' : 'gap-6 lg:px-12']}>
                 <div class="max-w-3xl">
                   <p class="tipo-etiqueta inline-flex items-center gap-2 rounded-sm bg-accion px-3 py-1">
                     <Icono name={d.icono} class="size-4" />
                     {d.etiqueta}
                   </p>
-                  {/* Con imagen al lado la columna es angosta: el titular baja un paso para no pasar de 3 líneas. */}
-                  <Titulo class:list={['tipo-titulo mt-5 [font-stretch:62%]! [font-weight:850]! max-md:text-[2rem]! md:text-[3.5rem]! md:uppercase lg:text-[3.125rem]!', d.imagen && !d.fondo ? 'xl:text-[3.5rem]!' : 'xl:text-[4.5rem]!']}>
+                  {/* Con imagen al lado la columna es angosta: el titular baja un paso para no pasar de 4 líneas. */}
+                  <Titulo class:list={['tipo-titulo mt-5 [font-stretch:62%]! [font-weight:850]! max-md:text-[2rem]! md:text-[3.5rem]! md:uppercase', d.imagen && !d.fondo ? 'lg:text-[2.75rem]! xl:text-[3.5rem]!' : 'lg:text-[3.125rem]! xl:text-[4.5rem]!']}>
                     {d.titulo} {d.titulo_acento && <span class="block text-[color-mix(in_oklab,var(--color-accion),white_25%)]">{d.titulo_acento}</span>}
                   </Titulo>
                   {d.texto && <p class="tipo-entradilla mt-5 text-white/90!">{d.texto}</p>}
@@ -131,13 +135,13 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
                 </div>
                 {d.imagen && !d.fondo && (
                   <Foto
-                    sizes="176px"
+                    sizes="(min-width: 1280px) 176px, 112px"
                     src={d.imagen}
                     alt={d.imagen_alt}
                     width="800"
                     height="800"
                     loading={i === 0 ? 'eager' : 'lazy'}
-                    class="hidden aspect-square w-44 shrink-0 rounded-lg bg-superficie object-contain p-4 xl:block"
+                    class="hidden aspect-square w-28 shrink-0 rounded-lg bg-superficie object-contain p-2 lg:block xl:w-44 xl:p-4"
                   />
                 )}
               </div>
@@ -231,6 +235,8 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
     miniaturas.forEach((m, i) => m.addEventListener('click', () => ir(i)));
     pausa.addEventListener('click', () => {
       pausado = !pausado;
+      // Al reproducir, el foco y el puntero que ya están aquí no frenan; volver a entrar sí.
+      if (!pausado) encima = conFoco = false;
       programar();
     });
     controles.addEventListener('keydown', (e) => {
@@ -247,12 +253,13 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
       encima = false;
       programar();
     });
-    heroe.addEventListener('focusin', () => {
-      conFoco = true;
+    // Solo el foco de teclado pausa: un clic deja el foco puesto y no debe frenar.
+    heroe.addEventListener('focusin', (e) => {
+      conFoco = (e.target as Element).matches(':focus-visible');
       programar();
     });
     heroe.addEventListener('focusout', (e) => {
-      conFoco = heroe.contains(e.relatedTarget as Node | null);
+      if (!heroe.contains(e.relatedTarget as Node | null)) conFoco = false;
       programar();
     });
     reducido.addEventListener('change', () => {

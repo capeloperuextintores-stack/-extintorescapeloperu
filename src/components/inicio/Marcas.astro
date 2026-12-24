@@ -2,7 +2,7 @@
 interface Props {
   titulo: string;
   subtitulo?: string;
-  marcas: { nombre: string }[];
+  marcas: { nombre: string; logo?: string }[];
 }
 const { titulo, subtitulo, marcas } = Astro.props;
 ---
@@ -17,7 +17,13 @@ const { titulo, subtitulo, marcas } = Astro.props;
         {subtitulo && <p class="tipo-entradilla mt-3">{subtitulo}</p>}
         <ul role="list" class="mt-8 flex flex-wrap items-baseline gap-x-14 gap-y-4 border-t border-linea pt-8">
           {marcas.map((m) => (
-            <li class="tipo-seccion text-4xl! text-marca sm:text-6xl!">{m.nombre}</li>
+            m.logo ? (
+              <li class="self-center">
+                <img src={m.logo} alt={m.nombre} loading="lazy" class="h-12 w-auto max-w-full object-contain sm:h-16" />
+              </li>
+            ) : (
+              <li class="tipo-seccion text-4xl! text-marca sm:text-6xl!">{m.nombre}</li>
+            )
           ))}
         </ul>
       </div>

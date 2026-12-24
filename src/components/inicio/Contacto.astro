@@ -19,6 +19,7 @@ const {
 
 const sitio = await obtenerSitio();
 const servicios = [
+  'Compra de extintores',
   ...ordenar(await getCollection('servicios')).map((s) => s.data.titulo),
   'Otro',
 ];
@@ -41,6 +42,8 @@ interface Campo {
   ancho?: boolean;
   max?: number;
   auto?: string;
+  /** Mensaje de error de un campo opcional que valida su formato. */
+  error?: string;
 }
 const nombre: Campo = { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true, max: 80, auto: 'name' };
 const servicio: Campo = { nombre: 'servicio', etiqueta: 'Servicio', tipo: 'select', obligatorio: true, opciones: servicios };
@@ -56,7 +59,7 @@ const formularios: { clave: string; icono: 'clipboard-check' | 'calendar'; pesta
     saludo: 'Hola, Extintores Capelo. Quiero cotizar.',
     campos: [
       nombre,
-      { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', max: 20, auto: 'tel' },
+      { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', max: 20, auto: 'tel', error: 'Escriba un teléfono válido, por ejemplo 954 150 054.' },
       servicio,
       distrito,
       { nombre: 'detalle', etiqueta: 'Detalle', tipo: 'textarea', ancho: true, max: 500 },
@@ -86,8 +89,8 @@ const campo =
 const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 ---
 
-<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-16 md:py-24">
-  <div class="sobre-marca mx-auto grid max-w-6xl gap-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
+<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+  <div class="sobre-marca mx-auto grid max-w-[76rem] gap-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
     <div class="flex min-w-0 flex-col gap-6">
       <div>
         <h2 id="inicio-contacto-titulo" class="tipo-seccion">{titulo}</h2>
@@ -168,9 +171,10 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                 class: campo,
                 required: c.obligatorio,
                 'data-etiqueta': c.etiqueta,
-                'aria-describedby': c.obligatorio ? `${cid}-error` : undefined,
+                'aria-describedby': c.obligatorio || c.error ? `${cid}-error` : undefined,
               };
               const texto = c.rotulo ?? c.etiqueta;
+              const error = c.error ?? (c.obligatorio ? `Complete: ${texto.toLowerCase()}.` : undefined);
               return (
                 <div class:list={['flex min-w-0 flex-col gap-1', c.ancho && 'sm:col-span-2']}>
                   <label for={cid} class="text-base font-semibold">
@@ -185,10 +189,10 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                   ) : c.tipo === 'textarea' ? (
                     <textarea {...comunes} rows="3" maxlength={c.max} class={`${campo} py-2`} />
                   ) : (
-                    <input {...comunes} type={c.tipo ?? 'text'} maxlength={c.max} autocomplete={c.auto} />
+                    <input {...comunes} type={c.tipo ?? 'text'} inputmode={c.tipo === 'tel' ? 'tel' : undefined} maxlength={c.max} autocomplete={c.auto} />
                   )}
-                  {c.obligatorio && (
-                    <p id={`${cid}-error`} hidden class="text-base font-semibold text-error">Complete: {texto.toLowerCase()}.</p>
+                  {error && (
+                    <p id={`${cid}-error`} hidden class="text-base font-semibold text-error">{error}</p>
                   )}
                 </div>
               );

@@ -19,7 +19,7 @@ const grupos = [
 ---
 
 <section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
-  <div class="mx-auto max-w-7xl px-4" data-productos>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-productos>
     <h2 id="productos-titulo" class="tipo-seccion text-noche">{inicio.productos_titulo}</h2>
     <p class="tipo-entradilla mt-3">{inicio.productos_subtitulo}</p>
 
@@ -47,12 +47,21 @@ const grupos = [
         <div id={`productos-${g.id}`} class="mt-8">
           <p class="sr-only">{g.titulo}</p>
           <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {g.lista.map((p) => (
-              <li class="grid">
+            {g.lista.map((p, i) => (
+              // En móvil bastan 4 por pestaña; el resto está en la categoría.
+              <li class:list={['grid', i >= 4 && 'max-sm:hidden']}>
                 <TarjetaProducto producto={p} categoria={p.data.categoria.id} />
               </li>
             ))}
           </ul>
+          {g.id !== 'destacados' && (
+            <p class="mt-6 text-center">
+              <a href={`/productos/${g.id}/`} class="inline-flex min-h-11 items-center gap-2 font-semibold text-marca hover:underline">
+                Ver {g.lista.length > 1 ? `los ${g.lista.length} de ` : ''}{g.titulo}
+                <Icono name="arrow-right" class="size-5 shrink-0" />
+              </a>
+            </p>
+          )}
         </div>
       ))
     }
