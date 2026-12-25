@@ -2,6 +2,7 @@
   "titulo": "Gabinetes para extintores",
   "titulo_corto": "Gabinetes",
   "categoria": "accesorios",
+  "publico": ["Cliente final"],
   "resumen": "Gabinetes metálicos o de policarbonato/ABS para proteger, almacenar y transportar extintores.",
   "imagen": "/images/uploads/gabinetes.png",
   "imagen_alt": "Dos gabinetes de policarbonato rojos y negros con ventanas y otro abierto que muestra un extintor de polvo químico seco",

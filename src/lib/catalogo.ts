@@ -1,4 +1,5 @@
 import type { Columna, MegaMenu } from './navegacion.ts';
+import { opcionesDePublico, primerosPorPublico, publicosDe } from './publico.ts';
 
 // Tipos estructurales: así este módulo no depende de astro:content.
 interface Entrada {
@@ -6,7 +7,7 @@ interface Entrada {
   data: { titulo: string; titulo_corto?: string; orden?: number; en_menu?: boolean };
 }
 interface Producto extends Entrada {
-  data: Entrada['data'] & { categoria: { id: string } };
+  data: Entrada['data'] & { categoria: { id: string }; publico?: string[] };
 }
 interface Servicio extends Entrada {
   data: Entrada['data'] & { grupo: string };
@@ -54,11 +55,12 @@ export function megaMenuProductos(categorias: Entrada[], productos: Producto[]):
   const columnas: Columna[] = ordenar(categorias).map((c) => ({
     titulo: c.data.titulo,
     href: `/productos/${c.id}/`,
-    enlaces: grupos
-      .get(c.id)!
-      .filter((p) => p.data.en_menu)
-      .slice(0, 8) // el título de la columna enlaza a la categoría, donde están todos
-      .map((p) => ({ texto: p.data.titulo_corto ?? p.data.titulo, href: `/productos/${c.id}/${p.id}/` })),
+    // 8 por público: el título de la columna enlaza a la categoría, donde están todos.
+    enlaces: primerosPorPublico(grupos.get(c.id)!.filter((p) => p.data.en_menu), 8).map(({ item: p, para }) => ({
+      texto: p.data.titulo_corto ?? p.data.titulo,
+      href: `/productos/${c.id}/${p.id}/`,
+      ...(para && { para }),
+    })),
   }));
   return { columnas, verTodos: { texto: 'Ver todos los productos', href: '/productos/' } };
 }
@@ -94,6 +96,12 @@ export function opcionesProducto(capacidades: string[] = [], presentaciones: str
   return capacidades.flatMap((c) => presentaciones.map((p) => `${c} · ${p}`));
 }
 
+/** Lo que de verdad se ofrece: si solo lo compra el cliente final, no sale la presentación vacía. */
+export function opcionesVendidas(d: { capacidades?: string[]; presentaciones?: string[]; publico?: string[] }): string[] {
+  const todas = opcionesProducto(d.capacidades, d.presentaciones);
+  return [...new Set(publicosDe(d).flatMap((p) => opcionesDePublico(todas, p)))];
+}
+
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
 export function indiceCotizacion(
   productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[] } })[],
@@ -104,7 +112,7 @@ export function indiceCotizacion(
     indice[`producto:${p.id}`] = {
       titulo: p.data.titulo,
       href: `/productos/${p.data.categoria.id}/${p.id}/`,
-      opciones: opcionesProducto(p.data.capacidades, p.data.presentaciones),
+      opciones: opcionesVendidas(p.data),
     };
   }
   for (const s of servicios) {

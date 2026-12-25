@@ -11,6 +11,7 @@ import {
   quitar,
   serializar,
 } from '../lib/carrito.ts';
+import { EVENTO_PUBLICO, opcionesDePublico, publicoActual } from '../lib/publico.ts';
 import type { Cliente, Estado, Item, Tipo } from '../lib/carrito.ts';
 
 interface Entrada { titulo: string; href: string; opciones: string[] }
@@ -81,8 +82,10 @@ function crearFila(item: Item): HTMLLIElement {
   const select = $<HTMLSelectElement>('[data-opcion-select]', li);
   const etiquetaSelect = $('[data-opcion-etiqueta]', li);
   const texto = $('[data-opcion-texto]', li);
-  if (entrada && entrada.opciones.length >= 2) {
-    const opciones = entrada.opciones.includes(item.opcion) ? entrada.opciones : [item.opcion, ...entrada.opciones];
+  // Cargado o vacío según quién compra; lo ya elegido se conserva.
+  const suyas = opcionesDePublico(entrada?.opciones ?? [], publicoActual());
+  const opciones = suyas.includes(item.opcion) ? suyas : [item.opcion, ...suyas];
+  if (suyas.length > 0 && opciones.length >= 2) {
     for (const o of opciones) select.append(new Option(o || 'Sin opción', o, false, o === item.opcion));
     select.value = item.opcion;
     texto.hidden = true;
@@ -192,7 +195,7 @@ form.addEventListener('submit', (e) => {
   }
   const estado = cargar();
   if (!estado.items.length) return;
-  const { url, mensaje, excede } = enlaceCotizacion(datos.whatsapp, estado.items, estado.cliente, datos.urlWeb);
+  const { url, mensaje, excede } = enlaceCotizacion(datos.whatsapp, estado.items, estado.cliente, datos.urlWeb, publicoActual());
   largo.hidden = !excede;
   if (excede) $<HTMLTextAreaElement>('textarea', largo).value = mensaje;
   window.open(url, '_blank', 'noopener');
@@ -233,6 +236,10 @@ $('[data-deshacer]').addEventListener('click', () => {
 });
 
 window.addEventListener(EVENTO, render);
+window.addEventListener(EVENTO_PUBLICO, () => {
+  firmaEnvio = ' '; // el mensaje cambió: el enlace de respaldo ya no sirve
+  render();
+});
 window.addEventListener('storage', (e) => {
   if (e.key === CLAVE || e.key === null) render();
 });

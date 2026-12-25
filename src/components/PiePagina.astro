@@ -24,6 +24,7 @@ const columnas = [
     enlaces: [
       ...categorias.map((c) => [c.data.titulo, `/productos/${c.id}/`]),
       ['Ver todos', '/productos/'],
+      ['Para distribuidores', '/distribuidores/'],
     ],
   },
   { titulo: 'Servicios', enlaces: servicios.map((s) => [s.data.titulo_corto ?? s.data.titulo, `/servicios/${s.id}/`]) },

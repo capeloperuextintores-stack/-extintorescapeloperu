@@ -201,3 +201,15 @@
   .tabla-control th { font-size: 1.0625rem; font-weight: 600; color: var(--color-marca); }
   .tabla-control td { font-variant-numeric: tabular-nums; }
 }
+
+/* Dos públicos (lib/publico.ts): data-para lo ve solo uno; data-sobra lo oculta en móvil para ese público. */
+:root:not([data-publico='distribuidor']) [data-para='distribuidor'],
+:root[data-publico='distribuidor'] [data-para='final'] {
+  display: none !important;
+}
+@media (max-width: 39.99rem) {
+  :root:not([data-publico='distribuidor']) [data-sobra~='final'],
+  :root[data-publico='distribuidor'] [data-sobra~='distribuidor'] {
+    display: none !important;
+  }
+}

@@ -5,6 +5,7 @@
   "titulo": "Manguera contra incendio",
   "titulo_corto": "Manguera contra incendio",
   "categoria": "accesorios",
+  "publico": ["Cliente final", "Distribuidor"],
   "resumen": "Importamos y vendemos mangueras contra incendio. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Accesorio",
   "en_menu": true,

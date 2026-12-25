@@ -177,3 +177,10 @@ test('guardar: false si localStorage falla, y el evento se emite igual', () => {
   assert.equal(guardar({ items: [], cliente: cli() }), false);
   assert.deepEqual(eventos, [EVENTO, EVENTO]);
 });
+
+test('construirMensaje: dice quién compra si se indica', () => {
+  const item = { id: 'producto:pqs:4 kg · Vacío', tipo: 'producto' as const, slug: 'pqs', titulo: 'PQS', opcion: '4 kg · Vacío', cantidad: 20 };
+  const cliente = { nombre: 'Ana', empresa: '', distrito: '', comentario: '' };
+  assert.match(construirMensaje([item], cliente, 'https://x.pe/', 'distribuidor'), /\nCompra como: Distribuidor\nNombre: Ana\n/);
+  assert.ok(!construirMensaje([item], cliente, 'https://x.pe/').includes('Compra como'));
+});

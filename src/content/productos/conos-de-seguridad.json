@@ -2,6 +2,7 @@
   "titulo": "Conos de seguridad y barra retráctil",
   "titulo_corto": "Conos de seguridad",
   "categoria": "senalizacion-y-emergencia",
+  "publico": ["Cliente final"],
   "resumen": "Conos de seguridad vial de PVC y retráctiles de poliéster, con cinta reflectiva, y barra retráctil.",
   "imagen": "/images/uploads/conos-de-seguridad.png",
   "imagen_alt": "Cinco conos de seguridad naranjas: tres de PVC con cinta reflectiva de distintas alturas y dos retráctiles, uno desplegado y otro plegado",

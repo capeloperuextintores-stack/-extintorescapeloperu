@@ -3,6 +3,7 @@
   "imagen_alt": "Extintor de CO2 rojo con boquilla en forma de cono y tarjeta de mantenimiento",
   "imagen_referencia": true,
   "categoria": "extintores-portatiles",
+  "publico": ["Cliente final"],
   "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",

@@ -5,6 +5,7 @@
   "titulo": "Extintor rodante asiático PQS-ABC",
   "titulo_corto": "Rodante",
   "categoria": "extintores-rodantes",
+  "publico": ["Cliente final", "Distribuidor"],
   "presentaciones": ["Cargado", "Vacío"],
   "resumen": "Extintor rodante de polvo químico seco PQS-ABC, de procedencia asiática.",
   "clases_fuego": ["A", "B", "C"],

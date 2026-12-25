@@ -80,6 +80,8 @@ const productos = defineCollection({
       titulo: z.string(),
       titulo_corto: opc(z.string()),
       categoria: reference('categorias'),
+      // Sin marcar, lo ven los dos (lib/publico.ts).
+      publico: z.array(z.enum(['Cliente final', 'Distribuidor'])).optional(),
       resumen,
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
@@ -285,6 +287,31 @@ const nosotros = defineCollection({
     .superRefine(conAlt),
 });
 
+const distribuidores = defineCollection({
+  loader: paginaUnica('distribuidores.json'),
+  schema: z
+    .object({
+      seo_descripcion: opc(z.string()),
+      titulo: z.string(),
+      titulo_acento: opc(z.string()),
+      entradilla: z.string(),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
+      puntos: z.array(z.object({ icono, titulo: z.string(), texto: z.string() })).default([]),
+      extintores_titulo: z.string(),
+      extintores_texto: opc(z.string()),
+      medidas_titulo: z.string(),
+      medidas_texto: opc(z.string()),
+      repuestos_titulo: z.string(),
+      repuestos_texto: opc(z.string()),
+      cierre_titulo: z.string(),
+      cierre_texto: opc(z.string()),
+      saludo_whatsapp: z.string(),
+    })
+    .superRefine(conAlt),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/blog' }),
   schema: z
@@ -326,4 +353,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, blog, galeria };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, blog, galeria };

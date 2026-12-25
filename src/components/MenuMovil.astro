@@ -67,7 +67,7 @@ const boton = 'flex min-h-12 w-full items-center justify-center gap-2 rounded-md
                         </p>
                         <ul>
                           {col.enlaces.map((e) => (
-                            <li><a href={e.href} class="flex min-h-11 items-center pl-7 text-base text-white/80 hover:text-white active:text-white">{e.texto}</a></li>
+                            <li data-para={e.para}><a href={e.href} class="flex min-h-11 items-center pl-7 text-base text-white/80 hover:text-white active:text-white">{e.texto}</a></li>
                           ))}
                         </ul>
                       </div>

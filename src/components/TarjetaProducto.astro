@@ -1,89 +1,222 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import ClaseFuego from './ClaseFuego.astro';
-import Icono from './Icono.astro';
-import ImagenTarjeta from './ImagenTarjeta.astro';
 import AgregarCotizacion from './AgregarCotizacion.astro';
-import { fichaCorta, opcionesProducto } from '../lib/catalogo';
+import ClaseFuego from './ClaseFuego.astro';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { opcionesProducto } from '../lib/catalogo';
+import { opcionesDePublico, paraDe, publicosDe, type Publico } from '../lib/publico';
+import { CLASES_FUEGO } from '../lib/clases-fuego';
+import { esRecorte } from '../lib/fotos';
 
 interface Props {
   producto: CollectionEntry<'productos'>;
   categoria: string;
+  /** Quién la ve en esta lista; si no se indica, lo que diga el producto. */
+  para?: Publico;
 }
 const { producto, categoria } = Astro.props;
 const d = producto.data;
+const publicos = publicosDe(d);
+const para = Astro.props.para ?? paraDe(publicos);
+const entrega = (p: Publico) => opcionesDePublico(d.presentaciones ?? [], p)[0];
 const href = `/productos/${categoria}/${producto.id}/`;
 const clases = d.clases_fuego ?? [];
-const ul = d.certificacion === 'UL';
-const ficha = fichaCorta(d);
+const recorte = !!d.imagen && (await esRecorte(d.imagen));
+// En accesorios y señalización, "capacidades" son modelos con nombres largos: se eligen en la ficha.
+const deModelos = d.tipo === 'Accesorio' || d.tipo === 'Señalización';
+const capacidades = deModelos ? [] : (d.capacidades ?? []);
+const modelos = deModelos ? (d.capacidades?.length ?? 0) : 0;
+const datos: { nombre: string; valor?: string; para?: Publico }[] = [
+  { nombre: 'Agente', valor: d.agente },
+  { nombre: 'Origen', valor: d.origen },
+  ...publicos.map((p) => ({ nombre: 'Se entrega', valor: entrega(p)?.toLowerCase(), para: publicos.length > 1 ? p : undefined })),
+].filter((f) => f.valor && f.valor !== 'No aplica');
 ---
 
 <article
   data-clases={clases.join(' ')}
-  class="group relative flex flex-col overflow-hidden rounded-lg border border-linea bg-superficie shadow-suave transition-[box-shadow,translate,border-color] duration-300 ease-salida hover:border-marca/30 hover:shadow-elevada motion-safe:hover:-translate-y-1 has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
+  data-para={para}
+  data-producto
+  class="producto group relative flex flex-col overflow-clip rounded-xl border border-linea bg-superficie shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
 >
-  <div class="relative border-b border-linea">
-    {/* El padding deja libres los sellos de arriba y la bandeja de abajo. */}
-    <ImagenTarjeta
-      imagen={d.imagen}
-      titulo={d.titulo_corto ?? d.titulo}
-      proporcion="4/3"
-      ajuste="contain"
-      clases={clases}
-      class={d.imagen ? '[&_img]:pt-11 [&_img]:pb-3' : '[&>div]:pt-14'}
-    />
+  <div class:list={['producto-escena relative aspect-[4/5] overflow-clip', recorte && 'escaparate', !d.imagen && 'sobre-marca bg-noche']}>
+    {recorte && <span aria-hidden="true" class="producto-calor" />}
     {
-      ul && (
-        <span class="tipo-etiqueta absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm border border-marca bg-superficie px-2 py-1 text-marca">
-          <Icono name="badge-check" class="size-4" />
-          Certificado UL
+      d.imagen ? (
+        <Foto
+          src={d.imagen}
+          alt=""
+          data-vuela
+          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          width="800"
+          height="1000"
+          loading="lazy"
+          class:list={['producto-foto absolute inset-0 size-full', recorte ? 'recorte object-contain px-3 pt-9 pb-2 mix-blend-multiply' : 'object-cover object-[50%_75%]']}
+        />
+      ) : (
+        <span class="producto-foto absolute inset-0 flex items-center justify-center gap-3 [&_svg]:text-llama">
+          {clases.length > 0 ? clases.map((c) => <ClaseFuego clase={c} tamano={clases.length > 2 ? 60 : 84} />) : <Icono name={d.tipo === 'Rodante' ? 'flame' : 'package'} class="size-24 opacity-80" />}
         </span>
       )
     }
-    {d.tipo && <span class="tipo-etiqueta absolute right-3 top-3 rounded-sm bg-bruma px-2 py-1 text-tinta">{d.tipo}</span>}
-    {/* Sin foto, los pictogramas ya salen en la tarjeta gráfica. */}
+    <div class="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-1.5 text-sm font-semibold">
+      {d.tipo && <span class="rounded-full bg-noche px-3 py-1 text-white">{d.tipo}{publicos.includes('distribuidor') && entrega('distribuidor') === 'Vacío' && <span data-para="distribuidor"> vacío</span>}</span>}
+      {d.certificacion === 'UL' && (
+        <span class="inline-flex items-center gap-1 rounded-full bg-superficie px-2.5 py-1 text-marca shadow-suave">
+          <Icono name="badge-check" class="size-4" />
+          <span class="sr-only">Certificado </span>UL
+        </span>
+      )}
+    </div>
+    {/* Al señalar o tocar la bandeja, dice para qué sirve cada clase. Va sobre el enlace de la tarjeta (z-10). */}
     {
       d.imagen && clases.length > 0 && (
-        <p class="absolute bottom-3 left-3 flex gap-1 rounded-md border border-linea bg-superficie p-1">
-          {clases.map((c) => <ClaseFuego clase={c} tamano={24} />)}
-        </p>
+        <ul role="list" aria-label="Clases de fuego" class="producto-clases absolute z-10 bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-col rounded-lg bg-superficie p-1.5 shadow-suave">
+          {clases.map((c) => (
+            <li class="flex items-center">
+              <ClaseFuego clase={c} tamano={24} />
+              <span aria-hidden="true" class="producto-significado text-sm leading-tight font-medium">{CLASES_FUEGO[c].split(' (')[0]}</span>
+            </li>
+          ))}
+        </ul>
       )
     }
   </div>
 
-  <div class="flex flex-1 flex-col gap-3 p-4">
-    <h3 class="tipo-tarjeta">
-      <a data-estirado href={href} class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
+  <div class="flex flex-1 flex-col p-4 pt-5">
+    <h3 class="producto-titulo">
+      <a data-estirado href={href} class="enlace-estirado">{d.titulo}</a>
     </h3>
     {
-      ficha.length > 0 ? (
-        <dl class="divide-y divide-linea border-t border-linea">
-          {ficha.map((f) => (
-            <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-2 py-2">
-              <dt class="tipo-etiqueta text-tinta-suave">{f.nombre}</dt>
-              <dd class="cifras line-clamp-2 font-semibold leading-snug">{f.valor}</dd>
+      datos.some((f) => f.nombre !== 'Se entrega') ? (
+        <dl class="mt-2.5 flex flex-wrap gap-x-4 gap-y-0.5 text-base">
+          {datos.map((f) => (
+            <div class="flex gap-1.5" data-para={f.para}>
+              <dt class="text-tinta-suave">{f.nombre}</dt>
+              <dd class="font-semibold">{f.valor}</dd>
             </div>
           ))}
         </dl>
       ) : (
-        <p class="line-clamp-3 text-tinta-suave">{d.resumen}</p>
+        <p class="mt-2.5 line-clamp-3 text-base text-tinta-suave">{d.resumen}</p>
       )
     }
-  </div>
+    {modelos > 1 && <p class="mt-2 text-base font-semibold">{modelos} modelos para elegir</p>}
 
-  <div class="flex items-start gap-2 border-t border-linea px-4 pt-4 pb-2">
-    <AgregarCotizacion
-      tipo="producto"
-      slug={producto.id}
-      titulo={d.titulo}
-      opciones={opcionesProducto(d.capacidades, d.presentaciones)}
-      variante="boton"
-    />
-    <a
-      href={href}
-      class="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white"
-    >
-      Ver ficha<span class="sr-only"> de {d.titulo}</span>
-    </a>
+    <div class="mt-auto pt-4">
+      <AgregarCotizacion
+        tipo="producto"
+        slug={producto.id}
+        titulo={d.titulo}
+        opciones={opcionesProducto(d.capacidades, d.presentaciones)}
+        capacidades={capacidades}
+        presentaciones={d.presentaciones}
+        publicos={publicos}
+        variante="boton"
+      >
+        <a
+          href={href}
+          class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white"
+        >
+          Ver ficha<span class="sr-only"> de {d.titulo}</span>
+        </a>
+      </AgregarCotizacion>
+    </div>
   </div>
 </article>
+
+<style>
+  .producto-titulo {
+    font-size: 1.5rem;
+    font-stretch: 68%;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.005em;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  /* Resplandor detrás del producto: crece al pasar el ratón. */
+  .producto-calor {
+    position: absolute;
+    inset: 12% 8% 4%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(246 120 12 / 0.34), rgb(236 63 12 / 0.12) 62%, transparent);
+    opacity: 0;
+    scale: 0.6;
+  }
+  .producto-significado {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .producto:hover {
+      & .producto-calor {
+        opacity: 1;
+        scale: 1.15;
+      }
+    }
+  }
+  .producto-clases:hover .producto-significado {
+    max-width: 13rem;
+    padding-inline: 0.5rem 0.25rem;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .producto {
+      transition:
+        box-shadow 0.35s ease-out,
+        border-color 0.35s;
+    }
+    .producto-calor {
+      transition:
+        opacity 0.35s ease-out,
+        scale 0.8s var(--ease-salida);
+    }
+    .producto-foto {
+      transition:
+        scale 0.7s var(--ease-salida),
+        rotate 0.7s var(--ease-salida);
+    }
+    .producto-significado {
+      transition:
+        max-width 0.45s var(--ease-salida),
+        padding 0.45s var(--ease-salida),
+        opacity 0.25s;
+    }
+    @media (hover: hover) {
+      .producto:hover {
+        border-color: rgb(236 63 12 / 0.45);
+        box-shadow: var(--shadow-elevada);
+        & .producto-foto {
+          scale: 1.08;
+        }
+        & .recorte {
+          scale: 1.12;
+          rotate: -4deg;
+        }
+      }
+    }
+    /* Al bajar por la página, el producto sube a su sitio. */
+    @supports (animation-timeline: view()) {
+      .producto {
+        --al-bajar: view();
+      }
+      .producto-foto {
+        animation: producto-sube linear both;
+        animation-timeline: var(--al-bajar);
+        animation-range: entry 5% entry 75%;
+      }
+    }
+  }
+  @keyframes producto-sube {
+    from {
+      transform: translateY(16%) scale(0.86);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>

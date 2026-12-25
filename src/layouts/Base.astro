@@ -13,6 +13,8 @@ interface Props {
   imagen?: string;
   tipo?: 'website' | 'article';
   completo?: boolean;
+  /** Página de un solo público: lo fija y lo recuerda. */
+  publico?: 'distribuidor';
 }
 const sitio = await obtenerSitio();
 const {
@@ -21,16 +23,25 @@ const {
   imagen,
   tipo = 'website',
   completo = false,
+  publico,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
 ---
 
-<html lang="es-PE">
+<html lang="es-PE" data-publico={publico} data-publico-fijo={publico && ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0004A8" />
+    <!-- Antes de pintar: qué catálogo eligió (cliente final o distribuidor). La clave es la de lib/publico.ts. -->
+    <script is:inline>
+      try {
+        const r = document.documentElement;
+        if (r.hasAttribute('data-publico-fijo')) localStorage.setItem('capelo-publico', r.dataset.publico);
+        else if (localStorage.getItem('capelo-publico') === 'distribuidor') r.dataset.publico = 'distribuidor';
+      } catch {}
+    </script>
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
@@ -64,5 +75,8 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     </main>
     <PiePagina />
     <BotonWhatsApp />
+    <script>
+      import '../scripts/publico.ts';
+    </script>
   </body>
 </html>

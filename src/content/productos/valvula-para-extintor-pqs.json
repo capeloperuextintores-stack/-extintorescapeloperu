@@ -2,6 +2,7 @@
   "titulo": "Válvula para extintor de PQS",
   "titulo_corto": "Válvula de PQS",
   "categoria": "accesorios",
+  "publico": ["Distribuidor"],
   "resumen": "Importamos y vendemos válvulas para extintor de PQS. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Accesorio",
   "en_menu": false,

@@ -63,11 +63,18 @@ collections:
         search_fields: [titulo]
         display_fields: [titulo]
         hint: Si borra una categoría con productos, la web no se actualiza hasta corregirlos
+      - name: publico
+        label: ¿A quién se le muestra?
+        widget: select
+        multiple: true
+        required: false
+        options: [Cliente final, Distribuidor]
+        hint: Sin marcar, lo ven los dos
       - name: resumen
         label: Resumen
         widget: text
         pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
-      - { name: imagen, label: Imagen, widget: image, required: false, hint: "Cuadrada, 800×800 px" }
+      - { name: imagen, label: Imagen, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, de preferencia con fondo blanco o transparente" }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: galeria
@@ -109,12 +116,12 @@ collections:
         required: false
         field: { name: capacidad, label: Capacidad o modelo, widget: string }
       - name: presentaciones
-        label: Presentaciones (se eligen al cotizar)
+        label: Presentaciones
         widget: select
         multiple: true
         required: false
         options: [Cargado, Vacío]
-        hint: "Vacío: para distribuidores"
+        hint: "La web muestra Cargado al cliente final y Vacío al distribuidor"
       - name: especificaciones
         label: Especificaciones
         widget: list
@@ -416,6 +423,35 @@ collections:
               - { name: respuesta, label: Respuesta, widget: text }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
+      - name: distribuidores
+        label: Distribuidores
+        file: src/content/paginas/distribuidores.json
+        format: json
+        fields:
+          - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
+          - { name: titulo, label: Título, widget: string }
+          - { name: titulo_acento, label: Título (segunda línea), widget: string, required: false }
+          - { name: entradilla, label: Texto de presentación, widget: text }
+          - { name: imagen, label: Imagen, widget: image, required: false }
+          - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - name: puntos
+            label: Ventajas
+            widget: list
+            required: false
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [truck, flame, wrench, package, shield-check, badge-check, store, clock, users, message-circle] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: string }
+          - { name: extintores_titulo, label: Título de extintores, widget: string }
+          - { name: extintores_texto, label: Texto de extintores, widget: string, required: false }
+          - { name: medidas_titulo, label: Título de medidas, widget: string }
+          - { name: medidas_texto, label: Texto de medidas, widget: string, required: false }
+          - { name: repuestos_titulo, label: Título de repuestos, widget: string }
+          - { name: repuestos_texto, label: Texto de repuestos, widget: string, required: false }
+          - { name: cierre_titulo, label: Título del cierre, widget: string }
+          - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
+          - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string }
       - name: nosotros
         label: Nosotros
         file: src/content/paginas/nosotros.json

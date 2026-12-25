@@ -1,3 +1,5 @@
+import type { Publico } from './publico.ts';
+
 export type Tipo = 'producto' | 'servicio';
 export interface Item { id: string; tipo: Tipo; slug: string; titulo: string; opcion: string; cantidad: number }
 export interface Cliente { nombre: string; empresa: string; distrito: string; comentario: string }
@@ -82,7 +84,7 @@ export const serializar = (e: Estado): string => JSON.stringify({ items: e.items
 
 const linea = (s: string) => s.replace(/\s+/g, ' ').trim();
 
-export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string): string {
+export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico): string {
   const bloque = (titulo: string, tipo: Tipo) => {
     const filas = items
       .filter((i) => i.tipo === tipo)
@@ -90,6 +92,7 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
     return filas.length ? [`${titulo}\n${filas.join('\n')}`] : [];
   };
   const campos = [
+    ['Compra como', publico ? { final: 'Cliente final', distribuidor: 'Distribuidor' }[publico] : ''],
     ['Nombre', linea(cliente.nombre)],
     ['Empresa/RUC', linea(cliente.empresa)],
     ['Distrito', linea(cliente.distrito)],
@@ -106,9 +109,9 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
   ].join('\n\n');
 }
 
-export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string) {
+export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico) {
   const base = `https://wa.me/${numero}?text=`;
-  const mensaje = construirMensaje(items, cliente, urlWeb);
+  const mensaje = construirMensaje(items, cliente, urlWeb, publico);
   const completa = base + encodeURIComponent(mensaje);
   const excede = completa.length > LIMITE_URL;
   // Si excede, la URL lleva solo el saludo corto; el mensaje completo se copia aparte.

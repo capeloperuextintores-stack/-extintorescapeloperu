@@ -1,0 +1,160 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import { agruparEspecificaciones, agruparPorCategoria } from '../lib/catalogo';
+import { publicosDe } from '../lib/publico';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
+const pagina = await getEntry('distribuidores', 'distribuidores');
+if (!pagina) throw new Error('Falta src/content/paginas/distribuidores.json');
+const d = pagina.data;
+const sitio = await obtenerSitio();
+const wa = enlaceWhatsApp(sitio.whatsapp, d.saludo_whatsapp);
+const productos = [...agruparPorCategoria(await getCollection('categorias'), await getCollection('productos')).values()]
+  .flat()
+  .filter((p) => publicosDe(p.data).includes('distribuidor'));
+const vacios = productos.filter((p) => p.data.presentaciones?.includes('Vacío'));
+const repuestos = productos.filter((p) => !vacios.includes(p));
+// Fichas por capacidad, sin los datos del extintor cargado.
+const medidas = vacios.flatMap((p) =>
+  agruparEspecificaciones(p.data.especificaciones ?? [])
+    .filter((t) => t.grupo)
+    .map((t) => ({ producto: p, grupo: t.grupo!, filas: t.filas.filter((f) => !/cargado/i.test(f.nombre)) })),
+);
+const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+---
+
+<Base titulo={`${d.titulo} ${d.titulo_acento ?? ''} | ${sitio.nombre_comercial}`} descripcion={d.seo_descripcion ?? d.entradilla} completo publico="distribuidor">
+  <section class="sobre-marca bg-noche text-white">
+    <div class:list={[contenedor, 'grid gap-10 py-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16']}>
+      <div>
+        <h1 class="dist-titulo">
+          {d.titulo}
+          {d.titulo_acento && <span class="block text-llama">{d.titulo_acento}</span>}
+        </h1>
+        <p class="medida mt-5 text-xl leading-relaxed text-white/85">{d.entradilla}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
+            <Icono name="whatsapp" class="size-5" />
+            Cotizar por mayor
+          </a>
+          <a href="#extintores" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">
+            Ver extintores
+          </a>
+          <a href="#repuestos" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">
+            Ver repuestos
+          </a>
+        </div>
+      </div>
+      {
+        d.imagen && (
+          <Foto src={d.imagen} alt={d.imagen_alt ?? ''} sizes="(min-width: 1024px) 600px, 100vw" width="1280" height="960" loading="eager" fetchpriority="high" class="aspect-[4/3] w-full rounded-2xl object-cover object-[88%_50%]" />
+        )
+      }
+    </div>
+  </section>
+
+  {
+    d.puntos.length > 0 && (
+      <section aria-label="Por qué comprarnos" class="border-b border-linea bg-superficie">
+        <ul role="list" class:list={[contenedor, 'grid gap-8 py-10 md:grid-cols-3']}>
+          {d.puntos.map((p) => (
+            <li class="flex gap-4">
+              <Icono name={p.icono} class="mt-1 size-7 shrink-0 text-accion" />
+              <div>
+                <h2 class="text-lg leading-tight font-bold text-noche">{p.titulo}</h2>
+                <p class="mt-1 text-tinta-suave">{p.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section id="extintores" aria-labelledby="extintores-titulo" class="scroll-mt-20 py-14 md:py-20">
+    <div class={contenedor}>
+      <h2 id="extintores-titulo" class="dist-seccion">{d.extintores_titulo}</h2>
+      {d.extintores_texto && <p class="tipo-entradilla mt-3">{d.extintores_texto}</p>}
+      <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+        {vacios.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    medidas.length > 0 && (
+      <section aria-labelledby="medidas-titulo" class="border-y border-linea bg-superficie py-14 md:py-20">
+        <div class={contenedor}>
+          <h2 id="medidas-titulo" class="dist-seccion">{d.medidas_titulo}</h2>
+          {d.medidas_texto && <p class="tipo-entradilla mt-3">{d.medidas_texto}</p>}
+          <div class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {medidas.map((m) => (
+              <table class="tabla-control">
+                <caption>{m.producto.data.titulo}, {m.grupo}</caption>
+                <tbody>
+                  {m.filas.map((f) => (
+                    <tr>
+                      <th scope="row" class="w-2/5">{f.nombre}</th>
+                      <td>{f.valor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    repuestos.length > 0 && (
+      <section id="repuestos" aria-labelledby="repuestos-titulo" class="scroll-mt-20 py-14 md:py-20">
+        <div class={contenedor}>
+          <h2 id="repuestos-titulo" class="dist-seccion">{d.repuestos_titulo}</h2>
+          {d.repuestos_texto && <p class="tipo-entradilla mt-3">{d.repuestos_texto}</p>}
+          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+            {repuestos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="cierre-titulo" class="sobre-marca bg-marca py-14 text-white">
+    <div class:list={[contenedor, 'flex flex-col gap-6 md:flex-row md:items-center md:justify-between']}>
+      <div>
+        <h2 id="cierre-titulo" class="dist-seccion text-white">{d.cierre_titulo}</h2>
+        {d.cierre_texto && <p class="medida mt-2 text-lg text-white/85">{d.cierre_texto}</p>}
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
+          <Icono name="whatsapp" class="size-5" />
+          Escribir por WhatsApp
+        </a>
+        <a href="/cotizacion/" class="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-noche hover:bg-papel">Ver mi cotización</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dist-titulo,
+  .dist-seccion {
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .dist-titulo {
+    font-size: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  }
+  .dist-seccion {
+    font-size: clamp(2.125rem, 1.75rem + 1.6vw, 3.25rem);
+  }
+</style>

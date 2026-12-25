@@ -2,6 +2,7 @@
   "titulo": "Válvulas para extintor",
   "titulo_corto": "Válvulas",
   "categoria": "accesorios",
+  "publico": ["Distribuidor"],
   "resumen": "Importamos y vendemos válvulas para extintor. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Accesorio",
   "en_menu": true,

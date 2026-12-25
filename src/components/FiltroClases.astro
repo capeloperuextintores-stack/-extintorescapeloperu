@@ -40,6 +40,8 @@ const chip =
 </fieldset>
 
 <script>
+  import { EVENTO_PUBLICO, publicoActual } from '../lib/publico.ts';
+
   const VALIDAS = ['A', 'B', 'C', 'D', 'K'];
   document.querySelectorAll<HTMLFieldSetElement>('[data-filtro]').forEach((fs) => {
     fs.hidden = false;
@@ -51,14 +53,18 @@ const chip =
     const radios = [...fs.querySelectorAll<HTMLInputElement>('input[type=radio]')];
 
     function aplicar(clase: string, url: boolean) {
-      let n = 0;
-      tarjetas.forEach((t) => {
-        const ok = !clase || t.dataset.clases!.split(' ').includes(clase);
-        t.hidden = !ok;
-        if (ok) n++;
-      });
-      secciones.forEach((s) => (s.hidden = !s.querySelector('[data-clases]:not([hidden])')));
-      conteo.textContent = `Mostrando ${n} de ${tarjetas.length} productos`;
+      const suyas = tarjetas.filter((t) => !t.dataset.para || t.dataset.para === publicoActual());
+      const tiene = (t: HTMLElement, c: string) => t.dataset.clases!.split(' ').includes(c);
+      // Una clase sin productos para este público no se ofrece.
+      radios.forEach((r) => (r.closest('label')!.hidden = !!r.value && !suyas.some((t) => tiene(t, r.value))));
+      if (clase && !suyas.some((t) => tiene(t, clase))) {
+        clase = '';
+        radios.forEach((r) => (r.checked = !r.value));
+      }
+      tarjetas.forEach((t) => (t.hidden = !!clase && !tiene(t, clase)));
+      const n = suyas.filter((t) => !t.hidden).length;
+      secciones.forEach((s) => (s.hidden = !suyas.some((t) => !t.hidden && s.contains(t))));
+      conteo.textContent = `Mostrando ${n} de ${suyas.length} productos`;
       vacio.hidden = n > 0;
       if (url) {
         const u = new URL(location.href);
@@ -72,6 +78,7 @@ const chip =
     const clase0 = VALIDAS.includes(inicial) && radios.some((r) => r.value === inicial) ? inicial : '';
     radios.forEach((r) => (r.checked = r.value === clase0));
     aplicar(clase0, false);
+    window.addEventListener(EVENTO_PUBLICO, () => aplicar(radios.find((r) => r.checked)?.value ?? '', true));
     fs.addEventListener('change', (e) => aplicar((e.target as HTMLInputElement).value, true));
   });
 </script>

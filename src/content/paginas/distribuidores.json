@@ -1,0 +1,23 @@
+{
+  "seo_descripcion": "Extintores PQS vacíos, portátiles y rodantes, y repuestos por mayor para distribuidores y talleres de recarga. Importador en Lima, Perú.",
+  "titulo": "Extintores vacíos",
+  "titulo_acento": "para distribuidores",
+  "entradilla": "Importamos extintores PQS portátiles y rodantes. Se los entregamos vacíos para que usted los recargue y los venda en su negocio.",
+  "imagen": "/images/uploads/heroe-repuestos.jpg",
+  "imagen_alt": "Pedestales con extintores, gabinetes rojos y, sobre una mesa de acero, manguera, boquillas, válvula y manómetro",
+  "imagen_referencia": true,
+  "puntos": [
+    { "icono": "truck", "titulo": "Somos importadores", "texto": "Extintores y accesorios, directo a su negocio." },
+    { "icono": "flame", "titulo": "Usted elige el polvo", "texto": "El extintor PQS va vacío y lo recarga con el que prefiera." },
+    { "icono": "wrench", "titulo": "Repuestos para su taller", "texto": "Válvulas, manómetros y mangueras para extintores." }
+  ],
+  "extintores_titulo": "Extintores vacíos",
+  "extintores_texto": "Portátiles y rodantes. Elija la capacidad y agréguelos a su cotización.",
+  "medidas_titulo": "Medidas y pesos",
+  "medidas_texto": "Datos del extintor sin carga.",
+  "repuestos_titulo": "Repuestos y accesorios",
+  "repuestos_texto": "Para reparar y mantener extintores.",
+  "cierre_titulo": "Cotice por mayor",
+  "cierre_texto": "Díganos qué modelos, capacidades y cantidades necesita.",
+  "saludo_whatsapp": "Hola, Extintores Capelo. Soy distribuidor y quisiera cotizar por mayor: "
+}

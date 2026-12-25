@@ -37,11 +37,13 @@ export function iniciarPestanas(raiz: HTMLElement): void {
     panel.tabIndex = 0;
     pestana.addEventListener('click', () => activar(i));
     pestana.addEventListener('keydown', (e) => {
-      const j = destino(e.key, i, pestanas.length);
+      // Una pestaña puede estar oculta (p. ej. sin productos para ese público): se salta.
+      const visibles = pestanas.filter((p) => p.checkVisibility?.() ?? true);
+      const j = destino(e.key, visibles.indexOf(pestana), visibles.length);
       if (j === null || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
-      activar(j);
-      pestanas[j].focus();
+      activar(pestanas.indexOf(visibles[j]));
+      visibles[j].focus();
     });
   });
   activar(0);

@@ -50,7 +50,7 @@ const enlaceCls = 'block rounded-md px-2 py-1.5 text-sm text-white/70 hover:bg-w
             </p>
             <ul>
               {col.enlaces.map((e) => (
-                <li><a href={e.href} class={enlaceCls}>{e.texto}</a></li>
+                <li data-para={e.para}><a href={e.href} class={enlaceCls}>{e.texto}</a></li>
               ))}
             </ul>
           </div>

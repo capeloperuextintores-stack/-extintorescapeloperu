@@ -5,6 +5,7 @@
   "titulo": "Luces de emergencia",
   "titulo_corto": "Luces de emergencia",
   "categoria": "senalizacion-y-emergencia",
+  "publico": ["Cliente final"],
   "resumen": "Luces de emergencia. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Señalización",
   "en_menu": true,

@@ -2,6 +2,7 @@
   "titulo": "Extintor automático asiático PQS-ABC",
   "titulo_corto": "Automático PQS-ABC",
   "categoria": "extintores-portatiles",
+  "publico": ["Cliente final"],
   "presentaciones": ["Cargado"],
   "resumen": "Extintor automático de polvo químico seco PQS-ABC, de procedencia asiática.",
   "clases_fuego": ["A", "B", "C"],

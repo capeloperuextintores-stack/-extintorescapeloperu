@@ -3,6 +3,7 @@
   "imagen_alt": "Extintor rojo portátil apoyado contra una pared gris",
   "imagen_referencia": true,
   "categoria": "extintores-portatiles",
+  "publico": ["Cliente final"],
   "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",

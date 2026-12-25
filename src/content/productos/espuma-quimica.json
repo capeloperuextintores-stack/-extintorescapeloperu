@@ -1,5 +1,6 @@
 {
   "categoria": "extintores-portatiles",
+  "publico": ["Cliente final"],
   "presentaciones": ["Cargado", "Vacío"],
   "certificacion": "UL",
   "origen": "Americano",

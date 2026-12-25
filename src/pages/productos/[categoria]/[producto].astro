@@ -7,7 +7,8 @@ import Foto from '../../../components/Foto.astro';
 import ClaseFuego from '../../../components/ClaseFuego.astro';
 import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
-import { agruparPorCategoria, agruparEspecificaciones, opcionesProducto, relacionados } from '../../../lib/catalogo';
+import { agruparPorCategoria, agruparEspecificaciones, opcionesVendidas, relacionados } from '../../../lib/catalogo';
+import { opcionesDePublico, primerosPorPublico, publicosDe, type Publico } from '../../../lib/publico';
 import { obtenerSitio } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
     const cat = categorias.find((c) => c.id === id)!;
     return lista.map((p) => ({
       params: { categoria: id, producto: p.id },
-      props: { producto: p, cat, rel: relacionados(p, productos, 3) },
+      props: { producto: p, cat, rel: primerosPorPublico(relacionados(p, productos, productos.length), 3) },
     }));
   });
 }
@@ -28,6 +29,9 @@ const d = producto.data;
 const sitio = await obtenerSitio();
 const nombre = d.titulo_corto ?? d.titulo;
 const clases = d.clases_fuego ?? [];
+const publicos = publicosDe(d);
+const entrega = (p: Publico) => opcionesDePublico(d.presentaciones ?? [], p)[0];
+const eligeEntrega = publicos.length > 1 && entrega('final') !== entrega('distribuidor');
 const tablas = agruparEspecificaciones(d.especificaciones ?? []);
 const html = d.descripcion ? (marked.parse(d.descripcion, { async: false }) as string) : '';
 const origen = d.origen && d.origen !== 'No aplica' ? d.origen : undefined;
@@ -122,8 +126,23 @@ const enlaceAccion =
           </ul>
         )
       }
-      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesProducto(d.capacidades, d.presentaciones)} variante="amplia" />
-      {d.presentaciones?.includes('Vacío') && <p class="text-base text-tinta-suave">La presentación vacía se vende a distribuidores.</p>}
+      <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesVendidas(d)} presentaciones={d.presentaciones} publicos={publicos} variante="amplia" />
+      {
+        eligeEntrega ? (
+          <div data-cambio-publico class="text-base">
+            <p data-para="final">
+              Se entrega cargado, listo para usar.{' '}
+              <button type="button" data-fijar-publico="distribuidor" class={`${enlaceAccion} cursor-pointer`}>¿Es distribuidor? Véalo vacío</button>
+            </p>
+            <p data-para="distribuidor">
+              Se entrega vacío, para que usted lo recargue.{' '}
+              <button type="button" data-fijar-publico="final" class={`${enlaceAccion} cursor-pointer`}>Lo necesito cargado</button>
+            </p>
+          </div>
+        ) : (
+          !publicos.includes('final') && <p class="text-base text-tinta-suave">Repuesto para distribuidores y talleres de recarga.</p>
+        )
+      }
       {
         d.ficha_tecnica && (
           <a href={d.ficha_tecnica} class={enlaceAccion} target="_blank" rel="noopener">
@@ -164,7 +183,7 @@ const enlaceAccion =
       <section class="mt-16" aria-labelledby="relacionados">
         <h2 id="relacionados" class="tipo-seccion mb-6 text-noche">Otros productos</h2>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {rel.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
+          {rel.map(({ item: p, para }) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />)}
         </div>
       </section>
     )

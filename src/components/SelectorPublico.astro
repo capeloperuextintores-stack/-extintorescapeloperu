@@ -1,0 +1,58 @@
+---
+// "¿Para quién es la compra?": cambia el catálogo entre cliente final y distribuidor (src/scripts/publico.ts).
+import Icono from './Icono.astro';
+interface Props {
+  nombre: string;
+  class?: string;
+}
+const { nombre, class: clase } = Astro.props;
+const opciones = [
+  { valor: 'final', icono: 'home', titulo: 'Para mi local, empresa u hogar', texto: 'Extintores cargados, listos para usar' },
+  { valor: 'distribuidor', icono: 'store', titulo: 'Soy distribuidor o recargo extintores', texto: 'Extintores vacíos y repuestos por mayor' },
+] as const;
+---
+
+<fieldset data-selector-publico hidden class:list={['mx-auto w-full max-w-3xl', clase]}>
+  <legend class="sr-only">¿Para quién es la compra?</legend>
+  <div class="selector relative grid gap-1 rounded-2xl border border-linea bg-superficie p-1.5 shadow-suave sm:grid-cols-2">
+    <span aria-hidden="true" class="selector-marca absolute rounded-xl bg-noche"></span>
+    {
+      opciones.map((o, i) => (
+        <label class="group relative flex min-h-16 cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-left text-tinta transition-colors duration-300 has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
+          <input type="radio" name={nombre} value={o.valor} checked={i === 0} class="sr-only" />
+          <Icono name={o.icono} class="size-6 shrink-0 text-marca transition-colors duration-300 group-has-checked:text-llama" />
+          <span class="min-w-0">
+            <span class="block leading-tight font-bold">{o.titulo}</span>
+            <span class="mt-0.5 block text-base leading-snug text-tinta-suave transition-colors duration-300 group-has-checked:text-white/80">{o.texto}</span>
+          </span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<style>
+  /* La pastilla oscura se desliza hasta la opción elegida: a los lados en escritorio, arriba y abajo en móvil. */
+  .selector {
+    grid-auto-rows: 1fr;
+  }
+  .selector-marca {
+    inset: 0.375rem 0.375rem calc(50% + 0.125rem);
+  }
+  .selector:has(label:last-of-type input:checked) .selector-marca {
+    translate: 0 calc(100% + 0.25rem);
+  }
+  @media (min-width: 40rem) {
+    .selector-marca {
+      inset: 0.375rem calc(50% + 0.125rem) 0.375rem 0.375rem;
+    }
+    .selector:has(label:last-of-type input:checked) .selector-marca {
+      translate: calc(100% + 0.25rem) 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .selector-marca {
+      transition: translate 0.45s var(--ease-salida);
+    }
+  }
+</style>

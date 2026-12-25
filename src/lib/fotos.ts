@@ -7,6 +7,24 @@ export async function razonFoto(src: string, raiz = 'public'): Promise<number> {
   return width / height;
 }
 
+const recortes = new Map<string, Promise<boolean>>();
+
+/** ¿Es un producto recortado (fondo blanco o transparente)? Se miran las cuatro esquinas; una foto de escena da false. */
+export function esRecorte(src: string, raiz = 'public'): Promise<boolean> {
+  const ruta = raiz + decodeURI(src);
+  if (!recortes.has(ruta)) {
+    recortes.set(ruta, (async () => {
+      if (!existsSync(ruta)) return false;
+      const { data, info } = await sharp(ruta).autoOrient().ensureAlpha().resize(16, 16, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+      return [0, 15, 240, 255].every((n) => {
+        const [r, g, b, a] = data.subarray(n * info.channels);
+        return a < 40 || Math.min(r, g, b) > 232;
+      });
+    })());
+  }
+  return recortes.get(ruta)!;
+}
+
 /** srcset de las copias WebP de una foto; undefined si faltan la de 640 o la de 1280 (se usa el original). La de 1920 es opcional. */
 export function srcsetWebp(src: string, raiz = 'public'): string | undefined {
   if (!/^\/.*\.(jpe?g|png)$/i.test(src)) return;

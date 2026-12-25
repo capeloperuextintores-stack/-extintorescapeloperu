@@ -1,8 +1,11 @@
+import type { Publico } from './publico.ts';
 import { megaMenuProductos, megaMenuServicios } from './catalogo.ts';
 
 export interface Enlace {
   texto: string;
   href: string;
+  /** Si existe, solo lo ve ese público. */
+  para?: Publico;
 }
 
 export interface Columna {
@@ -18,12 +21,13 @@ export interface MegaMenu {
 }
 
 export const menuPrincipal: (Enlace & {
-  icono: 'home' | 'package' | 'wrench' | 'users' | 'image' | 'newspaper';
+  icono: 'home' | 'package' | 'wrench' | 'users' | 'image' | 'newspaper' | 'store';
   megaMenu?: 'productos' | 'servicios';
 })[] = [
   { texto: 'Inicio', href: '/', icono: 'home' },
   { texto: 'Productos', href: '/productos/', icono: 'package', megaMenu: 'productos' },
   { texto: 'Servicios', href: '/servicios/', icono: 'wrench', megaMenu: 'servicios' },
+  { texto: 'Distribuidores', href: '/distribuidores/', icono: 'store' },
   { texto: 'Nosotros', href: '/nosotros/', icono: 'users' },
   { texto: 'Galería', href: '/galeria/', icono: 'image' },
   { texto: 'Blog', href: '/blog/', icono: 'newspaper' },

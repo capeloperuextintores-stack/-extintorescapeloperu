@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import MigasDePan from '../../../components/MigasDePan.astro';
 import FiltroClases from '../../../components/FiltroClases.astro';
+import SelectorPublico from '../../../components/SelectorPublico.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
 import ImagenTarjeta from '../../../components/ImagenTarjeta.astro';
 import { agruparPorCategoria } from '../../../lib/catalogo';
+import { contarPublico, PUBLICOS, publicosDe } from '../../../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -18,8 +20,14 @@ const { cat, lista } = Astro.props;
 const sitio = await obtenerSitio();
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const n = lista.length;
-const cuenta = `${n} ${n === 1 ? 'producto' : 'productos'}`;
+const decir = (k: number) => `${k} ${k === 1 ? 'producto' : 'productos'}`;
+const cuenta = decir(n);
+const nFinal = contarPublico(lista, 'final');
+const nDist = contarPublico(lista, 'distribuidor');
+// Lo que el cliente final no ve aquí.
+const soloDist = lista.filter((p) => !publicosDe(p.data).includes('final')).length;
 const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => lista.some((p) => p.data.clases_fuego?.includes(c as 'A')));
+const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
 const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Cotice sin compromiso por WhatsApp.`;
 ---
 
@@ -35,7 +43,7 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
     <div>
       <h1 class="tipo-titulo mt-4 text-marca">{cat.data.titulo}</h1>
     {cat.data.descripcion && <p class="tipo-entradilla mt-4">{cat.data.descripcion}</p>}
-    <p class="cifras mt-4 font-medium">{cuenta}</p>
+    {n > 0 && <p class="cifras mt-4 font-medium">{PUBLICOS.map((p) => <span data-para={p}>{decir(contarPublico(lista, p))}</span>)}</p>}
     </div>
     {cat.data.imagen && (
       <ImagenTarjeta imagen={cat.data.imagen} alt={cat.data.imagen_alt} titulo={cat.data.titulo} proporcion="3/2" cargar="eager" class="mt-6 rounded-md md:mt-4" />
@@ -51,13 +59,30 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
         </p>
       </div>
     ) : (
-      <div data-filtrable class="mt-10">
+      <>
+      <SelectorPublico nombre="publico-categoria" class="mt-8 mx-0!" />
+      <div data-filtrable class="mt-8">
         <h2 class="sr-only">Productos de la categoría</h2>
         {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
         <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
           {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}
         </div>
+        <div data-cambio-publico>
+          {nDist === 0 && (
+            <p data-para="distribuidor" class="rounded-xl border border-linea bg-superficie p-6 text-lg">
+              Esta categoría es para el cliente final.{' '}
+              <button type="button" data-fijar-publico="final" class={enlace}>Ver {nFinal === 1 ? 'su producto' : `sus ${nFinal} productos`}</button>
+            </p>
+          )}
+          {soloDist > 0 && (
+            <p data-para="final" class="mt-8 rounded-xl border border-linea bg-superficie p-6 text-lg">
+              ¿Tiene un taller o revende? Hay {decir(soloDist)} más para distribuidores.{' '}
+              <button type="button" data-fijar-publico="distribuidor" class={enlace}>Verlos</button>
+            </p>
+          )}
+        </div>
       </div>
+      </>
     )
   }
 </Base>

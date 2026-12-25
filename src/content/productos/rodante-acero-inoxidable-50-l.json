@@ -2,7 +2,8 @@
   "titulo": "Extintor rodante de acero inoxidable de 50 L",
   "titulo_corto": "Acero inoxidable 50 L",
   "categoria": "extintores-rodantes",
-  "resumen": "Extintor rodante de acero inoxidable de 50 L con acetato de potasio, espuma o agua. Se vende cargado o vacío.",
+  "publico": ["Cliente final", "Distribuidor"],
+  "resumen": "Extintor rodante de acero inoxidable de 50 L con acetato de potasio, espuma o agua.",
   "tipo": "Rodante",
   "capacidades": [
     "50 L · Acetato de potasio",

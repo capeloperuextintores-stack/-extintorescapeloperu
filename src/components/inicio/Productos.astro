@@ -3,8 +3,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Foto from '../Foto.astro';
 import TituloFuego from './TituloFuego.astro';
+import SelectorPublico from '../SelectorPublico.astro';
 import TarjetaProducto from '../TarjetaProducto.astro';
 import { agruparPorCategoria, ordenar, productosPortada } from '../../lib/catalogo';
+import { contarPublico, primerosPorPublico, PUBLICOS, publicosDe } from '../../lib/publico';
 
 interface Props {
   inicio: CollectionEntry<'inicio'>['data'];
@@ -14,14 +16,32 @@ const categorias = ordenar(await getCollection('categorias'));
 const productos = await getCollection('productos');
 const porCategoria = agruparPorCategoria(categorias, productos);
 const grupos = [
-  { id: 'destacados', titulo: 'Destacados', lista: productosPortada(productos, 8) },
-  ...categorias.map((c) => ({ id: c.id, titulo: c.data.titulo, lista: porCategoria.get(c.id)! })),
-].filter((g) => g.lista.length > 0);
+  { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 8) },
+  ...categorias.map((c) => {
+    const todos = porCategoria.get(c.id)!;
+    return { id: c.id, titulo: c.data.titulo, todos, lista: primerosPorPublico(todos, todos.length) };
+  }),
+]
+  .filter((g) => g.lista.length > 0)
+  .map((g) => {
+    // En móvil bastan 4 por pestaña para cada público; el resto está en la categoría.
+    const n = { final: 0, distribuidor: 0 };
+    return {
+      ...g,
+      // Si solo le sirve a un público, la pestaña se oculta para el otro.
+      para: PUBLICOS.find((p) => contarPublico(g.todos, p) === g.todos.length && contarPublico(g.todos, p === 'final' ? 'distribuidor' : 'final') === 0),
+      lista: g.lista.map(({ item, para }) => {
+        const sobra = (para ? [para] : publicosDe(item.data)).filter((p) => ++n[p] > 4);
+        return { item, para, sobra: sobra.join(' ') || undefined };
+      }),
+    };
+  });
 ---
 
 <section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-productos>
     <TituloFuego id="productos-titulo" titulo={inicio.productos_titulo} subtitulo={inicio.productos_subtitulo}>
+    <SelectorPublico nombre="publico-inicio" class="mb-5" />
     <div
       data-pestanas
       aria-label="Filtrar productos"
@@ -33,6 +53,7 @@ const grupos = [
           <button
             type="button"
             data-panel={`productos-${g.id}`}
+            data-para={g.para}
             class="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 font-semibold text-tinta-suave -outline-offset-4 hover:bg-papel hover:text-tinta aria-selected:bg-accion aria-selected:text-white aria-selected:outline-white"
           >
             {g.titulo}
@@ -47,17 +68,21 @@ const grupos = [
         <div id={`productos-${g.id}`} class="mt-8">
           <p class="sr-only">{g.titulo}</p>
           <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {g.lista.map((p, i) => (
-              // En móvil bastan 4 por pestaña; el resto está en la categoría.
-              <li class:list={['grid', i >= 4 && 'max-sm:hidden']}>
-                <TarjetaProducto producto={p} categoria={p.data.categoria.id} />
+            {g.lista.map(({ item: p, para, sobra }) => (
+              <li class="grid" data-para={para} data-sobra={sobra}>
+                <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />
               </li>
             ))}
           </ul>
           {g.id !== 'destacados' && (
             <p class="mt-6 text-center">
               <a href={`/productos/${g.id}/`} class="inline-flex min-h-11 items-center gap-2 font-semibold text-marca hover:underline">
-                Ver {g.lista.length > 1 ? `los ${g.lista.length} de ` : ''}{g.titulo}
+                <span>
+                  Ver {PUBLICOS.map((p) => {
+                    const n = contarPublico(g.todos, p);
+                    return n > 1 && <span data-para={p}>los {n} de </span>;
+                  })}{g.titulo}
+                </span>
                 <Icono name="arrow-right" class="size-5 shrink-0" />
               </a>
             </p>
@@ -71,7 +96,7 @@ const grupos = [
         href="/productos/"
         class="inline-flex min-h-12 items-center gap-2 rounded-full border border-marca px-6 font-semibold text-marca hover:bg-marca hover:text-white"
       >
-        Ver el catálogo completo ({productos.length} productos)
+        <span>Ver el catálogo completo {PUBLICOS.map((p) => <span data-para={p}>({contarPublico(productos, p)} productos)</span>)}</span>
         <Icono name="arrow-right" class="size-5" />
       </a>
     </p>
@@ -101,6 +126,23 @@ const grupos = [
 
 <script>
   import { iniciarPestanas } from '../../lib/pestanas.ts';
+  import { EVENTO_PUBLICO } from '../../lib/publico.ts';
 
-  document.querySelectorAll<HTMLElement>('[data-productos]').forEach(iniciarPestanas);
+  document.querySelectorAll<HTMLElement>('[data-productos]').forEach((raiz) => {
+    iniciarPestanas(raiz);
+    // Si la pestaña abierta no le sirve a este público, se vuelve a la primera.
+    const revisar = () => {
+      const activa = raiz.querySelector<HTMLElement>('[role=tab][aria-selected=true]');
+      if (activa && getComputedStyle(activa).display === 'none') raiz.querySelector<HTMLElement>('[role=tab]')?.click();
+    };
+    window.addEventListener(EVENTO_PUBLICO, revisar);
+    // Al cambiar de pestaña, las tarjetas entran por turnos.
+    raiz.querySelector('[data-pestanas]')?.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLElement>('[data-panel]');
+      if (!boton || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      raiz.querySelectorAll(`#${CSS.escape(boton.dataset.panel!)} li:has([data-producto])`).forEach((li, i) =>
+        li.animate({ opacity: [0, 1], transform: ['translateY(1.5rem) scale(0.97)', 'none'] }, { duration: 450, delay: Math.min(i, 7) * 45, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }),
+      );
+    });
+  });
 </script>

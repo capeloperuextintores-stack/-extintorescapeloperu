@@ -47,7 +47,7 @@ const icono = ({ Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } a
   </div>
   <div class="mx-4 flex flex-wrap items-start gap-2 border-t border-linea pt-4 pb-2">
     <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" />
-    <a href={href} class="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white active:bg-marca-oscuro active:text-white">
+    <a href={href} class="relative z-10 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white active:bg-marca-oscuro active:text-white">
       Ver servicio<span class="sr-only">: {d.titulo}</span>
     </a>
   </div>

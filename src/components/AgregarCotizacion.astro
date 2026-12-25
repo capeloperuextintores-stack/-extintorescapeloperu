@@ -1,19 +1,30 @@
 ---
 import Icono from './Icono.astro';
 import { obtenerSitio } from '../lib/sitio';
+import { opcionesDePublico, PUBLICOS, type Publico } from '../lib/publico';
 
 interface Props {
   tipo: 'producto' | 'servicio';
   slug: string;
   titulo: string;
   opciones?: string[];
+  /** Con "boton": si hay dos o más, se eligen en la tarjeta. */
+  capacidades?: string[];
+  /** Cargado o vacío no se elige: depende de quién compra, y completa la opción ("4 kg · Vacío"). */
+  presentaciones?: string[];
+  publicos?: Publico[];
   /** "boton": solo "Cotizar", 1 unidad de la primera opción (para tarjetas). */
   variante?: 'compacta' | 'amplia' | 'boton';
 }
-const { tipo, slug, titulo, opciones = [], variante = 'compacta' } = Astro.props;
+const { tipo, slug, titulo, capacidades = [], presentaciones = [], publicos = PUBLICOS, variante = 'compacta' } = Astro.props;
 const { whatsapp } = await obtenerSitio();
 const amplia = variante === 'amplia';
 const boton = variante === 'boton';
+const entrega = (p: Publico) => (publicos.includes(p) ? opcionesDePublico(presentaciones, p)[0] : undefined);
+const base = publicos[0];
+// Sin JavaScript queda lo del primer público (el cliente final, si lo compra).
+const opciones = opcionesDePublico(Astro.props.opciones ?? [], base);
+const sinEntrega = (o: string) => (presentaciones.length ? o.split(' · ').slice(0, -1).join(' · ') : o);
 const campo =
   'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca disabled:cursor-not-allowed disabled:opacity-60';
 ---
@@ -23,6 +34,8 @@ const campo =
   action="/cotizacion/"
   data-cotizar={variante}
   data-numero={whatsapp}
+  data-entrega-final={entrega('final')}
+  data-entrega-distribuidor={entrega('distribuidor')}
   class:list={['flex flex-col', boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
 >
   <input type="hidden" name="tipo" value={tipo} />
@@ -33,13 +46,31 @@ const campo =
       <>
         <input type="hidden" name="opcion" value={opciones[0] ?? ''} />
         <input type="hidden" name="cantidad" value="1" />
+        {capacidades.length > 0 && (
+          capacidades.length === 1 ? (
+            <input type="hidden" data-capacidad value={capacidades[0]} />
+          ) : (
+            <fieldset class="mb-2 flex min-w-0 flex-wrap gap-1.5">
+              <legend class="sr-only">Capacidad</legend>
+              {capacidades.map((v, i) => (
+                <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-borde-campo px-3.5 text-base font-semibold text-tinta transition-[background-color,border-color,color,scale] hover:border-noche active:scale-95 has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca lg:min-h-9">
+                  <input type="radio" name="capacidad" value={v} data-capacidad checked={i === 0} class="sr-only" />
+                  {v}
+                </label>
+              ))}
+            </fieldset>
+          )
+        )}
+        <div class="flex flex-wrap gap-2 *:grow">
         <button
           type="submit"
-          class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accion px-4 font-semibold text-white transition-[background-color,translate] hover:bg-accion-hover active:translate-y-px active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60"
+          class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accion px-4 font-semibold text-white transition-[background-color,translate] hover:bg-accion-hover active:translate-y-px active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Icono name="cart" class="size-5" />
-          Cotizar<span class="sr-only"> {titulo}</span>
+          <span>Cotizar{tipo === 'producto' && <span data-para="distribuidor"> por mayor</span>}<span class="sr-only"> {titulo}</span></span>
         </button>
+        <slot />
+        </div>
       </>
     )
   }
@@ -49,7 +80,7 @@ const campo =
         Capacidad u opción
         <select name="opcion" class={`${campo} font-normal`}>
           {opciones.map((o, i) => (
-            <option value={o} selected={i === 0}>
+            <option value={o} data-capacidad={sinEntrega(o)} selected={i === 0}>
               {o}
             </option>
           ))}
@@ -61,8 +92,9 @@ const campo =
     !boton && opciones.length === 1 && (
       <p class="text-base">
         <span class="font-semibold">Capacidad u opción: </span>
-        {opciones[0]}
+        <span data-opcion-texto>{opciones[0]}</span>
         <input type="hidden" name="opcion" value={opciones[0]} />
+        <input type="hidden" data-capacidad value={sinEntrega(opciones[0])} />
       </p>
     )
   }
@@ -95,6 +127,67 @@ const campo =
 
 <script>
   import { agregar, cargar, guardar, limitar, MAX } from '../lib/carrito.ts';
+  import { EVENTO_PUBLICO, publicoActual, unirOpcion } from '../lib/publico.ts';
+
+  // La opción se arma con la capacidad elegida y lo que compra cada público: "4 kg" y "Vacío" dan "4 kg · Vacío".
+  function componer(form: HTMLFormElement) {
+    const { entregaFinal, entregaDistribuidor } = form.dataset;
+    const entrega = publicoActual() === 'distribuidor' ? (entregaDistribuidor ?? entregaFinal) : (entregaFinal ?? entregaDistribuidor);
+    const lista = form.querySelector<HTMLSelectElement>('select[name="opcion"]');
+    if (lista) {
+      for (const o of lista.options) o.value = o.textContent = unirOpcion(o.dataset.capacidad, entrega);
+      return;
+    }
+    const campos = [...form.querySelectorAll<HTMLInputElement>('input[data-capacidad]')];
+    const capacidad = campos.find((i) => i.type === 'hidden' || i.checked)?.value;
+    if (!entrega && !capacidad) return; // servicio, o modelo que se elige en la ficha
+    const opcion = unirOpcion(capacidad, entrega);
+    form.querySelector<HTMLInputElement>('input[name="opcion"]')!.value = opcion;
+    const texto = form.querySelector('[data-opcion-texto]');
+    if (texto) texto.textContent = opcion;
+  }
+  const componerTodos = () => document.querySelectorAll<HTMLFormElement>('form[data-cotizar]').forEach(componer);
+  componerTodos();
+  window.addEventListener(EVENTO_PUBLICO, componerTodos);
+  window.addEventListener('pageshow', (e) => e.persisted && componerTodos());
+  document.addEventListener('change', (e) => {
+    const el = e.target as HTMLElement;
+    const form = el.closest<HTMLFormElement>('form[data-cotizar]');
+    if (form && el.matches('input[data-capacidad]')) componer(form);
+  });
+
+  /** El producto viaja de la tarjeta al botón de cotización de la cabecera. */
+  function volar(form: HTMLElement) {
+    const foto = form.closest('[data-producto]')?.querySelector<HTMLImageElement>('img[data-vuela]');
+    const cesta = [...document.querySelectorAll<HTMLElement>('header a[href="/cotizacion/"]')].find((a) => a.offsetWidth > 0);
+    if (!foto || !cesta || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const de = foto.getBoundingClientRect();
+    const a = cesta.getBoundingClientRect();
+    const copia = new Image();
+    copia.src = foto.currentSrc;
+    copia.alt = '';
+    copia.setAttribute('aria-hidden', 'true');
+    const lado = Math.min(de.width, 160);
+    Object.assign(copia.style, { position: 'fixed', zIndex: '60', pointerEvents: 'none', width: `${lado}px`, height: `${lado}px`, objectFit: 'cover', borderRadius: '50%', background: '#fff', boxShadow: '0 12px 32px rgb(11 12 58 / .35)', left: `${de.x + (de.width - lado) / 2}px`, top: `${de.y + (de.height - lado) / 2}px` });
+    document.body.append(copia);
+    const x = a.x + a.width / 2 - (de.x + de.width / 2);
+    const y = a.y + a.height / 2 - (de.y + de.height / 2);
+    copia
+      .animate(
+        [
+          { transform: 'scale(0.6)', opacity: 0 },
+          { transform: 'scale(1)', opacity: 1, offset: 0.2 },
+          { transform: `translate(${x * 0.55}px, ${y * 0.75}px) scale(0.6)`, opacity: 1, offset: 0.65 },
+          { transform: `translate(${x}px, ${y}px) scale(0.12)`, opacity: 0.4 },
+        ],
+        { duration: 850, easing: 'cubic-bezier(0.45, 0, 0.3, 1)' },
+      )
+      .finished.catch(() => {})
+      .finally(() => {
+        copia.remove();
+        cesta.animate({ scale: [1, 1.12, 1] }, { duration: 350, easing: 'ease-out' });
+      });
+  }
 
   // Un solo listener delegado: el componente se repite muchas veces por página.
   document.addEventListener('submit', (e) => {
@@ -110,6 +203,7 @@ const campo =
     const estado = cargar();
     const items = agregar(estado.items, { tipo, slug, titulo, opcion, cantidad });
     const guardado = guardar({ ...estado, items });
+    if (guardado) volar(form);
     const total = items.find((i) => i.tipo === tipo && i.slug === slug && i.opcion === opcion)?.cantidad;
 
     const aviso = form.querySelector('[data-cotizar-aviso]');

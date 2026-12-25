@@ -5,7 +5,8 @@
   "titulo": "Extintor rodante con botella externa",
   "titulo_corto": "Con botella externa",
   "categoria": "extintores-rodantes",
-  "resumen": "Extintor rodante de PQS ABC con botella externa, de 25 o 50 kg. Se vende cargado o vacío.",
+  "publico": ["Cliente final", "Distribuidor"],
+  "resumen": "Extintor rodante de PQS ABC con botella externa, de 25 o 50 kg.",
   "clases_fuego": [
     "A",
     "B",

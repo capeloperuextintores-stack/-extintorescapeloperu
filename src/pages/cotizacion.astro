@@ -68,6 +68,15 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
     <div data-cot-form hidden class="lg:sticky lg:top-28 lg:col-span-5 xl:col-span-4">
       <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-5">
         <h2 class="tipo-tarjeta">Sus datos</h2>
+        <fieldset data-selector-publico class="flex flex-col gap-1">
+          <legend class="mb-1 text-base font-semibold">¿Para quién es la compra?</legend>
+          {[['final', 'Para mi local, empresa u hogar'], ['distribuidor', 'Soy distribuidor o recargo extintores']].map(([valor, texto]) => (
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base">
+              <input type="radio" name="publico" value={valor} checked={valor === 'final'} class="size-5 shrink-0 accent-marca" />
+              {texto}
+            </label>
+          ))}
+        </fieldset>
         <label class={etiqueta}>
           Nombre
           <input
