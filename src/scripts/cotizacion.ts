@@ -6,16 +6,18 @@ import {
   cambiarOpcion,
   cargar,
   enlaceCotizacion,
+  erroresCliente,
   guardar,
   limitar,
   quitar,
   serializar,
+  vacio,
 } from '../lib/carrito.ts';
 import { EVENTO_PUBLICO, opcionesDePublico, publicoActual } from '../lib/publico.ts';
 import type { Cliente, Estado, Item, Tipo } from '../lib/carrito.ts';
 
 interface Entrada { titulo: string; href: string; opciones: string[] }
-const datos: { whatsapp: string; urlWeb: string; indice: Record<string, Entrada> } = JSON.parse(
+const datos: { whatsapp: string; saludoDistribuidor?: string; urlWeb: string; indice: Record<string, Entrada> } = JSON.parse(
   document.getElementById('cot-datos')!.textContent!,
 );
 
@@ -29,11 +31,14 @@ const plantilla = $<HTMLTemplateElement>('template[data-cot-fila]');
 const form = $<HTMLFormElement>('#cot-formulario');
 const campos = {
   nombre: $<HTMLInputElement>('#cot-nombre'),
+  ruc: $<HTMLInputElement>('#cot-ruc'),
   empresa: $<HTMLInputElement>('#cot-empresa'),
+  rubro: $<HTMLSelectElement>('#cot-rubro'),
   distrito: $<HTMLInputElement>('#cot-distrito'),
   comentario: $<HTMLTextAreaElement>('#cot-comentario'),
-} satisfies Record<keyof Cliente, HTMLInputElement | HTMLTextAreaElement>;
-const errorNombre = $('#cot-nombre-error');
+} satisfies Record<keyof Cliente, HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
+const claves = Object.keys(campos) as (keyof Cliente)[];
+const comentarioOpcional = $('[data-comentario-opcional]');
 const largo = $('[data-cot-largo]');
 const enviado = $('[data-cot-enviado]');
 const enlaceWa = $<HTMLAnchorElement>('[data-enlace-wa]');
@@ -41,6 +46,16 @@ const h1 = $('h1');
 
 let previo: Estado | null = null; // para "Deshacer"
 let firmaEnvio = ''; // estado en el momento de enviar; si cambia, el enlace de respaldo queda obsoleto
+
+const mayorista = () => publicoActual() === 'distribuidor';
+
+function marcarError(k: keyof Cliente, texto = '') {
+  const p = $(`#cot-${k}-error`);
+  p.textContent = texto;
+  p.hidden = !texto;
+  if (texto) campos[k].setAttribute('aria-invalid', 'true');
+  else campos[k].removeAttribute('aria-invalid');
+}
 
 const anunciar = (t: string) => {
   estadoVivo.textContent = t;
@@ -117,7 +132,9 @@ function render() {
   const hay = estado.items.length > 0;
   vacia.hidden = hay;
   lista.hidden = !hay;
-  panelForm.hidden = !hay;
+  // El distribuidor puede pedir por escrito, sin armar la lista.
+  panelForm.hidden = !hay && !mayorista();
+  comentarioOpcional.hidden = mayorista() && (!hay || estado.cliente.rubro === 'Otro');
   if (hay) deshacerPanel.hidden = true;
   for (const tipo of ['producto', 'servicio'] as Tipo[]) {
     const bloque = $(`[data-cot-bloque="${tipo}"]`);
@@ -131,7 +148,7 @@ function render() {
     destino?.querySelector<HTMLElement>(`[${atributo}]`)?.focus();
   }
 
-  for (const k of Object.keys(campos) as (keyof Cliente)[]) {
+  for (const k of claves) {
     if (document.activeElement !== campos[k]) campos[k].value = estado.cliente[k];
   }
   if (firmaEnvio && serializar(estado) !== firmaEnvio) {
@@ -174,28 +191,30 @@ lista.addEventListener('change', (e) => {
 });
 
 form.addEventListener('input', () => {
-  if (campos.nombre.value.trim()) {
-    errorNombre.hidden = true;
-    campos.nombre.removeAttribute('aria-invalid');
-  }
   const estado = cargar();
   const cliente = { ...estado.cliente };
-  for (const k of Object.keys(campos) as (keyof Cliente)[]) cliente[k] = campos[k].value;
+  for (const k of claves) cliente[k] = campos[k].value;
+  // Un aviso ya mostrado se quita en cuanto el dato queda bien.
+  const errores = erroresCliente(cliente, publicoActual(), estado.items.length > 0);
+  for (const k of claves) if (!errores[k]) marcarError(k);
   guardar({ ...estado, cliente });
 });
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!campos.nombre.value.trim()) {
-    errorNombre.textContent = 'Escriba su nombre para que sepamos a quién responder.';
-    errorNombre.hidden = false;
-    campos.nombre.setAttribute('aria-invalid', 'true');
-    campos.nombre.focus();
+  const estado = cargar();
+  const cliente = { ...estado.cliente };
+  for (const k of claves) cliente[k] = campos[k].value; // lo que se ve, aunque no se haya podido guardar
+  estado.cliente = cliente;
+  const errores = erroresCliente(cliente, publicoActual(), estado.items.length > 0);
+  for (const k of claves) marcarError(k, errores[k]);
+  const primero = claves.find((k) => errores[k]);
+  if (primero) {
+    campos[primero].focus();
     return;
   }
-  const estado = cargar();
-  if (!estado.items.length) return;
-  const { url, mensaje, excede } = enlaceCotizacion(datos.whatsapp, estado.items, estado.cliente, datos.urlWeb, publicoActual());
+  if (!estado.items.length && !mayorista()) return;
+  const { url, mensaje, excede } = enlaceCotizacion(datos.whatsapp, estado.items, estado.cliente, datos.urlWeb, publicoActual(), mayorista() ? datos.saludoDistribuidor : undefined);
   largo.hidden = !excede;
   if (excede) $<HTMLTextAreaElement>('textarea', largo).value = mensaje;
   window.open(url, '_blank', 'noopener');
@@ -218,7 +237,7 @@ $('[data-copiar]').addEventListener('click', async () => {
 
 $('[data-vaciar]').addEventListener('click', () => {
   previo = cargar();
-  guardar({ items: [], cliente: { nombre: '', empresa: '', distrito: '', comentario: '' } });
+  guardar(vacio());
   firmaEnvio = '';
   enviado.hidden = true;
   largo.hidden = true;
@@ -237,6 +256,7 @@ $('[data-deshacer]').addEventListener('click', () => {
 
 window.addEventListener(EVENTO, render);
 window.addEventListener(EVENTO_PUBLICO, () => {
+  claves.forEach((k) => marcarError(k));
   firmaEnvio = ' '; // el mensaje cambió: el enlace de respaldo ya no sirve
   render();
 });

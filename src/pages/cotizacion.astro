@@ -1,14 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { indiceCotizacion } from '../lib/catalogo';
+import { RUBROS } from '../lib/carrito';
 
 const sitio = await obtenerSitio();
 const indice = indiceCotizacion(await getCollection('productos'), await getCollection('servicios'));
+const distribuidores = await getEntry('distribuidores', 'distribuidores');
 const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
+  saludoDistribuidor: distribuidores?.data.saludo_whatsapp,
   urlWeb: new URL('/cotizacion/', Astro.site).href,
   indice,
 }).replace(/</g, '\\u003c');
@@ -36,10 +39,13 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
 
   <div data-cot-vacia hidden>
     <p class="medida mt-2">Su lista está vacía.</p>
-    <p class="medida mt-2 text-tinta-suave">
+    <p data-para="distribuidor" class="medida mt-2 text-tinta-suave">
+      Agregue <a href="/distribuidores/" class={enlace}>extintores vacíos y repuestos</a>, o complete sus datos y escriba en el comentario lo que necesita.
+    </p>
+    <p data-para="final" class="medida mt-2 text-tinta-suave">
       Elija productos o servicios, indique la cantidad y agréguelos aquí. Luego envíe la lista por WhatsApp y le respondemos con la cotización.
     </p>
-    <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+    <ul data-para="final" class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
       <li><a href="/productos/" class={enlace}>Productos</a></li>
       <li><a href="/servicios/" class={enlace}>Servicios</a></li>
       <li><a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>WhatsApp</a></li>
@@ -54,7 +60,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
   </div>
 
   <div class="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
-    <div data-cot-lista hidden class="flex flex-col gap-8 lg:col-span-7 xl:col-span-8">
+    <div data-cot-lista hidden class="peer flex flex-col gap-8 lg:col-span-7 xl:col-span-8">
       <section data-cot-bloque="producto" hidden aria-labelledby="cot-h-productos">
         <h2 id="cot-h-productos" class="tipo-tarjeta mb-3">Productos</h2>
         <ul class="flex flex-col"></ul>
@@ -65,7 +71,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
       </section>
     </div>
 
-    <div data-cot-form hidden class="lg:sticky lg:top-28 lg:col-span-5 xl:col-span-4">
+    <div data-cot-form hidden class="lg:sticky lg:top-28 lg:col-span-5 lg:in-data-[publico=distribuidor]:static xl:col-span-4 lg:peer-[[hidden]]:col-span-7">
       <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-5">
         <h2 class="tipo-tarjeta">Sus datos</h2>
         <fieldset data-selector-publico class="flex flex-col gap-1">
@@ -77,6 +83,9 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
             </label>
           ))}
         </fieldset>
+        <p data-para="distribuidor" class="rounded-md bg-papel p-3 text-base">
+          Para cotizar por mayor le pedimos los datos de su empresa. Confirmamos el RUC en SUNAT antes de enviarle precios.
+        </p>
         <label class={etiqueta}>
           Nombre
           <input
@@ -89,19 +98,41 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
             class={`${campo} font-normal`}
           />
         </label>
-        <p id="cot-nombre-error" role="alert" hidden class="-mt-2 text-base font-semibold text-error"></p>
+        <p id="cot-nombre-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
+        <div data-para="distribuidor" class="flex flex-col gap-4">
+          <label class={etiqueta}>
+            <span>RUC <span class="font-normal text-tinta-suave">(11 dígitos)</span></span>
+            <input id="cot-ruc" name="ruc" type="text" inputmode="numeric" maxlength="20" autocomplete="off" aria-describedby="cot-ruc-error" class={`${campo} font-normal tabular-nums`} />
+          </label>
+          <p id="cot-ruc-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
+        </div>
         <label class={etiqueta}>
-          <span>Empresa o RUC <span class="font-normal text-tinta-suave">(opcional)</span></span>
-          <input id="cot-empresa" name="empresa" type="text" maxlength="120" autocomplete="organization" class={`${campo} font-normal`} />
+          <span data-para="final">Empresa o RUC <span class="font-normal text-tinta-suave">(opcional)</span></span>
+          <span data-para="distribuidor">Razón social</span>
+          <input id="cot-empresa" name="empresa" type="text" maxlength="120" autocomplete="organization" aria-describedby="cot-empresa-error" class={`${campo} font-normal`} />
         </label>
+        <p id="cot-empresa-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
+        <div data-para="distribuidor" class="flex flex-col gap-4">
+          <label class={etiqueta}>
+            Rubro
+            <select id="cot-rubro" name="rubro" aria-describedby="cot-rubro-error" class={`${campo} font-normal`}>
+              <option value="">Elija una opción</option>
+              {RUBROS.map((r) => <option value={r}>{r}</option>)}
+            </select>
+          </label>
+          <p id="cot-rubro-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
+        </div>
         <label class={etiqueta}>
-          <span>Distrito <span class="font-normal text-tinta-suave">(opcional)</span></span>
-          <input id="cot-distrito" name="distrito" type="text" maxlength="60" autocomplete="address-level2" class={`${campo} font-normal`} />
+          <span data-para="final">Distrito <span class="font-normal text-tinta-suave">(opcional)</span></span>
+          <span data-para="distribuidor">Ciudad o distrito</span>
+          <input id="cot-distrito" name="distrito" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="cot-distrito-error" class={`${campo} font-normal`} />
         </label>
+        <p id="cot-distrito-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
         <label class={etiqueta}>
-          <span>Comentario <span class="font-normal text-tinta-suave">(opcional)</span></span>
-          <textarea id="cot-comentario" name="comentario" rows="4" maxlength="500" class={`${campo} py-2 font-normal`}></textarea>
+          <span>Comentario <span data-comentario-opcional class="font-normal text-tinta-suave">(opcional)</span></span>
+          <textarea id="cot-comentario" name="comentario" rows="4" maxlength="500" aria-describedby="cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
         </label>
+        <p id="cot-comentario-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
 
         <div data-cot-largo hidden class="flex flex-col gap-2 rounded-md bg-papel p-3 text-base">
           <p>
@@ -124,7 +155,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
 
         <div data-cot-enviado hidden class="flex flex-col gap-2 border-t border-linea pt-4 text-base">
           <p>
-            Si WhatsApp no se abrió,
+            Si WhatsApp no se abrió,{' '}
             <a href="/cotizacion/" data-enlace-wa target="_blank" rel="noopener" class={enlace}>use este enlace</a>.
           </p>
           <p>

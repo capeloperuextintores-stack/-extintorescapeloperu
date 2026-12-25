@@ -2,7 +2,8 @@ import type { Publico } from './publico.ts';
 
 export type Tipo = 'producto' | 'servicio';
 export interface Item { id: string; tipo: Tipo; slug: string; titulo: string; opcion: string; cantidad: number }
-export interface Cliente { nombre: string; empresa: string; distrito: string; comentario: string }
+/** `ruc` y `rubro` solo se piden al distribuidor; para él, `empresa` es la razón social. */
+export interface Cliente { nombre: string; ruc: string; empresa: string; rubro: string; distrito: string; comentario: string }
 export interface Estado { items: Item[]; cliente: Cliente }
 
 export const CLAVE = 'capelo-cotizacion-v1';
@@ -12,7 +13,7 @@ export const MAX = 999;
 export const LIMITE_URL = 4000;
 export const SALUDO_CORTO = 'Hola, Extintores Capelo. Les envío mi lista de cotización.';
 
-const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, empresa: 120, distrito: 60, comentario: 500 };
+const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, ruc: 20, empresa: 120, rubro: 60, distrito: 60, comentario: 500 };
 
 export const crearId = (tipo: Tipo, slug: string, opcion: string) => `${tipo}:${slug}:${opcion}`;
 
@@ -47,7 +48,7 @@ export function cambiarOpcion(items: Item[], id: string, opcion: string): Item[]
   return items.map((i) => (i.id === id ? { ...i, id: nuevoId, opcion } : i));
 }
 
-const vacio = (): Estado => ({ items: [], cliente: { nombre: '', empresa: '', distrito: '', comentario: '' } });
+export const vacio = (): Estado => ({ items: [], cliente: { nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', comentario: '' } });
 const texto = (v: unknown) => (typeof v === 'string' ? v : '');
 
 function itemValido(x: unknown): Item | null {
@@ -84,7 +85,39 @@ export const serializar = (e: Estado): string => JSON.stringify({ items: e.items
 
 const linea = (s: string) => s.replace(/\s+/g, ' ').trim();
 
-export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico): string {
+export const RUBROS = ['Venta o recarga de extintores', 'Seguridad industrial', 'Ferretería', 'Otro'];
+
+const soloDigitos = (s: string) => s.replace(/[\s.-]/g, '');
+
+/** RUC peruano: 11 dígitos, prefijo conocido y dígito de control (módulo 11). No dice si está activo: eso se ve en SUNAT. */
+export function rucValido(ruc: string): boolean {
+  const r = soloDigitos(ruc);
+  if (!/^(10|15|16|17|20)\d{9}$/.test(r)) return false;
+  const suma = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2].reduce((t, peso, i) => t + peso * Number(r[i]), 0);
+  return (11 - (suma % 11)) % 10 === Number(r[10]);
+}
+
+/** Qué falta para enviar. Al distribuidor se le piden los datos con que se confirma que es del rubro. */
+export function erroresCliente(c: Cliente, publico: Publico, hayItems: boolean): Partial<Record<keyof Cliente, string>> {
+  const e: Partial<Record<keyof Cliente, string>> = {};
+  if (!c.nombre.trim()) e.nombre = 'Escriba su nombre para que sepamos a quién responder.';
+  if (publico !== 'distribuidor') return e;
+  if (!c.ruc.trim()) e.ruc = 'Escriba el RUC de su empresa o negocio.';
+  else if (!rucValido(c.ruc)) e.ruc = 'Ese RUC no es válido. Revise los 11 dígitos.';
+  if (!c.empresa.trim()) e.empresa = 'Escriba la razón social, como figura en SUNAT.';
+  if (!RUBROS.includes(c.rubro)) e.rubro = 'Elija el rubro de su empresa.';
+  if (!c.distrito.trim()) e.distrito = 'Escriba su ciudad o distrito.';
+  if (!c.comentario.trim()) {
+    if (!hayItems) e.comentario = 'Díganos qué modelos, capacidades y cantidades necesita.';
+    else if (c.rubro === 'Otro') e.comentario = 'Cuéntenos a qué se dedica su empresa.';
+  }
+  return e;
+}
+
+const SALUDO = 'Hola, Extintores Capelo. Quisiera una cotización:';
+
+export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo = SALUDO): string {
+  const mayorista = publico === 'distribuidor';
   const bloque = (titulo: string, tipo: Tipo) => {
     const filas = items
       .filter((i) => i.tipo === tipo)
@@ -94,14 +127,16 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
   const campos = [
     ['Compra como', publico ? { final: 'Cliente final', distribuidor: 'Distribuidor' }[publico] : ''],
     ['Nombre', linea(cliente.nombre)],
-    ['Empresa/RUC', linea(cliente.empresa)],
-    ['Distrito', linea(cliente.distrito)],
+    [mayorista ? 'Razón social' : 'Empresa/RUC', linea(cliente.empresa)],
+    ['RUC', mayorista ? soloDigitos(cliente.ruc) : ''],
+    ['Rubro', mayorista ? linea(cliente.rubro) : ''],
+    [mayorista ? 'Ciudad' : 'Distrito', linea(cliente.distrito)],
     ['Comentario', cliente.comentario.trim()],
   ]
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`);
   return [
-    'Hola, Extintores Capelo. Quisiera una cotización:',
+    saludo.trim(),
     ...bloque('PRODUCTOS', 'producto'),
     ...bloque('SERVICIOS', 'servicio'),
     ...(campos.length ? [campos.join('\n')] : []),
@@ -109,9 +144,9 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
   ].join('\n\n');
 }
 
-export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico) {
+export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo?: string) {
   const base = `https://wa.me/${numero}?text=`;
-  const mensaje = construirMensaje(items, cliente, urlWeb, publico);
+  const mensaje = construirMensaje(items, cliente, urlWeb, publico, saludo);
   const completa = base + encodeURIComponent(mensaje);
   const excede = completa.length > LIMITE_URL;
   // Si excede, la URL lleva solo el saludo corto; el mensaje completo se copia aparte.

@@ -466,7 +466,7 @@ collections:
           - { name: repuestos_texto, label: Texto de repuestos, widget: string, required: false }
           - { name: cierre_titulo, label: Título del cierre, widget: string }
           - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
-          - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string }
+          - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string, hint: "Con esta frase empieza el mensaje; después van el pedido, el RUC y el rubro" }
       - name: nosotros
         label: Nosotros
         file: src/content/paginas/nosotros.json

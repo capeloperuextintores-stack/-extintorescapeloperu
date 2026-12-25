@@ -6,13 +6,12 @@ import Icono from '../components/Icono.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import { agruparEspecificaciones, agruparPorCategoria, modelosPorFamilia, sinModelos } from '../lib/catalogo';
 import { publicosDe } from '../lib/publico';
-import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+import { obtenerSitio } from '../lib/sitio';
 
 const pagina = await getEntry('distribuidores', 'distribuidores');
 if (!pagina) throw new Error('Falta src/content/paginas/distribuidores.json');
 const d = pagina.data;
 const sitio = await obtenerSitio();
-const wa = enlaceWhatsApp(sitio.whatsapp, d.saludo_whatsapp);
 const todos = await getCollection('productos');
 const familias = modelosPorFamilia(todos);
 const paraDistribuidor = (lista: typeof todos) => lista.filter((p) => publicosDe(p.data).includes('distribuidor'));
@@ -46,8 +45,9 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
         </h1>
         <p class="medida mt-5 text-xl leading-relaxed text-white/85">{d.entradilla}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
-            <Icono name="whatsapp" class="size-5" />
+          {/* Pasa por la cotización, que pide el RUC y el rubro. */}
+          <a href="/cotizacion/" data-fijar-publico="distribuidor" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
+            <Icono name="cart" class="size-5" />
             Cotizar por mayor
           </a>
           <a href="#extintores" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">
@@ -155,11 +155,10 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
         {d.cierre_texto && <p class="medida mt-2 text-lg text-white/85">{d.cierre_texto}</p>}
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
-          <Icono name="whatsapp" class="size-5" />
-          Escribir por WhatsApp
+        <a href="/cotizacion/" data-fijar-publico="distribuidor" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-noche hover:bg-papel">
+          <Icono name="cart" class="size-5" />
+          Cotizar por mayor
         </a>
-        <a href="/cotizacion/" class="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-noche hover:bg-papel">Ver mi cotización</a>
       </div>
     </div>
   </section>

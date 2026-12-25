@@ -49,6 +49,7 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWit
       <a href="/cotizacion/" aria-label="Cotización" class="relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-white text-sm font-semibold text-noche hover:bg-papel active:bg-linea xl:px-4">
         <Icono name="cart" class="size-5" />
         <span class="hidden xl:inline">Cotización</span>
+        {' '}
         <span data-cotizacion-contador hidden class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accion px-1 text-xs font-bold text-white tabular-nums">0</span>
       </a>
       <div class="xl:hidden"><MenuMovil /></div>
@@ -81,7 +82,7 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWit
     const n = cargar().items.length;
     globo.hidden = n === 0;
     globo.textContent = n > 99 ? '99+' : String(n);
-    enlace.setAttribute('aria-label', n === 0 ? 'Cotización' : `Cotización: ${n} ${n === 1 ? 'ítem' : 'ítems'}`);
+    enlace.setAttribute('aria-label', n === 0 ? 'Cotización' : `Cotización ${n} ${n === 1 ? 'ítem' : 'ítems'}`);
     if (latir && n > previo) {
       globo.classList.remove('latido');
       void globo.offsetWidth; // reinicia la animación

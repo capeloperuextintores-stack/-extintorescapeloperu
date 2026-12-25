@@ -6,11 +6,13 @@ import {
   cambiarOpcion,
   construirMensaje,
   enlaceCotizacion,
+  erroresCliente,
   EVENTO,
   guardar,
   leer,
   limitar,
   quitar,
+  rucValido,
   serializar,
   type Cliente,
   type Item,
@@ -20,7 +22,7 @@ const URL_WEB = 'https://www.extintorescapeloperu.com.pe/cotizacion/';
 const it = (tipo: Item['tipo'], slug: string, titulo: string, opcion: string, cantidad: number) =>
   ({ tipo, slug, titulo, opcion, cantidad }) as Omit<Item, 'id'>;
 const lista = (...xs: Omit<Item, 'id'>[]) => xs.reduce<Item[]>((a, x) => agregar(a, x), []);
-const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', empresa: '', distrito: '', comentario: '', ...extra });
+const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', comentario: '', ...extra });
 
 const EJEMPLO = lista(
   it('producto', 'pqs-abc', 'Extintor PQS-ABC', '6 kg', 4),
@@ -180,7 +182,32 @@ test('guardar: false si localStorage falla, y el evento se emite igual', () => {
 
 test('construirMensaje: dice quién compra si se indica', () => {
   const item = { id: 'producto:pqs:4 kg · Vacío', tipo: 'producto' as const, slug: 'pqs', titulo: 'PQS', opcion: '4 kg · Vacío', cantidad: 20 };
-  const cliente = { nombre: 'Ana', empresa: '', distrito: '', comentario: '' };
+  const cliente = cli({ nombre: 'Ana' });
   assert.match(construirMensaje([item], cliente, 'https://x.pe/', 'distribuidor'), /\nCompra como: Distribuidor\nNombre: Ana\n/);
   assert.ok(!construirMensaje([item], cliente, 'https://x.pe/').includes('Compra como'));
+});
+
+test('rucValido: 11 dígitos, prefijo y dígito de control', () => {
+  for (const r of ['20131312955', '20100017491', ' 20 131312955 ', '20-13131295-5']) assert.ok(rucValido(r), r);
+  for (const r of ['', '2013131295', '201313129555', '20131312954', '30131312955', '11111111111', 'abcdefghijk']) assert.ok(!rucValido(r), r);
+});
+
+test('erroresCliente: al cliente final solo el nombre; al distribuidor, los datos de su empresa', () => {
+  assert.deepEqual(erroresCliente(cli({ nombre: 'Ana' }), 'final', true), {});
+  assert.deepEqual(Object.keys(erroresCliente(cli(), 'final', true)), ['nombre']);
+  assert.deepEqual(Object.keys(erroresCliente(cli(), 'distribuidor', true)), ['nombre', 'ruc', 'empresa', 'rubro', 'distrito']);
+  const bueno = cli({ nombre: 'Ana', ruc: '20131312955', empresa: 'Taller SAC', rubro: 'Ferretería', distrito: 'Ica' });
+  assert.deepEqual(erroresCliente(bueno, 'distribuidor', true), {});
+  assert.deepEqual(Object.keys(erroresCliente(bueno, 'distribuidor', false)), ['comentario']);
+  assert.deepEqual(Object.keys(erroresCliente({ ...bueno, rubro: 'Otro' }, 'distribuidor', true)), ['comentario']);
+  assert.deepEqual(Object.keys(erroresCliente({ ...bueno, rubro: 'inventado', ruc: '20131312954' }, 'distribuidor', true)), ['ruc', 'rubro']);
+});
+
+test('construirMensaje: el distribuidor manda RUC y rubro; el cliente final no', () => {
+  const c = cli({ nombre: 'Ana', ruc: '20 131312955', empresa: 'Taller SAC', rubro: 'Ferretería', distrito: 'Ica', comentario: '50 de 6 kg' });
+  assert.equal(
+    construirMensaje([], c, 'https://x.pe/', 'distribuidor', 'Hola, soy distribuidor: '),
+    'Hola, soy distribuidor:\n\nCompra como: Distribuidor\nNombre: Ana\nRazón social: Taller SAC\nRUC: 20131312955\nRubro: Ferretería\nCiudad: Ica\nComentario: 50 de 6 kg\n\nEnviado desde la web: https://x.pe/',
+  );
+  assert.ok(!/\nRUC|Rubro|Razón/.test(construirMensaje(EJEMPLO, c, URL_WEB, 'final')));
 });
