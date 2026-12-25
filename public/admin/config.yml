@@ -271,6 +271,7 @@ collections:
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
               - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
+              - { name: fondo_movil, label: Foto de fondo para celular, widget: image, required: false, hint: "Vertical, 1200×1400 px, con lo importante en la mitad de abajo: arriba va el texto. Sin esta foto se usa la de fondo, recortada." }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
@@ -292,6 +293,17 @@ collections:
                   - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: "Obligatorio si hay foto. Describa lo que se ve." }
                   - { name: nombre, label: Nombre corto en la ficha, widget: string, required: false, hint: "Ejemplo: Gas carbónico (CO2)" }
                   - { name: clases, label: Clases de fuego, widget: select, multiple: true, options: [A, B, C, D, K], required: false, default: [], hint: "Solo para extintores. Déjelo vacío en señales." }
+                  - name: punto
+                    label: Punto sobre la foto
+                    widget: object
+                    required: false
+                    collapsed: true
+                    hint: "Dónde está esta opción en la foto, en % desde arriba a la izquierda. Los puntos salen solo si TODAS las opciones lo tienen."
+                    fields:
+                      - { name: x, label: "Computadora: horizontal", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: y, label: "Computadora: vertical", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: movil_x, label: "Celular: horizontal", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: movil_y, label: "Celular: vertical", widget: number, value_type: float, min: 0, max: 100 }
                   - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false, default: false }
           - name: beneficios
             label: Beneficios

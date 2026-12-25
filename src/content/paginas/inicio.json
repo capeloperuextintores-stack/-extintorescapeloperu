@@ -1,5 +1,5 @@
 {
-  "intervalo_segundos": 8,
+  "intervalo_segundos": 7,
   "diapositivas": [
     {
       "titulo": "Extintor recargado,",
@@ -12,20 +12,39 @@
       "icono": "wrench",
       "etiqueta": "Recarga",
       "fondo": "/images/uploads/heroe-recarga.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-recarga.jpg",
       "fondo_alt": "Técnico con gafas y guantes revisa un extintor rojo con tarjeta de control en el taller",
       "pregunta": "¿Cómo está su extintor?",
       "opciones": [
         {
           "texto": "Ya venció",
-          "respuesta": "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos."
+          "respuesta": "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos.",
+          "punto": {
+            "x": 71.5,
+            "y": 49.7,
+            "movil_x": 45.2,
+            "movil_y": 75.2
+          }
         },
         {
           "texto": "Ya lo usé",
-          "respuesta": "Recárguelo aunque haya sido un solo disparo: después de usarlo puede perder presión."
+          "respuesta": "Recárguelo aunque haya sido un solo disparo: después de usarlo puede perder presión.",
+          "punto": {
+            "x": 63.6,
+            "y": 68,
+            "movil_x": 30.2,
+            "movil_y": 91.9
+          }
         },
         {
           "texto": "La aguja no está en verde",
-          "respuesta": "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes."
+          "respuesta": "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes.",
+          "punto": {
+            "x": 68.6,
+            "y": 38.1,
+            "movil_x": 39.8,
+            "movil_y": 64.6
+          }
         }
       ]
     },
@@ -42,6 +61,7 @@
       "icono": "graduation-cap",
       "etiqueta": "Capacitación",
       "fondo": "/images/uploads/heroe-capacitacion.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-capacitacion.jpg",
       "fondo_alt": "Un instructor guía a una trabajadora que practica con un extintor sobre fuego real",
       "pregunta": "¿Sabe qué extintor usar si arde…?",
       "opciones": [
@@ -72,6 +92,7 @@
       "icono": "shield-check",
       "etiqueta": "Venta",
       "fondo": "/images/uploads/heroe-venta.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-venta.jpg",
       "fondo_alt": "Técnico con tablilla junto a la línea de extintores: rodante, portátiles de varios tipos y bola extintora",
       "pregunta": "¿Qué necesita proteger?",
       "opciones": [
@@ -83,8 +104,18 @@
           "imagen": "/images/uploads/riesgo-pqs.jpg",
           "imagen_alt": "Extintor rojo de polvo químico seco con etiqueta de Extintores Capelo Perú",
           "nombre": "Polvo químico (PQS)",
-          "clases": ["A", "B", "C"],
-          "imagen_referencia": false
+          "clases": [
+            "A",
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 72.1,
+            "y": 60.6,
+            "movil_x": 67.5,
+            "movil_y": 74.5
+          }
         },
         {
           "texto": "Equipos eléctricos",
@@ -94,8 +125,17 @@
           "imagen": "/images/uploads/riesgo-co2.jpg",
           "imagen_alt": "Extintor rojo de CO2 con corneta negra",
           "nombre": "Gas carbónico (CO2)",
-          "clases": ["B", "C"],
-          "imagen_referencia": false
+          "clases": [
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 80.1,
+            "y": 53.5,
+            "movil_x": 84.7,
+            "movil_y": 68.8
+          }
         },
         {
           "texto": "Cocina de restaurante",
@@ -105,8 +145,17 @@
           "imagen": "/images/uploads/riesgo-acetato.jpg",
           "imagen_alt": "Extintor de acero inoxidable de acetato de potasio",
           "nombre": "Acetato de potasio",
-          "clases": ["K", "A"],
-          "imagen_referencia": false
+          "clases": [
+            "K",
+            "A"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 67.8,
+            "y": 48.5,
+            "movil_x": 58.3,
+            "movil_y": 64.8
+          }
         },
         {
           "texto": "Almacén o industria",
@@ -116,8 +165,18 @@
           "imagen": "/images/uploads/riesgo-rodante.jpg",
           "imagen_alt": "Extintor rodante rojo de 50 kg sobre ruedas",
           "nombre": "Rodante PQS",
-          "clases": ["A", "B", "C"],
-          "imagen_referencia": false
+          "clases": [
+            "A",
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 45.4,
+            "y": 69,
+            "movil_x": 10.4,
+            "movil_y": 81.2
+          }
         }
       ]
     },
@@ -132,6 +191,7 @@
       "icono": "signpost",
       "etiqueta": "Señales",
       "fondo": "/images/uploads/heroe-senales.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-senales.jpg",
       "fondo_alt": "Diez letreros de seguridad sobre una mesa: salida, riesgo eléctrico, extintor, baño, zona segura, aforo, paso restringido, pozo a tierra, entrada y botiquín",
       "pregunta": "¿Qué quiere señalizar?",
       "opciones": [
@@ -141,7 +201,13 @@
           "imagen": "/images/uploads/ref/senal-evacuacion.jpg",
           "imagen_alt": "Señal verde de escaleras de emergencia",
           "nombre": "Evacuación",
-          "imagen_referencia": true
+          "imagen_referencia": true,
+          "punto": {
+            "x": 49.5,
+            "y": 23.3,
+            "movil_x": 13.3,
+            "movil_y": 48.7
+          }
         },
         {
           "texto": "Extintores",
@@ -149,7 +215,13 @@
           "imagen": "/images/uploads/senal-extintor.jpg",
           "imagen_alt": "Señal roja de extintor colocada sobre un extintor en la pared de una oficina",
           "nombre": "Equipos contra incendio",
-          "imagen_referencia": true
+          "imagen_referencia": true,
+          "punto": {
+            "x": 68.2,
+            "y": 20.9,
+            "movil_x": 48.1,
+            "movil_y": 46.8
+          }
         },
         {
           "texto": "Zonas de riesgo",
@@ -157,7 +229,13 @@
           "imagen": "/images/uploads/ref/senal-riesgo.jpg",
           "imagen_alt": "Señal amarilla triangular de riesgo eléctrico",
           "nombre": "Advertencia",
-          "imagen_referencia": true
+          "imagen_referencia": true,
+          "punto": {
+            "x": 58.6,
+            "y": 24.2,
+            "movil_x": 30.2,
+            "movil_y": 49.4
+          }
         }
       ]
     }

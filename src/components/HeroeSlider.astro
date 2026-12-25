@@ -2,6 +2,7 @@
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
 import type { CollectionEntry } from 'astro:content';
+import { razonFoto } from '../lib/fotos';
 import { conFichas, mensajeOpcion, textoClases } from '../lib/heroe';
 import { enlaceWhatsApp } from '../lib/sitio';
 
@@ -16,9 +17,13 @@ interface Props {
 }
 const { diapositivas, intervalo, whatsapp, numero, saludo } = Astro.props;
 const n = diapositivas.length;
+// Proporción de cada foto (celular y computadora): con ella el CSS calcula dónde cae cada punto.
+const razones = await Promise.all(
+  diapositivas.map(async (d) => (d.fondo ? [await razonFoto(d.fondo_movil || d.fondo), await razonFoto(d.fondo)] : [1, 1])),
+);
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors lg:px-5';
 const redondo = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/35 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20';
-// Móvil y tablet: la foto va arriba y entera a lo ancho.
+// Móvil y tablet: la foto va arriba, a todo lo ancho, con el título encima.
 const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
 // Colores normalizados de cada clase, con contraste AA para la letra blanca.
 const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-[#854d0e]', K: 'bg-[#111111]' };
@@ -29,7 +34,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
   data-intervalo={intervalo}
   aria-roledescription="carrusel"
   aria-label="Destacados"
-  class="sobre-marca relative overflow-hidden bg-noche text-white [--columna:clamp(30rem,44vw,37rem)] [--foto:clamp(15rem,52vw,26rem)]"
+  class="sobre-marca relative overflow-hidden bg-noche text-white [--columna:clamp(30rem,44vw,37rem)] [--foto:clamp(25rem,118vw,30rem)] sm:[--foto:clamp(30rem,92vw,52rem)]"
 >
   {
     n > 1 && (
@@ -54,14 +59,14 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
               </li>
             ))}
           </ul>
-          <div class="flex shrink-0 gap-2">
+          <div class="flex shrink-0 gap-2 max-lg:absolute max-lg:-top-14 max-lg:right-3">
             <button type="button" data-anterior aria-label="Diapositiva anterior" class={`${redondo} max-lg:hidden`}>
               <Icono name="chevron-left" />
             </button>
             <button type="button" data-siguiente aria-label="Diapositiva siguiente" class={`${redondo} max-lg:hidden`}>
               <Icono name="chevron-right" />
             </button>
-            <button type="button" data-pausa aria-label="Pausar el carrusel" class={`${redondo} lg:min-w-32 lg:px-4`}>
+            <button type="button" data-pausa aria-label="Pausar el carrusel" class={`${redondo} max-lg:bg-noche/75 lg:min-w-32 lg:px-4`}>
               <span data-icono-pausa><Icono name="pause" class="size-4" /></span>
               <span data-icono-play hidden><Icono name="play" class="size-4" /></span>
               <span data-texto-pausa class="max-lg:sr-only">Pausar</span>
@@ -81,6 +86,8 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
         const fondo = d.fondo;
         const mixta = fondo && fichas;
         const producto = !fichas && !fondo && d.imagen;
+        const puntos = fondo && d.opciones.length > 1 && d.opciones.every((o) => o.punto);
+        const lugar = (p: NonNullable<(typeof d.opciones)[number]['punto']>) => `--mx:${p.movil_x / 100};--my:${p.movil_y / 100};--gx:${p.x / 100};--gy:${p.y / 100}`;
         const columnas = d.opciones.length;
         // Con 4 fichas y poco ancho (1024 px) van en 2×2; desde 34rem de panel, en una fila.
         const rejilla =
@@ -183,49 +190,66 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                 {/* lg+: la foto ocupa todo el ancho y el texto va encima. */}
                 <div class="absolute inset-0 overflow-hidden">
                   <Foto
-                    data-foto={mixta ? 'fija' : ''}
+                    data-foto={mixta || puntos ? 'fija' : ''}
                     sizes="(min-width: 1024px) 110vw, 125vw"
                     src={fondo}
+                    movil={d.fondo_movil}
                     alt={d.fondo_alt}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchpriority={i === 0 ? 'high' : undefined}
-                    class:list={['size-full object-cover lg:object-[100%_30%]', mixta ? 'object-[100%_50%]' : 'object-[75%_50%]']}
+                    class:list={['size-full object-cover lg:object-[100%_30%]', d.fondo_movil ? 'object-bottom' : mixta ? 'object-[100%_50%]' : 'object-[75%_50%]']}
                   />
                 </div>
-                <div class:list={['absolute inset-x-0 bottom-0 bg-linear-to-t from-noche to-transparent lg:hidden', mixta ? 'h-6' : 'h-20']} />
+                <div class="heroe-velo-movil absolute inset-0 lg:hidden" />
                 <div class:list={['heroe-velo absolute inset-0 hidden', mixta ? 'xl:block' : 'lg:block']} />
+                {puntos && (
+                  // Atajo para el dedo y el ratón: cada punto hace lo mismo que su botón de abajo.
+                  <div data-puntos aria-hidden="true" class:list={['heroe-puntos absolute inset-0 overflow-hidden [@media(scripting:none)]:hidden', mixta && 'lg:rounded-xl xl:rounded-none']} style={`--rm:${razones[i][0]};--rg:${razones[i][1]}`}>
+                    {d.opciones.map((o) => (
+                      <>
+                        <span data-foco class="heroe-foco pointer-events-none absolute inset-0 opacity-0 data-elegida:opacity-100 motion-safe:transition-opacity motion-safe:duration-300" style={lugar(o.punto!)} />
+                        <button type="button" tabindex="-1" data-punto aria-pressed="false" title={o.texto} class="heroe-punto group absolute flex size-11 -translate-1/2 cursor-pointer items-center justify-center" style={lugar(o.punto!)}>
+                          <span class="heroe-pulso size-5 rounded-full border-[3px] border-white bg-accion shadow-suave group-aria-pressed:bg-white group-aria-pressed:border-accion motion-safe:transition-transform group-hover:scale-125 group-aria-pressed:scale-125" />
+                        </button>
+                      </>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
-            <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div data-texto class:list={['max-w-2xl py-6 lg:max-w-(--columna) lg:pb-24', n > 1 && 'max-lg:pt-20 [@media(scripting:none)]:max-lg:pt-6']}>
-                <Titulo class:list={['tipo-titulo text-[2.25rem]! [font-stretch:62%]! [font-weight:850]! uppercase md:text-[3.25rem]! lg:text-[3rem]! xl:text-[3.5rem]!', mixta && 'lg:w-max lg:max-w-[36rem]']}>
-                  {d.titulo} {d.titulo_acento && <span class:list={['block', fondo ? 'text-[color-mix(in_oklab,var(--color-accion),white_40%)]' : 'text-[color-mix(in_oklab,var(--color-accion),white_25%)]']}>{d.titulo_acento}</span>}
-                </Titulo>
-                {d.texto && <p class:list={['tipo-entradilla mt-4 text-white/90! lg:mt-3 lg:text-base!', mixta && 'lg:w-[26.5rem] lg:text-balance']}>{d.texto}</p>}
+            <div class:list={['mx-auto w-full max-w-7xl px-4 sm:px-6 lg:pointer-events-none lg:relative lg:px-8', !fondo && 'relative']}>
+              <div data-texto class:list={['max-w-2xl py-6 max-lg:mx-auto max-lg:text-center lg:pointer-events-auto lg:max-w-(--columna) lg:pb-24', n > 1 && 'max-lg:pt-22 [@media(scripting:none)]:max-lg:pt-6']}>
+                {/* Móvil y tablet: título y texto, encima de la foto. */}
+                <div data-cabecera class:list={[fondo && 'max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:px-4 max-lg:pt-5 sm:max-lg:px-6']}>
+                  <Titulo class:list={['tipo-titulo text-[min(2.5rem,9.5vw)]! [font-stretch:62%]! [font-weight:850]! uppercase sm:text-[2.25rem]! md:text-[2.75rem]! lg:text-[3rem]! xl:text-[3.5rem]!', mixta && 'lg:w-max lg:max-w-[36rem]']}>
+                    {d.titulo} {d.titulo_acento && <span class:list={['block', fondo && 'sm:max-lg:ml-[0.18em] sm:max-lg:inline', fondo ? 'text-[color-mix(in_oklab,var(--color-accion),white_40%)]' : 'text-[color-mix(in_oklab,var(--color-accion),white_25%)]']}>{d.titulo_acento}</span>}
+                  </Titulo>
+                  {d.texto && <p class:list={['tipo-entradilla mt-2 text-[0.9375rem]! leading-snug! text-white/90! max-lg:mx-auto max-lg:max-w-[40rem] max-lg:text-balance sm:text-base! lg:mt-3 lg:leading-normal!', mixta && 'lg:w-[26.5rem] lg:text-balance']}>{d.texto}</p>}
+                </div>
                 {d.opciones.length > 0 && (
-                  <div class="mt-5 lg:mt-4 [@media(scripting:none)]:hidden">
-                    <p id={`pregunta-${i}`} class="font-bold">{d.pregunta}</p>
-                    <div role="group" aria-labelledby={`pregunta-${i}`} class="mt-2 flex flex-wrap gap-2">
+                  <div class="relative lg:mt-4 [@media(scripting:none)]:hidden">
+                    <p id={`pregunta-${i}`} class="font-bold max-lg:text-lg">{d.pregunta}</p>
+                    <div role="group" aria-labelledby={`pregunta-${i}`} class="mt-2 flex flex-wrap gap-2 max-lg:mt-3 max-lg:justify-center max-sm:grid max-sm:grid-cols-2">
                       {d.opciones.map((o) => (
                         <button
                           type="button"
                           data-opcion
                           data-wa={enlaceWhatsApp(numero, mensajeOpcion(saludo, d.etiqueta, o.texto))}
                           aria-pressed="false"
-                          class="min-h-11 cursor-pointer rounded-full border border-white/45 px-4 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-noche"
+                          class="min-h-11 cursor-pointer rounded-full border border-white/45 px-4 leading-tight max-sm:last:odd:col-span-2 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-noche"
                         >
                           {o.texto}
                         </button>
                       ))}
                     </div>
-                    {/* Todas en la misma celda: el alto queda reservado y elegir no mueve la página. */}
-                    <div class="mt-3 grid text-white/90 lg:mt-2">
-                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/80">Elija una opción y le orientamos.</p>
+                    {/* lg+: todas en la misma celda, el alto queda reservado. Móvil: el recuadro crece al elegir. */}
+                    <div data-orientacion class="mt-3 grid text-white/90 max-lg:rounded-xl max-lg:bg-white/10 max-lg:p-4 lg:mt-2">
+                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/80 data-fuera:invisible data-fuera:max-lg:hidden">{puntos ? 'Elija una opción o toque un punto de la foto.' : 'Elija una opción y le orientamos.'}</p>
                       <div aria-live="polite" class="grid [grid-area:1/1]">
                         {d.opciones.map((o) => (
-                          <p data-respuesta class:list={['[grid-area:1/1] not-data-elegida:invisible', fondo && 'xl:max-w-[21.5rem]']}>
+                          <p data-respuesta class:list={['[grid-area:1/1] not-data-elegida:invisible not-data-elegida:max-lg:hidden', fondo && 'xl:max-w-[21.5rem]']}>
                             {mixta && (
-                              <span class="mb-1 flex items-center gap-1 font-bold">
+                              <span class="mb-1 flex items-center gap-1 font-bold max-lg:justify-center">
                                 <span class="mr-1">{o.nombre || o.texto}</span>
                                 {o.clases.length > 0 && (
                                   <span role="img" aria-label={textoClases(o.clases)} class="flex gap-1">
@@ -238,7 +262,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                             )}
                             {o.respuesta}
                             {o.enlace && (
-                              <a href={o.enlace} class="flex min-h-11 w-fit items-center font-semibold lg:ml-2 lg:inline lg:min-h-0 underline underline-offset-4 hover:text-llama active:text-llama">
+                              <a href={o.enlace} class="flex min-h-11 w-fit items-center font-semibold max-lg:mx-auto lg:ml-2 lg:inline lg:min-h-0 underline underline-offset-4 hover:text-llama active:text-llama">
                                 {o.enlace_texto || 'Ver más'}
                               </a>
                             )}
@@ -248,10 +272,10 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                     </div>
                   </div>
                 )}
-                <div class="mt-5 flex flex-wrap items-center gap-3 lg:mt-4 lg:gap-2">
+                <div class="relative mt-4 flex flex-wrap items-center gap-3 max-lg:justify-center max-sm:*:w-full lg:gap-2">
                   <a data-cta data-base={whatsapp} href={whatsapp} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14] hover:brightness-95 active:brightness-90`}>
                     <Icono name="whatsapp" />
-                    {(esWhatsapp && d.boton2_texto) || 'Cotizar por WhatsApp'}
+                    <span data-cta-texto>{(esWhatsapp && d.boton2_texto) || 'Cotizar por WhatsApp'}</span>
                   </a>
                   <a href={d.boton_enlace} class={`${boton} border border-white/50 hover:bg-white/10 active:bg-white/20`}>
                     {d.boton_texto}
@@ -298,6 +322,73 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       transparent calc(var(--fin) + 4rem)
     );
   }
+  /* Puntos: repite la cuenta de object-fit: cover para caer siempre sobre el mismo objeto de la foto. */
+  .heroe-puntos {
+    container-type: size;
+  }
+  .heroe-punto,
+  .heroe-foco {
+    --w: max(100cqw, 100cqh * var(--rm));
+    --x: calc((100cqw - var(--w)) / 2 + var(--w) * var(--mx));
+    --y: calc(100cqh - var(--w) / var(--rm) * (1 - var(--my)));
+    @media (width >= 64rem) {
+      --w: max(100cqw, 100cqh * var(--rg));
+      --x: calc(100cqw - var(--w) * (1 - var(--gx)));
+      --y: calc((100cqh - var(--w) / var(--rg)) * 0.3 + var(--w) / var(--rg) * var(--gy));
+    }
+  }
+  .heroe-punto {
+    left: var(--x);
+    top: var(--y);
+  }
+  /* Foco de luz: oscurece el resto de la foto. */
+  .heroe-foco {
+    --r: calc(var(--w) * 0.15);
+    background-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), color-mix(in srgb, var(--color-noche) 66%, transparent) calc(var(--r) * 1.7));
+    @media (width >= 64rem) {
+      --r: calc(var(--w) * 0.07);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-activa] .heroe-punto[aria-pressed='false'] .heroe-pulso {
+      animation: pulso 2.4s ease-out infinite;
+    }
+    /* El título entra con un gesto corto al cambiar de tema (no en la primera carga). */
+    [data-movido] [data-activa] [data-cabecera] {
+      animation: entrar 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+  }
+  @keyframes pulso {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 14px rgb(255 255 255 / 0);
+    }
+  }
+  @keyframes entrar {
+    from {
+      translate: 0 14px;
+    }
+  }
+  /* Móvil: velo arriba, detrás del título; lo de abajo queda limpio. */
+  .heroe-velo-movil {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--color-noche) 80%, transparent),
+      color-mix(in srgb, var(--color-noche) 68%, transparent) 36%,
+      transparent 56%
+    );
+  }
+  @media (40rem <= width < 64rem) {
+    .heroe-velo-movil {
+      background-image: linear-gradient(
+        color-mix(in srgb, var(--color-noche) 80%, transparent),
+        color-mix(in srgb, var(--color-noche) 62%, transparent) 20%,
+        transparent 36%
+      );
+    }
+  }
   /* Acercamiento lento de la foto activa (no en las de producto, para no cortar nada); la que sale no salta durante el fundido. */
   @media (prefers-reduced-motion: no-preference) {
     [data-diapositiva] :global(img[data-foto]) {
@@ -321,23 +412,28 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
 
   for (const heroe of document.querySelectorAll<HTMLElement>('[data-heroe]')) {
     const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
-    /** Se completa si hay carrusel: elegir una opción lo deja en pausa. */
-    let pausar = () => {};
+    /** Se completa si hay carrusel: da tiempo para leer y luego sigue solo. */
+    let esperar = (_ms: number) => {};
 
     for (const d of diapositivas) {
       const opciones = [...d.querySelectorAll<HTMLElement>('[data-opcion]')];
-      const fichas = d.querySelectorAll<HTMLElement>('[data-ficha]');
+      // Fichas o puntos de la foto: repiten las opciones, en el mismo orden.
+      const fichas = d.querySelectorAll<HTMLElement>('[data-ficha], [data-punto]');
       const respuestas = d.querySelectorAll<HTMLElement>('[data-respuesta]');
+      const focos = d.querySelectorAll<HTMLElement>('[data-foco]');
       const cta = d.querySelector<HTMLAnchorElement>('[data-cta]')!;
+      const ctaTexto = cta.querySelector('[data-cta-texto]')!;
+      const textoBase = ctaTexto.textContent;
       // La ficha y el botón de la misma posición hacen lo mismo y quedan sincronizados.
       const elegir = (i: number) => {
         const opcion = opciones[i];
         const elegida = opcion.getAttribute('aria-pressed') === 'true' ? -1 : i;
         for (const lista of [opciones, fichas]) lista.forEach((o, j) => o.setAttribute('aria-pressed', String(j === elegida)));
-        respuestas.forEach((r, j) => r.toggleAttribute('data-elegida', j === elegida));
-        d.querySelector('[data-ayuda]')!.classList.toggle('invisible', elegida >= 0);
+        for (const lista of [respuestas, focos]) lista.forEach((r, j) => r.toggleAttribute('data-elegida', j === elegida));
+        d.querySelector('[data-ayuda]')!.toggleAttribute('data-fuera', elegida >= 0);
         cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
-        if (elegida >= 0) pausar();
+        ctaTexto.textContent = elegida < 0 ? textoBase : 'Cotizar esta opción';
+        if (elegida >= 0) esperar(20000);
       };
       for (const lista of [opciones, fichas]) lista.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
     }
@@ -351,7 +447,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     const duracion = Number(heroe.dataset.intervalo) * 1000;
     let actual = 0;
     let pausado = reducido.matches;
-    let encima = false;
+    let espera = 0;
     let conFoco = false;
     let visible = true;
     let cuenta: Animation;
@@ -366,7 +462,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     };
 
     const programar = () => {
-      const avanza = !pausado && !encima && !conFoco && visible;
+      const avanza = !pausado && !espera && !conFoco && visible;
       if (avanza) cuenta.play();
       else cuenta.pause();
       pista.setAttribute('aria-live', avanza ? 'off' : 'polite');
@@ -381,24 +477,37 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     const ir = (i: number) => {
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
+      soltar();
       // La que sale conserva su foto durante el fundido.
       diapositivas[actual].setAttribute('data-vista', '');
       actual = nueva;
+      heroe.setAttribute('data-movido', '');
       diapositivas.forEach((d, j) => d.toggleAttribute('data-activa', j === actual));
       marcar();
       reiniciar();
     };
-    pausar = () => {
-      pausado = true;
+    esperar = (ms) => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        espera = 0;
+        programar();
+      }, ms);
       programar();
+    };
+    const soltar = () => {
+      clearTimeout(espera);
+      espera = 0;
     };
     miniaturas.forEach((m, i) => m.addEventListener('click', () => ir(i)));
     controles.querySelector('[data-anterior]')!.addEventListener('click', () => ir(actual - 1));
     controles.querySelector('[data-siguiente]')!.addEventListener('click', () => ir(actual + 1));
     pausa.addEventListener('click', () => {
       pausado = !pausado;
-      // Al reproducir, el foco y el puntero que ya están aquí no frenan; volver a entrar sí.
-      if (!pausado) encima = conFoco = false;
+      // Al reproducir, sigue aunque el foco esté aquí.
+      if (!pausado) {
+        soltar();
+        conFoco = false;
+      }
       programar();
     });
     controles.addEventListener('keydown', (e) => {
@@ -408,7 +517,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       miniaturas[actual].focus();
     });
     pista.addEventListener('pointerdown', (e) => {
-      toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button:not([data-ficha])') ? null : e;
+      toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button:not([data-ficha], [data-punto])') ? null : e;
     });
     pista.addEventListener('pointerup', (e) => {
       const sentido = toque ? direccionDeslizo(e.clientX - toque.clientX, e.clientY - toque.clientY) : 0;
@@ -416,17 +525,14 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       if (sentido) ir(actual + sentido);
     });
     pista.addEventListener('pointercancel', () => (toque = null));
-    // El puntero solo frena sobre el texto, las fichas o la barra, no sobre la foto.
-    for (const zona of heroe.querySelectorAll<HTMLElement>('[data-texto], [data-temas], [data-fichas]')) {
-      zona.addEventListener('pointerenter', () => {
-        encima = true;
-        programar();
-      });
-      zona.addEventListener('pointerleave', () => {
-        encima = false;
-        programar();
-      });
-    }
+    // Mover el ratón sobre los botones da unos segundos para pulsar; quieto encima no detiene el carrusel.
+    let ultimo = 0;
+    pista.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || pausado || e.timeStamp - ultimo < 500 || !(e.target as Element).closest('a, button')) return;
+      ultimo = e.timeStamp;
+      // Sin acortar la espera más larga de una opción elegida.
+      if (!espera) esperar(4000);
+    });
     // Solo el foco de teclado pausa: un clic deja el foco puesto y no debe frenar.
     heroe.addEventListener('focusin', (e) => {
       conFoco = (e.target as Element).matches(':focus-visible');
@@ -443,8 +549,8 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
 
     marcar();
     reiniciar();
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    new IntersectionObserver((entradas) => {
+      visible = entradas.at(-1)!.isIntersecting;
       programar();
     }).observe(heroe);
   }

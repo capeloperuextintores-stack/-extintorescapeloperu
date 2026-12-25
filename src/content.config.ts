@@ -71,6 +71,8 @@ const categorias = defineCollection({
     .superRefine(conAlt),
 });
 
+const porcentaje = z.number().min(0).max(100);
+
 const productos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/productos' }),
   schema: z
@@ -155,6 +157,7 @@ const inicio = defineCollection({
               etiqueta: z.string(),
               fondo: opc(z.string()),
               fondo_alt: opc(z.string()),
+              fondo_movil: opc(z.string()),
               boton_texto: z.string(),
               boton_enlace: z.string(),
               boton2_texto: opc(z.string()),
@@ -174,6 +177,8 @@ const inicio = defineCollection({
                       nombre: opc(z.string()),
                       clases: z.array(z.enum(['A', 'B', 'C', 'D', 'K'])).default([]),
                       imagen_referencia: z.boolean().default(false),
+                      // Punto sobre la foto, en % desde arriba a la izquierda: horizontal y vertical, en computadora y en celular.
+                      punto: z.object({ x: porcentaje, y: porcentaje, movil_x: porcentaje, movil_y: porcentaje }).optional(),
                     })
                     .superRefine(conAlt),
                 )

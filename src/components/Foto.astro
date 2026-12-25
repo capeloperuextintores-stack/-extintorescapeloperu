@@ -2,13 +2,15 @@
 import type { HTMLAttributes } from 'astro/types';
 import { srcsetWebp } from '../lib/fotos';
 
-type Props = HTMLAttributes<'img'> & { src: string };
-const { sizes = '100vw', ...img } = Astro.props;
+/** `movil`: otra foto para pantallas de menos de 1024 px. */
+type Props = HTMLAttributes<'img'> & { src: string; movil?: string };
+const { sizes = '100vw', movil, ...img } = Astro.props;
 const webp = srcsetWebp(img.src);
 ---
 
 <picture class="contents">
   {/* Oculto: si no, ocupa un hueco como hijo flex; el WebP se elige igual. */}
+  {movil && <source class="hidden" media="(width < 64rem)" srcset={srcsetWebp(movil) ?? encodeURI(decodeURI(movil))} sizes="100vw" />}
   {webp && <source class="hidden" type="image/webp" srcset={webp} sizes={sizes} />}
   <img decoding="async" {...img} />
 </picture>

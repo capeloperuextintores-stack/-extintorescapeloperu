@@ -34,7 +34,7 @@ const sitio = await obtenerSitio();
   import { mostrarFlotante } from '../lib/flotante.ts';
 
   const estrecho = matchMedia('(max-width: 1023px)');
-  const controles = 'a[href]:not([tabindex="-1"], [data-flotante]), button, input, select, textarea, summary';
+  const controles = 'a[href]:not([tabindex="-1"], [data-flotante]), button, input, select, textarea, summary, [data-orientacion]';
   let anterior = scrollY;
   let visible = true;
   let espera = 0;

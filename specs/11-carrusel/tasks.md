@@ -68,3 +68,11 @@ Fotos reales de cámara, sin IA ni fundidos (el cliente rechazó las generadas),
 - Señales: a todo el ancho desde xl, `heroe-senales.jpg` (letreros enviados por el cliente, con la pared prolongada a la izquierda); por debajo de xl, la misma foto (franja en móvil y tablet, recuadro en lg). `letreros-seguridad.jpg`: tarjeta del servicio.
 - Señales (fichas): `ref/senal-evacuacion.jpg` Pexels 14290014, `ref/senal-riesgo.jpg` Pexels 18241245.
 - `ref/heroe-senales-salida.jpg` y `ref/heroe-capacitacion-practica.jpg` ya no se usan.
+
+## Avance y vista móvil (24-12-2026)
+
+- [x] Avance: 7 s por diapositiva. El cursor quieto no lo detiene; moverlo sobre un botón da 4 s y elegir una opción, 20 s. Pausan del todo el botón Pausar, el foco de teclado y `prefers-reduced-motion`.
+- [x] Menos de 1024 px: título y texto sobre `fondo_movil` (vertical, `heroe-movil-*.jpg`), luego temas, pregunta, opciones, respuesta y WhatsApp.
+- [x] Al elegir, el botón verde dice "Cotizar esta opción" y lleva la opción al mensaje.
+- [x] Puntos sobre la foto (`opciones[].punto`, en %): tocarlos equivale a su botón y un foco de luz señala el objeto. Salen solo si todas las opciones lo tienen (hoy: Recarga, Venta y Señales). Si se cambia una foto, hay que corregir sus puntos en el panel.
+- [x] Menos de 1024 px: contenido centrado, pausa en la esquina de la foto; Venta sin el técnico para que los extintores se vean más grandes.

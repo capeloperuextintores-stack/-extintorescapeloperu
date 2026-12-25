@@ -1,4 +1,11 @@
 import { existsSync } from 'node:fs';
+import sharp from 'sharp';
+
+/** Ancho entre alto de una foto subida: ubica los puntos de la portada. */
+export async function razonFoto(src: string, raiz = 'public'): Promise<number> {
+  const { width, height } = (await sharp(raiz + decodeURI(src)).metadata()).autoOrient;
+  return width / height;
+}
 
 /** srcset de las copias WebP de una foto; undefined si faltan la de 640 o la de 1280 (se usa el original). La de 1920 es opcional. */
 export function srcsetWebp(src: string, raiz = 'public'): string | undefined {
