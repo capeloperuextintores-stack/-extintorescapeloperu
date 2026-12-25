@@ -80,5 +80,5 @@ Fotos reales de cámara, sin IA ni fundidos (el cliente rechazó las generadas),
 
 ## Seis temas (24-12-2026)
 
-- [x] Repuestos (`heroe-repuestos.jpg`, foto del cliente con puntos) y Primeros auxilios (`heroe-auxilios.jpg`, imagen de referencia hecha con Canva: reemplazar por una foto real del curso). Límite del panel: 6.
+- [x] Repuestos (`heroe-repuestos.jpg`, foto de accesorios enviada por el cliente, con 4 puntos: válvula, manómetro, gabinete y pedestal) y Primeros auxilios (`heroe-auxilios.jpg`, imagen de referencia hecha con Canva: reemplazar por una foto real del curso). Límite del panel: 6.
 - [x] Con más de 4 temas, la fila se desliza en móvil y tablet y centra el tema activo.

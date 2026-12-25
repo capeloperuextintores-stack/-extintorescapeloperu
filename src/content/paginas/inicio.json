@@ -243,7 +243,7 @@
       "titulo": "El repuesto que",
       "titulo_acento": "su extintor necesita",
       "texto": "Vendemos válvulas, manómetros, mangueras, gabinetes y pedestales para extintores.",
-      "imagen_alt": "Válvula, manómetro y manguera para extintor",
+      "imagen_alt": "Accesorios para extintores: pedestales, gabinetes, válvula y manómetro",
       "imagen_referencia": true,
       "boton_texto": "Ver accesorios",
       "boton_enlace": "/productos/accesorios/",
@@ -253,8 +253,8 @@
       "etiqueta": "Repuestos",
       "fondo": "/images/uploads/heroe-repuestos.jpg",
       "fondo_movil": "/images/uploads/heroe-movil-repuestos.jpg",
-      "fondo_alt": "Válvula de extintor con su manómetro y una manguera negra sobre la mesa de un taller",
-      "pregunta": "¿Qué pieza busca?",
+      "fondo_alt": "Pedestales con extintores, gabinetes rojos y, sobre una mesa de acero, manguera contra incendio, boquillas, soporte, válvula y manómetro",
+      "pregunta": "¿Qué accesorio busca?",
       "opciones": [
         {
           "texto": "Válvula",
@@ -262,10 +262,10 @@
           "enlace_texto": "Ver válvulas",
           "enlace": "/productos/accesorios/valvulas-para-extintor/",
           "punto": {
-            "x": 67,
-            "y": 39.9,
-            "movil_x": 38.6,
-            "movil_y": 52.8
+            "x": 74.4,
+            "y": 66.9,
+            "movil_x": 56.3,
+            "movil_y": 83.1
           }
         },
         {
@@ -274,22 +274,34 @@
           "enlace_texto": "Ver manómetros",
           "enlace": "/productos/accesorios/manometros/",
           "punto": {
-            "x": 58.6,
-            "y": 64.5,
-            "movil_x": 22.7,
-            "movil_y": 74
+            "x": 81.3,
+            "y": 77.4,
+            "movil_x": 68.8,
+            "movil_y": 90.4
           }
         },
         {
-          "texto": "Manguera",
-          "respuesta": "Tenemos para extintores portátiles y rodantes.",
-          "enlace_texto": "Ver mangueras",
-          "enlace": "/productos/accesorios/manguera-para-extintor/",
+          "texto": "Gabinete",
+          "respuesta": "Metálicos o de policarbonato, para proteger el extintor.",
+          "enlace_texto": "Ver gabinetes",
+          "enlace": "/productos/accesorios/gabinetes/",
           "punto": {
-            "x": 86.1,
-            "y": 57.4,
-            "movil_x": 75,
-            "movil_y": 67.9
+            "x": 92,
+            "y": 36.9,
+            "movil_x": 88,
+            "movil_y": 62.3
+          }
+        },
+        {
+          "texto": "Pedestal",
+          "respuesta": "Metálicos, para extintores PQS y CO2. No necesitan instalación.",
+          "enlace_texto": "Ver pedestales",
+          "enlace": "/productos/accesorios/pedestales/",
+          "punto": {
+            "x": 63.6,
+            "y": 38.8,
+            "movil_x": 37,
+            "movil_y": 63.6
           }
         }
       ]
