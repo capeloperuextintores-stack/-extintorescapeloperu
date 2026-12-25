@@ -149,6 +149,8 @@ collections:
         widget: text
         pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
       - { name: imagen, label: Imagen, widget: image, required: false, hint: "Cuadrada, 800×800 px" }
+      - { name: dato, label: Dato corto en la tarjeta del inicio, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 caracteres'], hint: "Lo más útil para decidir. Ejemplo: Una vez al año · 30 min a 1 h por extintor" }
+      - { name: imagen_vertical, label: Imagen vertical para la tarjeta del inicio, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, con lo importante en la mitad de arriba: abajo va el título. Sin ella se recorta la imagen de arriba." }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: opciones

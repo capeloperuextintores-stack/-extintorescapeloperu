@@ -1,10 +1,12 @@
 {
   "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-recarga.jpg",
   "imagen_alt": "Técnico anota datos junto a un extintor dentro de una cabina de prueba",
   "imagen_referencia": true,
   "titulo": "Recarga de extintores",
   "grupo": "Mantenimiento",
   "resumen": "Recarga de extintores portátiles: inspección, descarga, limpieza, llenado, pruebas, etiquetado y revisión final.",
+  "dato": "Una vez al año. De 30 min a 1 h por extintor.",
   "descripcion": "Proceso estándar de recarga de extintores portátiles.\n\n**Qué incluye**\n\n- Inspección inicial: manómetro en zona verde, daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Nueva etiqueta de servicio y registro.\n- Inspección visual final.\n\n**Frecuencia**\n\n- Recarga anual.\n- Prueba hidrostática cada 5 años si el extintor fue usado.\n- Verificación cada 30 días.\n\n**Duración:** de 30 min a 1 h por extintor.",
   "en_menu": true,
   "orden": 1

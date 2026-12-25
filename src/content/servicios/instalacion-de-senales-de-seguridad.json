@@ -1,11 +1,13 @@
 {
   "imagen": "/images/uploads/letreros-seguridad.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-senales.jpg",
   "imagen_alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa",
   "imagen_referencia": true,
   "titulo": "Instalación de señales de seguridad",
   "titulo_corto": "Señales de seguridad",
   "grupo": "Instalaciones",
   "resumen": "Suministro e instalación de señales de extintor, evacuación, advertencia y prohibición para su local.",
+  "dato": "Le indicamos qué señales colocar y dónde.",
   "descripcion": "Suministro e instalación de señales de seguridad para locales comerciales, oficinas, almacenes e industrias.\n\n**Tipos de señales**\n\n- Ubicación de extintores y equipos contra incendio.\n- Evacuación y salida.\n- Advertencia de riesgos.\n- Prohibición y obligación.\n\nCuéntenos cómo es su local y le indicamos qué señales conviene colocar y dónde.",
   "en_menu": true,
   "orden": 1

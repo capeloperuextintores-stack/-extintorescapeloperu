@@ -227,8 +227,14 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                     {d.opciones.map((o) => (
                       <>
                         <span data-foco class="heroe-foco pointer-events-none absolute inset-0 opacity-0 data-elegida:opacity-100 motion-safe:transition-opacity motion-safe:duration-300" style={lugar(o.punto!)} />
-                        <button type="button" tabindex="-1" data-punto aria-pressed="false" title={o.texto} class="heroe-punto group absolute flex size-11 -translate-1/2 cursor-pointer items-center justify-center" style={lugar(o.punto!)}>
-                          <span class="heroe-pulso size-5 rounded-full border-[3px] border-white bg-accion shadow-suave group-aria-pressed:bg-white group-aria-pressed:border-accion motion-safe:transition-transform group-hover:scale-125 group-aria-pressed:scale-125" />
+                        <button type="button" tabindex="-1" data-punto data-nombre={o.nombre || o.texto} data-tema={o.nombre ? o.texto : ''} aria-pressed="false" class="heroe-punto group absolute flex size-11 -translate-1/2 cursor-pointer items-center justify-center" style={lugar(o.punto!)}>
+                          <span class="heroe-pulso flex size-6 items-center justify-center rounded-full border-2 border-white bg-accion text-white shadow-suave group-aria-pressed:border-accion group-aria-pressed:bg-white group-aria-pressed:text-accion motion-safe:transition-[scale] motion-safe:duration-200 group-hover:scale-115 lg:size-7">
+                            <svg viewBox="0 0 12 12" class="size-3 fill-none stroke-current stroke-2 [stroke-linecap:round] motion-safe:transition-[rotate] motion-safe:duration-300 group-aria-pressed:rotate-45"><path d="M6 1.5v9M1.5 6h9" /></svg>
+                          </span>
+                          {/* Nombre: sale solo, por turnos, y al pasar el ratón. */}
+                          <span data-rotulo class:list={['heroe-rotulo pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-full bg-white px-3 py-1 text-sm leading-tight font-bold whitespace-nowrap text-noche shadow-suave', o.punto!.movil_x > 50 ? 'max-lg:right-10 max-lg:[--lado:1]' : 'max-lg:left-10 max-lg:[--lado:-1]', o.punto!.x > 82 ? 'lg:right-11 lg:[--lado:1]' : 'lg:left-11 lg:[--lado:-1]']}>
+                            {o.nombre || o.texto}
+                          </span>
                         </button>
                       </>
                     ))}
@@ -253,6 +259,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                         <button
                           type="button"
                           data-opcion
+                          data-respuesta-texto={puntos ? o.respuesta : undefined}
                           data-wa={enlaceWhatsApp(numero, mensajeOpcion(saludo, d.etiqueta, o.texto))}
                           aria-pressed="false"
                           class="min-h-11 cursor-pointer rounded-full border border-white/45 px-4 leading-tight max-sm:last:odd:col-span-2 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-noche"
@@ -263,7 +270,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                     </div>
                     {/* lg+: todas en la misma celda, el alto queda reservado. Móvil: el recuadro crece al elegir. */}
                     <div data-orientacion class="mt-3 grid text-white/90 max-lg:rounded-xl max-lg:bg-white/10 max-lg:p-4 lg:mt-2">
-                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/80 data-fuera:invisible data-fuera:max-lg:hidden">{puntos ? 'Elija una opción o toque un punto de la foto.' : 'Elija una opción y le orientamos.'}</p>
+                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/80 data-fuera:invisible data-fuera:max-lg:hidden">{puntos ? 'Elija una opción o toque un + de la foto.' : 'Elija una opción y le orientamos.'}</p>
                       <div aria-live="polite" class="grid [grid-area:1/1]">
                         {d.opciones.map((o) => (
                           <p data-respuesta class:list={['[grid-area:1/1] not-data-elegida:invisible not-data-elegida:max-lg:hidden', fondo && 'xl:max-w-[21.5rem]']}>
@@ -308,6 +315,31 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                 </div>
               </div>
             </div>
+            {puntos && (
+              // Repite para el dedo y el ratón lo que ya dicen los botones de la izquierda; el teclado y los lectores usan aquellos.
+              <div data-tarjeta aria-hidden="true" class="heroe-tarjeta absolute z-[2] w-[min(26rem,calc(100%-1.5rem))] rounded-xl bg-white p-3 text-left text-noche shadow-suave lg:w-64 lg:p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p data-tarjeta-nombre class="text-lg leading-tight font-extrabold" />
+                    <p data-tarjeta-tema class="text-sm text-tinta-suave empty:hidden" />
+                  </div>
+                  <button type="button" tabindex="-1" data-cerrar title="Cerrar" class="-mt-2 -mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-tinta-suave transition-colors hover:bg-superficie hover:text-noche">
+                    <Icono name="x" class="size-5" />
+                  </button>
+                </div>
+                <p data-tarjeta-respuesta class="mt-1 min-h-[2lh] text-sm leading-snug lg:hidden" />
+                <div class="mt-2 flex gap-2 lg:mt-3">
+                  <a data-tarjeta-wa href={whatsapp} tabindex="-1" target="_blank" rel="noopener" class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-3 text-sm font-semibold text-[#062E14] transition-[filter] hover:brightness-95 active:brightness-90">
+                    <Icono name="whatsapp" class="size-5" />
+                    Cotizar
+                  </a>
+                  <button type="button" tabindex="-1" data-otro class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full border border-noche/25 px-3 text-sm font-semibold transition-colors hover:bg-superficie active:bg-superficie">
+                    Siguiente
+                    <Icono name="chevron-right" class="size-4" />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         );
       })
@@ -377,6 +409,77 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     left: var(--x);
     top: var(--y);
   }
+  /* Rótulo del punto: se despliega desde el punto. */
+  .heroe-rotulo {
+    opacity: 0;
+    translate: calc(var(--lado) * 0.75rem) 0;
+  }
+  [data-escena]:not(:has([data-punto]:hover)) [data-muestra] .heroe-rotulo,
+  .heroe-punto:hover .heroe-rotulo {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .heroe-punto:is(:hover, [data-muestra]) {
+    z-index: 1;
+  }
+  /* Con la tarjeta abierta, solo el ratón vuelve a mostrar nombres. */
+  .heroe-punto[aria-pressed='true'] .heroe-rotulo {
+    opacity: 0;
+  }
+  .heroe-punto[data-tapado] {
+    visibility: hidden;
+    opacity: 0;
+  }
+  /* Celular: la tarjeta toma el lugar del texto y deja libre el producto. */
+  @media (width < 64rem) {
+    [data-cabecera] {
+      transition: opacity 0.2s ease-out;
+    }
+    [data-explora]:has([data-tarjeta]) [data-cabecera] {
+      opacity: 0;
+    }
+  }
+  .heroe-tarjeta {
+    left: var(--tx, 0);
+    top: var(--ty, 0);
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.94;
+  }
+  .heroe-tarjeta[data-abierta] {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heroe-rotulo {
+      transition: opacity 0.1s;
+    }
+    .heroe-punto:is(:hover, [data-muestra]) .heroe-rotulo {
+      transition:
+        opacity 0.25s 0.08s ease-out,
+        translate 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .heroe-punto {
+      transition:
+        opacity 0.2s ease-out,
+        visibility 0.2s;
+    }
+    .heroe-tarjeta {
+      transition:
+        opacity 0.2s ease-out,
+        visibility 0.2s,
+        scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Abierta, viaja de un producto al otro junto con la cámara. */
+    .heroe-tarjeta[data-abierta] {
+      transition:
+        opacity 0.3s 0.25s ease-out,
+        scale 0.5s 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
   /* Foco de luz: oscurece el resto de la foto. */
   .heroe-foco {
     --r: calc(var(--w) * 0.15);
@@ -440,7 +543,8 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     [data-diapositiva]:nth-child(even) [data-camara] {
       animation-direction: alternate-reverse;
     }
-    [data-quieto] [data-diapositiva] [data-camara] {
+    [data-quieto] [data-diapositiva] [data-camara],
+    [data-diapositiva][data-explora] [data-camara] {
       animation-play-state: paused;
     }
   }
@@ -463,6 +567,8 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
     /** Se completa si hay carrusel: da tiempo para leer y luego sigue solo. */
     let esperar = (_ms: number) => {};
+    /** Quita la elección de cada diapositiva. */
+    const cierres = new Map<HTMLElement, () => void>();
 
     for (const d of diapositivas) {
       const opciones = [...d.querySelectorAll<HTMLElement>('[data-opcion]')];
@@ -474,15 +580,70 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       const ctaTexto = cta.querySelector('[data-cta-texto]')!;
       const textoBase = ctaTexto.textContent;
       const camaras = d.querySelectorAll<HTMLElement>('[data-camara]');
-      /** La cámara va hacia el punto elegido; sin elección, vuelve. */
+      const puntos = [...d.querySelectorAll<HTMLElement>('[data-punto]')];
+      const tarjeta = d.querySelector<HTMLElement>('[data-tarjeta]');
+      const acerca = 1.3;
+      /** La cámara se acerca sin mover de su sitio el punto elegido; sin elección, vuelve. */
       const acercar = (i: number) => {
-        const punto = d.querySelectorAll<HTMLElement>('[data-punto]')[i];
+        const punto = puntos[i];
+        // Congela el recorrido lento: la tarjeta queda junto a su producto.
+        d.toggleAttribute('data-explora', !!punto);
         for (const c of camaras) {
-          const [ox, oy] = getComputedStyle(c).transformOrigin.split(' ').map(parseFloat);
+          const estilo = getComputedStyle(c);
+          const [ox, oy] = estilo.transformOrigin.split(' ').map(parseFloat);
+          const a = new DOMMatrix(estilo.transform).a;
           const cerca = punto && !reducido.matches;
-          c.style.scale = cerca ? '1.18' : '';
-          c.style.translate = cerca ? `${-0.18 * (punto.offsetLeft - ox)}px ${-0.18 * (punto.offsetTop - oy)}px` : '';
+          const lleva = (p: number, o: number) => `${(1 - acerca) * a * (p - o)}px`;
+          c.style.scale = cerca ? String(acerca) : '';
+          c.style.translate = cerca ? `${lleva(punto.offsetLeft, ox)} ${lleva(punto.offsetTop, oy)}` : '';
+          if (punto && tarjeta && c.contains(punto)) colocar(tarjeta, ox + a * (punto.offsetLeft - ox), oy + a * (punto.offsetTop - oy), a);
         }
+        if (!punto) puntos.forEach((p) => p.removeAttribute('data-tapado'));
+        tarjeta?.toggleAttribute('data-abierta', !!punto);
+      };
+      /** Tarjeta: en pantalla ancha, a un lado del producto y nunca bajo la barra de temas; en celular, arriba, en el lugar del texto. */
+      const colocar = (t: HTMLElement, px: number, py: number, a: number) => {
+        const escena = d.querySelector<HTMLElement>('[data-escena]')!;
+        const caja = escena.getBoundingClientRect();
+        const { offsetWidth: w, offsetHeight: h } = escena;
+        const barra = heroe.querySelector<HTMLElement>('[data-controles]');
+        const suelo = barra ? Math.min(h, barra.getBoundingClientRect().top - caja.top) : h;
+        const entre = (v: number, max: number) => Math.max(12, Math.min(v, max - 12));
+        const ancha = matchMedia('(width >= 64rem)').matches;
+        const { offsetWidth: tw, offsetHeight: th } = t;
+        let x = (w - tw) / 2;
+        let y = 12;
+        if (ancha) {
+          const derecha = px + 96;
+          const izquierda = px - 96 - tw;
+          x = px - tw / 2;
+          y = py + 60 + th + 12 <= suelo ? py + 60 : py - 60 - th;
+          if (derecha + tw + 12 <= w || izquierda >= 12) {
+            x = derecha + tw + 12 <= w ? derecha : izquierda;
+            y = py - th / 2;
+          }
+        }
+        x = entre(x, w - tw);
+        y = entre(y, suelo - th);
+        t.style.setProperty('--tx', `${escena.offsetLeft + x}px`);
+        t.style.setProperty('--ty', `${escena.offsetTop + y}px`);
+        // Con el acercamiento, algunos puntos caen bajo el texto o la tarjeta: se guardan mientras tanto.
+        const texto = ancha ? d.querySelector('[data-texto]')!.getBoundingClientRect().right - caja.left : 0;
+        const z = reducido.matches ? a : a * acerca;
+        const elegido = puntos.find((p) => p.getAttribute('aria-pressed') === 'true')!;
+        for (const p of puntos) {
+          const qx = px + z * (p.offsetLeft - elegido.offsetLeft);
+          const qy = py + z * (p.offsetTop - elegido.offsetTop);
+          p.toggleAttribute('data-tapado', p !== elegido && (qx < texto + 24 || (qx > x - 24 && qx < x + tw + 24 && qy > y - 24 && qy < y + th + 24)));
+        }
+      };
+      const llenar = (i: number) => {
+        if (!tarjeta || !puntos[i]) return;
+        const pon = (n: string, texto: string) => (tarjeta.querySelector(`[data-tarjeta-${n}]`)!.textContent = texto);
+        pon('nombre', puntos[i].dataset.nombre!);
+        pon('tema', puntos[i].dataset.tema!);
+        pon('respuesta', opciones[i].dataset.respuestaTexto!);
+        tarjeta.querySelector<HTMLAnchorElement>('[data-tarjeta-wa]')!.href = opciones[i].dataset.wa!;
       };
       // La ficha y el botón de la misma posición hacen lo mismo y quedan sincronizados.
       const elegir = (i: number) => {
@@ -493,10 +654,22 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
         d.querySelector('[data-ayuda]')!.toggleAttribute('data-fuera', elegida >= 0);
         cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
         ctaTexto.textContent = elegida < 0 ? textoBase : 'Cotizar esta opción';
+        llenar(elegida);
         acercar(elegida);
         if (elegida >= 0) esperar(12000);
       };
       for (const lista of [opciones, fichas]) lista.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
+      const elegida = () => opciones.findIndex((o) => o.getAttribute('aria-pressed') === 'true');
+      const cerrar = () => {
+        if (elegida() >= 0) elegir(elegida());
+      };
+      cierres.set(d, cerrar);
+      tarjeta?.querySelector('[data-cerrar]')!.addEventListener('click', cerrar);
+      tarjeta?.querySelector('[data-otro]')!.addEventListener('click', () => elegir((elegida() + 1) % opciones.length));
+      d.addEventListener('keydown', (e) => e.key === 'Escape' && cerrar());
+      new ResizeObserver(() => {
+        if (tarjeta && elegida() >= 0) acercar(elegida());
+      }).observe(d);
     }
 
     const controles = heroe.querySelector<HTMLElement>('[data-controles]');
@@ -582,6 +755,12 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
         const texto = i !== siguiente() ? '' : corre ? `Sigue en ${Math.max(1, Math.ceil((duracion - pasado) / 1000))} s` : 'Sigue';
         if (a.textContent !== texto) a.textContent = texto;
       });
+      // Visita guiada: mientras nadie elige, los puntos dicen su nombre por turnos.
+      diapositivas.forEach((d, i) => {
+        const puntos = d.querySelectorAll('[data-punto]');
+        const turno = i !== actual || d.hasAttribute('data-explora') || pasado < 700 ? -1 : Math.floor(((pasado - 700) / (duracion - 700)) * puntos.length);
+        puntos.forEach((p, k) => p.toggleAttribute('data-muestra', k === turno));
+      });
       if (pasado > 1200) {
         diapositivas[siguiente()].setAttribute('data-vista', '');
         if (corre) cargarVideo(diapositivas[siguiente()]);
@@ -620,6 +799,8 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     const ir = (i: number, desde = 0) => {
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
+      // Vuelve sin nada elegido; va antes de soltar la espera.
+      cierres.get(diapositivas[nueva])?.();
       soltar();
       // La que sale conserva su foto durante el barrido.
       diapositivas[actual].setAttribute('data-vista', '');

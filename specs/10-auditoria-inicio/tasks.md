@@ -52,3 +52,6 @@ Archivos: `src/components/inicio/{Productos,Servicios,Marcas,IndicePagina}.astro
 
 ## Pendiente del cliente (no se toca)
 Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto de 9 kg); edición de la NTP 350.043 (sitio.json dice 1998; la FAQ, "350.043-1"); marcas y logos; RUC; reseñas; fotos propias.
+- [x] Servicios del inicio: tarjetas verticales 4:5 (campo `imagen_vertical` en el CMS; sin él se recorta `imagen`). Al pasar el ratón, tocar + o llegar con el teclado se abre el detalle con Cotizar y Ver servicio. Fotos que se destapan al bajar, fila deslizable en celular y filtro animado. Falta la foto vertical de Primeros auxilios.
+- [x] Servicios del inicio: título centrado en dos colores, dato corto por servicio (campo `dato` en el CMS) y fotos que se acercan y se alejan, con botón para pausarlas.
+- [x] Servicios del inicio: título más pequeño en rojo fuego (#ec3f0c), con entrada letra por letra y ola de calor cada 6 s (se detiene con el botón de pausa y con movimiento reducido).

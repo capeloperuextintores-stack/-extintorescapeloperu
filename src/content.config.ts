@@ -115,6 +115,9 @@ const servicios = defineCollection({
       grupo: z.enum(['Mantenimiento', 'Capacitaciones', 'Instalaciones']),
       resumen,
       imagen: opc(z.string()),
+      dato: opc(z.string().max(60)),
+      // Para la tarjeta del inicio (4:5); sin ella se recorta `imagen`.
+      imagen_vertical: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       opciones: z.array(z.string()).optional(),
