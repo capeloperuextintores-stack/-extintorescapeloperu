@@ -17,13 +17,16 @@ const todos = await getCollection('productos');
 const familias = modelosPorFamilia(todos);
 const paraDistribuidor = (lista: typeof todos) => lista.filter((p) => publicosDe(p.data).includes('distribuidor'));
 const generales = paraDistribuidor([...agruparPorCategoria(await getCollection('categorias'), sinModelos(todos)).values()].flat());
+// Un accesorio creado en el panel puede no llevar tipo: entonces decide la categoría.
+const esExtintor = ({ data }: (typeof todos)[number]) =>
+  data.tipo ? data.tipo !== 'Accesorio' && data.tipo !== 'Señalización' : data.categoria.id.startsWith('extintores');
 // Cada extintor sale con su propia tarjeta; los repuestos, por familia.
 const extintores = generales
-  .filter((p) => p.data.tipo !== 'Accesorio' && p.data.tipo !== 'Señalización')
+  .filter(esExtintor)
   .flatMap((p) => paraDistribuidor(familias.get(p.id) ?? [p]));
 const vacios = extintores.filter((p) => p.data.presentaciones?.includes('Vacío'));
 const cargados = extintores.filter((p) => !vacios.includes(p));
-const repuestos = generales.filter((p) => p.data.tipo === 'Accesorio' || p.data.tipo === 'Señalización');
+const repuestos = generales.filter((p) => !esExtintor(p));
 // Fichas por capacidad, sin los datos del extintor cargado.
 const medidas = vacios.flatMap((p) =>
   agruparEspecificaciones(p.data.especificaciones ?? [])

@@ -10,7 +10,7 @@ import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import SelectorEntrega from '../../../components/SelectorEntrega.astro';
 import TextoPublico from '../../../components/TextoPublico.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
-import { agruparPorCategoria, agruparEspecificaciones, modelosPorFamilia, opcionesVendidas, relacionados, sinModelos } from '../../../lib/catalogo';
+import { agruparPorCategoria, agruparEspecificaciones, familiaDe, modelosPorFamilia, opcionesVendidas, relacionados, sinModelos } from '../../../lib/catalogo';
 import { contarPublico, opcionesDePublico, primerosPorPublico, PUBLICOS, publicosDe, type Publico } from '../../../lib/publico';
 import { esRecorte, razonFoto } from '../../../lib/fotos';
 import { obtenerSitio } from '../../../lib/sitio';
@@ -25,7 +25,7 @@ export async function getStaticPaths() {
     const cat = categorias.find((c) => c.id === id)!;
     return lista.map((m) => {
       const p = generales.find((x) => x.id === m.id) ?? m;
-      const madre = generales.find((x) => x.id === p.data.familia?.id);
+      const madre = generales.find((x) => x.id === familiaDe(m, productos));
       const cercanos = [...(madre ? familias.get(madre.id)! : []), ...generales.filter((x) => x.id !== madre?.id)];
       return {
         params: { categoria: id, producto: p.id },

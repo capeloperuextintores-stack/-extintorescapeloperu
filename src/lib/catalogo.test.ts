@@ -183,10 +183,9 @@ test('familias: los modelos salen del catálogo general y la familia la ve quien
   assert.deepEqual(relacionados(lista[1], lista, 1).map((p) => p.id), ['m2']);
 });
 
-test('familias: avisa si la familia no existe o ya es un modelo', () => {
-  assert.throws(() => modelosPorFamilia([prod('a', 'x', { familia: { id: 'nada' } })]), /no existe/);
-  assert.throws(
-    () => modelosPorFamilia([prod('a', 'x'), prod('b', 'x', { familia: { id: 'a' } }), prod('c', 'x', { familia: { id: 'b' } })]),
-    /ya es un modelo/,
-  );
+test('familias: una elección equivocada en el panel no detiene la web', () => {
+  const f = (id: string, familia?: string) => prod(id, 'x', familia ? { familia: { id: familia } } : {});
+  const lista = [f('a'), f('b', 'a'), f('nieto', 'b'), f('huerfano', 'borrado'), f('solo', 'solo'), f('c1', 'c2'), f('c2', 'c1')];
+  assert.deepEqual(modelosPorFamilia(lista).get('a')!.map((p) => p.id), ['b', 'nieto']);
+  assert.deepEqual(sinModelos(lista).map((p) => p.id), ['a', 'huerfano', 'solo', 'c1', 'c2']);
 });

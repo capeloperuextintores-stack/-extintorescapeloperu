@@ -4,7 +4,7 @@ import AgregarCotizacion from './AgregarCotizacion.astro';
 import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
-import { opcionesProducto } from '../lib/catalogo';
+import { modelosPorFamilia, opcionesProducto } from '../lib/catalogo';
 import { contarPublico, opcionesDePublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
 import TextoPublico from './TextoPublico.astro';
 import { esRecorte, razonFoto } from '../lib/fotos';
@@ -24,7 +24,7 @@ const clases = d.clases_fuego ?? [];
 const recorte = !!d.imagen && (await esRecorte(d.imagen));
 // Una foto de escena vertical llena la tarjeta; el resto se ve entero encima del texto.
 const llena = !d.imagen || (!recorte && (await razonFoto(d.imagen)) < 0.9);
-const modelos = (await getCollection('productos')).filter((p) => p.data.familia?.id === producto.id);
+const modelos = modelosPorFamilia(await getCollection('productos')).get(producto.id) ?? [];
 const opciones = d.capacidades ?? [];
 const entrega = (p: Publico) => (publicos.includes(p) ? opcionesDePublico(d.presentaciones ?? [], p)[0] : undefined);
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;

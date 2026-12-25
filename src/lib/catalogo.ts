@@ -43,16 +43,29 @@ export function agruparPorCategoria<C extends Entrada, P extends Producto>(
   return mapa;
 }
 
+/**
+ * Id del producto principal de un modelo. Tolera lo que se puede elegir mal en el panel: si apunta a otro modelo,
+ * vale la familia de ese modelo; si apunta a sí mismo, en círculo o a un producto borrado, queda como producto suelto.
+ */
+export function familiaDe(p: Producto, productos: Producto[]): string | undefined {
+  const vistos = new Set([p.id]);
+  let id = p.data.familia?.id;
+  while (id) {
+    const madre = productos.find((x) => x.id === id);
+    if (!madre || vistos.has(id)) return undefined;
+    if (!madre.data.familia) return id;
+    vistos.add(id);
+    id = madre.data.familia.id;
+  }
+  return undefined;
+}
+
 /** Los modelos de cada familia: id del producto principal -> sus modelos. */
 export function modelosPorFamilia<P extends Producto>(productos: P[]): Map<string, P[]> {
   const mapa = new Map<string, P[]>();
   for (const p of ordenar(productos)) {
-    const id = p.data.familia?.id;
-    if (!id) continue;
-    const madre = productos.find((x) => x.id === id);
-    if (!madre) throw new Error(`Producto "${p.id}" apunta a la familia "${id}", que no existe`);
-    if (madre.data.familia) throw new Error(`"${id}" ya es un modelo de otra familia: no puede tener modelos ("${p.id}")`);
-    mapa.set(id, [...(mapa.get(id) ?? []), p]);
+    const id = familiaDe(p, productos);
+    if (id) mapa.set(id, [...(mapa.get(id) ?? []), p]);
   }
   return mapa;
 }
@@ -61,7 +74,7 @@ export function modelosPorFamilia<P extends Producto>(productos: P[]): Map<strin
 export function sinModelos<P extends Producto>(productos: P[]): P[] {
   const familias = modelosPorFamilia(productos);
   return productos
-    .filter((p) => !p.data.familia)
+    .filter((p) => !familiaDe(p, productos))
     .map((p) => {
       const modelos = familias.get(p.id);
       if (!modelos) return p;

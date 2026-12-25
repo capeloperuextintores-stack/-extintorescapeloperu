@@ -71,7 +71,7 @@ collections:
         search_fields: [titulo]
         display_fields: [titulo]
         required: false
-        hint: "Elija el producto principal (p. ej. Manómetros) y este saldrá dentro de su página. Vacío: sale en el catálogo general"
+        hint: "Elija el producto principal (p. ej. Manómetros para extintor), no uno de sus modelos, y este saldrá dentro de su página. Vacío: sale en el catálogo general"
       - { name: titulo_cliente, label: Título para cliente final, widget: string, required: false, hint: "P. ej. «Extintor PQS ABC de 6 kg, cargado». Vacío: se usa el título" }
       - { name: titulo_distribuidor, label: Título para distribuidor, widget: string, required: false, hint: "P. ej. «Extintor PQS de 6 kg vacío, incluye accesorios». Vacío: se usa el título" }
       - { name: resumen_cliente, label: Resumen para cliente final, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
