@@ -67,3 +67,4 @@ Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto d
 - [x] Botiquines: familia con 7 modelos (cinco cajas por medida y dos maletines), foto del cliente y ficha propia. Pendiente del cliente: contenido, material exacto y medidas de los maletines.
 - [x] Tarjeta con "Ver detalles" junto a "Cotizar"; en la ficha, "Detalles del producto" junto a la foto (completa con tipo, agente, origen y certificación) y enlace para preguntar por WhatsApp.
 - [x] Conos, barras y barreras: familia con 9 modelos, foto del cliente y ficha propia. Por confirmar: qué cono retráctil es de 45 y cuál de 60 cm, medidas de la barrera y soportes, y si el soporte incluye cono.
+- [x] Camilla rígida: producto nuevo con foto del cliente. Por confirmar: medidas, carga máxima y material.

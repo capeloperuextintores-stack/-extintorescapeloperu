@@ -1,0 +1,41 @@
+{
+  "titulo": "Camilla rígida de rescate con correas",
+  "titulo_corto": "Camilla rígida",
+  "categoria": "senalizacion-y-emergencia",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Camilla rígida naranja, tipo tabla espinal, con correas y agarres en todo el contorno para trasladar a una persona.",
+  "imagen": "/images/uploads/camilla-rigida.jpg",
+  "imagen_alt": "Camilla rígida naranja con tres correas negras y agarres en los bordes",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Tipo",
+      "valor": "Tabla rígida (tabla espinal)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Naranja"
+    },
+    {
+      "grupo": "",
+      "nombre": "Correas",
+      "valor": "3, de color negro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agarres",
+      "valor": "En todo el contorno"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas y carga máxima",
+      "valor": "Se confirman al cotizar"
+    }
+  ],
+  "en_menu": true,
+  "orden": 4
+}
