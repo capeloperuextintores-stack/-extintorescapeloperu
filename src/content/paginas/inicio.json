@@ -12,7 +12,7 @@
       "icono": "wrench",
       "etiqueta": "Recarga",
       "fondo": "/images/uploads/heroe-recarga.jpg",
-      "fondo_alt": "Trabajador con casco apaga un incendio en una nave industrial con un extintor rojo",
+      "fondo_alt": "Técnico con gafas y guantes revisa un extintor rojo con tarjeta de control en el taller",
       "pregunta": "¿Cómo está su extintor?",
       "opciones": [
         {
@@ -41,8 +41,8 @@
       "boton2_enlace": "whatsapp",
       "icono": "graduation-cap",
       "etiqueta": "Capacitación",
-      "fondo": "/images/uploads/ref/heroe-capacitacion-practica.jpg",
-      "fondo_alt": "Mujer apaga una gran llamarada con un extintor durante una práctica al aire libre",
+      "fondo": "/images/uploads/heroe-capacitacion.jpg",
+      "fondo_alt": "Un instructor guía a una trabajadora que practica con un extintor sobre fuego real",
       "pregunta": "¿Sabe qué extintor usar si arde…?",
       "opciones": [
         {
@@ -71,36 +71,55 @@
       "boton_enlace": "/productos/extintores-portatiles/",
       "icono": "shield-check",
       "etiqueta": "Venta",
+      "fondo": "/images/uploads/heroe-venta.jpg",
+      "fondo_alt": "Técnico con tablilla junto a la línea de extintores: rodante, portátiles de varios tipos y bola extintora",
       "pregunta": "¿Qué necesita proteger?",
       "opciones": [
         {
           "texto": "Casa u oficina",
           "respuesta": "Un PQS ABC portátil cubre los riesgos más comunes.",
           "enlace_texto": "Ver portátiles",
-          "enlace": "/productos/extintores-portatiles/"
+          "enlace": "/productos/extintores-portatiles/",
+          "imagen": "/images/uploads/riesgo-pqs.jpg",
+          "imagen_alt": "Extintor rojo de polvo químico seco con etiqueta de Extintores Capelo Perú",
+          "nombre": "Polvo químico (PQS)",
+          "clases": ["A", "B", "C"],
+          "imagen_referencia": false
         },
         {
           "texto": "Equipos eléctricos",
           "respuesta": "El CO2 no deja residuos en sus equipos.",
           "enlace_texto": "Ver extintor de CO2",
-          "enlace": "/productos/extintores-portatiles/co2-bc/"
+          "enlace": "/productos/extintores-portatiles/co2-bc/",
+          "imagen": "/images/uploads/riesgo-co2.jpg",
+          "imagen_alt": "Extintor rojo de CO2 con corneta negra",
+          "nombre": "Gas carbónico (CO2)",
+          "clases": ["B", "C"],
+          "imagen_referencia": false
         },
         {
           "texto": "Cocina de restaurante",
           "respuesta": "Para aceites y grasas, acetato de potasio clase K.",
           "enlace_texto": "Ver extintor clase K",
-          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/"
+          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/",
+          "imagen": "/images/uploads/riesgo-acetato.jpg",
+          "imagen_alt": "Extintor de acero inoxidable de acetato de potasio",
+          "nombre": "Acetato de potasio",
+          "clases": ["K", "A"],
+          "imagen_referencia": false
         },
         {
           "texto": "Almacén o industria",
           "respuesta": "Los rodantes llevan más carga para áreas grandes.",
           "enlace_texto": "Ver rodantes",
-          "enlace": "/productos/extintores-rodantes/"
+          "enlace": "/productos/extintores-rodantes/",
+          "imagen": "/images/uploads/riesgo-rodante.jpg",
+          "imagen_alt": "Extintor rodante rojo de 50 kg sobre ruedas",
+          "nombre": "Rodante PQS",
+          "clases": ["A", "B", "C"],
+          "imagen_referencia": false
         }
-      ],
-      "fondo": "/images/uploads/heroe-venta.jpg",
-      "fondo_alt": "Tres extintores rojos de distinto tamaño, uno de CO2, delante de un incendio",
-      "imagen_referencia": true
+      ]
     },
     {
       "titulo": "Que todos sepan",
@@ -112,22 +131,31 @@
       "boton2_enlace": "whatsapp",
       "icono": "signpost",
       "etiqueta": "Señales",
-      "fondo": "/images/uploads/ref/heroe-senales-salida.jpg",
-      "fondo_alt": "Señal de salida con flecha y figura corriendo, iluminada en verde en la oscuridad",
-      "imagen_referencia": true,
       "pregunta": "¿Qué quiere señalizar?",
       "opciones": [
         {
           "texto": "Rutas de evacuación",
-          "respuesta": "Salidas y flechas que guían hasta la zona segura."
+          "respuesta": "Salidas y flechas que guían hasta la zona segura.",
+          "imagen": "/images/uploads/ref/senal-evacuacion.jpg",
+          "imagen_alt": "Señal verde de escaleras de emergencia",
+          "nombre": "Evacuación",
+          "imagen_referencia": true
         },
         {
           "texto": "Extintores",
-          "respuesta": "Una señal sobre cada equipo para encontrarlo al instante."
+          "respuesta": "Una señal sobre cada equipo para encontrarlo al instante.",
+          "imagen": "/images/uploads/senal-extintor.jpg",
+          "imagen_alt": "Señal roja de extintor colocada sobre un extintor en la pared de una oficina",
+          "nombre": "Equipos contra incendio",
+          "imagen_referencia": true
         },
         {
           "texto": "Zonas de riesgo",
-          "respuesta": "Advertencias a la vista antes de entrar al área."
+          "respuesta": "Advertencias a la vista antes de entrar al área.",
+          "imagen": "/images/uploads/ref/senal-riesgo.jpg",
+          "imagen_alt": "Señal amarilla triangular de riesgo eléctrico",
+          "nombre": "Advertencia",
+          "imagen_referencia": true
         }
       ]
     }
@@ -202,8 +230,8 @@
   ],
   "plan_banda_titulo": "Arme su plan de protección en 3 pasos",
   "plan_banda_texto": "Indique su lugar y sus riesgos, y vea qué tipos de extintor le convienen.",
-  "plan_banda_imagen": "/images/uploads/ref/categoria-accesorios.jpg",
-  "plan_banda_imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "plan_banda_imagen": "/images/uploads/valvula-y-manguera.jpg",
+  "plan_banda_imagen_alt": "Válvula de extintor con manómetro y manguera sobre una mesa de trabajo",
   "plan_banda_imagen_referencia": true,
   "plan_titulo": "¿Qué extintor le conviene?",
   "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
@@ -279,8 +307,8 @@
   ],
   "plan_aviso": "Sugerencia orientativa: la cantidad se define en la visita técnica.",
   "proceso_titulo": "Cómo trabajamos",
-  "proceso_imagen": "/images/uploads/ref/fondo-industrial.jpg",
-  "proceso_imagen_alt": "Varios extintores rojos apilados en una nave industrial en penumbra",
+  "proceso_imagen": "/images/uploads/taller-revision.jpg",
+  "proceso_imagen_alt": "Técnico con tablilla revisa un extintor sobre la mesa del taller",
   "proceso_imagen_referencia": true,
   "proceso_pasos": [
     {
@@ -308,8 +336,8 @@
   "proceso_whatsapp_texto": "Escríbanos por WhatsApp en nuestro horario de atención.",
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
-  "nosotros_imagen": "/images/uploads/ref/heroe-capacitacion.jpg",
-  "nosotros_imagen_alt": "Personas practicando con un extintor sobre fuego real al aire libre",
+  "nosotros_imagen": "/images/uploads/practica-fuego-real.jpg",
+  "nosotros_imagen_alt": "Dos trabajadores con casco apagan un fuego real con un extintor en un patio industrial",
   "nosotros_imagen_referencia": true,
   "nosotros_pestanas": [
     {

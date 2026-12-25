@@ -2,7 +2,7 @@
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
 import type { CollectionEntry } from 'astro:content';
-import { mensajeOpcion } from '../lib/heroe';
+import { conFichas, mensajeOpcion, textoClases } from '../lib/heroe';
 import { enlaceWhatsApp } from '../lib/sitio';
 
 interface Props {
@@ -16,10 +16,12 @@ interface Props {
 }
 const { diapositivas, intervalo, whatsapp, numero, saludo } = Astro.props;
 const n = diapositivas.length;
-const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors lg:px-5';
 const redondo = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/35 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20';
 // Móvil y tablet: la foto va arriba y entera a lo ancho.
 const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
+// Colores normalizados de cada clase, con contraste AA para la letra blanca.
+const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-[#854d0e]', K: 'bg-[#111111]' };
 ---
 
 <section
@@ -69,12 +71,24 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
       </div>
     )
   }
-  <div data-pista aria-live="polite" class="grid touch-pan-y lg:min-h-[clamp(36rem,82svh,50rem)]">
+  <div data-pista aria-live="polite" class="grid touch-pan-y lg:min-h-[clamp(36rem,82svh,56rem)]">
     {
       diapositivas.map((d, i) => {
         const Titulo = i === 0 ? 'h1' : 'h2';
         const esWhatsapp = d.boton2_enlace === 'whatsapp';
-        const producto = !d.fondo && d.imagen;
+        const fichas = conFichas(d.opciones);
+        // Con foto y fichas: la foto desde xl; en pantallas menores, las fichas, que se ven más grandes.
+        const fondo = d.fondo;
+        const mixta = fondo && fichas;
+        const producto = !fichas && !fondo && d.imagen;
+        const columnas = d.opciones.length;
+        // Con 4 fichas y poco ancho (1024 px) van en 2×2; desde 34rem de panel, en una fila.
+        const rejilla =
+          columnas === 4
+            ? 'lg:grid-cols-2 lg:grid-rows-2 lg:@[34rem]:grid-cols-[repeat(4,minmax(0,16rem))] lg:@[34rem]:grid-rows-none lg:@[34rem]:content-center'
+            : 'lg:grid-cols-[repeat(var(--fichas),minmax(0,16rem))] lg:content-center';
+        const marco =
+          columnas === 4 ? 'lg:@[34rem]:aspect-[9/16] lg:@[34rem]:flex-none' : 'lg:aspect-[4/5] lg:flex-none';
         return (
           // Todas en la misma celda: el alto no salta y el cambio es un fundido.
           <div
@@ -85,28 +99,64 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
             aria-label={`${i + 1} de ${n}`}
             class:list={[
               'relative flex min-w-0 flex-col [grid-area:1/1] lg:justify-center not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200',
-              !d.fondo && 'heroe-fondo',
+              // Sobre foto, columna más estrecha para no tapar a las personas.
+              fondo && 'xl:[--columna:29rem]',
+              fondo && !fichas ? '[--columna:25rem]' : 'heroe-fondo',
             ]}
           >
-            {d.fondo ? (
-              <div class={`${franja} lg:absolute lg:inset-0 lg:h-auto`}>
-                <Foto
-                  data-foto
-                  sizes="100vw"
-                  src={d.fondo}
-                  alt={d.fondo_alt}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={i === 0 ? 'high' : undefined}
-                  class="size-full object-cover object-[90%_50%] lg:object-[100%_30%]"
-                />
-                <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-noche to-transparent lg:hidden" />
-                <div class="heroe-velo absolute inset-0 hidden lg:block" />
-              </div>
-            ) : (
+            {(!fondo || fichas) && (
               <>
-                <div aria-hidden="true" class="heroe-trama absolute inset-0" />
+                <div aria-hidden="true" class:list={['heroe-trama absolute inset-0', mixta && 'xl:hidden']} />
                 {/* Sin foto ni producto: el icono del tema ocupa su lugar. */}
-                {!producto && (
+                {fichas && (
+                  // Móvil y tablet: ocupa la franja de la foto, así la barra de temas no salta.
+                  <div
+                    data-fichas
+                    class:list={['@container relative z-[1] h-(--foto) shrink-0 p-2 sm:p-4 lg:absolute lg:top-6 lg:right-[max(2rem,calc((100%-96rem)/2))] lg:bottom-28 lg:left-[calc(max(0px,(100%-80rem)/2)+var(--columna)+3rem)] lg:h-auto lg:p-0', mixta && 'xl:hidden']}
+                  >
+                    <ul
+                      class:list={['grid h-full grid-cols-[repeat(var(--fichas),minmax(0,1fr))] justify-end gap-1.5 sm:gap-3 lg:gap-2', rejilla]}
+                      style={`--fichas: ${columnas}`}
+                    >
+                      {d.opciones.map((o) => (
+                        <li class="flex min-h-0 min-w-0">
+                          <button
+                            type="button"
+                            data-ficha
+                            aria-pressed="false"
+                            class="flex min-h-0 w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-white text-left text-noche aria-pressed:ring-4 aria-pressed:ring-accion motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:aria-pressed:-translate-y-1 [[data-fichas]:has([aria-pressed=true])_&]:not-aria-pressed:opacity-75"
+                          >
+                            <span class:list={['relative block min-h-0 w-full flex-1', marco]}>
+                              <Foto
+                                sizes={`(min-width: 1024px) 16rem, ${Math.round(100 / columnas)}vw`}
+                                src={o.imagen!}
+                                alt={o.imagen_alt}
+                                width="800"
+                                height="1000"
+                                loading="lazy"
+                                class:list={['absolute inset-0 size-full', o.clases.length ? 'object-contain' : 'object-cover']}
+                              />
+                            </span>
+                            <span class="flex flex-col gap-1 px-1 pt-1 pb-2 wrap-break-word sm:px-3 lg:pt-2 lg:pb-3">
+                              {o.clases.length > 0 && (
+                                <span role="img" aria-label={textoClases(o.clases)} class="flex gap-0.5 sm:gap-1">
+                                  {o.clases.map((c) => (
+                                    <span aria-hidden="true" class={`flex size-5 items-center justify-center rounded-md text-xs font-extrabold text-white sm:size-7 sm:text-base ${sello[c]}`}>
+                                      {c}
+                                    </span>
+                                  ))}
+                                </span>
+                              )}
+                              <span class:list={['text-xs leading-tight font-bold sm:text-base', o.clases.length > 0 && 'min-h-[3lh] sm:min-h-[2lh] lg:min-h-0']}>{o.nombre || o.texto}</span>
+                              {o.nombre && <span class="min-h-[2lh] text-xs leading-tight text-tinta-suave sm:min-h-0 sm:text-sm">{o.texto}</span>}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!fichas && !producto && (
                   <span aria-hidden="true" class={`${franja} flex items-center justify-center text-white/10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-1/2 lg:h-auto`}>
                     <Icono name={d.icono} class="size-40 lg:size-96" />
                   </span>
@@ -128,10 +178,28 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
                 )}
               </>
             )}
+            {fondo && (
+              <div class:list={[franja, 'lg:absolute lg:inset-0 lg:h-auto', mixta && 'max-xl:hidden']}>
+                {/* lg+: la foto ocupa todo el ancho y el texto va encima. */}
+                <div class="absolute inset-0 overflow-hidden">
+                  <Foto
+                    data-foto
+                    sizes="(min-width: 1024px) 110vw, 125vw"
+                    src={fondo}
+                    alt={d.fondo_alt}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : undefined}
+                    class="size-full object-cover object-[75%_50%] lg:object-[100%_30%]"
+                  />
+                </div>
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-noche to-transparent lg:hidden" />
+                <div class="heroe-velo absolute inset-0 hidden lg:block" />
+              </div>
+            )}
             <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div data-texto class:list={['max-w-2xl py-6 lg:max-w-(--columna) lg:pb-20', n > 1 && 'max-lg:pt-20 [@media(scripting:none)]:max-lg:pt-6']}>
+              <div data-texto class:list={['max-w-2xl py-6 lg:max-w-(--columna) lg:pb-24', n > 1 && 'max-lg:pt-20 [@media(scripting:none)]:max-lg:pt-6']}>
                 <Titulo class="tipo-titulo text-[2.25rem]! [font-stretch:62%]! [font-weight:850]! uppercase md:text-[3.25rem]! lg:text-[3rem]! xl:text-[3.5rem]!">
-                  {d.titulo} {d.titulo_acento && <span class="block text-[color-mix(in_oklab,var(--color-accion),white_25%)]">{d.titulo_acento}</span>}
+                  {d.titulo} {d.titulo_acento && <span class:list={['block', fondo ? 'text-[color-mix(in_oklab,var(--color-accion),white_40%)]' : 'text-[color-mix(in_oklab,var(--color-accion),white_25%)]']}>{d.titulo_acento}</span>}
                 </Titulo>
                 {d.texto && <p class="tipo-entradilla mt-4 text-white/90! lg:mt-3 lg:text-base!">{d.texto}</p>}
                 {d.opciones.length > 0 && (
@@ -152,10 +220,22 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
                     </div>
                     {/* Todas en la misma celda: el alto queda reservado y elegir no mueve la página. */}
                     <div class="mt-3 grid text-white/90 lg:mt-2">
-                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/70">Elija una opción y le orientamos.</p>
+                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/80">Elija una opción y le orientamos.</p>
                       <div aria-live="polite" class="grid [grid-area:1/1]">
                         {d.opciones.map((o) => (
                           <p data-respuesta class="[grid-area:1/1] not-data-elegida:invisible">
+                            {mixta && (
+                              <span class="mb-1 flex items-center gap-1 font-bold max-xl:hidden">
+                                <span class="mr-1">{o.nombre || o.texto}</span>
+                                {o.clases.length > 0 && (
+                                  <span role="img" aria-label={textoClases(o.clases)} class="flex gap-1">
+                                    {o.clases.map((c) => (
+                                      <span aria-hidden="true" class={`flex size-6 items-center justify-center rounded-md text-sm font-extrabold text-white ${sello[c]}`}>{c}</span>
+                                    ))}
+                                  </span>
+                                )}
+                              </span>
+                            )}
                             {o.respuesta}
                             {o.enlace && (
                               <a href={o.enlace} class="flex min-h-11 w-fit items-center font-semibold lg:ml-2 lg:inline lg:min-h-0 underline underline-offset-4 hover:text-llama active:text-llama">
@@ -207,15 +287,15 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
       linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  /* Velo ligado al fin de la columna de texto, no a un % de la pantalla: AA también sobre foto blanca. */
+  /* Velo ligero, solo detrás de la columna de texto: el resto de la foto queda limpio. */
   .heroe-velo {
     --fin: calc(max(0px, (100% - 80rem) / 2) + 2rem + var(--columna));
     background-image: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-noche) 94%, transparent),
-      color-mix(in srgb, var(--color-noche) 88%, transparent) var(--fin),
-      color-mix(in srgb, var(--color-noche) 45%, transparent) calc(var(--fin) + 7rem),
-      transparent calc(var(--fin) + 18rem)
+      color-mix(in srgb, var(--color-noche) 68%, transparent),
+      color-mix(in srgb, var(--color-noche) 65%, transparent) calc(var(--fin) - 5rem),
+      color-mix(in srgb, var(--color-noche) 45%, transparent) var(--fin),
+      transparent calc(var(--fin) + 6rem)
     );
   }
   /* Acercamiento lento de la foto activa; la que sale no salta durante el fundido. */
@@ -246,18 +326,20 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
 
     for (const d of diapositivas) {
       const opciones = [...d.querySelectorAll<HTMLElement>('[data-opcion]')];
+      const fichas = d.querySelectorAll<HTMLElement>('[data-ficha]');
       const respuestas = d.querySelectorAll<HTMLElement>('[data-respuesta]');
       const cta = d.querySelector<HTMLAnchorElement>('[data-cta]')!;
-      opciones.forEach((opcion, i) =>
-        opcion.addEventListener('click', () => {
-          const elegida = opcion.getAttribute('aria-pressed') === 'true' ? -1 : i;
-          opciones.forEach((o, j) => o.setAttribute('aria-pressed', String(j === elegida)));
-          respuestas.forEach((r, j) => r.toggleAttribute('data-elegida', j === elegida));
-          d.querySelector('[data-ayuda]')!.classList.toggle('invisible', elegida >= 0);
-          cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
-          if (elegida >= 0) pausar();
-        }),
-      );
+      // La ficha y el botón de la misma posición hacen lo mismo y quedan sincronizados.
+      const elegir = (i: number) => {
+        const opcion = opciones[i];
+        const elegida = opcion.getAttribute('aria-pressed') === 'true' ? -1 : i;
+        for (const lista of [opciones, fichas]) lista.forEach((o, j) => o.setAttribute('aria-pressed', String(j === elegida)));
+        respuestas.forEach((r, j) => r.toggleAttribute('data-elegida', j === elegida));
+        d.querySelector('[data-ayuda]')!.classList.toggle('invisible', elegida >= 0);
+        cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
+        if (elegida >= 0) pausar();
+      };
+      for (const lista of [opciones, fichas]) lista.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
     }
 
     const controles = heroe.querySelector<HTMLElement>('[data-controles]');
@@ -326,7 +408,7 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
       miniaturas[actual].focus();
     });
     pista.addEventListener('pointerdown', (e) => {
-      toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button') ? null : e;
+      toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button:not([data-ficha])') ? null : e;
     });
     pista.addEventListener('pointerup', (e) => {
       const sentido = toque ? direccionDeslizo(e.clientX - toque.clientX, e.clientY - toque.clientY) : 0;
@@ -334,8 +416,8 @@ const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
       if (sentido) ir(actual + sentido);
     });
     pista.addEventListener('pointercancel', () => (toque = null));
-    // El puntero solo frena sobre el texto o la barra, no sobre la foto.
-    for (const zona of heroe.querySelectorAll<HTMLElement>('[data-texto], [data-temas]')) {
+    // El puntero solo frena sobre el texto, las fichas o la barra, no sobre la foto.
+    for (const zona of heroe.querySelectorAll<HTMLElement>('[data-texto], [data-temas], [data-fichas]')) {
       zona.addEventListener('pointerenter', () => {
         encima = true;
         programar();

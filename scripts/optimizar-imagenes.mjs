@@ -1,5 +1,5 @@
 // Crea las copias WebP (640 y 1280 px; 1920 para las heroe-) de las fotos subidas. `npm run build` lo ejecuta solo.
-import { readdir, stat } from 'node:fs/promises';
+import { readdir, rm, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
 
@@ -14,6 +14,8 @@ const esHeroe = (f) => basename(f).startsWith('heroe-');
 for (const f of archivos.filter(esHeroe)) {
   const origen = join(carpeta, f);
   if ((await sharp(origen).metadata()).autoOrient.width >= 1920) trabajos.push([origen, 1920]);
+  // Si la foto nueva es más pequeña, la copia de 1920 sería la de la foto anterior.
+  else await rm(origen.replace(/\.\w+$/, '-1920.webp'), { force: true });
 }
 let creadas = 0;
 for (const [origen, ancho] of trabajos) {

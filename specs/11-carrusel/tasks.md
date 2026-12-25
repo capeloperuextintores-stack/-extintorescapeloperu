@@ -52,9 +52,17 @@ Verificar que las respuestas no contradigan las fichas de producto; si alguna lo
 - [x] Test unitario de la lógica nueva que quede en `src/lib/`.
 - [x] 5 anchos sin scroll horizontal, axe sin fallos graves, contraste con foto blanca, Lighthouse móvil ≥ 90.
 
+## Fichas por opción
+El cliente pidió ver qué extintor es, para qué riesgo, y señales que llamen la atención.
+- `opciones[]` admite `imagen`, `imagen_alt` (obligatoria con imagen), `nombre`, `clases` (A/B/C/D/K) e `imagen_referencia`.
+- Si hay 2 o más opciones y todas tienen foto, un panel de fichas sustituye a `fondo`/`imagen`: a la derecha en lg+ (4 fichas van en 2×2 si el panel mide menos de 34rem) y en la franja superior en móvil y tablet.
+- Cada ficha (foto, sellos de clase, nombre y riesgo) es un botón sincronizado con la opción del mismo orden.
+
 ## Fotos definitivas (24-12-2026; sustituyen a los fondos y textos alternativos de la tabla de arriba)
-Lienzo de 2560×1080 con la acción a la derecha y el borde izquierdo fundido a oscuro. Son imágenes de referencia hasta tener fotos propias.
-- Recarga, `heroe-recarga.jpg`: generada con Canva.
-- Capacitación, `ref/heroe-capacitacion-practica.jpg`: Pexels 571252 (licencia Pexels).
-- Venta, `heroe-venta.jpg`: generada con Canva.
-- Señales, `ref/heroe-senales-salida.jpg`: Pexels 32742277 (licencia Pexels).
+Fotos reales de cámara, sin IA ni fundidos (el cliente rechazó las generadas), solo recortadas; el encuadre lo hace el CSS. Son imágenes de referencia hasta tener fotos propias, salvo las de productos de Capelo.
+- Foto de fondo a todo el ancho (16:9, 1920 px) con el texto encima y un velo ligero solo tras la columna, por pedido del cliente. En móvil y tablet la foto va arriba.
+- Enviadas por el cliente el 24-12-2026: `heroe-recarga.jpg` (Recarga), `heroe-capacitacion.jpg` (Capacitación), `capacitacion-empresa.jpg` (tarjeta de uso y manejo), `practica-fuego-real.jpg` (Nosotros, en el inicio), `taller-revision.jpg` (Cómo trabajamos), `valvula-y-manguera.jpg` (banda del plan), `recarga-prueba-presion.jpg` (tarjeta de recarga) y `senal-extintor.jpg` (ficha de Señales). Origen y permiso por confirmar: siguen como `imagen_referencia`.
+- Venta: desde xl, `heroe-venta.jpg` (foto de línea completa enviada por el cliente, con la pared prolongada a la izquierda y arriba para el texto); por debajo de xl, las fichas. Al elegir una opción en xl se ven el nombre y los sellos de clase.
+- Venta (fichas): `riesgo-pqs.jpg` y `riesgo-co2.jpg` de los productos de la web; `riesgo-acetato.jpg` y `riesgo-rodante.jpg` recortados de la foto de línea completa de Capelo (miniatura de su vídeo h4i9X8WCNZ8).
+- Señales (fichas): `ref/senal-evacuacion.jpg` Pexels 14290014, `ref/senal-riesgo.jpg` Pexels 18241245.
+- `ref/heroe-senales-salida.jpg` y `ref/heroe-capacitacion-practica.jpg` ya no se usan.

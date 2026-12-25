@@ -162,7 +162,20 @@ const inicio = defineCollection({
               pregunta: opc(z.string()),
               opciones: z
                 .array(
-                  z.object({ texto: z.string(), respuesta: z.string(), enlace_texto: opc(z.string()), enlace: opc(z.string()) }),
+                  z
+                    .object({
+                      texto: z.string(),
+                      respuesta: z.string(),
+                      enlace_texto: opc(z.string()),
+                      enlace: opc(z.string()),
+                      // Ficha: si todas las opciones tienen foto, sustituyen a la foto de la diapositiva.
+                      imagen: opc(z.string()),
+                      imagen_alt: opc(z.string()),
+                      nombre: opc(z.string()),
+                      clases: z.array(z.enum(['A', 'B', 'C', 'D', 'K'])).default([]),
+                      imagen_referencia: z.boolean().default(false),
+                    })
+                    .superRefine(conAlt),
                 )
                 .max(4)
                 .default([]),

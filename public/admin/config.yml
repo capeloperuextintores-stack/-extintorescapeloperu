@@ -269,7 +269,7 @@ collections:
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
               - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
-              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "16:9, 1920×1080 px, con lo importante a la derecha: el texto va a la izquierda. Sin foto sale un fondo gráfico." }
+              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
@@ -288,6 +288,11 @@ collections:
                   - { name: respuesta, label: Respuesta, widget: text, hint: "Una o dos frases." }
                   - { name: enlace_texto, label: Texto del enlace, widget: string, required: false, hint: "Ejemplo: Ver portátiles" }
                   - { name: enlace, label: Enlace, widget: string, required: false, hint: "Ruta como /productos/extintores-portatiles/" }
+                  - { name: imagen, label: Foto de la ficha, widget: image, required: false, hint: "Vertical 4:5, 800×1000 px. Si TODAS las opciones tienen foto, se muestran como fichas en lugar de la foto de la diapositiva." }
+                  - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: "Obligatorio si hay foto. Describa lo que se ve." }
+                  - { name: nombre, label: Nombre corto en la ficha, widget: string, required: false, hint: "Ejemplo: Gas carbónico (CO2)" }
+                  - { name: clases, label: Clases de fuego, widget: select, multiple: true, options: [A, B, C, D, K], required: false, default: [], hint: "Solo para extintores. Déjelo vacío en señales." }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false, default: false }
           - name: beneficios
             label: Beneficios
             widget: list
