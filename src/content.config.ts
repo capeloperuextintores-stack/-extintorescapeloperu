@@ -158,6 +158,9 @@ const inicio = defineCollection({
               fondo: opc(z.string()),
               fondo_alt: opc(z.string()),
               fondo_movil: opc(z.string()),
+              // Se reproduce encima de la foto, sin sonido y en bucle; la foto es lo primero que se ve.
+              video: opc(z.string()),
+              video_movil: opc(z.string()),
               boton_texto: z.string(),
               boton_enlace: z.string(),
               boton2_texto: opc(z.string()),
@@ -189,6 +192,9 @@ const inicio = defineCollection({
             .superRefine((d, ctx) => {
               if (d.fondo && !d.fondo_alt) {
                 ctx.addIssue({ code: 'custom', path: ['fondo_alt'], message: 'fondo_alt es obligatorio si hay fondo' });
+              }
+              if ((d.video || d.video_movil) && !d.fondo) {
+                ctx.addIssue({ code: 'custom', path: ['fondo'], message: 'fondo es obligatorio si hay video' });
               }
               if (d.opciones.length && !d.pregunta) {
                 ctx.addIssue({ code: 'custom', path: ['pregunta'], message: 'pregunta es obligatoria si hay opciones' });

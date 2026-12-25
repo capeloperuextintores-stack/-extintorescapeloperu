@@ -13,17 +13,17 @@
       "etiqueta": "Recarga",
       "fondo": "/images/uploads/heroe-recarga.jpg",
       "fondo_movil": "/images/uploads/heroe-movil-recarga.jpg",
-      "fondo_alt": "Técnico con gafas y guantes revisa un extintor rojo con tarjeta de control en el taller",
+      "fondo_alt": "Técnico con gafas y guantes revisa en el taller un extintor rojo de 12 kg con la etiqueta de Extintores Capelo Perú y su tarjeta de control",
       "pregunta": "¿Cómo está su extintor?",
       "opciones": [
         {
           "texto": "Ya venció",
           "respuesta": "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos.",
           "punto": {
-            "x": 71.5,
-            "y": 49.7,
-            "movil_x": 45.2,
-            "movil_y": 75.2
+            "x": 72.4,
+            "y": 42,
+            "movil_x": 46.9,
+            "movil_y": 66.9
           }
         },
         {
@@ -32,8 +32,8 @@
           "punto": {
             "x": 63.6,
             "y": 68,
-            "movil_x": 30.2,
-            "movil_y": 91.9
+            "movil_x": 30,
+            "movil_y": 89.6
           }
         },
         {
@@ -41,9 +41,9 @@
           "respuesta": "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes.",
           "punto": {
             "x": 68.6,
-            "y": 38.1,
-            "movil_x": 39.8,
-            "movil_y": 64.6
+            "y": 32.9,
+            "movil_x": 39.7,
+            "movil_y": 59
           }
         }
       ]
@@ -60,9 +60,11 @@
       "boton2_enlace": "whatsapp",
       "icono": "graduation-cap",
       "etiqueta": "Capacitación",
-      "fondo": "/images/uploads/heroe-capacitacion.jpg",
-      "fondo_movil": "/images/uploads/heroe-movil-capacitacion.jpg",
-      "fondo_alt": "Un instructor guía a una trabajadora que practica con un extintor sobre fuego real",
+      "fondo": "/images/uploads/heroe-capacitacion-polvo.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-capacitacion-polvo.jpg",
+      "video": "/images/uploads/capacitacion-polvo.mp4",
+      "video_movil": "/images/uploads/capacitacion-polvo-movil.mp4",
+      "fondo_alt": "Un instructor de casco rojo guía a una persona que descarga un extintor de polvo químico en una práctica al aire libre",
       "pregunta": "¿Sabe qué extintor usar si arde…?",
       "opciones": [
         {
@@ -93,7 +95,7 @@
       "etiqueta": "Venta",
       "fondo": "/images/uploads/heroe-venta.jpg",
       "fondo_movil": "/images/uploads/heroe-movil-venta.jpg",
-      "fondo_alt": "Técnico con tablilla junto a la línea de extintores: rodante, portátiles de varios tipos y bola extintora",
+      "fondo_alt": "Técnico con casco y tablilla junto a la línea de extintores: rodante PQS de 50 kg, bola AFO, acetato de potasio, CO2 y portátiles, con letreros de las clases de fuego A, B, C y K",
       "pregunta": "¿Qué necesita proteger?",
       "opciones": [
         {
@@ -111,10 +113,10 @@
           ],
           "imagen_referencia": false,
           "punto": {
-            "x": 72.1,
-            "y": 60.6,
-            "movil_x": 67.5,
-            "movil_y": 74.5
+            "x": 71.8,
+            "y": 67.6,
+            "movil_x": 64.8,
+            "movil_y": 74.6
           }
         },
         {
@@ -131,9 +133,9 @@
           ],
           "imagen_referencia": false,
           "punto": {
-            "x": 80.1,
-            "y": 53.5,
-            "movil_x": 84.7,
+            "x": 79.7,
+            "y": 60.3,
+            "movil_x": 81.4,
             "movil_y": 68.8
           }
         },
@@ -151,10 +153,10 @@
           ],
           "imagen_referencia": false,
           "punto": {
-            "x": 67.8,
-            "y": 48.5,
-            "movil_x": 58.3,
-            "movil_y": 64.8
+            "x": 67.6,
+            "y": 55.4,
+            "movil_x": 56.1,
+            "movil_y": 65
           }
         },
         {
@@ -172,10 +174,10 @@
           ],
           "imagen_referencia": false,
           "punto": {
-            "x": 45.4,
-            "y": 69,
-            "movil_x": 10.4,
-            "movil_y": 81.2
+            "x": 45.5,
+            "y": 74.2,
+            "movil_x": 9.8,
+            "movil_y": 79.7
           }
         }
       ]
@@ -262,8 +264,8 @@
           "enlace_texto": "Ver válvulas",
           "enlace": "/productos/accesorios/valvulas-para-extintor/",
           "punto": {
-            "x": 74.4,
-            "y": 66.9,
+            "x": 76.7,
+            "y": 64.1,
             "movil_x": 56.3,
             "movil_y": 83.1
           }
@@ -274,10 +276,10 @@
           "enlace_texto": "Ver manómetros",
           "enlace": "/productos/accesorios/manometros/",
           "punto": {
-            "x": 81.3,
-            "y": 77.4,
-            "movil_x": 68.8,
-            "movil_y": 90.4
+            "x": 84.5,
+            "y": 70.6,
+            "movil_x": 71.7,
+            "movil_y": 88.1
           }
         },
         {
@@ -286,8 +288,8 @@
           "enlace_texto": "Ver gabinetes",
           "enlace": "/productos/accesorios/gabinetes/",
           "punto": {
-            "x": 92,
-            "y": 36.9,
+            "x": 92.7,
+            "y": 36.7,
             "movil_x": 88,
             "movil_y": 62.3
           }
@@ -298,8 +300,8 @@
           "enlace_texto": "Ver pedestales",
           "enlace": "/productos/accesorios/pedestales/",
           "punto": {
-            "x": 63.6,
-            "y": 38.8,
+            "x": 67,
+            "y": 38.5,
             "movil_x": 37,
             "movil_y": 63.6
           }
@@ -310,7 +312,7 @@
       "titulo": "Saber actuar",
       "titulo_acento": "salva vidas",
       "texto": "Curso intensivo de primeros auxilios básicos y soporte básico de vida para su personal.",
-      "imagen_alt": "Práctica de primeros auxilios",
+      "imagen_alt": "Curso de RCP y primeros auxilios con maniquí",
       "imagen_referencia": true,
       "boton_texto": "Ver el curso",
       "boton_enlace": "/servicios/primeros-auxilios/",
@@ -320,7 +322,7 @@
       "etiqueta": "Primeros auxilios",
       "fondo": "/images/uploads/heroe-auxilios.jpg",
       "fondo_movil": "/images/uploads/heroe-movil-auxilios.jpg",
-      "fondo_alt": "Una trabajadora practica RCP sobre un maniquí guiada por un instructor, junto a un botiquín abierto",
+      "fondo_alt": "Manos con guantes azules hacen compresiones de RCP sobre un maniquí en una colchoneta azul, con un botiquín rojo al lado",
       "pregunta": "¿Qué quiere aprender?",
       "opciones": [
         {

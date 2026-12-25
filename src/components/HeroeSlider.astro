@@ -82,7 +82,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       </div>
     )
   }
-  <div data-pista aria-live="polite" class="relative grid touch-pan-y lg:min-h-[clamp(36rem,82svh,56rem)]">
+  <div data-pista aria-live="polite" class="relative grid touch-pan-y overflow-clip lg:min-h-[clamp(36rem,82svh,56rem)]">
     {
       diapositivas.map((d, i) => {
         const Titulo = i === 0 ? 'h1' : 'h2';
@@ -177,7 +177,6 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                 {producto && (
                   <div class={`${franja} bg-superficie p-4 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[55%] lg:h-auto xl:left-1/2 lg:px-10 lg:pt-10 lg:pb-28`}>
                     <Foto
-                      data-foto=""
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       src={d.imagen!}
                       alt={d.imagen_alt}
@@ -192,11 +191,10 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
               </>
             )}
             {fondo && (
-              <div class:list={[franja, mixta ? 'lg:absolute lg:top-0 lg:right-8 lg:bottom-24 lg:left-[calc(var(--columna)+4.5rem)] lg:my-auto lg:h-[21rem] lg:rounded-xl xl:inset-0 xl:my-0 xl:h-auto xl:rounded-none' : 'lg:absolute lg:inset-0 lg:h-auto']}>
+              <div data-escena class:list={[franja, /* Muchos productos: llegan a los bordes, acercar más los cortaría. */ puntos && d.opciones.length > 3 && '[--zoom:1.04]', mixta ? 'max-sm:[--velo:46%] lg:absolute lg:top-0 lg:right-8 lg:bottom-24 lg:left-[calc(var(--columna)+4.5rem)] lg:my-auto lg:h-[21rem] lg:rounded-xl xl:inset-0 xl:my-0 xl:h-auto xl:rounded-none' : 'lg:absolute lg:inset-0 lg:h-auto']}>
                 {/* lg+: la foto ocupa todo el ancho y el texto va encima. */}
-                <div class="absolute inset-0 overflow-hidden">
+                <div data-camara class="absolute inset-0 overflow-hidden">
                   <Foto
-                    data-foto={mixta || puntos ? 'fija' : ''}
                     sizes="(min-width: 1024px) 110vw, 125vw"
                     src={fondo}
                     movil={d.fondo_movil}
@@ -205,12 +203,27 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                     fetchpriority={i === 0 ? 'high' : undefined}
                     class:list={['size-full object-cover lg:object-[100%_30%]', d.fondo_movil ? 'object-bottom' : mixta ? 'object-[100%_50%]' : 'object-[75%_50%]']}
                   />
+                  {(d.video || d.video_movil) && (
+                    // Encima de la foto, con el mismo encuadre. Se descarga cuando se acerca su turno, no al abrir la página.
+                    <video
+                      data-video={d.video ?? ''}
+                      data-video-movil={d.video_movil ?? (d.fondo_movil ? '' : d.video)}
+                      aria-hidden="true"
+                      tabindex="-1"
+                      muted
+                      loop
+                      playsinline
+                      disablepictureinpicture
+                      preload="none"
+                      class:list={['pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-listo:opacity-100 lg:object-[100%_30%]', d.fondo_movil ? 'object-bottom' : 'object-[75%_50%]']}
+                    />
+                  )}
                 </div>
                 <div class="heroe-velo-movil absolute inset-0 lg:hidden" />
                 <div class:list={['heroe-velo absolute inset-0 hidden', mixta ? 'xl:block' : 'lg:block']} />
                 {puntos && (
                   // Atajo para el dedo y el ratón: cada punto hace lo mismo que su botón de abajo.
-                  <div data-puntos aria-hidden="true" class:list={['heroe-puntos absolute inset-0 overflow-hidden [@media(scripting:none)]:hidden', mixta && 'lg:rounded-xl xl:rounded-none']} style={`--rm:${razones[i][0]};--rg:${razones[i][1]}`}>
+                  <div data-puntos data-camara aria-hidden="true" class:list={['heroe-puntos absolute inset-0 overflow-hidden [@media(scripting:none)]:hidden', mixta && 'lg:rounded-xl xl:rounded-none']} style={`--rm:${razones[i][0]};--rg:${razones[i][1]}`}>
                     {d.opciones.map((o) => (
                       <>
                         <span data-foco class="heroe-foco pointer-events-none absolute inset-0 opacity-0 data-elegida:opacity-100 motion-safe:transition-opacity motion-safe:duration-300" style={lugar(o.punto!)} />
@@ -312,6 +325,12 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
   [data-diapositiva]:not([data-activa], [data-vista]) :global(img) {
     display: none;
   }
+  /* Se asoma mientras se arrastra con el dedo. */
+  [data-diapositiva][data-vecina] {
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+  }
   .heroe-temas {
     scrollbar-width: none;
     @media (width < 64rem) {
@@ -384,7 +403,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
   .heroe-velo-movil {
     background-image: linear-gradient(
       color-mix(in srgb, var(--color-noche) 80%, transparent),
-      color-mix(in srgb, var(--color-noche) 68%, transparent) 36%,
+      color-mix(in srgb, var(--color-noche) 68%, transparent) var(--velo, 36%),
       transparent 56%
     );
   }
@@ -397,18 +416,40 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       );
     }
   }
-  /* Acercamiento lento de la foto activa (no en las de producto, para no cortar nada); la que sale no salta durante el fundido. */
-  @media (prefers-reduced-motion: no-preference) {
-    [data-diapositiva] :global(img[data-foto]) {
-      transition: transform 0s 0.9s;
+  /* Cámara: la foto y sus puntos se acercan o se alejan juntos, despacio. El origen cuida que no se corten cabezas ni letreros.
+     `transform` es el recorrido lento; `scale` y `translate`, el acercamiento al punto elegido. */
+  [data-escena] {
+    transform-origin: 50% 100%;
+  }
+  [data-camara] {
+    transform-origin: 50% 35%;
+    @media (width >= 64rem) {
+      transform-origin: 78% 8%;
     }
-    [data-diapositiva][data-activa] :global(img[data-foto='']) {
-      transform: scale(1.05);
-      transition: transform 10s ease-out;
-
-      @starting-style {
-        transform: none;
-      }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-camara] {
+      transition:
+        scale 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-diapositiva]:is([data-activa], [data-sale]) [data-camara] {
+      animation: camara 8s cubic-bezier(0.35, 0.35, 0.5, 1) infinite alternate;
+      will-change: transform;
+    }
+    [data-diapositiva]:nth-child(even) [data-camara] {
+      animation-direction: alternate-reverse;
+    }
+    [data-quieto] [data-diapositiva] [data-camara] {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes camara {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(var(--zoom, 1.12));
     }
   }
 </style>
@@ -432,6 +473,17 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       const cta = d.querySelector<HTMLAnchorElement>('[data-cta]')!;
       const ctaTexto = cta.querySelector('[data-cta-texto]')!;
       const textoBase = ctaTexto.textContent;
+      const camaras = d.querySelectorAll<HTMLElement>('[data-camara]');
+      /** La cámara va hacia el punto elegido; sin elección, vuelve. */
+      const acercar = (i: number) => {
+        const punto = d.querySelectorAll<HTMLElement>('[data-punto]')[i];
+        for (const c of camaras) {
+          const [ox, oy] = getComputedStyle(c).transformOrigin.split(' ').map(parseFloat);
+          const cerca = punto && !reducido.matches;
+          c.style.scale = cerca ? '1.18' : '';
+          c.style.translate = cerca ? `${-0.18 * (punto.offsetLeft - ox)}px ${-0.18 * (punto.offsetTop - oy)}px` : '';
+        }
+      };
       // La ficha y el botón de la misma posición hacen lo mismo y quedan sincronizados.
       const elegir = (i: number) => {
         const opcion = opciones[i];
@@ -441,6 +493,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
         d.querySelector('[data-ayuda]')!.toggleAttribute('data-fuera', elegida >= 0);
         cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
         ctaTexto.textContent = elegida < 0 ? textoBase : 'Cotizar esta opción';
+        acercar(elegida);
         if (elegida >= 0) esperar(12000);
       };
       for (const lista of [opciones, fichas]) lista.forEach((b, i) => b.addEventListener('click', () => elegir(i)));
@@ -473,10 +526,36 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       programar();
     };
 
+    // Pantalla ancha y celular tienen encuadres distintos; con ahorro de datos o "reducir movimiento" queda la foto.
+    const ancha = matchMedia('(width >= 64rem)');
+    const sinVideo = () => reducido.matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const cargarVideo = (d: HTMLElement) => {
+      const v = d.querySelector('video');
+      const src = v && (ancha.matches ? v.dataset.video : v.dataset.videoMovil);
+      if (!v || !src || sinVideo() || v.getAttribute('src') === src) return;
+      v.removeAttribute('data-listo');
+      v.muted = true;
+      v.preload = 'auto';
+      v.src = src;
+    };
+    /** Solo se reproduce el de la diapositiva a la vista, y se detiene con la pausa. */
+    const videos = () => {
+      const quieto = heroe.hasAttribute('data-quieto');
+      diapositivas.forEach((d, i) => {
+        const v = d.querySelector('video');
+        if (!v) return;
+        if (i !== actual || quieto || sinVideo()) return v.pause();
+        cargarVideo(d);
+        if (v.src) v.play().then(() => v.setAttribute('data-listo', ''), () => {});
+      });
+    };
+
     const programar = () => {
       const avanza = !pausado && !espera && !conFoco && visible;
       if (avanza) cuenta.play();
       else cuenta.pause();
+      heroe.toggleAttribute('data-quieto', pausado || conFoco || !visible);
+      videos();
       pista.setAttribute('aria-live', avanza ? 'off' : 'polite');
       pausa.setAttribute('aria-label', pausado ? 'Reproducir el carrusel' : 'Pausar el carrusel');
       pausa.querySelector<HTMLElement>('[data-icono-pausa]')!.hidden = pausado;
@@ -503,32 +582,52 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
         const texto = i !== siguiente() ? '' : corre ? `Sigue en ${Math.max(1, Math.ceil((duracion - pasado) / 1000))} s` : 'Sigue';
         if (a.textContent !== texto) a.textContent = texto;
       });
-      if (pasado > 1200) diapositivas[siguiente()].setAttribute('data-vista', '');
+      if (pasado > 1200) {
+        diapositivas[siguiente()].setAttribute('data-vista', '');
+        if (corre) cargarVideo(diapositivas[siguiente()]);
+      }
     };
-    /** Barrido: la nueva entra detrás de una franja roja, la anterior cede hacia el otro lado y el texto llega después. */
-    const barrer = (sale: HTMLElement, entra: HTMLElement, sentido: number) => {
+    /**
+     * Barrido: la nueva entra detrás de una franja roja, la anterior cede hacia el otro lado y el texto llega después.
+     * Si viene de arrastrar con el dedo (`desde`, en px), la anterior sigue el gesto y descubre la nueva.
+     */
+    const barrer = (sale: HTMLElement, entra: HTMLElement, sentido: number, desde: number) => {
       efectos.forEach((e) => e.cancel());
+      diapositivas.forEach((d) => d.toggleAttribute('data-sale', d === sale));
       if (reducido.matches) return;
-      const t = { duration: 850, easing: 'cubic-bezier(0.65, 0, 0.2, 1)' };
+      const t = { duration: desde ? 520 : 850, easing: desde ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'cubic-bezier(0.65, 0, 0.2, 1)' };
       const borde = sentido > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
       const x = (v: number) => `translateX(${v * sentido}%)`;
+      const aLaVista = { visibility: ['visible', 'visible'], opacity: [1, 1] };
       efectos = [
-        sale.animate({ visibility: ['visible', 'visible'], opacity: [1, 1], transform: ['none', x(-22)] }, t),
-        entra.animate({ visibility: ['visible', 'visible'], opacity: [1, 1], zIndex: [2, 2], clipPath: [borde, 'inset(0)'] }, t),
-        barrido.animate({ visibility: ['visible', 'visible'], transform: [x(100), x(0)] }, t),
-        ...[...entra.querySelectorAll('[data-cabecera], [data-pregunta], [data-acciones]')].map((e, i) =>
-          e.animate({ opacity: [0, 1], translate: [`${sentido * 56}px 0`, '0 0'] }, { duration: 650, delay: 380 + i * 110, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }),
-        ),
+        sale.animate({ ...aLaVista, zIndex: desde ? [2, 2] : [0, 0], transform: [`translateX(${desde}px)`, x(desde ? -100 : -30)] }, t),
+        entra.animate(desde ? aLaVista : { ...aLaVista, zIndex: [2, 2], clipPath: [borde, 'inset(0)'] }, t),
       ];
+      // Tras arrastrar, la foto y el texto ya están a la vista: no se repite su entrada.
+      if (!desde) {
+        efectos.push(
+          barrido.animate({ visibility: ['visible', 'visible'], transform: [x(100), x(0)] }, t),
+          ...[...entra.querySelectorAll('[data-cabecera], [data-pregunta], [data-acciones]')].map((e, i) =>
+            e.animate({ opacity: [0, 1], translate: [`${sentido * 56}px 0`, '0 0'] }, { duration: 650, delay: 380 + i * 110, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }),
+          ),
+        );
+        // La foto llega con más recorrido que el corte: da profundidad.
+        const escena = entra.querySelector('[data-escena]');
+        if (escena) efectos.push(escena.animate({ transform: [`${x(20)} scale(1.15)`, 'none'] }, { duration: 1250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }));
+      }
+      efectos[0].onfinish = () => sale.removeAttribute('data-sale');
     };
-    const ir = (i: number) => {
+    const ir = (i: number, desde = 0) => {
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
       soltar();
       // La que sale conserva su foto durante el barrido.
       diapositivas[actual].setAttribute('data-vista', '');
-      barrer(diapositivas[actual], diapositivas[nueva], i > actual ? 1 : -1);
+      barrer(diapositivas[actual], diapositivas[nueva], i > actual ? 1 : -1, desde);
       actual = nueva;
+      // Vuelve al primer cuadro, igual a la foto. Sin sentido si aún no cargó.
+      const video = diapositivas[actual].querySelector('video');
+      if (video?.readyState) video.currentTime = 0;
       diapositivas.forEach((d, j) => d.toggleAttribute('data-activa', j === actual));
       marcar();
       reiniciar();
@@ -563,15 +662,39 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       ir(actual + (e.key === 'ArrowLeft' ? -1 : 1));
       miniaturas[actual].focus();
     });
+    // Arrastre con el dedo: la diapositiva sigue el gesto y deja ver la vecina.
+    let vecina: HTMLElement | null = null;
+    const arrastrar = (dx: number) => {
+      const otra = dx ? diapositivas[(actual + (dx < 0 ? 1 : -1) + diapositivas.length) % diapositivas.length] : null;
+      if (vecina !== otra) vecina?.removeAttribute('data-vecina');
+      vecina = otra;
+      vecina?.setAttribute('data-vista', '');
+      vecina?.setAttribute('data-vecina', '');
+      diapositivas[actual].style.cssText = dx ? `transform:translateX(${dx}px);z-index:1` : '';
+    };
     pista.addEventListener('pointerdown', (e) => {
       toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button:not([data-ficha], [data-punto])') ? null : e;
     });
-    pista.addEventListener('pointerup', (e) => {
-      const sentido = toque ? direccionDeslizo(e.clientX - toque.clientX, e.clientY - toque.clientY) : 0;
-      toque = null;
-      if (sentido) ir(actual + sentido);
+    pista.addEventListener('pointermove', (e) => {
+      if (!toque || e.pointerId !== toque.pointerId || reducido.matches) return;
+      const dx = e.clientX - toque.clientX;
+      if (vecina || direccionDeslizo(dx, e.clientY - toque.clientY, 10)) arrastrar(dx);
     });
-    pista.addEventListener('pointercancel', () => (toque = null));
+    pista.addEventListener('pointerup', (e) => {
+      if (!toque) return;
+      const dx = e.clientX - toque.clientX;
+      const sentido = direccionDeslizo(dx, e.clientY - toque.clientY);
+      const movida = vecina ? dx : 0;
+      const activa = diapositivas[actual];
+      toque = null;
+      arrastrar(0);
+      if (sentido) ir(actual + sentido, movida);
+      else if (movida) activa.animate({ transform: [`translateX(${movida}px)`, 'none'] }, { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    });
+    pista.addEventListener('pointercancel', () => {
+      toque = null;
+      arrastrar(0);
+    });
     // Si está por cambiar y el ratón va hacia un botón, da un momento para pulsarlo.
     let ultimo = 0;
     pista.addEventListener('pointermove', (e) => {

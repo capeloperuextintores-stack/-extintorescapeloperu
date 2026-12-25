@@ -272,6 +272,8 @@ collections:
               - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
               - { name: fondo_movil, label: Foto de fondo para celular, widget: image, required: false, hint: "Vertical, 1200×1400 px, con lo importante en la mitad de abajo: arriba va el texto. Sin esta foto se usa la de fondo, recortada." }
+              - { name: video, label: Video de fondo, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 sin sonido, de 5 a 10 segundos, 1280×720 px y menos de 500 KB. Necesita la foto de fondo: use el primer cuadro del video." }
+              - { name: video_movil, label: Video de fondo para celular, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 vertical, 720×850 px y menos de 300 KB, con el mismo encuadre que la foto para celular. Sin este video, en celular se ve la foto." }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
