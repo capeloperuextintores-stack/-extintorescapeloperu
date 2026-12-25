@@ -170,6 +170,28 @@ export function agruparEspecificaciones(filas: Fila[]): { grupo?: string; filas:
   return [...(sin.length ? [{ filas: sin }] : []), ...[...grupos].map(([grupo, filas]) => ({ grupo, filas }))];
 }
 
+const AGENTES: Record<string, string> = { PQS: 'Polvo químico seco (PQS)', CO2: 'Gas carbónico (CO2)' };
+
+/** Lo que se sabe del producto por sus campos (tipo, agente…), salvo lo que ya digan sus especificaciones. */
+export function detallesProducto(d: {
+  tipo?: string;
+  agente?: string;
+  origen?: string;
+  certificacion?: string;
+  especificaciones?: Fila[];
+}): Fila[] {
+  const filas = (d.especificaciones ?? []).filter((f) => !f.grupo);
+  const falta = (...nombres: string[]) => !filas.some((f) => nombres.includes(f.nombre));
+  const extintor = d.tipo && d.tipo !== 'Accesorio' && d.tipo !== 'Señalización';
+  return [
+    { nombre: 'Tipo', valor: extintor && falta('Tipo') ? `Extintor ${d.tipo!.toLowerCase()}` : '' },
+    { nombre: 'Agente', valor: d.agente && falta('Agente', 'Se carga con') ? (AGENTES[d.agente] ?? d.agente) : '' },
+    { nombre: 'Origen', valor: d.origen && falta('Procedencia', 'Origen') ? d.origen : '' },
+    { nombre: 'Certificación', valor: d.certificacion && falta('Certificación') ? d.certificacion : '' },
+    ...filas,
+  ].filter((f) => f.valor && !['No aplica', 'Sin certificación'].includes(f.valor));
+}
+
 /** Hasta 3 datos clave de la tarjeta, en orden fijo; lo vacío o "No aplica" no sale. */
 export function fichaCorta(d: {
   tipo?: string;

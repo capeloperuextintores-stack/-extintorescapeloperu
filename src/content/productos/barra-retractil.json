@@ -1,0 +1,38 @@
+{
+  "titulo": "Barra retráctil para conos, de 1.30 a 2.30 m",
+  "titulo_corto": "Barra retráctil",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Barra negra y amarilla que une dos conos para cerrar el paso.",
+  "imagen": "/images/uploads/barra-retractil.jpg",
+  "imagen_alt": "Barra negra y amarilla sujeta a dos conos, y la barra sola con sus aros",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plástico"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Negra y amarilla"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "1.30 a 2.30 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Negocios, oficinas, industrias y lugares públicos"
+    }
+  ],
+  "en_menu": false,
+  "orden": 6
+}

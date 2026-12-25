@@ -1,0 +1,43 @@
+{
+  "titulo": "Soporte de pared para cono de doble cinta",
+  "titulo_corto": "Soporte doble cinta",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Soporte más alto para cono de doble cinta, con pasador y cadena.",
+  "imagen": "/images/uploads/soporte-cono-doble-cinta.jpg",
+  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de dos cintas",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Metal, color negro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para cono",
+      "valor": "De doble cinta reflectiva"
+    },
+    {
+      "grupo": "",
+      "nombre": "Fijación",
+      "valor": "A la pared, con pernos"
+    },
+    {
+      "grupo": "",
+      "nombre": "Seguro",
+      "valor": "Pasador y cadena"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cono incluido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 9
+}

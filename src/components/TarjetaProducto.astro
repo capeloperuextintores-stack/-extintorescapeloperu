@@ -5,7 +5,7 @@ import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import { modelosPorFamilia, opcionesProducto } from '../lib/catalogo';
-import { contarPublico, opcionesDePublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
+import { contarPublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
 import TextoPublico from './TextoPublico.astro';
 import { esRecorte, razonFoto } from '../lib/fotos';
 
@@ -27,9 +27,8 @@ const razon = d.imagen && !recorte ? await razonFoto(d.imagen) : 1;
 const apaisada = razon > 1.1;
 const modelos = modelosPorFamilia(await getCollection('productos')).get(producto.id) ?? [];
 const opciones = d.capacidades ?? [];
-const entrega = (p: Publico) => (publicos.includes(p) ? opcionesDePublico(d.presentaciones ?? [], p)[0] : undefined);
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
-const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accion px-4 font-semibold text-white';
+const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 font-semibold text-white';
 ---
 
 <article
@@ -80,26 +79,26 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
       <a data-estirado href={href} class="enlace-estirado"><TextoPublico d={d} campo="titulo" /></a>
     </h3>
     <div class="mt-3 flex items-center justify-between gap-3">
-      <p class="min-w-0 leading-tight font-medium text-white/85">
-        {
-          modelos.length > 0
-            ? PUBLICOS.map((p) => {
-                const n = contarPublico(modelos, p);
-                return <span data-para={p}>{n} {n === 1 ? 'modelo' : 'modelos'}</span>;
-              })
-            : opciones.length > 1
-              ? `${opciones.length} opciones`
-              : publicos.map((p) => entrega(p) && <span data-para={publicos.length > 1 ? p : undefined}>{entrega(p)}</span>)
-        }
-      </p>
       {
+        // El enlace del título ya cubre la tarjeta: "Ver detalles" y "Ver modelos" solo lo señalan.
         modelos.length > 0 || opciones.length > 1 ? (
-          // El enlace del título ya cubre la tarjeta: esto solo lo señala.
-          <span aria-hidden="true" class={`${pastilla} group-hover:bg-accion-hover`}>
-            {modelos.length > 0 ? 'Ver modelos' : 'Elegir'}
-            <Icono name="arrow-right" class="size-5" />
-          </span>
+          <>
+            <p class="min-w-0 leading-tight font-medium text-white/85">
+              {modelos.length > 0
+                ? PUBLICOS.map((p) => {
+                    const n = contarPublico(modelos, p);
+                    return <span data-para={p}>{n} {n === 1 ? 'modelo' : 'modelos'}</span>;
+                  })
+                : `${opciones.length} opciones`}
+            </p>
+            <span aria-hidden="true" class={`${pastilla} bg-accion group-hover:bg-accion-hover`}>
+              {modelos.length > 0 ? 'Ver modelos' : 'Ver detalles'}
+              <Icono name="arrow-right" class="size-5" />
+            </span>
+          </>
         ) : (
+          <>
+          <span aria-hidden="true" class={`${pastilla} border border-white/70 transition-colors group-hover:bg-white group-hover:text-marca`}>Ver detalles</span>
           <AgregarCotizacion
             tipo="producto"
             slug={producto.id}
@@ -110,6 +109,7 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
             publicos={publicos}
             variante="tarjeta"
           />
+          </>
         )
       }
     </div>

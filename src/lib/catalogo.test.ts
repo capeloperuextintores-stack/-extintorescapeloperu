@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   agruparEspecificaciones,
+  detallesProducto,
   agruparPorCategoria,
   fichaCorta,
   indiceCotizacion,
@@ -103,6 +104,18 @@ test('agruparEspecificaciones: sin grupo primero y luego grupos por aparición',
     ['4 kg', ['a', 'd']],
     ['2 kg', ['c']],
   ]);
+});
+
+test('detallesProducto: completa con los campos sin repetir lo que ya dicen las especificaciones', () => {
+  const ver = (d: Parameters<typeof detallesProducto>[0]) => detallesProducto(d).map((f) => `${f.nombre}: ${f.valor}`);
+  assert.deepEqual(ver({ tipo: 'Portátil', agente: 'PQS', origen: 'Americano', certificacion: 'UL' }), [
+    'Tipo: Extintor portátil', 'Agente: Polvo químico seco (PQS)', 'Origen: Americano', 'Certificación: UL',
+  ]);
+  assert.deepEqual(
+    ver({ tipo: 'Accesorio', agente: 'No aplica', origen: 'Asiático', certificacion: 'Sin certificación', especificaciones: [{ nombre: 'Procedencia', valor: 'China' }, { grupo: '2 kg', nombre: 'Peso', valor: '1 kg' }] }),
+    ['Procedencia: China'],
+  );
+  assert.deepEqual(ver({ tipo: 'Señalización' }), []);
 });
 
 test('indiceCotizacion: producto con 2 capacidades y servicio sin opciones', () => {

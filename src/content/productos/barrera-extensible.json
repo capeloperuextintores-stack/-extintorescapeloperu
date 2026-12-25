@@ -1,0 +1,38 @@
+{
+  "titulo": "Barrera de seguridad extensible",
+  "titulo_corto": "Barrera extensible",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Barrera plegable amarilla y negra con franjas rojas, para cerrar el paso.",
+  "imagen": "/images/uploads/barrera-extensible.jpg",
+  "imagen_alt": "Barrera extensible amarilla y negra con franjas rojas, plegada",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Sistema",
+      "valor": "Extensible, se pliega para guardarla"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Amarilla y negra, con franjas rojas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "Se confirman al cotizar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Cerrar el paso en pasillos, accesos y zonas de trabajo"
+    }
+  ],
+  "en_menu": false,
+  "orden": 7
+}

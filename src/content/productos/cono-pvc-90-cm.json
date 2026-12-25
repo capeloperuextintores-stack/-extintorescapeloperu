@@ -1,0 +1,58 @@
+{
+  "titulo": "Cono de seguridad de PVC de 90 cm (36\")",
+  "titulo_corto": "PVC 90 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "El más alto: cono naranja de base pesada con doble cinta reflectiva.",
+  "imagen": "/images/uploads/cono-pvc-90-cm.jpg",
+  "imagen_alt": "Cono naranja alto con dos cintas reflectivas",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "PVC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Naranja fluorescente"
+    },
+    {
+      "grupo": "",
+      "nombre": "Base",
+      "valor": "Pesada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cinta reflectiva",
+      "valor": "Doble"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "90 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "3.5 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "Asiática"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Obras, vía pública, estacionamientos y eventos"
+    }
+  ],
+  "en_menu": false,
+  "orden": 3
+}

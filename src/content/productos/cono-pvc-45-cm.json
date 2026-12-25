@@ -1,0 +1,58 @@
+{
+  "titulo": "Cono de seguridad de PVC de 45 cm (18\")",
+  "titulo_corto": "PVC 45 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Cono naranja de base pesada con una cinta reflectiva.",
+  "imagen": "/images/uploads/cono-pvc-45-cm.jpg",
+  "imagen_alt": "Cono naranja con una cinta reflectiva",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "PVC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Naranja fluorescente"
+    },
+    {
+      "grupo": "",
+      "nombre": "Base",
+      "valor": "Pesada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cinta reflectiva",
+      "valor": "1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "45 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "1.1 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "Asiática"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Obras, vía pública, estacionamientos y eventos"
+    }
+  ],
+  "en_menu": false,
+  "orden": 1
+}
