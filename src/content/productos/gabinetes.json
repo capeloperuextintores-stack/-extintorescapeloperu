@@ -2,64 +2,91 @@
   "titulo": "Gabinetes para extintores",
   "titulo_corto": "Gabinetes",
   "categoria": "accesorios",
-  "publico": ["Cliente final"],
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
   "resumen": "Gabinetes metálicos o de policarbonato/ABS para proteger, almacenar y transportar extintores.",
   "imagen": "/images/uploads/gabinetes.png",
   "imagen_alt": "Dos gabinetes de policarbonato rojos y negros con ventanas y otro abierto que muestra un extintor de polvo químico seco",
   "tipo": "Accesorio",
-  "capacidades": [
-    "Policarbonato para extintor portátil",
-    "Metálico para extintor",
-    "Liviano de policarbonato para PQS 6 kg",
-    "Pesado de policarbonato para PQS 6 kg",
-    "Policarbonato para PQS 12 kg",
-    "Metálico para PQS 6 kg",
-    "Metálico para PQS 12 kg",
-    "Metálico para manguera contra incendio"
-  ],
+  "capacidades": [],
   "especificaciones": [
-    { "grupo": "Policarbonato para extintor portátil", "nombre": "Material", "valor": "ABS, resistente a golpes, óxido y corrosión" },
-    { "grupo": "Policarbonato para extintor portátil", "nombre": "Capacidad", "valor": "PQS 6, 9 y 12 kg; CO2 de 5 y 10 lb" },
-    { "grupo": "Policarbonato para extintor portátil", "nombre": "Puerta", "valor": "Abatible de doble cámara con mica transparente" },
-    { "grupo": "Policarbonato para extintor portátil", "nombre": "Cierre", "valor": "Strap de caucho y seguro" },
-    { "grupo": "Policarbonato para extintor portátil", "nombre": "Sujeción interior", "valor": "Velcro" },
-    { "grupo": "Metálico para extintor", "nombre": "Material", "valor": "Metal galvanizado" },
-    { "grupo": "Metálico para extintor", "nombre": "Puerta", "valor": "De vidrio o transparente" },
-    { "grupo": "Metálico para extintor", "nombre": "Cerradura", "valor": "De seguridad en algunos modelos" },
-    { "grupo": "Metálico para extintor", "nombre": "Instalación", "valor": "De adosar a pared" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Material", "valor": "ABS" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Capacidad", "valor": "PQS 4 y 6 kg; CO2 5 lb" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Color", "valor": "Rojo" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Resistencia", "valor": "30 ºC a +60 ºC" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Dimensiones", "valor": "64 x 25 x 23 cm" },
-    { "grupo": "Liviano de policarbonato para PQS 6 kg", "nombre": "Peso", "valor": "4.3 kg" },
-    { "grupo": "Pesado de policarbonato para PQS 6 kg", "nombre": "Material", "valor": "ABS" },
-    { "grupo": "Pesado de policarbonato para PQS 6 kg", "nombre": "Capacidad", "valor": "PQS 4 y 6 kg; CO2 5 lb" },
-    { "grupo": "Pesado de policarbonato para PQS 6 kg", "nombre": "Dimensiones", "valor": "70 x 30 x 26 cm" },
-    { "grupo": "Pesado de policarbonato para PQS 6 kg", "nombre": "Peso", "valor": "4.8 kg" },
-    { "grupo": "Policarbonato para PQS 12 kg", "nombre": "Capacidad", "valor": "PQS 9 y 12 kg; CO2 10 lb" },
-    { "grupo": "Policarbonato para PQS 12 kg", "nombre": "Color", "valor": "Rojo" },
-    { "grupo": "Policarbonato para PQS 12 kg", "nombre": "Dimensiones", "valor": "83 x 33 x 27 cm" },
-    { "grupo": "Policarbonato para PQS 12 kg", "nombre": "Peso", "valor": "5.5 kg" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Material", "valor": "Plancha LAF 1/32\" (0.8 mm)" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Capacidad", "valor": "PQS 4 y 6 kg; CO2 5 lb" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Cerradura", "valor": "Push con llave" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Bisagra", "valor": "De 2\" tropicalizada" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Acabado", "valor": "Pintura electrostática, rojo brillante" },
-    { "grupo": "Metálico para PQS 6 kg", "nombre": "Dimensiones", "valor": "60 x 34 x 20 cm" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Material", "valor": "Plancha LAF 1/32\" (0.8 mm)" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Capacidad", "valor": "PQS 9 y 12 kg; CO2 10 lb" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Cerradura", "valor": "Push con llave" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Bisagra", "valor": "De 2\" tropicalizada" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Acabado", "valor": "Pintura electrostática" },
-    { "grupo": "Metálico para PQS 12 kg", "nombre": "Dimensiones", "valor": "80 x 40 x 23 cm" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Material", "valor": "Metal galvanizado, plancha LAF 1/27\" (0.94 mm)" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Pin", "valor": "Soldado, sin agujeros, para medición en campo" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Cerradura", "valor": "Push con llave" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Bisagra", "valor": "De 2\"" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Acabado", "valor": "Pintura electrostática con secado al horno, rojo brillante" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Dimensiones", "valor": "80 x 58 x 20 cm" },
-    { "grupo": "Metálico para manguera contra incendio", "nombre": "Incluye", "valor": "Generalmente manguera, boquilla y válvula de control" }
+    {
+      "grupo": "Policarbonato para extintor portátil",
+      "nombre": "Material",
+      "valor": "ABS, resistente a golpes, óxido y corrosión"
+    },
+    {
+      "grupo": "Policarbonato para extintor portátil",
+      "nombre": "Capacidad",
+      "valor": "PQS 6, 9 y 12 kg; CO2 de 5 y 10 lb"
+    },
+    {
+      "grupo": "Policarbonato para extintor portátil",
+      "nombre": "Puerta",
+      "valor": "Abatible de doble cámara con mica transparente"
+    },
+    {
+      "grupo": "Policarbonato para extintor portátil",
+      "nombre": "Cierre",
+      "valor": "Strap de caucho y seguro"
+    },
+    {
+      "grupo": "Policarbonato para extintor portátil",
+      "nombre": "Sujeción interior",
+      "valor": "Velcro"
+    },
+    {
+      "grupo": "Metálico para extintor",
+      "nombre": "Material",
+      "valor": "Metal galvanizado"
+    },
+    {
+      "grupo": "Metálico para extintor",
+      "nombre": "Puerta",
+      "valor": "De vidrio o transparente"
+    },
+    {
+      "grupo": "Metálico para extintor",
+      "nombre": "Cerradura",
+      "valor": "De seguridad en algunos modelos"
+    },
+    {
+      "grupo": "Metálico para extintor",
+      "nombre": "Instalación",
+      "valor": "De adosar a pared"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Material",
+      "valor": "ABS"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Capacidad",
+      "valor": "PQS 4 y 6 kg; CO2 5 lb"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Color",
+      "valor": "Rojo"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Resistencia",
+      "valor": "30 ºC a +60 ºC"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Dimensiones",
+      "valor": "64 x 25 x 23 cm"
+    },
+    {
+      "grupo": "Liviano de policarbonato para PQS 6 kg",
+      "nombre": "Peso",
+      "valor": "4.3 kg"
+    }
   ],
   "descripcion": "Gabinetes de protección, almacenamiento y transporte de extintores, fijos a pared (metálicos) o de policarbonato/ABS resistente a la corrosión, la humedad y la temperatura.\n\n## Usos recomendados\n\n- Policarbonato: faenas mineras, industrias químicas y petroquímicas, laboratorios, camiones (incluso tolva), transporte público y maquinaria; ambientes salinos o muy húmedos. Los modelos livianos y pesados, también pesqueras, puertos y minas.\n- Metálicos: oficinas, escuelas, locales comerciales, hospitales e industrias.",
   "en_menu": true,

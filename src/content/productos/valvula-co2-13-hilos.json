@@ -2,9 +2,12 @@
   "titulo": "Válvula para extintor de gas carbónico (CO2) de 13 hilos",
   "titulo_corto": "Válvula CO2 13 hilos",
   "categoria": "accesorios",
-  "publico": ["Distribuidor"],
+  "publico": [
+    "Distribuidor"
+  ],
   "resumen": "Importamos y vendemos válvulas para extintor de gas carbónico (CO2) de 13 hilos. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Accesorio",
   "en_menu": false,
-  "orden": 9
+  "orden": 9,
+  "familia": "valvulas-para-extintor"
 }

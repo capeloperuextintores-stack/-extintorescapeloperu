@@ -1,0 +1,44 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete de policarbonato para extintor de 9 y 12 kg",
+  "titulo_corto": "Policarbonato 9 y 12 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete de policarbonato de diseño premium y material pesado, para extintores de 9 y 12 kg.",
+  "imagen": "/images/uploads/ref/prod-gabinete-12.jpg",
+  "imagen_alt": "Gabinete rojo alto para extintor, con dos ventanas",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Policarbonato, pesado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "PQS 9 y 12 kg; CO2 10 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "83 x 33 x 27 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "5.5 kg"
+    }
+  ],
+  "orden": 1,
+  "imagen_referencia": true,
+  "en_menu": false
+}

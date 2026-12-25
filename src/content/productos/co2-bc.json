@@ -1,11 +1,14 @@
 {
-  "titulo": "Extintor de gas carbónico CO2-BC asiático",
+  "titulo": "Extintor de gas carbónico asiático, cargado con CO2",
   "titulo_corto": "Gas carbónico (CO2)",
   "categoria": "extintores-portatiles",
-  "publico": ["Cliente final"],
-  "resumen": "Extintor de CO2 sin residuo para equipos electrónicos y líquidos inflamables. Desplaza el oxígeno y enfría.",
-  "imagen": "/images/uploads/extintor gas carbonico modelo asiatico.png",
-  "imagen_alt": "Dos extintores de CO2 rojos con manguera negra, montados en pedestales metálicos rojos, uno con letrero de gas carbónico",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Cargado con CO2 y con certificación ISO. No deja residuo: para equipos electrónicos y líquidos inflamables.",
+  "imagen": "/images/uploads/ref/prod-co2.jpg",
+  "imagen_alt": "Extintor rojo de gas carbónico con corneta negra",
   "imagen_referencia": false,
   "galeria": [],
   "clases_fuego": [
@@ -14,7 +17,7 @@
   ],
   "agente": "CO2",
   "tipo": "Portátil",
-  "certificacion": "Sin certificación",
+  "certificacion": "ISO",
   "origen": "Asiático",
   "capacidades": [
     "2 kg",
@@ -22,8 +25,7 @@
     "6 kg"
   ],
   "presentaciones": [
-    "Cargado",
-    "Vacío"
+    "Cargado"
   ],
   "especificaciones": [
     {
@@ -90,96 +92,6 @@
       "grupo": "",
       "nombre": "Alcance de chorro",
       "valor": "1.4 a 2.4 m"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Espesor del cilindro",
-      "valor": "4.5 mm"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Descarga",
-      "valor": "10 s"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Altura",
-      "valor": "44 cm"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Diámetro",
-      "valor": "13 cm"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Peso vacío",
-      "valor": "5.2 kg"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Peso lleno",
-      "valor": "7.2 kg"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Espesor del cilindro",
-      "valor": "5 mm"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Descarga",
-      "valor": "15 s"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Altura",
-      "valor": "57 cm"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Diámetro",
-      "valor": "16 cm"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Peso vacío",
-      "valor": "10.5 kg"
-    },
-    {
-      "grupo": "5 kg",
-      "nombre": "Peso lleno",
-      "valor": "15.5 kg"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Espesor del cilindro",
-      "valor": "5 mm"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Descarga",
-      "valor": "20 s"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Altura",
-      "valor": "67 cm"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Diámetro",
-      "valor": "16 cm"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Peso vacío",
-      "valor": "12.5 kg"
-    },
-    {
-      "grupo": "6 kg",
-      "nombre": "Peso lleno",
-      "valor": "18.5 kg"
     }
   ],
   "descripcion": "Extintor de CO2 sin residuo, para equipos electrónicos y líquidos inflamables. Desplaza el oxígeno y enfría.\n\n## Usos recomendados\n\n- Oficinas: equipos electrónicos y documentos.\n- Cocheras: líquidos inflamables.\n- Cocinas.\n- Laboratorios: equipos sensibles.\n\n## Precauciones\n\nUsar en espacios ventilados, porque puede causar asfixia.\n\n## Mantenimiento\n\nInspección mensual y recarga anual.",

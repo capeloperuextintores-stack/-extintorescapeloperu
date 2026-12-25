@@ -1,0 +1,47 @@
+{
+  "titulo": "Extintor rodante de acero inoxidable de 50 L, cargado con espuma química",
+  "titulo_corto": "Espuma química 50 L",
+  "categoria": "extintores-rodantes",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor rodante de acero inoxidable de 50 L, cargado con espuma química, para fuegos A y B. Con certificación ISO.",
+  "tipo": "Rodante",
+  "presentaciones": [
+    "Cargado"
+  ],
+  "en_menu": true,
+  "orden": 7,
+  "imagen": "/images/uploads/ref/prod-inox-rodante.jpg",
+  "imagen_alt": "Extintor rodante de acero inoxidable con manguera y dos ruedas",
+  "imagen_referencia": true,
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "50 L"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma química"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Sus accesorios"
+    }
+  ],
+  "agente": "Espuma",
+  "clases_fuego": [
+    "A",
+    "B"
+  ]
+}

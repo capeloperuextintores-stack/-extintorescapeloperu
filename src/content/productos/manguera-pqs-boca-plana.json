@@ -1,0 +1,34 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manguera para PQS, boca plana (pato)",
+  "titulo_corto": "Boca plana (pato)",
+  "familia": "manguera-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manguera de boca plana (pato) para extintores de PQS de 4, 6, 9 y 12 kg.",
+  "imagen": "/images/uploads/ref/prod-manguera-pqs.jpg",
+  "imagen_alt": "Manguera negra corta para extintor",
+  "capacidades": [
+    "Para 4 kg",
+    "Para 6 kg",
+    "Para 9 kg",
+    "Para 12 kg"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Boca",
+      "valor": "plana (pato)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para extintor",
+      "valor": "PQS de 4, 6, 9 y 12 kg"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": true,
+  "en_menu": false
+}

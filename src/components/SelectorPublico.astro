@@ -10,10 +10,11 @@ const opciones = [
   { valor: 'final', icono: 'home', titulo: 'Para mi local, empresa u hogar', texto: 'Extintores cargados, listos para usar' },
   { valor: 'distribuidor', icono: 'store', titulo: 'Soy distribuidor o recargo extintores', texto: 'Extintores vacíos y repuestos por mayor' },
 ] as const;
+const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
 ---
 
 <fieldset data-selector-publico hidden class:list={['mx-auto w-full max-w-3xl', clase]}>
-  <legend class="sr-only">¿Para quién es la compra?</legend>
+  <legend class="mb-3 w-full text-lg font-bold text-noche">¿Para quién es la compra? Elija una opción</legend>
   <div class="selector relative grid gap-1 rounded-2xl border border-linea bg-superficie p-1.5 shadow-suave sm:grid-cols-2">
     <span aria-hidden="true" class="selector-marca absolute rounded-xl bg-noche"></span>
     {
@@ -28,6 +29,16 @@ const opciones = [
         </label>
       ))
     }
+  </div>
+  <div data-cambio-publico role="status" class="mt-3 leading-snug text-tinta-suave">
+    <p data-para="final">
+      Está viendo extintores cargados. ¿Es distribuidor?{' '}
+      <button type="button" data-fijar-publico="distribuidor" class={enlace}>Haga clic aquí para ver los vacíos</button>
+    </p>
+    <p data-para="distribuidor">
+      Está viendo extintores vacíos y repuestos. ¿Es para su local?{' '}
+      <button type="button" data-fijar-publico="final" class={enlace}>Haga clic aquí para ver los cargados</button>
+    </p>
   </div>
 </fieldset>
 

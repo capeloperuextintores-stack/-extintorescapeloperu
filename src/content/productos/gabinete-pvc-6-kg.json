@@ -1,0 +1,29 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete de PVC para extintor de 6 kg",
+  "titulo_corto": "PVC 6 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete común de PVC, más económico, para extintor de 6 kg.",
+  "imagen": "/images/uploads/ref/prod-gabinete-abierto.jpg",
+  "imagen_alt": "Gabinete rojo abierto con un extintor dentro",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "PVC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para extintor",
+      "valor": "6 kg"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false
+}

@@ -1,0 +1,28 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Válvula de 9 hilos con manija roja",
+  "titulo_corto": "Válvula 9 hilos",
+  "familia": "valvulas-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Válvula de repuesto de 9 hilos, con manija roja, para extintor.",
+  "imagen": "/images/uploads/ref/prod-valvula.jpg",
+  "imagen_alt": "Válvula de extintor con manija roja y manómetro",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Hilos",
+      "valor": "9"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false
+}

@@ -1,0 +1,39 @@
+{
+  "titulo": "Extintor de acero inoxidable de 9 L (2.5 gal)",
+  "titulo_corto": "Inoxidable 9 L",
+  "titulo_distribuidor": "Extintor de acero inoxidable de 9 L (2.5 gal) vacío, incluye accesorios",
+  "categoria": "extintores-portatiles",
+  "familia": "acero-inoxidable-portatil",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Extintor portátil de acero inoxidable de 9 L (2.5 galones), vacío, para agentes líquidos. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-inox-portatil.jpg",
+  "imagen_alt": "Extintor portátil de acero inoxidable con manguera",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 L (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Acetato de potasio, agua desmineralizada, agua presurizada (A), agua desionizada (AC) o espuma AFFF al 3 %"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": true,
+  "en_menu": false
+}

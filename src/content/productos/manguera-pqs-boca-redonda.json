@@ -1,0 +1,34 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manguera para PQS, boca redonda",
+  "titulo_corto": "Boca redonda",
+  "familia": "manguera-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manguera de boca redonda para extintores de PQS de 4, 6, 9 y 12 kg.",
+  "imagen": "/images/uploads/ref/prod-manguera-pqs.jpg",
+  "imagen_alt": "Manguera negra corta para extintor",
+  "capacidades": [
+    "Para 4 kg",
+    "Para 6 kg",
+    "Para 9 kg",
+    "Para 12 kg"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Boca",
+      "valor": "redonda"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para extintor",
+      "valor": "PQS de 4, 6, 9 y 12 kg"
+    }
+  ],
+  "orden": 1,
+  "imagen_referencia": true,
+  "en_menu": false
+}

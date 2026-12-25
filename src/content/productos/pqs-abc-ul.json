@@ -1,16 +1,22 @@
 {
+  "titulo": "Extintor portátil americano PQS-ABC con certificación UL",
+  "titulo_corto": "PQS-ABC UL",
+  "titulo_cliente": "Extintor portátil americano PQS-ABC cargado, con certificación UL",
+  "categoria": "extintores-portatiles",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor portátil americano de polvo químico seco PQS-ABC, con certificación UL.",
   "imagen": "/images/uploads/ref/categoria-portatiles.jpg",
   "imagen_alt": "Extintor rojo portátil apoyado contra una pared gris",
   "imagen_referencia": true,
-  "categoria": "extintores-portatiles",
-  "publico": ["Cliente final"],
-  "presentaciones": ["Cargado", "Vacío"],
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": false,
-  "titulo": "Extintor portátil americano PQS-ABC con certificación UL",
-  "titulo_corto": "PQS-ABC UL",
-  "resumen": "Extintor portátil americano de polvo químico seco PQS-ABC, con certificación UL.",
   "clases_fuego": [
     "A",
     "B",

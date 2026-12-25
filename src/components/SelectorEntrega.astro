@@ -1,0 +1,26 @@
+---
+// En la ficha: ver el mismo extintor cargado o vacío. Es la misma elección que SelectorPublico.
+import Icono from './Icono.astro';
+const opciones = [
+  { valor: 'final', icono: 'flame', titulo: 'Cargado', texto: 'Listo para usar' },
+  { valor: 'distribuidor', icono: 'package', titulo: 'Vacío', texto: 'Para recargar' },
+] as const;
+---
+
+<fieldset data-selector-publico hidden>
+  <legend class="mb-2 font-semibold">¿Cómo lo necesita?</legend>
+  <div class="grid grid-cols-2 gap-2">
+    {
+      opciones.map((o, i) => (
+        <label class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border border-borde-campo bg-superficie px-3 py-2 transition-colors duration-300 hover:border-noche has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca sm:px-4">
+          <input type="radio" name="entrega-ficha" value={o.valor} checked={i === 0} class="sr-only" />
+          <Icono name={o.icono} class="size-6 shrink-0 text-marca group-has-checked:text-llama" />
+          <span class="min-w-0 leading-tight">
+            <span class="block text-lg font-bold">{o.titulo}</span>
+            <span class="block text-base text-tinta-suave group-has-checked:text-white/80">{o.texto}</span>
+          </span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

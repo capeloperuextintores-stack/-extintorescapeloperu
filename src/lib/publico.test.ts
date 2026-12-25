@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { contarPublico, opcionesDePublico, paraDe, primerosPorPublico, publicosDe, unirOpcion } from './publico.ts';
+import { contarPublico, opcionesDePublico, paraDe, primerosPorPublico, publicosDe, textosPublico, unirOpcion } from './publico.ts';
 
 const p = (id: string, publico?: string[]) => ({ id, data: { publico } });
 
@@ -33,4 +33,12 @@ test('primerosPorPublico: cuenta aparte para cada público', () => {
 test('unirOpcion omite lo vacío', () => {
   assert.equal(unirOpcion('4 kg', 'Vacío'), '4 kg · Vacío');
   assert.equal(unirOpcion('', 'Vacío'), 'Vacío');
+});
+
+test('textosPublico: cada público lee su título; si no cambia, uno solo', () => {
+  const d = { titulo: 'Extintor', resumen: 'R', titulo_cliente: 'Cargado', titulo_distribuidor: 'Vacío' };
+  assert.deepEqual(textosPublico(d, 'titulo'), [{ texto: 'Cargado', para: 'final' }, { texto: 'Vacío', para: 'distribuidor' }]);
+  assert.deepEqual(textosPublico(d, 'resumen'), [{ texto: 'R' }]);
+  assert.deepEqual(textosPublico({ ...d, titulo_distribuidor: '' }, 'titulo')[1], { texto: 'Extintor', para: 'distribuidor' });
+  assert.deepEqual(textosPublico({ ...d, publico: ['Distribuidor'] }, 'titulo'), [{ texto: 'Vacío' }]);
 });

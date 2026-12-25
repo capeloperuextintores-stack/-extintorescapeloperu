@@ -1,5 +1,5 @@
 import type { Publico } from './publico.ts';
-import { megaMenuProductos, megaMenuServicios } from './catalogo.ts';
+import { megaMenuProductos, megaMenuServicios, sinModelos } from './catalogo.ts';
 
 export interface Enlace {
   texto: string;
@@ -42,5 +42,5 @@ export async function obtenerMegaMenus() {
     getCollection('productos'),
     getCollection('servicios'),
   ]);
-  return { productos: megaMenuProductos(categorias, productos), servicios: megaMenuServicios(servicios) };
+  return { productos: megaMenuProductos(categorias, sinModelos(productos)), servicios: megaMenuServicios(servicios) };
 }

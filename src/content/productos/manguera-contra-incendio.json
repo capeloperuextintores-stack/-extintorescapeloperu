@@ -1,12 +1,15 @@
 {
-  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
-  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "imagen": "/images/uploads/ref/prod-manguera-lona.jpg",
+  "imagen_alt": "Manguera contra incendio de lona blanca enrollada",
   "imagen_referencia": true,
-  "titulo": "Manguera contra incendio",
-  "titulo_corto": "Manguera contra incendio",
+  "titulo": "Mangueras contra incendio",
+  "titulo_corto": "Mangueras contra incendio",
   "categoria": "accesorios",
-  "publico": ["Cliente final", "Distribuidor"],
-  "resumen": "Importamos y vendemos mangueras contra incendio. Consulte modelos y disponibilidad por WhatsApp.",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Mangueras de 30 m, de lona blanca o de nitrilo rojo, de 1.5 y 2.5 pulgadas.",
   "tipo": "Accesorio",
   "en_menu": true,
   "orden": 5

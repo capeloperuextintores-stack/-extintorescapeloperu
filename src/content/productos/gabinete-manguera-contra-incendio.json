@@ -1,0 +1,54 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete para manguera contra incendio",
+  "titulo_corto": "Para manguera",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete metálico rojo para manguera contra incendio, pitón y válvula.",
+  "imagen": "/images/uploads/ref/prod-gabinete-metal.jpg",
+  "imagen_alt": "Gabinete metálico rojo con puerta de vidrio",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Metal galvanizado, plancha LAF 1/27\" (0.94 mm)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Pin",
+      "valor": "Soldado, sin agujeros, para medición en campo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cerradura",
+      "valor": "Push con llave"
+    },
+    {
+      "grupo": "",
+      "nombre": "Bisagra",
+      "valor": "De 2\""
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática con secado al horno, rojo brillante"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "80 x 58 x 20 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Generalmente manguera, boquilla y válvula de control"
+    }
+  ],
+  "orden": 6,
+  "imagen_referencia": true,
+  "en_menu": false
+}

@@ -2,9 +2,15 @@
   "titulo": "Válvula para extintor de PQS",
   "titulo_corto": "Válvula de PQS",
   "categoria": "accesorios",
-  "publico": ["Distribuidor"],
+  "publico": [
+    "Distribuidor"
+  ],
   "resumen": "Importamos y vendemos válvulas para extintor de PQS. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Accesorio",
   "en_menu": false,
-  "orden": 7
+  "orden": 7,
+  "familia": "valvulas-para-extintor",
+  "imagen": "/images/uploads/ref/prod-valvula.jpg",
+  "imagen_alt": "Válvula de extintor con manija roja y manómetro",
+  "imagen_referencia": true
 }

@@ -1,16 +1,22 @@
 {
+  "titulo": "Extintor portátil americano CO2-BC con certificación UL",
+  "titulo_corto": "CO2-BC UL",
+  "titulo_cliente": "Extintor portátil americano CO2-BC cargado, con certificación UL",
+  "categoria": "extintores-portatiles",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor portátil americano de gas carbónico CO2-BC, con certificación UL.",
   "imagen": "/images/uploads/ref/producto-co2.jpg",
   "imagen_alt": "Extintor de CO2 rojo con boquilla en forma de cono y tarjeta de mantenimiento",
   "imagen_referencia": true,
-  "categoria": "extintores-portatiles",
-  "publico": ["Cliente final"],
-  "presentaciones": ["Cargado", "Vacío"],
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": false,
-  "titulo": "Extintor portátil americano CO2-BC con certificación UL",
-  "titulo_corto": "CO2-BC UL",
-  "resumen": "Extintor portátil americano de gas carbónico CO2-BC, con certificación UL.",
   "clases_fuego": [
     "B",
     "C"

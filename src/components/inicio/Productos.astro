@@ -5,7 +5,7 @@ import Foto from '../Foto.astro';
 import TituloFuego from './TituloFuego.astro';
 import SelectorPublico from '../SelectorPublico.astro';
 import TarjetaProducto from '../TarjetaProducto.astro';
-import { agruparPorCategoria, ordenar, productosPortada } from '../../lib/catalogo';
+import { agruparPorCategoria, ordenar, productosPortada, sinModelos } from '../../lib/catalogo';
 import { contarPublico, primerosPorPublico, PUBLICOS, publicosDe } from '../../lib/publico';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 }
 const { inicio } = Astro.props;
 const categorias = ordenar(await getCollection('categorias'));
-const productos = await getCollection('productos');
+const productos = sinModelos(await getCollection('productos'));
 const porCategoria = agruparPorCategoria(categorias, productos);
 const grupos = [
   { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 8) },

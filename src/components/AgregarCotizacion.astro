@@ -8,18 +8,19 @@ interface Props {
   slug: string;
   titulo: string;
   opciones?: string[];
-  /** Con "boton": si hay dos o más, se eligen en la tarjeta. */
-  capacidades?: string[];
+  /** Con "tarjeta": la única capacidad del producto, si tiene. */
+  capacidad?: string;
   /** Cargado o vacío no se elige: depende de quién compra, y completa la opción ("4 kg · Vacío"). */
   presentaciones?: string[];
   publicos?: Publico[];
-  /** "boton": solo "Cotizar", 1 unidad de la primera opción (para tarjetas). */
-  variante?: 'compacta' | 'amplia' | 'boton';
+  /** "boton" y "tarjeta": solo "Cotizar", 1 unidad de la primera opción; en "tarjeta" el aviso sale sobre la foto. */
+  variante?: 'compacta' | 'amplia' | 'boton' | 'tarjeta';
 }
-const { tipo, slug, titulo, capacidades = [], presentaciones = [], publicos = PUBLICOS, variante = 'compacta' } = Astro.props;
+const { tipo, slug, titulo, capacidad, presentaciones = [], publicos = PUBLICOS, variante = 'compacta' } = Astro.props;
 const { whatsapp } = await obtenerSitio();
 const amplia = variante === 'amplia';
-const boton = variante === 'boton';
+const tarjeta = variante === 'tarjeta';
+const boton = tarjeta || variante === 'boton';
 const entrega = (p: Publico) => (publicos.includes(p) ? opcionesDePublico(presentaciones, p)[0] : undefined);
 const base = publicos[0];
 // Sin JavaScript queda lo del primer público (el cliente final, si lo compra).
@@ -36,7 +37,7 @@ const campo =
   data-numero={whatsapp}
   data-entrega-final={entrega('final')}
   data-entrega-distribuidor={entrega('distribuidor')}
-  class:list={['flex flex-col', boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
+  class:list={['flex flex-col', tarjeta ? 'z-10' : boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
 >
   <input type="hidden" name="tipo" value={tipo} />
   <input type="hidden" name="slug" value={slug} />
@@ -46,31 +47,14 @@ const campo =
       <>
         <input type="hidden" name="opcion" value={opciones[0] ?? ''} />
         <input type="hidden" name="cantidad" value="1" />
-        {capacidades.length > 0 && (
-          capacidades.length === 1 ? (
-            <input type="hidden" data-capacidad value={capacidades[0]} />
-          ) : (
-            <fieldset class="mb-2 flex min-w-0 flex-wrap gap-1.5">
-              <legend class="sr-only">Capacidad</legend>
-              {capacidades.map((v, i) => (
-                <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-borde-campo px-3.5 text-base font-semibold text-tinta transition-[background-color,border-color,color,scale] hover:border-noche active:scale-95 has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca lg:min-h-9">
-                  <input type="radio" name="capacidad" value={v} data-capacidad checked={i === 0} class="sr-only" />
-                  {v}
-                </label>
-              ))}
-            </fieldset>
-          )
-        )}
-        <div class="flex flex-wrap gap-2 *:grow">
+        {capacidad && <input type="hidden" data-capacidad value={capacidad} />}
         <button
           type="submit"
-          class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accion px-4 font-semibold text-white transition-[background-color,translate] hover:bg-accion-hover active:translate-y-px active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60"
+          class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accion px-4 font-semibold text-white transition-[background-color,translate] hover:bg-accion-hover active:translate-y-px active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Icono name="cart" class="size-5" />
-          <span>Cotizar{tipo === 'producto' && <span data-para="distribuidor"> por mayor</span>}<span class="sr-only"> {titulo}</span></span>
+          <span>Cotizar<span class="sr-only"> {titulo}</span></span>
         </button>
-        <slot />
-        </div>
       </>
     )
   }
@@ -122,7 +106,7 @@ const campo =
     </button>
   </div>
   )}
-  <p role="status" data-cotizar-aviso class:list={['min-h-5', boton ? 'text-sm' : 'text-base']}></p>
+  <p role="status" data-cotizar-aviso class:list={tarjeta ? 'absolute inset-x-3 bottom-[calc(100%+0.75rem)] rounded-lg text-center font-medium text-tinta not-empty:bg-superficie not-empty:p-3 not-empty:shadow-elevada' : ['min-h-5', boton ? 'text-sm' : 'text-base']}></p>
 </form>
 
 <script>
@@ -223,7 +207,7 @@ const campo =
       enlace.className = 'font-semibold text-marca underline underline-offset-2';
       const detalle = `${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}`;
       const maximo = total === MAX ? `Cantidad máxima: ${MAX}. ` : '';
-      if (form.dataset.cotizar === 'boton') {
+      if (form.dataset.cotizar === 'boton' || form.dataset.cotizar === 'tarjeta') {
         // En la tarjeta solo cabe una línea: el detalle queda para el lector de pantalla.
         const oculto = document.createElement('span');
         oculto.className = 'sr-only';

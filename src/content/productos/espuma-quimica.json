@@ -1,13 +1,19 @@
 {
+  "titulo": "Extintor portátil americano de espuma química tipo AB con certificación UL",
+  "titulo_corto": "Espuma química",
+  "titulo_cliente": "Extintor portátil americano de espuma química tipo AB cargado, con certificación UL",
   "categoria": "extintores-portatiles",
-  "publico": ["Cliente final"],
-  "presentaciones": ["Cargado", "Vacío"],
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor portátil americano de espuma química tipo AB, con certificación UL.",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": false,
-  "titulo": "Extintor portátil americano de espuma química tipo AB con certificación UL",
-  "titulo_corto": "Espuma química",
-  "resumen": "Extintor portátil americano de espuma química tipo AB, con certificación UL.",
   "clases_fuego": [
     "A",
     "B"

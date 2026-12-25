@@ -1,0 +1,36 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Polvo químico seco al 90 %",
+  "titulo_corto": "Polvo al 90 %",
+  "familia": "polvo-quimico-seco",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Polvo químico seco Chempro al 90 %, asiático, para recargar extintores.",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "agente": "PQS",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Concentración",
+      "valor": "90 %"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Chempro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "Asiática"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false,
+  "imagen": "/images/uploads/ref/prod-polvo.jpg",
+  "imagen_alt": "Saco blanco abierto con polvo químico amarillo",
+  "imagen_referencia": true
+}

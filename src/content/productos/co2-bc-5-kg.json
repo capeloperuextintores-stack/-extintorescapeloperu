@@ -1,0 +1,129 @@
+{
+  "titulo": "Extintor de gas carbónico de 5 kg (10 lb), cargado con CO2",
+  "titulo_corto": "CO2 5 kg",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-bc",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Extintor asiático de gas carbónico de 5 kg, equivalente a 10 lb, cargado con CO2. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-co2.jpg",
+  "imagen_alt": "Extintor rojo de gas carbónico con corneta negra",
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Cargado"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "5 kg (10 lb)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero al carbono CX45"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Mangueras y toberas",
+      "valor": "Dieléctricas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Soporte",
+      "valor": "De pared, de acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Etiqueta",
+      "valor": "En español"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "850 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de prueba",
+      "valor": "250 bar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "CE 10B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-40 ºC a +49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "China"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "ISO 9001 BSI/CE"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "1.4 a 2.4 m"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Espesor del cilindro",
+      "valor": "5 mm"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Descarga",
+      "valor": "15 s"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Altura",
+      "valor": "57 cm"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Diámetro",
+      "valor": "16 cm"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Peso vacío",
+      "valor": "10.5 kg"
+    },
+    {
+      "grupo": "5 kg",
+      "nombre": "Peso lleno",
+      "valor": "15.5 kg"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": true,
+  "en_menu": false
+}

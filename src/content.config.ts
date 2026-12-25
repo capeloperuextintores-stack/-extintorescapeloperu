@@ -79,7 +79,14 @@ const productos = defineCollection({
     .object({
       titulo: z.string(),
       titulo_corto: opc(z.string()),
+      // Lo que lee cada público (cargado o vacío); sin ellos, `titulo` y `resumen`.
+      titulo_cliente: opc(z.string()),
+      titulo_distribuidor: opc(z.string()),
+      resumen_cliente: opc(z.string().max(140)),
+      resumen_distribuidor: opc(z.string().max(140)),
       categoria: reference('categorias'),
+      // Modelo de otro producto: sale en la página de ese producto, no en el catálogo general.
+      familia: opc(reference('productos')),
       // Sin marcar, lo ven los dos (lib/publico.ts).
       publico: z.array(z.enum(['Cliente final', 'Distribuidor'])).optional(),
       resumen,
@@ -92,7 +99,7 @@ const productos = defineCollection({
         z.enum(['PQS', 'CO2', 'Agua', 'Agua pulverizada', 'Espuma', 'Halotron', 'Acetato de potasio', 'No aplica']),
       ),
       tipo: opc(z.enum(['Portátil', 'Rodante', 'Automático', 'Accesorio', 'Señalización'])),
-      certificacion: opc(z.enum(['Sin certificación', 'UL'])),
+      certificacion: opc(z.enum(['Sin certificación', 'UL', 'ISO'])),
       origen: opc(z.enum(['Asiático', 'Americano', 'Nacional', 'No aplica'])),
       capacidades: z.array(z.string()).optional(),
       presentaciones: z.array(z.enum(['Cargado', 'Vacío'])).optional(),
@@ -303,6 +310,8 @@ const distribuidores = defineCollection({
       extintores_texto: opc(z.string()),
       medidas_titulo: z.string(),
       medidas_texto: opc(z.string()),
+      cargados_titulo: opc(z.string()),
+      cargados_texto: opc(z.string()),
       repuestos_titulo: z.string(),
       repuestos_texto: opc(z.string()),
       cierre_titulo: z.string(),

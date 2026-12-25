@@ -1,0 +1,49 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete metálico para extintor de 6 kg",
+  "titulo_corto": "Metálico 6 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete metálico rojo con cerradura, para extintores de 4 y 6 kg.",
+  "imagen": "/images/uploads/ref/prod-gabinete-metal.jpg",
+  "imagen_alt": "Gabinete metálico rojo con puerta de vidrio",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plancha LAF 1/32\" (0.8 mm)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "PQS 4 y 6 kg; CO2 5 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cerradura",
+      "valor": "Push con llave"
+    },
+    {
+      "grupo": "",
+      "nombre": "Bisagra",
+      "valor": "De 2\" tropicalizada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática, rojo brillante"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "60 x 34 x 20 cm"
+    }
+  ],
+  "orden": 4,
+  "imagen_referencia": true,
+  "en_menu": false
+}

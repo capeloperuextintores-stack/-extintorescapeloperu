@@ -1,0 +1,39 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete de policarbonato para extintor de 6 kg",
+  "titulo_corto": "Policarbonato 6 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete de policarbonato de diseño premium y material pesado, para extintor de 6 kg.",
+  "imagen": "/images/uploads/ref/prod-gabinete-6.jpg",
+  "imagen_alt": "Gabinete rojo cerrado para extintor, con dos ventanas",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Policarbonato, pesado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "PQS 4 y 6 kg; CO2 5 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "70 x 30 x 26 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "4.8 kg"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": true,
+  "en_menu": false
+}

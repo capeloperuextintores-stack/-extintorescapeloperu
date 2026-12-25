@@ -1,0 +1,16 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manta ignífuga",
+  "titulo_corto": "Manta ignífuga",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Manta ignífuga en varias medidas. Consulte la que necesita por WhatsApp.",
+  "en_menu": true,
+  "orden": 9,
+  "imagen": "/images/uploads/ref/prod-manta.jpg",
+  "imagen_alt": "Funda roja de manta ignífuga con dos cintas negras",
+  "imagen_referencia": true
+}

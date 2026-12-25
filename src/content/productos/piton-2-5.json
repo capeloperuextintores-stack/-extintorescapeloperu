@@ -1,0 +1,24 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pitón de 2.5\"",
+  "titulo_corto": "Pitón 2.5\"",
+  "familia": "pitones",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Pitón rociador para manguera contra incendio de 2.5 pulgadas.",
+  "imagen": "/images/uploads/ref/prod-pitones.jpg",
+  "imagen_alt": "Dos pitones de bronce para manguera contra incendio",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "2.5 pulgadas"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false
+}

@@ -6,13 +6,13 @@ import FiltroClases from '../../../components/FiltroClases.astro';
 import SelectorPublico from '../../../components/SelectorPublico.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
 import ImagenTarjeta from '../../../components/ImagenTarjeta.astro';
-import { agruparPorCategoria } from '../../../lib/catalogo';
+import { agruparPorCategoria, sinModelos } from '../../../lib/catalogo';
 import { contarPublico, PUBLICOS, publicosDe } from '../../../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
-  const grupos = agruparPorCategoria(categorias, await getCollection('productos'));
+  const grupos = agruparPorCategoria(categorias, sinModelos(await getCollection('productos')));
   return categorias.map((c) => ({ params: { categoria: c.id }, props: { cat: c, lista: grupos.get(c.id)! } }));
 }
 

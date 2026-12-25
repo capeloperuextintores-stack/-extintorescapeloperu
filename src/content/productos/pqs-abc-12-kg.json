@@ -1,0 +1,80 @@
+{
+  "titulo": "Extintor PQS ABC de 12 kg",
+  "titulo_corto": "PQS 12 kg",
+  "titulo_cliente": "Extintor PQS ABC de 12 kg, cargado",
+  "titulo_distribuidor": "Extintor PQS de 12 kg vacío, incluye accesorios",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Extintor portátil asiático de polvo químico seco ABC de 12 kg, con sus accesorios.",
+  "resumen_cliente": "Extintor portátil asiático de 12 kg, cargado con polvo químico seco ABC. Con certificación ISO.",
+  "resumen_distribuidor": "Extintor portátil asiático de 12 kg, vacío. Incluye manguera, correa portamanguera y gancho de pared. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-pqs-12-kg.jpg",
+  "imagen_alt": "Extintor rojo de polvo químico seco de 12 kg con etiqueta de Extintores Capelo Perú",
+  "imagen_referencia": false,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "12 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Propulsor",
+      "valor": "Nitrógeno seco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de trabajo",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de ensayo",
+      "valor": "600 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-20 ºC a +60 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero carbono #45 de 1.6 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance",
+      "valor": "3 a 4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Manguera, correa portamanguera y gancho de pared"
+    }
+  ],
+  "orden": 6,
+  "en_menu": false
+}

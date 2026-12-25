@@ -1,0 +1,37 @@
+{
+  "titulo": "Extintor portátil de acero inoxidable",
+  "titulo_corto": "Acero inoxidable",
+  "titulo_distribuidor": "Extintor portátil de acero inoxidable vacío, incluye accesorios",
+  "categoria": "extintores-portatiles",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Extintor asiático de acero inoxidable, vacío, para agua, acetato de potasio o espuma. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-inox-portatil.jpg",
+  "imagen_alt": "Extintor portátil de acero inoxidable con manguera",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "capacidades": [
+    "6 L (1.5 gal)",
+    "9 L (2.5 gal)"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Acetato de potasio, agua desmineralizada, agua presurizada (A), agua desionizada (AC) o espuma AFFF al 3 %"
+    }
+  ],
+  "en_menu": true,
+  "orden": 9,
+  "imagen_referencia": true
+}

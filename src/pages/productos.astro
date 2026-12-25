@@ -5,13 +5,13 @@ import FiltroClases from '../components/FiltroClases.astro';
 import SelectorPublico from '../components/SelectorPublico.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
 import ImagenTarjeta from '../components/ImagenTarjeta.astro';
-import { agruparPorCategoria } from '../lib/catalogo';
+import { agruparPorCategoria, sinModelos } from '../lib/catalogo';
 import { contarPublico, PUBLICOS } from '../lib/publico';
 import { obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
 const categorias = await getCollection('categorias');
-const productos = await getCollection('productos');
+const productos = sinModelos(await getCollection('productos'));
 const grupos = agruparPorCategoria(categorias, productos);
 const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => productos.some((p) => p.data.clases_fuego?.includes(c as 'A')));
 const secciones = categorias

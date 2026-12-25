@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
-import { agruparEspecificaciones, agruparPorCategoria } from '../lib/catalogo';
+import { agruparEspecificaciones, agruparPorCategoria, modelosPorFamilia, sinModelos } from '../lib/catalogo';
 import { publicosDe } from '../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 
@@ -13,11 +13,17 @@ if (!pagina) throw new Error('Falta src/content/paginas/distribuidores.json');
 const d = pagina.data;
 const sitio = await obtenerSitio();
 const wa = enlaceWhatsApp(sitio.whatsapp, d.saludo_whatsapp);
-const productos = [...agruparPorCategoria(await getCollection('categorias'), await getCollection('productos')).values()]
-  .flat()
-  .filter((p) => publicosDe(p.data).includes('distribuidor'));
-const vacios = productos.filter((p) => p.data.presentaciones?.includes('Vacío'));
-const repuestos = productos.filter((p) => !vacios.includes(p));
+const todos = await getCollection('productos');
+const familias = modelosPorFamilia(todos);
+const paraDistribuidor = (lista: typeof todos) => lista.filter((p) => publicosDe(p.data).includes('distribuidor'));
+const generales = paraDistribuidor([...agruparPorCategoria(await getCollection('categorias'), sinModelos(todos)).values()].flat());
+// Cada extintor sale con su propia tarjeta; los repuestos, por familia.
+const extintores = generales
+  .filter((p) => p.data.tipo !== 'Accesorio' && p.data.tipo !== 'Señalización')
+  .flatMap((p) => paraDistribuidor(familias.get(p.id) ?? [p]));
+const vacios = extintores.filter((p) => p.data.presentaciones?.includes('Vacío'));
+const cargados = extintores.filter((p) => !vacios.includes(p));
+const repuestos = generales.filter((p) => p.data.tipo === 'Accesorio' || p.data.tipo === 'Señalización');
 // Fichas por capacidad, sin los datos del extintor cargado.
 const medidas = vacios.flatMap((p) =>
   agruparEspecificaciones(p.data.especificaciones ?? [])
@@ -94,7 +100,7 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
           <div class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
             {medidas.map((m) => (
               <table class="tabla-control">
-                <caption>{m.producto.data.titulo}, {m.grupo}</caption>
+                <caption>{m.producto.data.titulo}{!m.producto.data.titulo.includes(m.grupo) && `, ${m.grupo}`}</caption>
                 <tbody>
                   {m.filas.map((f) => (
                     <tr>
@@ -105,6 +111,20 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
                 </tbody>
               </table>
             ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    cargados.length > 0 && d.cargados_titulo && (
+      <section id="cargados" aria-labelledby="cargados-titulo" class="scroll-mt-20 border-b border-linea py-14 md:py-20">
+        <div class={contenedor}>
+          <h2 id="cargados-titulo" class="dist-seccion">{d.cargados_titulo}</h2>
+          {d.cargados_texto && <p class="tipo-entradilla mt-3">{d.cargados_texto}</p>}
+          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+            {cargados.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
           </div>
         </div>
       </section>

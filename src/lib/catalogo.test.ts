@@ -8,12 +8,14 @@ import {
   indiceCotizacion,
   megaMenuProductos,
   megaMenuServicios,
+  modelosPorFamilia,
   opcionesProducto,
   ordenar,
   productosPortada,
   puntosIncluye,
   rotuloIncluye,
   relacionados,
+  sinModelos,
 } from './catalogo.ts';
 
 const cat = (id: string, titulo: string, orden?: number) => ({ id, data: { titulo, orden } });
@@ -137,7 +139,7 @@ const json = (ruta: string) => JSON.parse(readFileSync(new URL(`../content/${rut
 
 test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {
   assert.deepEqual(fichaCorta(json('productos/pqs-abc')), [
-    { nombre: 'Capacidad', valor: '2 kg · 4 kg' },
+    { nombre: 'Capacidad', valor: '1 kg · 2 kg · 4 kg · 6 kg · 9 kg · 12 kg' },
     { nombre: 'Agente', valor: 'PQS' },
     { nombre: 'Presentación', valor: 'Cargado / Vacío' },
   ]);
@@ -165,4 +167,26 @@ test('rotuloIncluye: el título de la primera lista', () => {
   assert.equal(rotuloIncluye('## Tipos:\r\n\r\n- Uno'), 'Tipos');
   assert.equal(rotuloIncluye('Texto suelto.\n\n- Uno'), 'Incluye');
   assert.equal(rotuloIncluye(undefined), 'Incluye');
+});
+
+test('familias: los modelos salen del catálogo general y la familia la ve quien compra alguno', () => {
+  const lista = [
+    prod('madre', 'x', { publico: ['Cliente final'] }),
+    prod('m1', 'x', { familia: { id: 'madre' }, publico: ['Distribuidor'], orden: 2 }),
+    prod('m2', 'x', { familia: { id: 'madre' }, publico: ['Cliente final'], orden: 1 }),
+    prod('solo', 'x', { publico: ['Distribuidor'] }),
+  ];
+  assert.deepEqual(modelosPorFamilia(lista).get('madre')!.map((p) => p.id), ['m2', 'm1']);
+  const generales = sinModelos(lista);
+  assert.deepEqual(generales.map((p) => p.id), ['madre', 'solo']);
+  assert.deepEqual([...(generales[0].data as { publico?: string[] }).publico!].sort(), ['Cliente final', 'Distribuidor']);
+  assert.deepEqual(relacionados(lista[1], lista, 1).map((p) => p.id), ['m2']);
+});
+
+test('familias: avisa si la familia no existe o ya es un modelo', () => {
+  assert.throws(() => modelosPorFamilia([prod('a', 'x', { familia: { id: 'nada' } })]), /no existe/);
+  assert.throws(
+    () => modelosPorFamilia([prod('a', 'x'), prod('b', 'x', { familia: { id: 'a' } }), prod('c', 'x', { familia: { id: 'b' } })]),
+    /ya es un modelo/,
+  );
 });

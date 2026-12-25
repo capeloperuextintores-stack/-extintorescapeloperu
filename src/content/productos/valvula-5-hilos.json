@@ -1,0 +1,28 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Válvula de 5 hilos con manija roja",
+  "titulo_corto": "Válvula 5 hilos",
+  "familia": "valvulas-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Válvula de repuesto de 5 hilos, con manija roja, para extintor.",
+  "imagen": "/images/uploads/ref/prod-valvula.jpg",
+  "imagen_alt": "Válvula de extintor con manija roja y manómetro",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Hilos",
+      "valor": "5"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja"
+    }
+  ],
+  "orden": 1,
+  "imagen_referencia": true,
+  "en_menu": false
+}

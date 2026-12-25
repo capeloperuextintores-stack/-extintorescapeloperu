@@ -1,13 +1,34 @@
 {
-  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
-  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "imagen": "/images/uploads/ref/prod-manguera-nitrilo.jpg",
+  "imagen_alt": "Mangueras contra incendio rojas enrolladas",
   "imagen_referencia": true,
-  "titulo": "Manguera de nitrilo",
-  "titulo_corto": "Manguera de nitrilo",
+  "titulo": "Manguera de nitrilo rojo de 1.5\" × 30 m",
+  "titulo_corto": "Nitrilo 1.5\"",
   "categoria": "accesorios",
-  "publico": ["Distribuidor"],
-  "resumen": "Importamos y vendemos mangueras de nitrilo. Consulte modelos y disponibilidad por WhatsApp.",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Manguera contra incendio de nitrilo rojo, 1.5 pulgadas × 30 metros.",
   "tipo": "Accesorio",
-  "en_menu": true,
-  "orden": 6
+  "en_menu": false,
+  "orden": 3,
+  "familia": "manguera-contra-incendio",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Nitrilo rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "1.5 pulgadas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Largo",
+      "valor": "30 m"
+    }
+  ]
 }

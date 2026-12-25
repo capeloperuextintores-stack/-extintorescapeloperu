@@ -1,5 +1,5 @@
 import type { Columna, MegaMenu } from './navegacion.ts';
-import { opcionesDePublico, primerosPorPublico, publicosDe } from './publico.ts';
+import { NOMBRE_PUBLICO, opcionesDePublico, primerosPorPublico, publicosDe } from './publico.ts';
 
 // Tipos estructurales: así este módulo no depende de astro:content.
 interface Entrada {
@@ -7,7 +7,7 @@ interface Entrada {
   data: { titulo: string; titulo_corto?: string; orden?: number; en_menu?: boolean };
 }
 interface Producto extends Entrada {
-  data: Entrada['data'] & { categoria: { id: string }; publico?: string[] };
+  data: Entrada['data'] & { categoria: { id: string }; publico?: string[]; familia?: { id: string } };
 }
 interface Servicio extends Entrada {
   data: Entrada['data'] & { grupo: string };
@@ -43,6 +43,33 @@ export function agruparPorCategoria<C extends Entrada, P extends Producto>(
   return mapa;
 }
 
+/** Los modelos de cada familia: id del producto principal -> sus modelos. */
+export function modelosPorFamilia<P extends Producto>(productos: P[]): Map<string, P[]> {
+  const mapa = new Map<string, P[]>();
+  for (const p of ordenar(productos)) {
+    const id = p.data.familia?.id;
+    if (!id) continue;
+    const madre = productos.find((x) => x.id === id);
+    if (!madre) throw new Error(`Producto "${p.id}" apunta a la familia "${id}", que no existe`);
+    if (madre.data.familia) throw new Error(`"${id}" ya es un modelo de otra familia: no puede tener modelos ("${p.id}")`);
+    mapa.set(id, [...(mapa.get(id) ?? []), p]);
+  }
+  return mapa;
+}
+
+/** Lo que sale en el catálogo general: sin los modelos. Una familia la ve quien pueda comprar alguno de sus modelos. */
+export function sinModelos<P extends Producto>(productos: P[]): P[] {
+  const familias = modelosPorFamilia(productos);
+  return productos
+    .filter((p) => !p.data.familia)
+    .map((p) => {
+      const modelos = familias.get(p.id);
+      if (!modelos) return p;
+      const publico = [...new Set(modelos.flatMap((m) => publicosDe(m.data)))].map((x) => NOMBRE_PUBLICO[x]);
+      return { ...p, data: { ...p.data, publico } };
+    });
+}
+
 /** Destacados primero y luego el resto, cada bloque en su orden, hasta `n`. */
 export function productosPortada<P extends Entrada & { data: { destacado?: boolean } }>(productos: P[], n = 12): P[] {
   return ordenar(productos)
@@ -76,15 +103,17 @@ export function megaMenuServicios(servicios: Servicio[]): MegaMenu {
 }
 
 /** Productos comparten categoría; servicios, grupo. Primero los que comparten clave, sin el actual. */
-export function relacionados<T extends Entrada & { data: { grupo?: string; categoria?: { id: string } } }>(
+export function relacionados<T extends Entrada & { data: { grupo?: string; categoria?: { id: string }; familia?: { id: string } } }>(
   actual: T,
   todos: T[],
   n = 3,
 ): T[] {
   const clave = (e: T) => e.data.grupo ?? e.data.categoria?.id;
   const otros = ordenar(todos).filter((e) => e.id !== actual.id);
-  const iguales = otros.filter((e) => clave(e) === clave(actual));
-  return [...iguales, ...otros.filter((e) => !iguales.includes(e))].slice(0, n);
+  // Primero sus hermanos de familia, después su categoría o grupo.
+  const hermano = (e: T) => !!actual.data.familia && e.data.familia?.id === actual.data.familia.id;
+  const peso = (e: T) => (hermano(e) ? 0 : clave(e) === clave(actual) ? 1 : 2);
+  return otros.sort((a, b) => peso(a) - peso(b)).slice(0, n);
 }
 
 export interface EntradaCotizacion { titulo: string; href: string; opciones: string[] }

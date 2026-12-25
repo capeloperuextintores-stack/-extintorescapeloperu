@@ -1,0 +1,44 @@
+{
+  "titulo": "Extintor de aluminio de 20 lb, cargado con CO2",
+  "titulo_corto": "CO2 aluminio 20 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-aluminio",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Extintor asiático de gas carbónico de 20 lb, con cilindro de aluminio, cargado con CO2. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-co2.jpg",
+  "imagen_alt": "Extintor rojo de gas carbónico con corneta negra",
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Cargado"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "20 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false
+}

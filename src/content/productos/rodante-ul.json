@@ -1,16 +1,22 @@
 {
+  "titulo": "Extintor rodante americano PQS-ABC con certificación UL",
+  "titulo_corto": "Rodante UL",
+  "titulo_cliente": "Extintor rodante americano PQS-ABC cargado, con certificación UL",
+  "categoria": "extintores-rodantes",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor rodante americano de polvo químico seco PQS-ABC, con certificación UL.",
   "imagen": "/images/uploads/ref/categoria-rodantes.jpg",
   "imagen_alt": "Extintor rodante rojo sobre ruedas junto a un armario rojo, en exterior",
   "imagen_referencia": true,
-  "categoria": "extintores-rodantes",
-  "publico": ["Cliente final"],
-  "presentaciones": ["Cargado", "Vacío"],
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
-  "titulo": "Extintor rodante americano PQS-ABC con certificación UL",
-  "titulo_corto": "Rodante UL",
-  "resumen": "Extintor rodante americano de polvo químico seco PQS-ABC, con certificación UL.",
   "clases_fuego": [
     "A",
     "B",

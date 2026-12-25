@@ -1,0 +1,43 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manómetro de 140 PSI",
+  "titulo_corto": "140 PSI",
+  "familia": "manometros",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetro de 140 PSI con esfera de 37 mm, para extintores.",
+  "imagen": "/images/uploads/34.jpg",
+  "imagen_alt": "Manómetro de carátula roja y verde, visto de frente y por la rosca",
+  "capacidades": [
+    "Rosca M10 con O-ring",
+    "Rosca M10 sin O-ring",
+    "Rosca M8 sin O-ring"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Presión",
+      "valor": "140 PSI"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro de la esfera",
+      "valor": "37 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Pewhuen"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M10 con o sin O-ring; M8 sin O-ring"
+    }
+  ],
+  "orden": 4,
+  "imagen_referencia": true,
+  "en_menu": false
+}

@@ -1,12 +1,14 @@
 {
-  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
-  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "imagen": "/images/uploads/ref/prod-manguera-pqs.jpg",
+  "imagen_alt": "Manguera negra corta para extintor",
   "imagen_referencia": true,
-  "titulo": "Manguera para extintor",
-  "titulo_corto": "Manguera para extintor",
+  "titulo": "Mangueras para extintor de PQS",
+  "titulo_corto": "Mangueras PQS",
   "categoria": "accesorios",
-  "publico": ["Distribuidor"],
-  "resumen": "Importamos y vendemos mangueras para extintor. Consulte modelos y disponibilidad por WhatsApp.",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Mangueras de repuesto para extintores de PQS, con boca redonda o boca plana (pato).",
   "tipo": "Accesorio",
   "en_menu": true,
   "orden": 3

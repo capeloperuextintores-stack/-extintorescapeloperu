@@ -1,0 +1,14 @@
+---
+// Título o resumen del producto: si cambia entre cargado y vacío, cada público ve el suyo.
+import type { CollectionEntry } from 'astro:content';
+import { textosPublico } from '../lib/publico';
+interface Props {
+  d: CollectionEntry<'productos'>['data'];
+  campo: 'titulo' | 'resumen';
+}
+const { d, campo } = Astro.props;
+// La cifra y su unidad no se separan al saltar de línea.
+const textos = textosPublico(d, campo).map((t) => ({ ...t, texto: t.texto.replace(/(\d) (?=(?:kg|lb|L|gal)\b)/g, '$1\u00a0') }));
+---
+
+{textos.map((t) => (t.para ? <span data-para={t.para}>{t.texto}</span> : t.texto))}

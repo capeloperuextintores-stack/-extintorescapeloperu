@@ -9,6 +9,8 @@ export const EVENTO_PUBLICO = 'publico:cambio';
 
 const NOMBRES: Record<string, Publico> = { 'Cliente final': 'final', Distribuidor: 'distribuidor' };
 
+export const NOMBRE_PUBLICO: Record<Publico, 'Cliente final' | 'Distribuidor'> = { final: 'Cliente final', distribuidor: 'Distribuidor' };
+
 /** A quién se le muestra un producto; sin marcar, a los dos. */
 export function publicosDe(d: { publico?: string[] }): Publico[] {
   const lista = PUBLICOS.filter((p) => d.publico?.some((n) => NOMBRES[n] === p));
@@ -22,6 +24,24 @@ export const paraDe = (publicos: Publico[]): Publico | undefined => (publicos.le
 export function opcionesDePublico(opciones: string[], publico: Publico): string[] {
   const suyas = opciones.filter((o) => /(^|· )Vacío$/.test(o) === (publico === 'distribuidor'));
   return suyas.length ? suyas : opciones;
+}
+
+interface Textos {
+  titulo: string;
+  titulo_cliente?: string;
+  titulo_distribuidor?: string;
+  resumen: string;
+  resumen_cliente?: string;
+  resumen_distribuidor?: string;
+  publico?: string[];
+}
+/** Título o resumen que ve cada público; una sola entrada, sin `para`, si es el mismo para todos. */
+export function textosPublico(d: Textos, campo: 'titulo' | 'resumen'): { texto: string; para?: Publico }[] {
+  const suyo = { final: d[`${campo}_cliente`] || d[campo], distribuidor: d[`${campo}_distribuidor`] || d[campo] };
+  const publicos = publicosDe(d);
+  return publicos.length === 1 || suyo.final === suyo.distribuidor
+    ? [{ texto: suyo[publicos[0]] }]
+    : publicos.map((para) => ({ texto: suyo[para], para }));
 }
 
 export const unirOpcion = (...partes: (string | undefined)[]): string => partes.filter(Boolean).join(' · ');
@@ -56,5 +76,6 @@ export function fijarPublico(publico: Publico): void {
   } catch {
     // Sin almacenamiento, la elección dura lo que dure la página.
   }
+  document.documentElement.dataset.publicoElegido = '';
   pintarPublico(publico);
 }

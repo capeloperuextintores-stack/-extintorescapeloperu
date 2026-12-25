@@ -1,0 +1,16 @@
+{
+  "categoria": "senalizacion-y-emergencia",
+  "tipo": "Señalización",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "en_menu": true,
+  "titulo": "Botiquín de primeros auxilios",
+  "titulo_corto": "Botiquín",
+  "resumen": "Botiquín de primeros auxilios para empresas, locales y vehículos. Consulte modelos por WhatsApp.",
+  "orden": 3,
+  "imagen": "/images/uploads/ref/prod-botiquin.jpg",
+  "imagen_alt": "Botiquín metálico blanco con una cruz roja",
+  "imagen_referencia": true
+}

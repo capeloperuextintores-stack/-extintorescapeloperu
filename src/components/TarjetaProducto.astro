@@ -1,13 +1,13 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import AgregarCotizacion from './AgregarCotizacion.astro';
 import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import { opcionesProducto } from '../lib/catalogo';
-import { opcionesDePublico, paraDe, publicosDe, type Publico } from '../lib/publico';
-import { CLASES_FUEGO } from '../lib/clases-fuego';
-import { esRecorte } from '../lib/fotos';
+import { contarPublico, opcionesDePublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
+import TextoPublico from './TextoPublico.astro';
+import { esRecorte, razonFoto } from '../lib/fotos';
 
 interface Props {
   producto: CollectionEntry<'productos'>;
@@ -19,29 +19,25 @@ const { producto, categoria } = Astro.props;
 const d = producto.data;
 const publicos = publicosDe(d);
 const para = Astro.props.para ?? paraDe(publicos);
-const entrega = (p: Publico) => opcionesDePublico(d.presentaciones ?? [], p)[0];
 const href = `/productos/${categoria}/${producto.id}/`;
 const clases = d.clases_fuego ?? [];
 const recorte = !!d.imagen && (await esRecorte(d.imagen));
-// En accesorios y señalización, "capacidades" son modelos con nombres largos: se eligen en la ficha.
-const deModelos = d.tipo === 'Accesorio' || d.tipo === 'Señalización';
-const capacidades = deModelos ? [] : (d.capacidades ?? []);
-const modelos = deModelos ? (d.capacidades?.length ?? 0) : 0;
-const datos: { nombre: string; valor?: string; para?: Publico }[] = [
-  { nombre: 'Agente', valor: d.agente },
-  { nombre: 'Origen', valor: d.origen },
-  ...publicos.map((p) => ({ nombre: 'Se entrega', valor: entrega(p)?.toLowerCase(), para: publicos.length > 1 ? p : undefined })),
-].filter((f) => f.valor && f.valor !== 'No aplica');
+// Una foto de escena vertical llena la tarjeta; el resto se ve entero encima del texto.
+const llena = !d.imagen || (!recorte && (await razonFoto(d.imagen)) < 0.9);
+const modelos = (await getCollection('productos')).filter((p) => p.data.familia?.id === producto.id);
+const opciones = d.capacidades ?? [];
+const entrega = (p: Publico) => (publicos.includes(p) ? opcionesDePublico(d.presentaciones ?? [], p)[0] : undefined);
+const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
+const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accion px-4 font-semibold text-white';
 ---
 
 <article
   data-clases={clases.join(' ')}
   data-para={para}
   data-producto
-  class="producto group relative flex flex-col overflow-clip rounded-xl border border-linea bg-superficie shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
+  class="producto sobre-marca group relative isolate flex aspect-[4/5] flex-col overflow-clip rounded-xl bg-noche text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
 >
-  <div class:list={['producto-escena relative aspect-[4/5] overflow-clip', recorte && 'escaparate', !d.imagen && 'sobre-marca bg-noche']}>
-    {recorte && <span aria-hidden="true" class="producto-calor" />}
+  <div class:list={['overflow-clip', llena ? 'absolute inset-0 -z-10' : 'escaparate relative min-h-0 flex-1', !d.imagen && 'flex items-center justify-center pb-24']}>
     {
       d.imagen ? (
         <Foto
@@ -52,76 +48,71 @@ const datos: { nombre: string; valor?: string; para?: Publico }[] = [
           width="800"
           height="1000"
           loading="lazy"
-          class:list={['producto-foto absolute inset-0 size-full', recorte ? 'recorte object-contain px-3 pt-9 pb-2 mix-blend-multiply' : 'object-cover object-[50%_75%]']}
+          class:list={['producto-foto absolute inset-0 size-full', recorte ? 'object-contain p-3 mix-blend-multiply' : 'object-cover']}
         />
       ) : (
-        <span class="producto-foto absolute inset-0 flex items-center justify-center gap-3 [&_svg]:text-llama">
-          {clases.length > 0 ? clases.map((c) => <ClaseFuego clase={c} tamano={clases.length > 2 ? 60 : 84} />) : <Icono name={d.tipo === 'Rodante' ? 'flame' : 'package'} class="size-24 opacity-80" />}
-        </span>
-      )
-    }
-    <div class="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-1.5 text-sm font-semibold">
-      {d.tipo && <span class="rounded-full bg-noche px-3 py-1 text-white">{d.tipo}{publicos.includes('distribuidor') && entrega('distribuidor') === 'Vacío' && <span data-para="distribuidor"> vacío</span>}</span>}
-      {d.certificacion === 'UL' && (
-        <span class="inline-flex items-center gap-1 rounded-full bg-superficie px-2.5 py-1 text-marca shadow-suave">
-          <Icono name="badge-check" class="size-4" />
-          <span class="sr-only">Certificado </span>UL
-        </span>
-      )}
-    </div>
-    {/* Al señalar o tocar la bandeja, dice para qué sirve cada clase. Va sobre el enlace de la tarjeta (z-10). */}
-    {
-      d.imagen && clases.length > 0 && (
-        <ul role="list" aria-label="Clases de fuego" class="producto-clases absolute z-10 bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-col rounded-lg bg-superficie p-1.5 shadow-suave">
-          {clases.map((c) => (
-            <li class="flex items-center">
-              <ClaseFuego clase={c} tamano={24} />
-              <span aria-hidden="true" class="producto-significado text-sm leading-tight font-medium">{CLASES_FUEGO[c].split(' (')[0]}</span>
-            </li>
-          ))}
-        </ul>
+        <Icono name={d.tipo === 'Accesorio' ? 'package' : d.tipo === 'Señalización' ? 'signpost' : 'flame'} class="size-24 text-white/25" />
       )
     }
   </div>
+  {llena && <div aria-hidden="true" class="producto-velo absolute inset-0 -z-10" />}
 
-  <div class="flex flex-1 flex-col p-4 pt-5">
+  {
+    (clases.length > 0 || certificado) && (
+      <div class="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+        {clases.length > 0 && (
+          <ul role="list" aria-label="Clases de fuego" class="flex gap-0.5 rounded-lg bg-superficie p-1 text-tinta shadow-suave">
+            {clases.map((c) => <li><ClaseFuego clase={c} tamano={24} /></li>)}
+          </ul>
+        )}
+        {certificado && (
+          <span class="ml-auto inline-flex min-h-8 items-center gap-1 rounded-full bg-superficie px-2.5 text-sm font-semibold text-marca shadow-suave">
+            <Icono name="badge-check" class="size-4" />
+            <span class="sr-only">Certificación </span>
+            {certificado}
+          </span>
+        )}
+      </div>
+    )
+  }
+
+  <div class="relative mt-auto p-4">
     <h3 class="producto-titulo">
-      <a data-estirado href={href} class="enlace-estirado">{d.titulo}</a>
+      <a data-estirado href={href} class="enlace-estirado"><TextoPublico d={d} campo="titulo" /></a>
     </h3>
-    {
-      datos.some((f) => f.nombre !== 'Se entrega') ? (
-        <dl class="mt-2.5 flex flex-wrap gap-x-4 gap-y-0.5 text-base">
-          {datos.map((f) => (
-            <div class="flex gap-1.5" data-para={f.para}>
-              <dt class="text-tinta-suave">{f.nombre}</dt>
-              <dd class="font-semibold">{f.valor}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <p class="mt-2.5 line-clamp-3 text-base text-tinta-suave">{d.resumen}</p>
-      )
-    }
-    {modelos > 1 && <p class="mt-2 text-base font-semibold">{modelos} modelos para elegir</p>}
-
-    <div class="mt-auto pt-4">
-      <AgregarCotizacion
-        tipo="producto"
-        slug={producto.id}
-        titulo={d.titulo}
-        opciones={opcionesProducto(d.capacidades, d.presentaciones)}
-        capacidades={capacidades}
-        presentaciones={d.presentaciones}
-        publicos={publicos}
-        variante="boton"
-      >
-        <a
-          href={href}
-          class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white"
-        >
-          Ver ficha<span class="sr-only"> de {d.titulo}</span>
-        </a>
-      </AgregarCotizacion>
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <p class="min-w-0 leading-tight font-medium text-white/85">
+        {
+          modelos.length > 0
+            ? PUBLICOS.map((p) => {
+                const n = contarPublico(modelos, p);
+                return <span data-para={p}>{n} {n === 1 ? 'modelo' : 'modelos'}</span>;
+              })
+            : opciones.length > 1
+              ? `${opciones.length} opciones`
+              : publicos.map((p) => entrega(p) && <span data-para={publicos.length > 1 ? p : undefined}>{entrega(p)}</span>)
+        }
+      </p>
+      {
+        modelos.length > 0 || opciones.length > 1 ? (
+          // El enlace del título ya cubre la tarjeta: esto solo lo señala.
+          <span aria-hidden="true" class={`${pastilla} group-hover:bg-accion-hover`}>
+            {modelos.length > 0 ? 'Ver modelos' : 'Elegir'}
+            <Icono name="arrow-right" class="size-5" />
+          </span>
+        ) : (
+          <AgregarCotizacion
+            tipo="producto"
+            slug={producto.id}
+            titulo={d.titulo}
+            opciones={opcionesProducto(d.capacidades, d.presentaciones)}
+            capacidad={opciones[0]}
+            presentaciones={d.presentaciones}
+            publicos={publicos}
+            variante="tarjeta"
+          />
+        )
+      }
     </div>
   </div>
 </article>
@@ -133,90 +124,17 @@ const datos: { nombre: string; valor?: string; para?: Publico }[] = [
     font-weight: 800;
     line-height: 1.06;
     letter-spacing: -0.005em;
-    color: var(--color-noche);
     text-wrap: balance;
   }
-  /* Resplandor detrás del producto: crece al pasar el ratón. */
-  .producto-calor {
-    position: absolute;
-    inset: 12% 8% 4%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(246 120 12 / 0.34), rgb(236 63 12 / 0.12) 62%, transparent);
-    opacity: 0;
-    scale: 0.6;
+  .producto-velo {
+    background-image: linear-gradient(to top, color-mix(in srgb, var(--color-noche) 94%, transparent) 22%, color-mix(in srgb, var(--color-noche) 70%, transparent) 40%, transparent 62%);
   }
-  .producto-significado {
-    max-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    opacity: 0;
-  }
-  @media (hover: hover) {
-    .producto:hover {
-      & .producto-calor {
-        opacity: 1;
-        scale: 1.15;
-      }
-    }
-  }
-  .producto-clases:hover .producto-significado {
-    max-width: 13rem;
-    padding-inline: 0.5rem 0.25rem;
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .producto {
-      transition:
-        box-shadow 0.35s ease-out,
-        border-color 0.35s;
-    }
-    .producto-calor {
-      transition:
-        opacity 0.35s ease-out,
-        scale 0.8s var(--ease-salida);
-    }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .producto-foto {
-      transition:
-        scale 0.7s var(--ease-salida),
-        rotate 0.7s var(--ease-salida);
+      transition: scale 0.6s var(--ease-salida);
     }
-    .producto-significado {
-      transition:
-        max-width 0.45s var(--ease-salida),
-        padding 0.45s var(--ease-salida),
-        opacity 0.25s;
-    }
-    @media (hover: hover) {
-      .producto:hover {
-        border-color: rgb(236 63 12 / 0.45);
-        box-shadow: var(--shadow-elevada);
-        & .producto-foto {
-          scale: 1.08;
-        }
-        & .recorte {
-          scale: 1.12;
-          rotate: -4deg;
-        }
-      }
-    }
-    /* Al bajar por la página, el producto sube a su sitio. */
-    @supports (animation-timeline: view()) {
-      .producto {
-        --al-bajar: view();
-      }
-      .producto-foto {
-        animation: producto-sube linear both;
-        animation-timeline: var(--al-bajar);
-        animation-range: entry 5% entry 75%;
-      }
-    }
-  }
-  @keyframes producto-sube {
-    from {
-      transform: translateY(16%) scale(0.86);
-    }
-    to {
-      transform: none;
+    .producto:hover .producto-foto {
+      scale: 1.04;
     }
   }
 </style>

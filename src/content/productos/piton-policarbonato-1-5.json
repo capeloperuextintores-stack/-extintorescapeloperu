@@ -1,0 +1,26 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pitón de policarbonato de 1.5\"",
+  "titulo_corto": "Policarbonato 1.5\"",
+  "familia": "pitones",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Pitón rociador de policarbonato para manguera contra incendio de 1.5 pulgadas.",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Policarbonato"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "1.5 pulgadas"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}

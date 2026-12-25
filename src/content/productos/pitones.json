@@ -1,0 +1,16 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pitones para manguera contra incendio",
+  "titulo_corto": "Pitones",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Pitones rociadores de policarbonato o de bronce para mangueras de 1.5 y 2.5 pulgadas.",
+  "imagen": "/images/uploads/ref/prod-pitones.jpg",
+  "imagen_alt": "Dos pitones de bronce para manguera contra incendio",
+  "en_menu": true,
+  "orden": 6,
+  "imagen_referencia": true
+}

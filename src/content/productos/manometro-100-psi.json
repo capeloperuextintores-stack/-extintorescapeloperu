@@ -1,0 +1,48 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manómetro para agua de 100 PSI",
+  "titulo_corto": "100 PSI",
+  "familia": "manometros",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetro de 100 PSI con esfera de 37 mm, para extintores de agua.",
+  "imagen": "/images/uploads/34.jpg",
+  "imagen_alt": "Manómetro de carátula roja y verde, visto de frente y por la rosca",
+  "capacidades": [
+    "Rosca M10 con O-ring",
+    "Rosca M10 sin O-ring",
+    "Rosca M8 sin O-ring"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Presión",
+      "valor": "100 PSI"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro de la esfera",
+      "valor": "37 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Extintores de agua"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Pewhuen"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M10 con o sin O-ring; M8 sin O-ring"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false
+}

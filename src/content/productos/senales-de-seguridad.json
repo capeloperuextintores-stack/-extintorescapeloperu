@@ -1,0 +1,16 @@
+{
+  "categoria": "senalizacion-y-emergencia",
+  "tipo": "Señalización",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "en_menu": true,
+  "titulo": "Señales de seguridad",
+  "titulo_corto": "Señales",
+  "resumen": "Señales de salida, extintor, riesgo eléctrico, zona segura, aforo y otras.",
+  "imagen": "/images/uploads/letreros-seguridad.jpg",
+  "imagen_alt": "Señales de seguridad: salida, extintor, riesgo eléctrico, zona segura y otras",
+  "imagen_referencia": false,
+  "orden": 1
+}

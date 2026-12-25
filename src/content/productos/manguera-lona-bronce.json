@@ -1,0 +1,39 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manguera de lona blanca de 1.5\" × 30 m, acoples de bronce",
+  "titulo_corto": "Lona 1.5\", acoples de bronce",
+  "familia": "manguera-contra-incendio",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Manguera contra incendio de lona blanca, 1.5 pulgadas × 30 metros, con acoples de bronce.",
+  "imagen": "/images/uploads/ref/prod-manguera-lona.jpg",
+  "imagen_alt": "Manguera contra incendio de lona blanca enrollada",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Lona blanca"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "1.5 pulgadas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Largo",
+      "valor": "30 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acoples",
+      "valor": "Bronce"
+    }
+  ],
+  "orden": 1,
+  "imagen_referencia": true,
+  "en_menu": false
+}

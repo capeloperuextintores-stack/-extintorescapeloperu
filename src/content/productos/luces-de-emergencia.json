@@ -2,11 +2,14 @@
   "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
   "imagen_alt": "Señal luminosa verde de salida de emergencia encendida",
   "imagen_referencia": true,
-  "titulo": "Luces de emergencia",
-  "titulo_corto": "Luces de emergencia",
+  "titulo": "Lámparas de emergencia",
+  "titulo_corto": "Lámparas de emergencia",
   "categoria": "senalizacion-y-emergencia",
-  "publico": ["Cliente final"],
-  "resumen": "Luces de emergencia. Consulte modelos y disponibilidad por WhatsApp.",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Lámparas de emergencia. Consulte modelos y disponibilidad por WhatsApp.",
   "tipo": "Señalización",
   "en_menu": true,
   "orden": 2

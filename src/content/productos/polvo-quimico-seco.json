@@ -1,0 +1,30 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Polvo químico seco para recarga",
+  "titulo_corto": "Polvo químico",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Polvo químico seco Chempro, asiático y con certificación ISO, para recargar extintores.",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "agente": "PQS",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Chempro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "Asiática"
+    }
+  ],
+  "en_menu": true,
+  "orden": 3,
+  "imagen": "/images/uploads/ref/prod-polvo.jpg",
+  "imagen_alt": "Saco blanco abierto con polvo químico amarillo",
+  "imagen_referencia": true
+}

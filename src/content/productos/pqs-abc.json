@@ -1,11 +1,18 @@
 {
-  "titulo": "Extintor portátil asiático PQS-ABC",
+  "titulo": "Extintor portátil asiático PQS ABC",
   "titulo_corto": "PQS",
+  "titulo_cliente": "Extintor portátil asiático cargado con polvo químico seco ABC",
+  "titulo_distribuidor": "Extintor portátil asiático PQS vacío, incluye accesorios",
   "categoria": "extintores-portatiles",
-  "publico": ["Cliente final", "Distribuidor"],
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
   "resumen": "Extintor multiusos de polvo químico seco para fuegos A, B y C. Seguro en equipos eléctricos (no conductor).",
-  "imagen": "/images/uploads/extintor portatil polvo quimico seco abc modelo asiatico.png",
-  "imagen_alt": "Extintor rojo de polvo químico seco con etiqueta de Extintores Capelo Perú y los símbolos A, B y C",
+  "resumen_cliente": "Cargado con polvo químico seco ABC, para fuegos A, B y C. Seguro en equipos eléctricos. Con certificación ISO.",
+  "resumen_distribuidor": "Vacío, para recargar con PQS ABC. Incluye manguera, correa portamanguera y gancho de pared. Con certificación ISO.",
+  "imagen": "/images/uploads/ref/prod-pqs-9-kg.jpg",
+  "imagen_alt": "Extintor rojo de polvo químico seco de 9 kg con etiqueta de Extintores Capelo Perú",
   "imagen_referencia": false,
   "galeria": [],
   "clases_fuego": [
@@ -15,11 +22,15 @@
   ],
   "agente": "PQS",
   "tipo": "Portátil",
-  "certificacion": "Sin certificación",
+  "certificacion": "ISO",
   "origen": "Asiático",
   "capacidades": [
+    "1 kg",
     "2 kg",
-    "4 kg"
+    "4 kg",
+    "6 kg",
+    "9 kg",
+    "12 kg"
   ],
   "presentaciones": [
     "Cargado",
@@ -67,54 +78,9 @@
       "valor": "3 a 4 m"
     },
     {
-      "grupo": "2 kg",
-      "nombre": "Válvula",
-      "valor": "Aluminio, rosca M30-5"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Altura",
-      "valor": "31 cm"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Diámetro",
-      "valor": "11 cm"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Peso vacío",
-      "valor": "1.4 kg"
-    },
-    {
-      "grupo": "2 kg",
-      "nombre": "Peso cargado",
-      "valor": "3.4 kg"
-    },
-    {
-      "grupo": "4 kg",
-      "nombre": "Válvula",
-      "valor": "Aluminio, rosca M30-8"
-    },
-    {
-      "grupo": "4 kg",
-      "nombre": "Altura",
-      "valor": "41 cm"
-    },
-    {
-      "grupo": "4 kg",
-      "nombre": "Diámetro",
-      "valor": "13 cm"
-    },
-    {
-      "grupo": "4 kg",
-      "nombre": "Peso vacío",
-      "valor": "1.9 kg"
-    },
-    {
-      "grupo": "4 kg",
-      "nombre": "Peso cargado",
-      "valor": "5.9 kg"
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Manguera, correa portamanguera y gancho de pared"
     }
   ],
   "descripcion": "Extintor multiusos de polvo químico seco a base de fosfato monoamónico, fluidizado y siliconado. Actúa sobre fuegos A, B y C y es seguro en equipos eléctricos (no conductor).\n\n## Usos recomendados\n\n- Hogares: cocinas, cocheras y almacenes.\n- Oficinas: equipos electrónicos y documentos.\n- Vehículos.\n- Industrias con maquinaria.\n\n## Mantenimiento\n\nInspección mensual, recarga anual y prueba hidrostática según la normativa local.",

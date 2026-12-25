@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import BarraSuperior from '../components/BarraSuperior.astro';
+import AvisoPublico from '../components/AvisoPublico.astro';
 import Cabecera from '../components/Cabecera.astro';
 import PiePagina from '../components/PiePagina.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
@@ -39,7 +40,9 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
       try {
         const r = document.documentElement;
         if (r.hasAttribute('data-publico-fijo')) localStorage.setItem('capelo-publico', r.dataset.publico);
-        else if (localStorage.getItem('capelo-publico') === 'distribuidor') r.dataset.publico = 'distribuidor';
+        const elegido = localStorage.getItem('capelo-publico');
+        if (elegido) r.dataset.publicoElegido = '';
+        if (elegido === 'distribuidor') r.dataset.publico = elegido;
       } catch {}
     </script>
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
@@ -66,6 +69,7 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     </a>
     <BarraSuperior />
     <Cabecera />
+    <AvisoPublico />
     <main
       id="contenido"
       tabindex="-1"

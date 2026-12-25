@@ -63,6 +63,19 @@ collections:
         search_fields: [titulo]
         display_fields: [titulo]
         hint: Si borra una categoría con productos, la web no se actualiza hasta corregirlos
+      - name: familia
+        label: ¿Es un modelo de otro producto?
+        widget: relation
+        collection: productos
+        value_field: '{{slug}}'
+        search_fields: [titulo]
+        display_fields: [titulo]
+        required: false
+        hint: "Elija el producto principal (p. ej. Manómetros) y este saldrá dentro de su página. Vacío: sale en el catálogo general"
+      - { name: titulo_cliente, label: Título para cliente final, widget: string, required: false, hint: "P. ej. «Extintor PQS ABC de 6 kg, cargado». Vacío: se usa el título" }
+      - { name: titulo_distribuidor, label: Título para distribuidor, widget: string, required: false, hint: "P. ej. «Extintor PQS de 6 kg vacío, incluye accesorios». Vacío: se usa el título" }
+      - { name: resumen_cliente, label: Resumen para cliente final, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
+      - { name: resumen_distribuidor, label: Resumen para distribuidor, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
       - name: publico
         label: ¿A quién se le muestra?
         widget: select
@@ -104,7 +117,7 @@ collections:
         label: Certificación
         widget: select
         required: false
-        options: [Sin certificación, UL]
+        options: [Sin certificación, ISO, UL]
       - name: origen
         label: Origen
         widget: select
@@ -121,7 +134,7 @@ collections:
         multiple: true
         required: false
         options: [Cargado, Vacío]
-        hint: "La web muestra Cargado al cliente final y Vacío al distribuidor"
+        hint: "Marque Cargado, Vacío o los dos. Con los dos, el cliente final ve Cargado y el distribuidor ve Vacío"
       - name: especificaciones
         label: Especificaciones
         widget: list
@@ -447,6 +460,8 @@ collections:
           - { name: extintores_texto, label: Texto de extintores, widget: string, required: false }
           - { name: medidas_titulo, label: Título de medidas, widget: string }
           - { name: medidas_texto, label: Texto de medidas, widget: string, required: false }
+          - { name: cargados_titulo, label: Título de extintores cargados, widget: string, required: false }
+          - { name: cargados_texto, label: Texto de extintores cargados, widget: string, required: false }
           - { name: repuestos_titulo, label: Título de repuestos, widget: string }
           - { name: repuestos_texto, label: Texto de repuestos, widget: string, required: false }
           - { name: cierre_titulo, label: Título del cierre, widget: string }
