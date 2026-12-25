@@ -10,7 +10,7 @@
   "titulo_corto": "Botiquín",
   "resumen": "Botiquín de primeros auxilios para empresas, locales y vehículos. Consulte modelos por WhatsApp.",
   "orden": 3,
-  "imagen": "/images/uploads/ref/prod-botiquin.jpg",
-  "imagen_alt": "Botiquín metálico blanco con una cruz roja",
-  "imagen_referencia": true
+  "imagen": "/images/uploads/botiquines.jpg",
+  "imagen_alt": "Cuatro botiquines blancos de primeros auxilios con cruz, de mayor a menor tamaño",
+  "imagen_referencia": false
 }
