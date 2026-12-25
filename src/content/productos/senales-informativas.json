@@ -1,0 +1,23 @@
+{
+  "titulo": "Señales informativas",
+  "titulo_corto": "Informativas",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "senales-de-seguridad",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Aforo, servicios higiénicos y botiquín, para orientar a las personas en su local.",
+  "imagen": "/images/uploads/ref/prod-senal-informativas.jpg",
+  "imagen_alt": "Señal azul de aforo con tres personas y un espacio para el número",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Aforo",
+    "Servicios higiénicos",
+    "Botiquín"
+  ],
+  "descripcion": "¿Necesita otra señal u otra medida? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "en_menu": false,
+  "orden": 6
+}

@@ -1,0 +1,41 @@
+{
+  "titulo": "Señales de evacuación y emergencia",
+  "titulo_corto": "Evacuación",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "senales-de-seguridad",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Verdes. Indican la salida, la ruta de evacuación y las zonas seguras.",
+  "imagen": "/images/uploads/ref/prod-senal-evacuacion.jpg",
+  "imagen_alt": "Señal verde de salida con una persona corriendo y una flecha",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Salida",
+    "Entrada",
+    "Ruta de evacuación",
+    "Zona segura en casos de sismos"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Verde"
+    },
+    {
+      "grupo": "",
+      "nombre": "Significado",
+      "valor": "Condición segura: salidas, rutas y zonas seguras"
+    },
+    {
+      "grupo": "",
+      "nombre": "Referencia de color",
+      "valor": "NTP 399.010-1"
+    }
+  ],
+  "descripcion": "¿Necesita otra señal u otra medida? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "en_menu": false,
+  "orden": 1
+}
