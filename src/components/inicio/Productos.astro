@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Foto from '../Foto.astro';
+import TituloFuego from './TituloFuego.astro';
 import TarjetaProducto from '../TarjetaProducto.astro';
 import { agruparPorCategoria, ordenar, productosPortada } from '../../lib/catalogo';
 
@@ -20,14 +21,12 @@ const grupos = [
 
 <section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-productos>
-    <h2 id="productos-titulo" class="tipo-seccion text-noche">{inicio.productos_titulo}</h2>
-    <p class="tipo-entradilla mt-3">{inicio.productos_subtitulo}</p>
-
+    <TituloFuego id="productos-titulo" titulo={inicio.productos_titulo} subtitulo={inicio.productos_subtitulo}>
     <div
       data-pestanas
       aria-label="Filtrar productos"
       hidden
-      class="mt-8 flex max-w-full gap-1 overflow-x-auto rounded-xl border border-linea bg-superficie p-2 md:w-fit"
+      class="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-linea bg-superficie p-2"
     >
       {
         grupos.map((g) => (
@@ -41,6 +40,7 @@ const grupos = [
         ))
       }
     </div>
+    </TituloFuego>
 
     {
       grupos.map((g) => (

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
 import { GRUPOS_SERVICIO, ordenar, puntosIncluye, rotuloIncluye } from '../../lib/catalogo';
 
 interface Props {
@@ -11,9 +12,6 @@ interface Props {
 }
 const { titulo, subtitulo } = Astro.props;
 const servicios = ordenar(Astro.props.servicios);
-// El título se anima letra por letra; la última palabra va en rojo fuego.
-const palabras = titulo.trim().split(/\s+/);
-let letra = 0;
 const iconos = { Mantenimiento: 'wrench', Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const;
 const filtros = [
   { nombre: 'Todos', total: servicios.length },
@@ -26,19 +24,8 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
 
 <section id="servicios" class="overflow-x-clip bg-superficie py-16" aria-labelledby="titulo-servicios">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-servicios>
-    <div class="flex flex-col items-center text-center">
-      <h2 id="titulo-servicios" class="servicios-titulo text-noche">
-        <span class="sr-only">{titulo}</span>
-        <span aria-hidden="true" class="flex flex-wrap justify-center gap-x-[0.22em]">
-          {palabras.map((p, i) => (
-            <span class:list={['servicios-palabra', i === palabras.length - 1 && 'servicios-fuego']}>{[...p].map((l) => <span class="servicios-letra" style={`--l:${letra++}`}>{l}</span>)}</span>
-          ))}
-        </span>
-      </h2>
-      {subtitulo && <p class="servicios-sube tipo-entradilla mt-3 text-balance">{subtitulo}</p>}
-    </div>
-
-    <div class="servicios-sube mt-6 flex items-center justify-center gap-2" style="--l:6">
+    <TituloFuego id="titulo-servicios" titulo={titulo} subtitulo={subtitulo}>
+    <div class="flex items-center justify-center gap-2">
     <div data-filtros role="group" aria-label="Filtrar servicios por grupo" hidden class="flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-full bg-papel p-1">
       {
         filtros.map((f, i) => (
@@ -67,6 +54,7 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
       <Icono name="play" class="hidden size-5 group-aria-pressed/mov:block" />
     </button>
     </div>
+    </TituloFuego>
 
     {/* Celular: fila que se desliza con el dedo. Desde sm, rejilla. */}
     <ul
@@ -185,27 +173,6 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
 </section>
 
 <style>
-  .servicios-titulo {
-    font-size: clamp(2.125rem, 1.75rem + 1.6vw, 3.25rem);
-    font-stretch: 62%;
-    font-weight: 850;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-  .servicios-palabra {
-    display: inline-flex;
-    overflow: clip;
-    padding-block: 0.08em;
-  }
-  .servicios-letra {
-    display: inline-block;
-  }
-  /* Rojo fuego: 3,7:1 sobre blanco, suficiente para letra de este tamaño. */
-  .servicios-fuego {
-    color: #ec3f0c;
-  }
   .servicio-dato {
     display: grid;
     grid-template-rows: 1fr;
@@ -296,27 +263,6 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
     .servicio {
       perspective: 60rem;
     }
-    /* Entrada: las letras suben por turnos y "servicios" se enciende; detrás, el texto y los filtros. */
-    [data-espera] .servicios-letra {
-      translate: 0 115%;
-    }
-    [data-espera] .servicios-sube {
-      opacity: 0;
-      translate: 0 1.25rem;
-    }
-    [data-entra] .servicios-letra {
-      animation: letra-sube 0.7s var(--ease-salida) calc(var(--l) * 35ms) backwards;
-    }
-    [data-entra] .servicios-fuego .servicios-letra {
-      animation:
-        letra-sube 0.7s var(--ease-salida) calc(var(--l) * 35ms) backwards,
-        encender 1.1s ease-out calc(var(--l) * 35ms) backwards,
-        brasa 6s ease-in-out calc(2s + var(--l) * 90ms) infinite;
-      animation-play-state: running, running, var(--respira, paused);
-    }
-    [data-entra] .servicios-sube {
-      animation: texto-sube 0.7s var(--ease-salida) calc(0.35s + var(--l, 0) * 25ms) backwards;
-    }
     .servicio-tarjeta {
       rotate: var(--giro, 0 0 1 0deg);
       transition:
@@ -404,38 +350,6 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
       }
     }
   }
-  @keyframes letra-sube {
-    from {
-      translate: 0 115%;
-    }
-  }
-  @keyframes texto-sube {
-    from {
-      opacity: 0;
-      translate: 0 1.25rem;
-    }
-  }
-  @keyframes encender {
-    from {
-      color: var(--color-noche);
-    }
-    45% {
-      color: var(--color-llama);
-    }
-  }
-  /* Una ola de calor recorre la palabra cada 6 s. */
-  @keyframes brasa {
-    0%,
-    24%,
-    100% {
-      color: #ec3f0c;
-      transform: none;
-    }
-    10% {
-      color: #f57012;
-      transform: translateY(-5%);
-    }
-  }
   @keyframes respirar {
     from {
       scale: 1;
@@ -521,20 +435,6 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
       mover();
     }).observe(lista);
     movimiento.hidden = false;
-
-    // La entrada solo se prepara si la sección aún no se ve: nada visible desaparece.
-    const cabeza = raiz.querySelector<HTMLElement>('.servicios-titulo')!;
-    if (cabeza.getBoundingClientRect().top > innerHeight) raiz.setAttribute('data-espera', '');
-    new IntersectionObserver(
-      ([e], o) => {
-        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-        o.disconnect();
-        raiz.removeAttribute('data-espera');
-        raiz.setAttribute('data-entra', '');
-      },
-      { rootMargin: '0px 0px -12% 0px' },
-    ).observe(cabeza);
-
     for (const li of items) {
       const tarjeta = li.querySelector<HTMLElement>('.servicio-tarjeta')!;
       const boton = tarjeta.querySelector<HTMLButtonElement>('[data-detalle]')!;
