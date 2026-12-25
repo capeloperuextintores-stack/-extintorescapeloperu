@@ -1,5 +1,5 @@
 {
-  "intervalo_segundos": 7,
+  "intervalo_segundos": 5,
   "diapositivas": [
     {
       "titulo": "Extintor recargado,",
@@ -236,6 +236,96 @@
             "movil_x": 30.2,
             "movil_y": 49.4
           }
+        }
+      ]
+    },
+    {
+      "titulo": "El repuesto que",
+      "titulo_acento": "su extintor necesita",
+      "texto": "Vendemos válvulas, manómetros, mangueras, gabinetes y pedestales para extintores.",
+      "imagen_alt": "Válvula, manómetro y manguera para extintor",
+      "imagen_referencia": true,
+      "boton_texto": "Ver accesorios",
+      "boton_enlace": "/productos/accesorios/",
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp",
+      "icono": "package",
+      "etiqueta": "Repuestos",
+      "fondo": "/images/uploads/heroe-repuestos.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-repuestos.jpg",
+      "fondo_alt": "Válvula de extintor con su manómetro y una manguera negra sobre la mesa de un taller",
+      "pregunta": "¿Qué pieza busca?",
+      "opciones": [
+        {
+          "texto": "Válvula",
+          "respuesta": "Tenemos para extintores PQS, de CO2 y rodantes presurizados.",
+          "enlace_texto": "Ver válvulas",
+          "enlace": "/productos/accesorios/valvulas-para-extintor/",
+          "punto": {
+            "x": 67,
+            "y": 39.9,
+            "movil_x": 38.6,
+            "movil_y": 52.8
+          }
+        },
+        {
+          "texto": "Manómetro",
+          "respuesta": "Muestra si el extintor tiene la presión correcta.",
+          "enlace_texto": "Ver manómetros",
+          "enlace": "/productos/accesorios/manometros/",
+          "punto": {
+            "x": 58.6,
+            "y": 64.5,
+            "movil_x": 22.7,
+            "movil_y": 74
+          }
+        },
+        {
+          "texto": "Manguera",
+          "respuesta": "Tenemos para extintores portátiles y rodantes.",
+          "enlace_texto": "Ver mangueras",
+          "enlace": "/productos/accesorios/manguera-para-extintor/",
+          "punto": {
+            "x": 86.1,
+            "y": 57.4,
+            "movil_x": 75,
+            "movil_y": 67.9
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "Saber actuar",
+      "titulo_acento": "salva vidas",
+      "texto": "Curso intensivo de primeros auxilios básicos y soporte básico de vida para su personal.",
+      "imagen_alt": "Práctica de primeros auxilios",
+      "imagen_referencia": true,
+      "boton_texto": "Ver el curso",
+      "boton_enlace": "/servicios/primeros-auxilios/",
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp",
+      "icono": "heart-pulse",
+      "etiqueta": "Primeros auxilios",
+      "fondo": "/images/uploads/heroe-auxilios.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-auxilios.jpg",
+      "fondo_alt": "Una trabajadora practica RCP sobre un maniquí guiada por un instructor, junto a un botiquín abierto",
+      "pregunta": "¿Qué quiere aprender?",
+      "opciones": [
+        {
+          "texto": "RCP",
+          "respuesta": "El curso incluye RCP y soporte básico de vida."
+        },
+        {
+          "texto": "Atragantamiento",
+          "respuesta": "Enseñamos la maniobra de Heimlich para casos de asfixia."
+        },
+        {
+          "texto": "Heridas",
+          "respuesta": "Incluye heridas, contusiones y control de hemorragias."
+        },
+        {
+          "texto": "Quemaduras",
+          "respuesta": "Incluye el tratamiento de quemaduras."
         }
       ]
     }

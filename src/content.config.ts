@@ -132,7 +132,7 @@ const paginaUnica = (archivo: string) =>
 const logos = z.array(z.object({ nombre: z.string(), logo: opc(z.string()) })).default([]);
 
 // Los mismos nombres que en Icono.astro y en los select de public/admin/config.yml.
-const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'phone', 'whatsapp']);
+const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp']);
 const lugar = z.enum(['hogar', 'oficina', 'tienda', 'industria', 'vehiculo']);
 const tarjeta = { icono, titulo: z.string(), texto: z.string() };
 
@@ -196,7 +196,7 @@ const inicio = defineCollection({
             }),
         )
         .min(1)
-        .max(5),
+        .max(6),
       beneficios: z.array(z.object(tarjeta)),
       perfiles_titulo: z.string(),
       perfiles: z.array(

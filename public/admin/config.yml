@@ -259,7 +259,7 @@ collections:
             label_singular: Diapositiva
             widget: list
             min: 1
-            max: 5
+            max: 6
             fields:
               - { name: titulo, label: Título, widget: string }
               - { name: titulo_acento, label: Palabras destacadas del título, widget: string, required: false }
@@ -267,7 +267,7 @@ collections:
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px. Se muestra entera sobre fondo blanco; sin foto sale una gráfica de marca." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp] }
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
               - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
@@ -310,7 +310,7 @@ collections:
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
           - { name: perfiles_titulo, label: Título de perfiles, widget: string }
@@ -319,7 +319,7 @@ collections:
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
               - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
@@ -344,7 +344,7 @@ collections:
             fields:
               - { name: id, label: Identificador, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
               - { name: nombre, label: Nombre, widget: string }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp] }
           - name: plan_riesgos
             label: "Plan: riesgos"
             widget: list

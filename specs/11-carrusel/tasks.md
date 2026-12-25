@@ -71,8 +71,14 @@ Fotos reales de cámara, sin IA ni fundidos (el cliente rechazó las generadas),
 
 ## Avance y vista móvil (24-12-2026)
 
-- [x] Avance: 7 s por diapositiva. El cursor quieto no lo detiene; moverlo sobre un botón da 4 s y elegir una opción, 20 s. Pausan del todo el botón Pausar, el foco de teclado y `prefers-reduced-motion`.
+- [x] Avance: 5 s por diapositiva. El cursor no lo detiene (solo 1,5 s si va a un botón justo antes del cambio) y elegir una opción da 12 s. Pausan del todo el botón Pausar y el foco de teclado. Con `prefers-reduced-motion` avanza igual, sin barrido.
+- [x] Cambio: barrido con franja roja (0,85 s) y texto escalonado; el tema que viene avisa "Sigue en N s" y su foto se carga antes.
 - [x] Menos de 1024 px: título y texto sobre `fondo_movil` (vertical, `heroe-movil-*.jpg`), luego temas, pregunta, opciones, respuesta y WhatsApp.
 - [x] Al elegir, el botón verde dice "Cotizar esta opción" y lleva la opción al mensaje.
 - [x] Puntos sobre la foto (`opciones[].punto`, en %): tocarlos equivale a su botón y un foco de luz señala el objeto. Salen solo si todas las opciones lo tienen (hoy: Recarga, Venta y Señales). Si se cambia una foto, hay que corregir sus puntos en el panel.
 - [x] Menos de 1024 px: contenido centrado, pausa en la esquina de la foto; Venta sin el técnico para que los extintores se vean más grandes.
+
+## Seis temas (24-12-2026)
+
+- [x] Repuestos (`heroe-repuestos.jpg`, foto del cliente con puntos) y Primeros auxilios (`heroe-auxilios.jpg`, imagen de referencia hecha con Canva: reemplazar por una foto real del curso). Límite del panel: 6.
+- [x] Con más de 4 temas, la fila se desliza en móvil y tablet y centra el tema activo.
