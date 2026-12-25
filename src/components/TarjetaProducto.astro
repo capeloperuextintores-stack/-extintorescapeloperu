@@ -61,8 +61,8 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
     (clases.length > 0 || certificado) && (
       <div class="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
         {clases.length > 0 && (
-          <ul role="list" aria-label="Clases de fuego" class="flex gap-0.5 rounded-lg bg-superficie p-1 text-tinta shadow-suave">
-            {clases.map((c) => <li><ClaseFuego clase={c} tamano={24} /></li>)}
+          <ul role="list" aria-label="Clases de fuego" class="flex gap-1 [&_svg]:drop-shadow-md">
+            {clases.map((c) => <li><ClaseFuego clase={c} tamano={42} /></li>)}
           </ul>
         )}
         {certificado && (

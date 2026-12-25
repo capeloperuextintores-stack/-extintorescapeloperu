@@ -111,7 +111,7 @@ const enlaceAccion =
             </span>
             {clases.length > 0 && (
               <span class="flex flex-wrap gap-3">
-                {clases.map((c) => <ClaseFuego clase={c} tamano={56} />)}
+                {clases.map((c) => <ClaseFuego clase={c} tamano={76} />)}
               </span>
             )}
           </div>
@@ -148,10 +148,10 @@ const enlaceAccion =
       {eligeEntrega && <SelectorEntrega />}
       {
         clases.length > 0 && (
-          <ul class="flex flex-col gap-2">
+          <ul class="flex flex-col gap-3">
             {clases.map((c) => (
               <li>
-                <ClaseFuego clase={c} tamano={28} etiqueta />
+                <ClaseFuego clase={c} tamano={46} etiqueta />
               </li>
             ))}
           </ul>

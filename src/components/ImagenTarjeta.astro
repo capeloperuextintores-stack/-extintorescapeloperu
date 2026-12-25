@@ -70,10 +70,9 @@ const contener = ajuste === 'contain';
           </span>
         )}
         {clases.length > 0 ? (
-          // ClaseFuego pinta en text-marca; aquí va en llama para verse sobre el fondo marca.
-          <span class="flex flex-wrap gap-2 [&_svg]:text-llama">
+          <span class="flex flex-wrap gap-2">
             {clases.map((c) => (
-              <ClaseFuego clase={c} tamano={36} />
+              <ClaseFuego clase={c} tamano={48} />
             ))}
           </span>
         ) : (
