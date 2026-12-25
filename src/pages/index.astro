@@ -31,7 +31,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 ---
 
 <Base titulo={inicio.seo_titulo} descripcion={inicio.seo_descripcion} completo>
-  <HeroeSlider diapositivas={inicio.diapositivas} intervalo={inicio.intervalo_segundos} whatsapp={wa} />
+  <HeroeSlider diapositivas={inicio.diapositivas} intervalo={inicio.intervalo_segundos} whatsapp={wa} numero={sitio.whatsapp} saludo={sitio.saludo_whatsapp} />
   <Beneficios beneficios={inicio.beneficios} />
   <Perfiles titulo={inicio.perfiles_titulo} perfiles={inicio.perfiles} />
   <IndicePagina />

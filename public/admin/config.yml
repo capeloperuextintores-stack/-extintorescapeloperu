@@ -269,12 +269,25 @@ collections:
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
               - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
-              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "16:9, 1920×1080 px. Sin foto sale un fondo gráfico." }
+              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "16:9, 1920×1080 px, con lo importante a la derecha: el texto va a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
               - { name: boton2_enlace, label: Enlace del segundo botón, widget: string, required: false, hint: 'Ruta o la palabra whatsapp' }
+              - { name: pregunta, label: Pregunta al visitante, widget: string, required: false, hint: "Obligatoria si agrega opciones. Ejemplo: ¿Cómo está su extintor?" }
+              - name: opciones
+                label: Opciones de respuesta
+                label_singular: Opción
+                widget: list
+                required: false
+                max: 4
+                hint: "Hasta 4 botones. Al pulsar uno se muestra su respuesta y el botón de WhatsApp lleva esa opción."
+                fields:
+                  - { name: texto, label: Texto del botón, widget: string, hint: "Corto, por ejemplo: Ya venció" }
+                  - { name: respuesta, label: Respuesta, widget: text, hint: "Una o dos frases." }
+                  - { name: enlace_texto, label: Texto del enlace, widget: string, required: false, hint: "Ejemplo: Ver portátiles" }
+                  - { name: enlace, label: Enlace, widget: string, required: false, hint: "Ruta como /productos/extintores-portatiles/" }
           - name: beneficios
             label: Beneficios
             widget: list

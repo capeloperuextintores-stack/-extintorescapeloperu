@@ -1,25 +1,38 @@
 {
-  "intervalo_segundos": 6,
+  "intervalo_segundos": 8,
   "diapositivas": [
     {
-      "titulo": "Mantenimiento y recarga de extintores",
-      "titulo_acento": "nacionales e importados",
-      "texto": "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10, y le entregamos su extintor con tarjeta de control.",
+      "titulo": "Extintor recargado,",
+      "titulo_acento": "listo para actuar",
+      "texto": "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10. Se lo entregamos con su tarjeta de control.",
       "imagen_alt": "Técnico realizando el mantenimiento de un extintor",
       "imagen_referencia": true,
-      "boton_texto": "Ver servicios",
-      "boton_enlace": "/servicios/",
-      "boton2_texto": "Programar recarga",
-      "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
+      "boton_texto": "Programar recarga",
+      "boton_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
       "icono": "wrench",
       "etiqueta": "Recarga",
-      "fondo": "/images/uploads/ref/fondo-industrial.jpg",
-      "fondo_alt": "Varios extintores rojos apilados en una nave industrial en penumbra"
+      "fondo": "/images/uploads/heroe-recarga.jpg",
+      "fondo_alt": "Trabajador con casco apaga un incendio en una nave industrial con un extintor rojo",
+      "pregunta": "¿Cómo está su extintor?",
+      "opciones": [
+        {
+          "texto": "Ya venció",
+          "respuesta": "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos."
+        },
+        {
+          "texto": "Ya lo usé",
+          "respuesta": "Recárguelo aunque haya sido un solo disparo: después de usarlo puede perder presión."
+        },
+        {
+          "texto": "La aguja no está en verde",
+          "respuesta": "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes."
+        }
+      ]
     },
     {
-      "titulo": "Capacitación en uso y manejo",
-      "titulo_acento": "de extintores",
-      "texto": "Preparamos a su personal para reconocer el tipo de fuego y usar el extintor correcto ante un amago de incendio.",
+      "titulo": "Su personal,",
+      "titulo_acento": "preparado ante el fuego",
+      "texto": "Enseñamos a reconocer el tipo de fuego y a usar el extintor correcto, con práctica.",
       "imagen_alt": "Personal practicando el uso de un extintor",
       "imagen_referencia": true,
       "boton_texto": "Ver capacitaciones",
@@ -28,37 +41,95 @@
       "boton2_enlace": "whatsapp",
       "icono": "graduation-cap",
       "etiqueta": "Capacitación",
-      "fondo": "/images/uploads/ref/heroe-capacitacion.jpg",
-      "fondo_alt": "Personas practicando con un extintor sobre fuego real al aire libre"
+      "fondo": "/images/uploads/ref/heroe-capacitacion-practica.jpg",
+      "fondo_alt": "Mujer apaga una gran llamarada con un extintor durante una práctica al aire libre",
+      "pregunta": "¿Sabe qué extintor usar si arde…?",
+      "opciones": [
+        {
+          "texto": "Papel o madera",
+          "respuesta": "Es fuego clase A: agua, espuma o polvo químico ABC."
+        },
+        {
+          "texto": "Gasolina",
+          "respuesta": "Es fuego clase B: espuma, CO2 o polvo químico ABC. Nunca agua."
+        },
+        {
+          "texto": "Un tablero eléctrico",
+          "respuesta": "Es fuego clase C: CO2 o polvo químico ABC. Nunca agua."
+        },
+        {
+          "texto": "Aceite de cocina",
+          "respuesta": "Es fuego clase K: acetato de potasio. Nunca agua."
+        }
+      ]
     },
     {
-      "titulo": "Venta de extintores nacionales e importados",
-      "titulo_acento": "con certificación UL e ISO",
-      "texto": "Portátiles y rodantes, cargados o vacíos (para distribuidores). Elija agente y capacidad y arme su pedido de cotización.",
-      "imagen": "/images/uploads/pqs-abc.png",
-      "imagen_alt": "Extintor de polvo químico seco sobre pedestal con señal de extintor",
+      "titulo": "El extintor correcto",
+      "titulo_acento": "para cada riesgo",
+      "texto": "Portátiles y rodantes, con opciones de certificación UL. Cargados, o vacíos para distribuidores.",
       "boton_texto": "Ver extintores portátiles",
       "boton_enlace": "/productos/extintores-portatiles/",
-      "boton2_texto": "Ver extintores rodantes",
-      "boton2_enlace": "/productos/extintores-rodantes/",
       "icono": "shield-check",
-      "etiqueta": "Venta UL e ISO"
+      "etiqueta": "Venta",
+      "pregunta": "¿Qué necesita proteger?",
+      "opciones": [
+        {
+          "texto": "Casa u oficina",
+          "respuesta": "Un PQS ABC portátil cubre los riesgos más comunes.",
+          "enlace_texto": "Ver portátiles",
+          "enlace": "/productos/extintores-portatiles/"
+        },
+        {
+          "texto": "Equipos eléctricos",
+          "respuesta": "El CO2 no deja residuos en sus equipos.",
+          "enlace_texto": "Ver extintor de CO2",
+          "enlace": "/productos/extintores-portatiles/co2-bc/"
+        },
+        {
+          "texto": "Cocina de restaurante",
+          "respuesta": "Para aceites y grasas, acetato de potasio clase K.",
+          "enlace_texto": "Ver extintor clase K",
+          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/"
+        },
+        {
+          "texto": "Almacén o industria",
+          "respuesta": "Los rodantes llevan más carga para áreas grandes.",
+          "enlace_texto": "Ver rodantes",
+          "enlace": "/productos/extintores-rodantes/"
+        }
+      ],
+      "fondo": "/images/uploads/heroe-venta.jpg",
+      "fondo_alt": "Tres extintores rojos de distinto tamaño, uno de CO2, delante de un incendio",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Instalación de",
-      "titulo_acento": "señales de seguridad",
-      "texto": "Instalamos todo tipo de señalización para que las rutas de evacuación, los extintores y las zonas de riesgo se identifiquen a la vista.",
-      "imagen": "/images/uploads/conos-de-seguridad.png",
-      "imagen_alt": "Conos de seguridad",
+      "titulo": "Que todos sepan",
+      "titulo_acento": "por dónde salir",
+      "texto": "Instalamos señales de evacuación, de extintores y de zonas de riesgo, visibles desde lejos.",
       "boton_texto": "Ver señalización",
       "boton_enlace": "/productos/senalizacion-y-emergencia/",
       "boton2_texto": "Cotizar por WhatsApp",
       "boton2_enlace": "whatsapp",
       "icono": "signpost",
       "etiqueta": "Señales",
-      "fondo": "/images/uploads/ref/heroe-senales.jpg",
-      "fondo_alt": "Señal verde de salida (EXIT) iluminada en una pared",
-      "imagen_referencia": true
+      "fondo": "/images/uploads/ref/heroe-senales-salida.jpg",
+      "fondo_alt": "Señal de salida con flecha y figura corriendo, iluminada en verde en la oscuridad",
+      "imagen_referencia": true,
+      "pregunta": "¿Qué quiere señalizar?",
+      "opciones": [
+        {
+          "texto": "Rutas de evacuación",
+          "respuesta": "Salidas y flechas que guían hasta la zona segura."
+        },
+        {
+          "texto": "Extintores",
+          "respuesta": "Una señal sobre cada equipo para encontrarlo al instante."
+        },
+        {
+          "texto": "Zonas de riesgo",
+          "respuesta": "Advertencias a la vista antes de entrar al área."
+        }
+      ]
     }
   ],
   "servicios_titulo": "Nuestros servicios",

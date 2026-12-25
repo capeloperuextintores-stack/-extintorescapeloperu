@@ -13,4 +13,5 @@ referencias/
 # Copias generadas por `npm run imagenes`
 public/images/uploads/**/*-640.webp
 public/images/uploads/**/*-1280.webp
+public/images/uploads/**/*-1920.webp
 public/logo-capelo-320.webp

@@ -159,11 +159,21 @@ const inicio = defineCollection({
               boton_enlace: z.string(),
               boton2_texto: opc(z.string()),
               boton2_enlace: opc(z.string()),
+              pregunta: opc(z.string()),
+              opciones: z
+                .array(
+                  z.object({ texto: z.string(), respuesta: z.string(), enlace_texto: opc(z.string()), enlace: opc(z.string()) }),
+                )
+                .max(4)
+                .default([]),
             })
             .superRefine(conAlt)
             .superRefine((d, ctx) => {
               if (d.fondo && !d.fondo_alt) {
                 ctx.addIssue({ code: 'custom', path: ['fondo_alt'], message: 'fondo_alt es obligatorio si hay fondo' });
+              }
+              if (d.opciones.length && !d.pregunta) {
+                ctx.addIssue({ code: 'custom', path: ['pregunta'], message: 'pregunta es obligatoria si hay opciones' });
               }
             }),
         )

@@ -2,17 +2,24 @@
 import Icono from './Icono.astro';
 import Foto from './Foto.astro';
 import type { CollectionEntry } from 'astro:content';
+import { mensajeOpcion } from '../lib/heroe';
+import { enlaceWhatsApp } from '../lib/sitio';
 
 interface Props {
   diapositivas: CollectionEntry<'inicio'>['data']['diapositivas'];
   intervalo: number;
   /** Enlace wa.me del botón verde y de los botones cuyo enlace es la palabra "whatsapp". */
   whatsapp: string;
+  /** Número y saludo: arman el enlace de cada opción. */
+  numero: string;
+  saludo: string;
 }
-const { diapositivas, intervalo, whatsapp } = Astro.props;
+const { diapositivas, intervalo, whatsapp, numero, saludo } = Astro.props;
 const n = diapositivas.length;
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors';
-const esquina = 'pointer-events-none absolute size-7 border-white/50';
+const redondo = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/35 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20';
+// Móvil y tablet: la foto va arriba y entera a lo ancho.
+const franja = 'relative h-(--foto) shrink-0 overflow-hidden';
 ---
 
 <section
@@ -20,140 +27,168 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
   data-intervalo={intervalo}
   aria-roledescription="carrusel"
   aria-label="Destacados"
-  class="sobre-marca bg-noche py-3 text-white lg:py-5"
+  class="sobre-marca relative overflow-hidden bg-noche text-white [--columna:clamp(30rem,44vw,37rem)] [--foto:clamp(15rem,52vw,26rem)]"
 >
-  <div class="mx-auto flex max-w-7xl flex-col-reverse gap-3 px-4 sm:px-6 lg:flex-row-reverse lg:gap-4 lg:px-8">
-    {
-      n > 1 && (
-        // Va antes en el DOM para que el teclado llegue a la pausa antes que a las diapositivas.
-        <div data-controles class="flex min-w-0 flex-col gap-2 lg:w-72 lg:shrink-0 [@media(scripting:none)]:hidden">
-          <button
-            type="button"
-            data-pausa
-            aria-label="Pausar el carrusel"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-full lg:self-end border border-white/35 px-4 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20"
-          >
-            <span data-icono-pausa><Icono name="pause" class="size-4" /></span>
-            <span data-icono-play hidden><Icono name="play" class="size-4" /></span>
-            <span data-texto-pausa>Pausar</span>
-          </button>
-          <ul data-miniaturas class="flex snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none] lg:flex-1 lg:flex-col lg:overflow-visible lg:p-0">
+  {
+    n > 1 && (
+      // Va antes en el DOM para que el teclado llegue a la pausa antes que a las diapositivas.
+      <div data-controles class="absolute inset-x-0 top-(--foto) z-10 lg:pointer-events-none lg:top-auto lg:bottom-0 lg:bg-linear-to-t lg:from-noche lg:via-noche/85 lg:via-65% lg:to-transparent lg:pt-8 [@media(scripting:none)]:hidden">
+        <div data-temas class="pointer-events-auto mx-auto flex max-w-7xl items-center gap-1 px-3 pt-2 sm:gap-3 sm:px-6 lg:gap-6 lg:pt-0 lg:pr-24 lg:pb-4 lg:pl-8 min-[1400px]:pr-8">
+          <ul data-miniaturas class="grid min-w-0 flex-1 gap-1 sm:gap-3" style={`grid-template-columns: repeat(${n}, minmax(0, 1fr))`}>
             {diapositivas.map((d, i) => (
-              <li class="flex w-36 shrink-0 snap-start lg:w-auto lg:flex-1">
+              <li class="flex">
                 <button
                   type="button"
                   data-miniatura
                   aria-pressed={i === 0 ? 'true' : 'false'}
-                  class="group heroe-fondo relative flex min-h-24 w-full cursor-pointer flex-col items-start justify-between gap-2 overflow-hidden rounded-md border border-white/20 p-3 text-left transition-colors hover:border-white/60 active:border-white aria-pressed:border-accion aria-pressed:ring-1 aria-pressed:ring-accion"
+                  class="group relative flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-1 pt-2 text-center text-white/75 transition-colors hover:text-white active:text-llama aria-pressed:text-white lg:flex-row lg:justify-start lg:gap-3 lg:text-left"
                 >
-                  {d.fondo && (
-                    <>
-                      <Foto src={d.fondo} sizes="144px" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
-                      <span class="absolute inset-0 bg-linear-to-t from-noche/90 to-noche/35" />
-                    </>
-                  )}
-                  {/* Sin foto de fondo: el producto a la derecha, sin pisar icono ni texto. */}
-                  {!d.fondo && d.imagen && (
-                    <Foto src={d.imagen} sizes="80px" alt="" loading="lazy" class="absolute top-1 right-2 size-11 rounded bg-superficie object-contain p-0.5 lg:top-2 lg:h-[calc(100%-1rem)] lg:w-20" />
-                  )}
-                  <Icono name={d.icono} class="relative size-6 text-white/75 group-aria-pressed:text-llama" />
-                  <span class="relative text-sm leading-tight font-bold">{d.etiqueta}</span>
-                  <span aria-hidden="true" class="absolute inset-x-0 bottom-0 hidden h-1 bg-white/15 group-aria-pressed:block motion-reduce:!hidden">
+                  <span aria-hidden="true" class="absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-white/25 motion-reduce:group-aria-pressed:bg-accion">
                     <span data-progreso class="block h-full origin-left scale-x-0 bg-accion" />
                   </span>
+                  <Icono name={d.icono} class="size-5 shrink-0 group-aria-pressed:text-llama" />
+                  <span class="text-xs leading-tight font-semibold wrap-anywhere [font-stretch:85%] sm:text-sm sm:[font-stretch:100%]">{d.etiqueta}</span>
                 </button>
               </li>
             ))}
           </ul>
+          <div class="flex shrink-0 gap-2">
+            <button type="button" data-anterior aria-label="Diapositiva anterior" class={`${redondo} max-lg:hidden`}>
+              <Icono name="chevron-left" />
+            </button>
+            <button type="button" data-siguiente aria-label="Diapositiva siguiente" class={`${redondo} max-lg:hidden`}>
+              <Icono name="chevron-right" />
+            </button>
+            <button type="button" data-pausa aria-label="Pausar el carrusel" class={`${redondo} lg:min-w-32 lg:px-4`}>
+              <span data-icono-pausa><Icono name="pause" class="size-4" /></span>
+              <span data-icono-play hidden><Icono name="play" class="size-4" /></span>
+              <span data-texto-pausa class="max-lg:sr-only">Pausar</span>
+            </button>
+          </div>
         </div>
-      )
-    }
-    <div data-pista aria-live="polite" class="relative grid min-h-[500px] min-w-0 flex-1 overflow-hidden rounded-lg border border-white/15 lg:min-h-[580px]">
-      {
-        diapositivas.map((d, i) => {
-          const Titulo = i === 0 ? 'h1' : 'h2';
-          const esWhatsapp = d.boton2_enlace === 'whatsapp';
-          return (
-            // Todas en la misma celda: el alto no salta y el cambio es un fundido.
-            <div
-              data-diapositiva
-              data-activa={i === 0 ? '' : undefined}
-              role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${n}`}
-              class="heroe-fondo relative flex items-center [grid-area:1/1] not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200"
-            >
-              {d.fondo ? (
-                <>
-                  <Foto
-                    sizes="(max-width: 640px) 360px, 100vw"
-                    src={d.fondo}
-                    alt={d.fondo_alt}
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={i === 0 ? 'high' : undefined}
-                    class="absolute inset-0 size-full object-cover"
-                  />
-                  {/* Velo: AA también sobre una foto blanca. */}
-                  <div class="absolute inset-0 bg-noche/80 lg:bg-transparent lg:bg-linear-to-r lg:from-noche/95 lg:via-noche/80 lg:via-88% lg:to-noche/25" />
-                </>
-              ) : (
-                <>
-                  <div aria-hidden="true" class="heroe-trama absolute inset-0" />
-                  {!d.imagen && (
-                    <span aria-hidden="true" class="absolute -right-8 -bottom-8 text-white/10 lg:top-1/2 lg:right-10 lg:bottom-auto lg:-translate-y-1/2">
-                      <Icono name={d.icono} class="size-64 lg:size-96" />
-                    </span>
-                  )}
-                </>
-              )}
-              <div class:list={['relative flex w-full items-center justify-between px-5 py-10 sm:px-10', d.imagen && !d.fondo ? 'gap-4 lg:px-8 xl:gap-6 xl:px-12' : 'gap-6 lg:px-12']}>
-                <div class="max-w-3xl">
-                  <p class="tipo-etiqueta inline-flex items-center gap-2 rounded-sm bg-accion px-3 py-1">
-                    <Icono name={d.icono} class="size-4" />
-                    {d.etiqueta}
-                  </p>
-                  {/* Con imagen al lado la columna es angosta: el titular baja un paso para no pasar de 4 líneas. */}
-                  <Titulo class:list={['tipo-titulo mt-5 [font-stretch:62%]! [font-weight:850]! max-md:text-[2rem]! md:text-[3.5rem]! md:uppercase', d.imagen && !d.fondo ? 'lg:text-[2.75rem]! xl:text-[3.5rem]!' : 'lg:text-[3.125rem]! xl:text-[4.5rem]!']}>
-                    {d.titulo} {d.titulo_acento && <span class="block text-[color-mix(in_oklab,var(--color-accion),white_25%)]">{d.titulo_acento}</span>}
-                  </Titulo>
-                  {d.texto && <p class="tipo-entradilla mt-5 text-white/90!">{d.texto}</p>}
-                  <div class="mt-8 flex flex-wrap items-center gap-3">
-                    <a href={whatsapp} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14] hover:brightness-95 active:brightness-90`}>
-                      <Icono name="whatsapp" />
-                      {(esWhatsapp && d.boton2_texto) || 'Cotizar por WhatsApp'}
-                    </a>
-                    <a href={d.boton_enlace} class={`${boton} border border-white/50 hover:bg-white/10 active:bg-white/20`}>
-                      {d.boton_texto}
-                      <Icono name="arrow-right" />
-                    </a>
-                    {!esWhatsapp && d.boton2_texto && d.boton2_enlace && (
-                      <a href={d.boton2_enlace} class="inline-flex min-h-11 items-center px-2 font-semibold underline underline-offset-4 hover:text-llama active:text-llama">
-                        {d.boton2_texto}
-                      </a>
-                    )}
-                  </div>
-                </div>
-                {d.imagen && !d.fondo && (
-                  <Foto
-                    sizes="(min-width: 1280px) 176px, 112px"
-                    src={d.imagen}
-                    alt={d.imagen_alt}
-                    width="800"
-                    height="800"
-                    loading={i === 0 ? 'eager' : 'lazy'}
-                    class="hidden aspect-square w-28 shrink-0 rounded-lg bg-superficie object-contain p-2 lg:block xl:w-44 xl:p-4"
-                  />
+      </div>
+    )
+  }
+  <div data-pista aria-live="polite" class="grid touch-pan-y lg:min-h-[clamp(36rem,82svh,50rem)]">
+    {
+      diapositivas.map((d, i) => {
+        const Titulo = i === 0 ? 'h1' : 'h2';
+        const esWhatsapp = d.boton2_enlace === 'whatsapp';
+        const producto = !d.fondo && d.imagen;
+        return (
+          // Todas en la misma celda: el alto no salta y el cambio es un fundido.
+          <div
+            data-diapositiva
+            data-activa={i === 0 ? '' : undefined}
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`${i + 1} de ${n}`}
+            class:list={[
+              'relative flex min-w-0 flex-col [grid-area:1/1] lg:justify-center not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200',
+              !d.fondo && 'heroe-fondo',
+            ]}
+          >
+            {d.fondo ? (
+              <div class={`${franja} lg:absolute lg:inset-0 lg:h-auto`}>
+                <Foto
+                  data-foto
+                  sizes="100vw"
+                  src={d.fondo}
+                  alt={d.fondo_alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  class="size-full object-cover object-[90%_50%] lg:object-[100%_30%]"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-noche to-transparent lg:hidden" />
+                <div class="heroe-velo absolute inset-0 hidden lg:block" />
+              </div>
+            ) : (
+              <>
+                <div aria-hidden="true" class="heroe-trama absolute inset-0" />
+                {/* Sin foto ni producto: el icono del tema ocupa su lugar. */}
+                {!producto && (
+                  <span aria-hidden="true" class={`${franja} flex items-center justify-center text-white/10 lg:absolute lg:inset-y-0 lg:right-0 lg:left-1/2 lg:h-auto`}>
+                    <Icono name={d.icono} class="size-40 lg:size-96" />
+                  </span>
                 )}
+                {producto && (
+                  <div class={`${franja} bg-superficie p-4 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[55%] lg:h-auto xl:left-1/2 lg:px-10 lg:pt-10 lg:pb-28`}>
+                    <Foto
+                      data-foto
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      src={d.imagen!}
+                      alt={d.imagen_alt}
+                      width="800"
+                      height="800"
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={i === 0 ? 'high' : undefined}
+                      class="size-full object-contain"
+                    />
+                  </div>
+                )}
+              </>
+            )}
+            <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div data-texto class:list={['max-w-2xl py-6 lg:max-w-(--columna) lg:pb-20', n > 1 && 'max-lg:pt-20 [@media(scripting:none)]:max-lg:pt-6']}>
+                <Titulo class="tipo-titulo text-[2.25rem]! [font-stretch:62%]! [font-weight:850]! uppercase md:text-[3.25rem]! lg:text-[3rem]! xl:text-[3.5rem]!">
+                  {d.titulo} {d.titulo_acento && <span class="block text-[color-mix(in_oklab,var(--color-accion),white_25%)]">{d.titulo_acento}</span>}
+                </Titulo>
+                {d.texto && <p class="tipo-entradilla mt-4 text-white/90! lg:mt-3 lg:text-base!">{d.texto}</p>}
+                {d.opciones.length > 0 && (
+                  <div class="mt-5 lg:mt-4 [@media(scripting:none)]:hidden">
+                    <p id={`pregunta-${i}`} class="font-bold">{d.pregunta}</p>
+                    <div role="group" aria-labelledby={`pregunta-${i}`} class="mt-2 flex flex-wrap gap-2">
+                      {d.opciones.map((o) => (
+                        <button
+                          type="button"
+                          data-opcion
+                          data-wa={enlaceWhatsApp(numero, mensajeOpcion(saludo, d.etiqueta, o.texto))}
+                          aria-pressed="false"
+                          class="min-h-11 cursor-pointer rounded-full border border-white/45 px-4 text-sm font-semibold transition-colors hover:bg-white/10 active:bg-white/20 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-noche"
+                        >
+                          {o.texto}
+                        </button>
+                      ))}
+                    </div>
+                    {/* Todas en la misma celda: el alto queda reservado y elegir no mueve la página. */}
+                    <div class="mt-3 grid text-white/90 lg:mt-2">
+                      <p data-ayuda class="[grid-area:1/1] text-sm text-white/70">Elija una opción y le orientamos.</p>
+                      <div aria-live="polite" class="grid [grid-area:1/1]">
+                        {d.opciones.map((o) => (
+                          <p data-respuesta class="[grid-area:1/1] not-data-elegida:invisible">
+                            {o.respuesta}
+                            {o.enlace && (
+                              <a href={o.enlace} class="flex min-h-11 w-fit items-center font-semibold lg:ml-2 lg:inline lg:min-h-0 underline underline-offset-4 hover:text-llama active:text-llama">
+                                {o.enlace_texto || 'Ver más'}
+                              </a>
+                            )}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div class="mt-5 flex flex-wrap items-center gap-3 lg:mt-4 lg:gap-2">
+                  <a data-cta data-base={whatsapp} href={whatsapp} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14] hover:brightness-95 active:brightness-90`}>
+                    <Icono name="whatsapp" />
+                    {(esWhatsapp && d.boton2_texto) || 'Cotizar por WhatsApp'}
+                  </a>
+                  <a href={d.boton_enlace} class={`${boton} border border-white/50 hover:bg-white/10 active:bg-white/20`}>
+                    {d.boton_texto}
+                    <Icono name="arrow-right" />
+                  </a>
+                  {!esWhatsapp && d.boton2_texto && d.boton2_enlace && (
+                    <a href={d.boton2_enlace} class="inline-flex min-h-11 items-center px-2 font-semibold underline underline-offset-4 hover:text-llama active:text-llama">
+                      {d.boton2_texto}
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          );
-        })
-      }
-      <span aria-hidden="true" class={`${esquina} top-4 left-4 border-t-2 border-l-2`} />
-      <span aria-hidden="true" class={`${esquina} top-4 right-4 border-t-2 border-r-2`} />
-      <span aria-hidden="true" class={`${esquina} bottom-4 left-4 border-b-2 border-l-2`} />
-      <span aria-hidden="true" class={`${esquina} right-4 bottom-4 border-r-2 border-b-2`} />
-    </div>
+          </div>
+        );
+      })
+    }
   </div>
 </section>
 
@@ -172,18 +207,63 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
       linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
     background-size: 40px 40px;
   }
+  /* Velo ligado al fin de la columna de texto, no a un % de la pantalla: AA también sobre foto blanca. */
+  .heroe-velo {
+    --fin: calc(max(0px, (100% - 80rem) / 2) + 2rem + var(--columna));
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-noche) 94%, transparent),
+      color-mix(in srgb, var(--color-noche) 88%, transparent) var(--fin),
+      color-mix(in srgb, var(--color-noche) 45%, transparent) calc(var(--fin) + 7rem),
+      transparent calc(var(--fin) + 18rem)
+    );
+  }
+  /* Acercamiento lento de la foto activa; la que sale no salta durante el fundido. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-diapositiva] :global(img[data-foto]) {
+      transition: transform 0s 0.4s;
+    }
+    [data-diapositiva][data-activa] :global(img[data-foto]) {
+      transform: scale(1.05);
+      transition: transform 10s ease-out;
+
+      @starting-style {
+        transform: none;
+      }
+    }
+  }
 </style>
 
 <script>
+  import { direccionDeslizo } from '../lib/heroe';
+
   const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const heroe of document.querySelectorAll<HTMLElement>('[data-heroe]')) {
+    const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
+    /** Se completa si hay carrusel: elegir una opción lo deja en pausa. */
+    let pausar = () => {};
+
+    for (const d of diapositivas) {
+      const opciones = [...d.querySelectorAll<HTMLElement>('[data-opcion]')];
+      const respuestas = d.querySelectorAll<HTMLElement>('[data-respuesta]');
+      const cta = d.querySelector<HTMLAnchorElement>('[data-cta]')!;
+      opciones.forEach((opcion, i) =>
+        opcion.addEventListener('click', () => {
+          const elegida = opcion.getAttribute('aria-pressed') === 'true' ? -1 : i;
+          opciones.forEach((o, j) => o.setAttribute('aria-pressed', String(j === elegida)));
+          respuestas.forEach((r, j) => r.toggleAttribute('data-elegida', j === elegida));
+          d.querySelector('[data-ayuda]')!.classList.toggle('invisible', elegida >= 0);
+          cta.href = elegida < 0 ? cta.dataset.base! : opcion.dataset.wa!;
+          if (elegida >= 0) pausar();
+        }),
+      );
+    }
+
     const controles = heroe.querySelector<HTMLElement>('[data-controles]');
     if (!controles) continue;
     const pista = heroe.querySelector<HTMLElement>('[data-pista]')!;
-    const diapositivas = [...heroe.querySelectorAll<HTMLElement>('[data-diapositiva]')];
     const miniaturas = [...controles.querySelectorAll<HTMLElement>('[data-miniatura]')];
-    const lista = controles.querySelector<HTMLElement>('[data-miniaturas]')!;
     const pausa = controles.querySelector<HTMLElement>('[data-pausa]')!;
     const progresos = miniaturas.map((m) => m.querySelector<HTMLElement>('[data-progreso]')!);
     const duracion = Number(heroe.dataset.intervalo) * 1000;
@@ -193,6 +273,7 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
     let conFoco = false;
     let visible = true;
     let cuenta: Animation;
+    let toque: PointerEvent | null = null;
 
     // La barra de progreso es el reloj: al llenarse pasa a la siguiente.
     const reiniciar = () => {
@@ -215,12 +296,6 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
     const marcar = () => {
       miniaturas.forEach((m, i) => m.setAttribute('aria-pressed', String(i === actual)));
     };
-    // En la fila móvil, la activa queda a la vista sin desplazar la página.
-    // Solo al cambiar: medir al cargar forzaría un layout de toda la página.
-    const centrar = () => {
-      const item = miniaturas[actual].parentElement!;
-      lista.scrollTo({ left: item.offsetLeft - lista.offsetLeft - 4, behavior: reducido.matches ? 'auto' : 'smooth' });
-    };
     const ir = (i: number) => {
       const nueva = (i + diapositivas.length) % diapositivas.length;
       if (nueva === actual) return;
@@ -229,10 +304,15 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
       actual = nueva;
       diapositivas.forEach((d, j) => d.toggleAttribute('data-activa', j === actual));
       marcar();
-      centrar();
       reiniciar();
     };
+    pausar = () => {
+      pausado = true;
+      programar();
+    };
     miniaturas.forEach((m, i) => m.addEventListener('click', () => ir(i)));
+    controles.querySelector('[data-anterior]')!.addEventListener('click', () => ir(actual - 1));
+    controles.querySelector('[data-siguiente]')!.addEventListener('click', () => ir(actual + 1));
     pausa.addEventListener('click', () => {
       pausado = !pausado;
       // Al reproducir, el foco y el puntero que ya están aquí no frenan; volver a entrar sí.
@@ -245,14 +325,26 @@ const esquina = 'pointer-events-none absolute size-7 border-white/50';
       ir(actual + (e.key === 'ArrowLeft' ? -1 : 1));
       miniaturas[actual].focus();
     });
-    heroe.addEventListener('pointerenter', () => {
-      encima = true;
-      programar();
+    pista.addEventListener('pointerdown', (e) => {
+      toque = e.pointerType === 'mouse' || (e.target as Element).closest('a, button') ? null : e;
     });
-    heroe.addEventListener('pointerleave', () => {
-      encima = false;
-      programar();
+    pista.addEventListener('pointerup', (e) => {
+      const sentido = toque ? direccionDeslizo(e.clientX - toque.clientX, e.clientY - toque.clientY) : 0;
+      toque = null;
+      if (sentido) ir(actual + sentido);
     });
+    pista.addEventListener('pointercancel', () => (toque = null));
+    // El puntero solo frena sobre el texto o la barra, no sobre la foto.
+    for (const zona of heroe.querySelectorAll<HTMLElement>('[data-texto], [data-temas]')) {
+      zona.addEventListener('pointerenter', () => {
+        encima = true;
+        programar();
+      });
+      zona.addEventListener('pointerleave', () => {
+        encima = false;
+        programar();
+      });
+    }
     // Solo el foco de teclado pausa: un clic deja el foco puesto y no debe frenar.
     heroe.addEventListener('focusin', (e) => {
       conFoco = (e.target as Element).matches(':focus-visible');

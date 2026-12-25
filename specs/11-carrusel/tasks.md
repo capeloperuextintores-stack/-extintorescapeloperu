@@ -1,0 +1,60 @@
+# 11 · Carrusel de portada: foto grande e interactivo
+
+Pedido del cliente: la foto tiene que verse grande y corresponder al tema; más ancho y mejor distribuido; mejor contenido; más interactivo.
+Reglas: Impeccable (`reference/craft-floor.md`), luego ui-ux-pro-max. Tokens de `src/styles/global.css`. Sin dependencias nuevas.
+
+## T1 · Esquema, CMS y contenido
+- `diapositivas[]`: añadir `pregunta` (opcional) y `opciones` (lista 0-4 de `{ texto, respuesta, enlace_texto?, enlace? }`, por defecto `[]`). Si hay opciones, `pregunta` es obligatoria (superRefine). Lo mismo en `public/admin/config.yml`, con hints claros en español.
+- Hint de `fondo`: "16:9, 1920×1080 px, con lo importante a la derecha: el texto va a la izquierda".
+- Contenido de `inicio.json`, tal cual en la tabla de abajo.
+
+## T2 · Diseño de `HeroeSlider.astro`
+**Escritorio (lg+)**: sección a todo el ancho de la ventana, sin marco, sin esquinas decorativas y sin columna lateral. Alto `clamp(36rem, 82svh, 50rem)`. La foto cubre toda la sección (`object-cover`, posición derecha-centro). El texto va en el contenedor `max-w-7xl` de la web, columna izquierda de 36-38rem como máximo.
+Velo: degradado horizontal ligado al fin de la columna de texto (no a % de pantalla): casi opaco bajo el texto (AA aunque la foto sea blanca: texto ≥ 4.5, acento grande ≥ 3) y transparente ≈ 18rem después, de modo que la mitad derecha de la foto se vea limpia. Velo corto abajo para la barra de temas.
+**Móvil y tablet (< lg)**: la foto va ARRIBA, limpia y a todo el ancho (alto ≈ 52vw, mínimo 15rem, máximo 26rem; `object-position` 78 % centro) y se funde con `noche` en su borde inferior. Texto debajo, sobre `noche`. Nada de texto sobre foto.
+**Sin `fondo` pero con `imagen`** (Venta): la mitad derecha (lg) o la franja superior (móvil) es un panel `superficie` con el producto grande, entero (`object-contain`); el texto a la izquierda sobre la trama.
+**Barra de temas**: abajo, dentro del contenedor, sustituye a las miniaturas. Cuatro pestañas iguales en fila (icono + etiqueta + barra de progreso), más anterior, siguiente y pausa. En móvil: solo iconos con etiqueta corta que quepa a 360 px sin desplazar, y los tres controles en otra fila. Áreas ≥ 44 px. Va antes en el DOM que las diapositivas, como ahora.
+Titular: máximo 3 líneas en lg+, 4 en móvil. Se conservan `h1` en la primera y `h2` en el resto.
+Movimiento: fundido actual y un acercamiento lento de la foto activa (escala 1 → 1.05), solo `motion-safe`, solo transform.
+
+## T3 · Interacción
+- **Pregunta por diapositiva**: `pregunta` + `opciones` como botones (`aria-pressed`). Al elegir, aparece la `respuesta` en una región `aria-live="polite"`, con el enlace de la opción si tiene, y el botón verde pasa a un mensaje de WhatsApp con el tema y la opción ("Hola, … Recarga: ya lo usé"). Reutiliza el armado de enlaces wa.me de `src/lib/`. Volver a pulsar la opción la quita. La zona de respuesta reserva su alto: elegir no mueve la página ni recorta nada.
+- Elegir una opción deja el carrusel en pausa (el botón muestra "Reproducir").
+- **Deslizar** con el dedo (pointer/touch, umbral 48 px, solo si domina el eje horizontal, `touch-action: pan-y`); no se dispara al pulsar botones o enlaces.
+- Flechas del teclado en la barra, anterior y siguiente circulares.
+- La pausa por puntero solo cuando está sobre el texto o la barra, no sobre la foto. Todo lo demás (reproducir, `:focus-visible`, movimiento reducido, fuera de pantalla, `data-vista`, carga diferida, `fetchpriority` de la primera) se conserva.
+- Las diapositivas ocultas no reciben foco. Sin JS: se ve la primera con sus botones; pregunta y barra ocultas (`scripting:none`).
+
+## Contenido
+`intervalo_segundos`: 8. Conservar iconos, enlaces e `imagen_referencia` no mencionados.
+1. **Recarga** (wrench) — título "Extintor recargado," acento "listo para actuar". Texto: "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10. Se lo entregamos con su tarjeta de control." Fondo `/images/uploads/heroe-recarga.jpg`, alt "Técnico con guantes y gafas revisa el manómetro de un extintor rojo en el taller". Botones: "Programar recarga" → `/cotizacion/?tipo=servicio&slug=recarga-de-extintores`; segundo "Ver servicios" → `/servicios/`. Pregunta "¿Cómo está su extintor?":
+   - "Ya venció" → "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos."
+   - "Ya lo usé" → "Recárguelo aunque haya sido un solo disparo: después de usarlo puede perder presión."
+   - "La aguja no está en verde" → "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes."
+2. **Capacitación** (graduation-cap) — "Su personal," / "preparado ante el fuego". Texto: "Enseñamos a reconocer el tipo de fuego y a usar el extintor correcto, con práctica." Fondo `/images/uploads/ref/heroe-capacitacion-practica.jpg`, alt "Personas practicando con un extintor sobre fuego real al aire libre". Pregunta "¿Sabe qué extintor usar si arde…?":
+   - "Papel o madera" → "Es fuego clase A: agua, espuma o polvo químico ABC."
+   - "Gasolina" → "Es fuego clase B: espuma, CO2 o polvo químico ABC. Nunca agua."
+   - "Un tablero eléctrico" → "Es fuego clase C: CO2 o polvo químico ABC. Nunca agua."
+   - "Aceite de cocina" → "Es fuego clase K: acetato de potasio. Nunca agua."
+3. **Venta** (shield-check) — "El extintor correcto" / "para cada riesgo". Texto: "Portátiles y rodantes, con opciones de certificación UL. Cargados, o vacíos para distribuidores." Sin fondo; imagen actual. Pregunta "¿Qué necesita proteger?":
+   - "Casa u oficina" → "Un PQS ABC portátil cubre los riesgos más comunes." enlace "Ver portátiles" → `/productos/extintores-portatiles/`
+   - "Equipos eléctricos" → "El CO2 no deja residuos en sus equipos." enlace a la ficha co2-bc
+   - "Cocina de restaurante" → "Para aceites y grasas, acetato de potasio clase K." enlace a la ficha acetato-de-potasio-k
+   - "Almacén o industria" → "Los rodantes llevan más carga para áreas grandes." enlace "Ver rodantes" → `/productos/extintores-rodantes/`
+4. **Señales** (signpost) — "Que todos sepan" / "por dónde salir". Texto: "Instalamos señales de evacuación, de extintores y de zonas de riesgo, visibles desde lejos." Quitar `imagen`/`imagen_alt`. Pregunta "¿Qué quiere señalizar?":
+   - "Rutas de evacuación" → "Salidas y flechas que guían hasta la zona segura."
+   - "Extintores" → "Una señal sobre cada equipo para encontrarlo al instante."
+   - "Zonas de riesgo" → "Advertencias a la vista antes de entrar al área."
+Verificar que las respuestas no contradigan las fichas de producto; si alguna lo hace, avisar.
+
+## Listo cuando
+- [x] `npm test`, `npx astro check`, `npm run build` y el chequeo de enlaces sin errores.
+- [x] Test unitario de la lógica nueva que quede en `src/lib/`.
+- [x] 5 anchos sin scroll horizontal, axe sin fallos graves, contraste con foto blanca, Lighthouse móvil ≥ 90.
+
+## Fotos definitivas (24-12-2026; sustituyen a los fondos y textos alternativos de la tabla de arriba)
+Lienzo de 2560×1080 con la acción a la derecha y el borde izquierdo fundido a oscuro. Son imágenes de referencia hasta tener fotos propias.
+- Recarga, `heroe-recarga.jpg`: generada con Canva.
+- Capacitación, `ref/heroe-capacitacion-practica.jpg`: Pexels 571252 (licencia Pexels).
+- Venta, `heroe-venta.jpg`: generada con Canva.
+- Señales, `ref/heroe-senales-salida.jpg`: Pexels 32742277 (licencia Pexels).
