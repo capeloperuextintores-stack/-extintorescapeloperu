@@ -7,8 +7,8 @@
     "Distribuidor"
   ],
   "resumen": "Extintor de gas carbónico con cilindro de aluminio, de 10, 15 o 20 lb. Cargado con CO2 y con certificación ISO.",
-  "imagen": "/images/uploads/co2-aluminio-delgado.jpg",
-  "imagen_alt": "Extintor rojo de CO2 con válvula cromada, manguera y corneta negra",
+  "imagen": "/images/uploads/co2-aluminio-modelos.jpg",
+  "imagen_alt": "Tres extintores rojos de CO2 de distinto tamaño, con manguera y corneta negra",
   "clases_fuego": [
     "B",
     "C"
@@ -39,5 +39,5 @@
   ],
   "en_menu": true,
   "orden": 2,
-  "imagen_referencia": false
+  "imagen_referencia": true
 }
