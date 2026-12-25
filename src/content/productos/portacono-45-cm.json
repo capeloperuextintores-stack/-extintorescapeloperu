@@ -1,14 +1,14 @@
 {
-  "titulo": "Soporte de pared para cono de doble cinta",
-  "titulo_corto": "Soporte doble cinta",
+  "titulo": "Soporte metálico portacono de 45 cm",
+  "titulo_corto": "Portacono 45 cm",
   "categoria": "senalizacion-y-emergencia",
   "familia": "conos-de-seguridad",
   "publico": [
     "Cliente final"
   ],
-  "resumen": "Soporte más alto para cono de doble cinta, con pasador y cadena.",
-  "imagen": "/images/uploads/soporte-cono-doble-cinta.jpg",
-  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de dos cintas",
+  "resumen": "Soporte metálico para llevar el cono de 45 cm en el vehículo, sujeto con pasador y cadena.",
+  "imagen": "/images/uploads/portacono-45-cm.jpg",
+  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de una cinta",
   "imagen_referencia": false,
   "tipo": "Señalización",
   "especificaciones": [
@@ -19,13 +19,18 @@
     },
     {
       "grupo": "",
+      "nombre": "Uso",
+      "valor": "Para vehículos"
+    },
+    {
+      "grupo": "",
       "nombre": "Para cono",
-      "valor": "De doble cinta reflectiva"
+      "valor": "45 cm, de una cinta reflectiva"
     },
     {
       "grupo": "",
       "nombre": "Fijación",
-      "valor": "A la pared, con pernos"
+      "valor": "Con pernos"
     },
     {
       "grupo": "",
@@ -39,5 +44,5 @@
     }
   ],
   "en_menu": false,
-  "orden": 9
+  "orden": 8
 }

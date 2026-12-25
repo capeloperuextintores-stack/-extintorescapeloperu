@@ -1,14 +1,14 @@
 {
-  "titulo": "Soporte de pared para cono de 45 cm",
-  "titulo_corto": "Soporte cono 45 cm",
+  "titulo": "Soporte metálico portacono de 70 cm",
+  "titulo_corto": "Portacono 70 cm",
   "categoria": "senalizacion-y-emergencia",
   "familia": "conos-de-seguridad",
   "publico": [
     "Cliente final"
   ],
-  "resumen": "Sujeta el cono a la pared con pasador y cadena, siempre a la mano.",
-  "imagen": "/images/uploads/soporte-cono-45-cm.jpg",
-  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de una cinta",
+  "resumen": "Soporte metálico para llevar el cono de 70 cm en el vehículo, sujeto con pasador y cadena.",
+  "imagen": "/images/uploads/portacono-70-cm.jpg",
+  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de dos cintas",
   "imagen_referencia": false,
   "tipo": "Señalización",
   "especificaciones": [
@@ -19,13 +19,18 @@
     },
     {
       "grupo": "",
+      "nombre": "Uso",
+      "valor": "Para vehículos"
+    },
+    {
+      "grupo": "",
       "nombre": "Para cono",
-      "valor": "45 cm, de una cinta reflectiva"
+      "valor": "70 cm, de doble cinta reflectiva"
     },
     {
       "grupo": "",
       "nombre": "Fijación",
-      "valor": "A la pared, con pernos"
+      "valor": "Con pernos"
     },
     {
       "grupo": "",
@@ -39,5 +44,5 @@
     }
   ],
   "en_menu": false,
-  "orden": 8
+  "orden": 9
 }
