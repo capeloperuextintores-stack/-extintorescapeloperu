@@ -64,7 +64,7 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
       <div data-filtrable class="mt-8">
         <h2 class="sr-only">Productos de la categoría</h2>
         {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
-        <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+        <div class="rejilla-centrada sm:[--columnas:2] lg:[--columnas:3]">
           {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}
         </div>
         <div data-cambio-publico>

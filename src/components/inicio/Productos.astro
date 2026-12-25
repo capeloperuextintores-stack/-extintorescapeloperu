@@ -16,7 +16,7 @@ const categorias = ordenar(await getCollection('categorias'));
 const productos = sinModelos(await getCollection('productos'));
 const porCategoria = agruparPorCategoria(categorias, productos);
 const grupos = [
-  { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 8) },
+  { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 6) },
   ...categorias.map((c) => {
     const todos = porCategoria.get(c.id)!;
     return { id: c.id, titulo: c.data.titulo, todos, lista: primerosPorPublico(todos, todos.length) };
@@ -67,7 +67,7 @@ const grupos = [
       grupos.map((g) => (
         <div id={`productos-${g.id}`} class="mt-8">
           <p class="sr-only">{g.titulo}</p>
-          <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {g.lista.map(({ item: p, para, sobra }) => (
               <li class="grid" data-para={para} data-sobra={sobra}>
                 <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />

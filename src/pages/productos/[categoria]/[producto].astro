@@ -29,7 +29,7 @@ export async function getStaticPaths() {
       const cercanos = [...(madre ? familias.get(madre.id)! : []), ...generales.filter((x) => x.id !== madre?.id)];
       return {
         params: { categoria: id, producto: p.id },
-        props: { producto: p, cat, madre, modelos: familias.get(p.id) ?? [], rel: primerosPorPublico(relacionados(p, cercanos, cercanos.length), 4) },
+        props: { producto: p, cat, madre, modelos: familias.get(p.id) ?? [], rel: primerosPorPublico(relacionados(p, cercanos, cercanos.length), 3) },
       };
     });
   });
@@ -138,7 +138,10 @@ const enlaceAccion =
         (certificado || origen) && (
           <p class="flex flex-wrap items-center gap-3 font-medium">
             {certificado && (
-              <span class="rounded-sm border border-marca px-2 py-0.5 text-sm font-bold text-marca"><span class="sr-only">Certificación </span>{certificado}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg bg-marca py-1.5 pr-3 pl-2 text-white">
+                <Icono name="badge-check" class="size-6 text-chispa" />
+                <span class="font-extrabold">Certificación {certificado}</span>
+              </span>
             )}
             {origen && <span class="text-tinta-suave">Origen {origen.toLowerCase()}</span>}
           </p>
@@ -182,7 +185,7 @@ const enlaceAccion =
     modelos.length > 0 && (
       <section id="modelos" class="mt-16 scroll-mt-24" aria-labelledby="modelos-titulo">
         <h2 id="modelos-titulo" class="tipo-seccion mb-6 text-noche">Modelos</h2>
-        <div class="rejilla-centrada justify-start! [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+        <div class="rejilla-centrada justify-start! [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3]">
           {modelos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
         </div>
       </section>
@@ -218,7 +221,7 @@ const enlaceAccion =
     rel.length > 0 && (
       <section class="mt-16" aria-labelledby="relacionados">
         <h2 id="relacionados" class="tipo-seccion mb-6 text-noche">Otros productos</h2>
-        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rejilla-centrada [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3]">
           {rel.map(({ item: p, para }) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />)}
         </div>
       </section>

@@ -7,8 +7,8 @@ interface Props {
   campo: 'titulo' | 'resumen';
 }
 const { d, campo } = Astro.props;
-// La cifra y su unidad no se separan al saltar de línea.
-const textos = textosPublico(d, campo).map((t) => ({ ...t, texto: t.texto.replace(/(\d) (?=(?:kg|lb|L|gal)\b)/g, '$1\u00a0') }));
+// Ni la cifra y su unidad ni las siglas (PQS-ABC) se separan al saltar de línea.
+const textos = textosPublico(d, campo).map((t) => ({ ...t, texto: t.texto.replace(/(\d) (?=(?:kg|lb|L|gal)\b)/g, '$1\u00a0').replace(/([A-Z0-9]{2})-(?=[A-Z])/g, '$1-\u2060') }));
 ---
 
 {textos.map((t) => (t.para ? <span data-para={t.para}>{t.texto}</span> : t.texto))}

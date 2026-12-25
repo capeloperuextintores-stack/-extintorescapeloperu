@@ -88,7 +88,7 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
     <div class={contenedor}>
       <h2 id="extintores-titulo" class="dist-seccion">{d.extintores_titulo}</h2>
       {d.extintores_texto && <p class="tipo-entradilla mt-3">{d.extintores_texto}</p>}
-      <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+      <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3]">
         {vacios.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
       </div>
     </div>
@@ -126,7 +126,7 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
         <div class={contenedor}>
           <h2 id="cargados-titulo" class="dist-seccion">{d.cargados_titulo}</h2>
           {d.cargados_texto && <p class="tipo-entradilla mt-3">{d.cargados_texto}</p>}
-          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3]">
             {cargados.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
           </div>
         </div>
@@ -140,7 +140,7 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
         <div class={contenedor}>
           <h2 id="repuestos-titulo" class="dist-seccion">{d.repuestos_titulo}</h2>
           {d.repuestos_texto && <p class="tipo-entradilla mt-3">{d.repuestos_texto}</p>}
-          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3] xl:[--columnas:4]">
+          <div class="rejilla-centrada mt-8 [--hueco:1.25rem] sm:[--columnas:2] lg:[--columnas:3]">
             {repuestos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
           </div>
         </div>
