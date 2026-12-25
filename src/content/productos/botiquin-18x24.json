@@ -1,0 +1,39 @@
+{
+  "titulo": "Botiquín de primeros auxilios de 18 × 24 cm",
+  "titulo_corto": "18 × 24 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "botiquin",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Caja blanca pequeña con cierre de gancho, para espacios reducidos.",
+  "imagen": "/images/uploads/botiquin-18x24.jpg",
+  "imagen_alt": "Botiquín blanco de 18 por 24 con cruz, ambulancia y cierre de gancho",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Medida",
+      "valor": "18 × 24 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Blanco con rótulo rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cierre",
+      "valor": "Gancho metálico lateral"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 1
+}

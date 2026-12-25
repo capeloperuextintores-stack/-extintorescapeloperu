@@ -1,0 +1,44 @@
+{
+  "titulo": "Botiquín de primeros auxilios de 40 × 50 cm, con llave",
+  "titulo_corto": "40 × 50 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "botiquin",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "El más grande: tres compartimentos y cerradura con llave.",
+  "imagen": "/images/uploads/botiquin-40x50.jpg",
+  "imagen_alt": "Botiquín blanco de 40 por 50 con llave, cerrado y abierto, con tres compartimentos de madera",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Medida",
+      "valor": "40 × 50 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Blanco con rótulo rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Interior",
+      "valor": "Madera, con tres compartimentos"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cierre",
+      "valor": "Cerradura con llave"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 5
+}

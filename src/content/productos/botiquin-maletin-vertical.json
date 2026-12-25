@@ -1,0 +1,39 @@
+{
+  "titulo": "Botiquín portátil tipo maletín, vertical",
+  "titulo_corto": "Maletín vertical",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "botiquin",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Maletín de plástico transparente con asa y formato vertical, fácil de guardar y llevar.",
+  "imagen": "/images/uploads/botiquin-maletin-vertical.jpg",
+  "imagen_alt": "Maletín vertical de plástico transparente rosado con frascos, tijera y vendas",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Tipo",
+      "valor": "Maletín portátil con asa"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plástico transparente"
+    },
+    {
+      "grupo": "",
+      "nombre": "Formato",
+      "valor": "Vertical"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 7
+}

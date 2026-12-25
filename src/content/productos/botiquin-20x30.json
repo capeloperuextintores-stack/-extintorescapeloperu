@@ -1,0 +1,49 @@
+{
+  "titulo": "Botiquín de primeros auxilios de 20 × 30 cm",
+  "titulo_corto": "20 × 30 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "botiquin",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Caja blanca con una repisa interior, cierre de gancho y argollas para colgar.",
+  "imagen": "/images/uploads/botiquin-20x30.jpg",
+  "imagen_alt": "Botiquín blanco de 20 por 30, cerrado y abierto, con una repisa de madera",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Medida",
+      "valor": "20 × 30 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Blanco con rótulo rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Interior",
+      "valor": "Madera, con una repisa"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cierre",
+      "valor": "Gancho metálico lateral"
+    },
+    {
+      "grupo": "",
+      "nombre": "Instalación",
+      "valor": "Argollas para colgar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 2
+}

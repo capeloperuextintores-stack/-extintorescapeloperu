@@ -1,0 +1,39 @@
+{
+  "titulo": "Botiquín portátil tipo maletín, horizontal",
+  "titulo_corto": "Maletín horizontal",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "botiquin",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Maletín de plástico transparente con asa, para llevar los primeros auxilios a donde se necesiten.",
+  "imagen": "/images/uploads/botiquin-maletin-horizontal.jpg",
+  "imagen_alt": "Maletín de plástico transparente lila con algodón, alcohol y vendas",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Tipo",
+      "valor": "Maletín portátil con asa"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plástico transparente"
+    },
+    {
+      "grupo": "",
+      "nombre": "Formato",
+      "valor": "Horizontal"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 6
+}
