@@ -288,7 +288,7 @@ collections:
                   - { name: respuesta, label: Respuesta, widget: text, hint: "Una o dos frases." }
                   - { name: enlace_texto, label: Texto del enlace, widget: string, required: false, hint: "Ejemplo: Ver portátiles" }
                   - { name: enlace, label: Enlace, widget: string, required: false, hint: "Ruta como /productos/extintores-portatiles/" }
-                  - { name: imagen, label: Foto de la ficha, widget: image, required: false, hint: "Vertical 4:5, 800×1000 px. Si TODAS las opciones tienen foto, se muestran como fichas en lugar de la foto de la diapositiva." }
+                  - { name: imagen, label: Foto de la ficha, widget: image, required: false, hint: "Vertical 4:5, 800×1000 px. Si TODAS las opciones tienen foto, y la diapositiva no tiene foto de fondo, se muestran como fichas." }
                   - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: "Obligatorio si hay foto. Describa lo que se ve." }
                   - { name: nombre, label: Nombre corto en la ficha, widget: string, required: false, hint: "Ejemplo: Gas carbónico (CO2)" }
                   - { name: clases, label: Clases de fuego, widget: select, multiple: true, options: [A, B, C, D, K], required: false, default: [], hint: "Solo para extintores. Déjelo vacío en señales." }

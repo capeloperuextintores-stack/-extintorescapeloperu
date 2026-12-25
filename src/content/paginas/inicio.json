@@ -66,7 +66,7 @@
     {
       "titulo": "El extintor correcto",
       "titulo_acento": "para cada riesgo",
-      "texto": "Portátiles y rodantes, con opciones de certificación UL. Cargados, o vacíos para distribuidores.",
+      "texto": "Extintores portátiles y rodantes con certificación UL, y asiáticos con certificación ISO. Cargados con polvo químico seco ABC, agua desmineralizada, acetato de potasio, halotrón, espuma química y todo tipo de extintores.",
       "boton_texto": "Ver extintores portátiles",
       "boton_enlace": "/productos/extintores-portatiles/",
       "icono": "shield-check",
@@ -131,6 +131,8 @@
       "boton2_enlace": "whatsapp",
       "icono": "signpost",
       "etiqueta": "Señales",
+      "fondo": "/images/uploads/heroe-senales.jpg",
+      "fondo_alt": "Diez letreros de seguridad sobre una mesa: salida, riesgo eléctrico, extintor, baño, zona segura, aforo, paso restringido, pozo a tierra, entrada y botiquín",
       "pregunta": "¿Qué quiere señalizar?",
       "opciones": [
         {
