@@ -3,7 +3,6 @@ import { CLAVE_PUBLICO, EVENTO_PUBLICO, fijarPublico, pintarPublico, publicoActu
 const radios = () => document.querySelectorAll<HTMLInputElement>('[data-selector-publico] input[type=radio]');
 const sincronizar = () => radios().forEach((r) => (r.checked = r.value === publicoActual()));
 
-document.querySelectorAll<HTMLElement>('[data-selector-publico]').forEach((s) => (s.hidden = false));
 sincronizar();
 window.addEventListener(EVENTO_PUBLICO, sincronizar);
 

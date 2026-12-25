@@ -13,7 +13,7 @@ const chip =
   'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
 ---
 
-<fieldset hidden data-filtro data-total={total} class="mb-8 border-0 p-0">
+<fieldset data-filtro data-total={total} class="mb-8 border-0 p-0">
   <legend class="mb-3 text-[1.0625rem] font-semibold">Filtrar por clase de fuego</legend>
   <div class="flex flex-wrap gap-2">
     <label class="relative">
@@ -44,7 +44,6 @@ const chip =
 
   const VALIDAS = ['A', 'B', 'C', 'D', 'K'];
   document.querySelectorAll<HTMLFieldSetElement>('[data-filtro]').forEach((fs) => {
-    fs.hidden = false;
     const raiz = fs.closest<HTMLElement>('[data-filtrable]') ?? document;
     const tarjetas = [...raiz.querySelectorAll<HTMLElement>('[data-clases]')];
     const secciones = [...raiz.querySelectorAll<HTMLElement>('[data-seccion]')];

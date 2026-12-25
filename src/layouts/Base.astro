@@ -45,6 +45,8 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
         if (elegido === 'distribuidor') r.dataset.publico = elegido;
       } catch {}
     </script>
+    {/* Sin JavaScript no sirven. Se ocultan aquí y no con `hidden`, para que la página no salte al cargar. */}
+    <noscript><style is:inline>[data-selector-publico],[data-filtro]{display:none}</style></noscript>
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />

@@ -26,6 +26,8 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
 ---
 
 <Base titulo="Lista de cotización | Extintores Capelo Perú">
+  {/* La lista se pinta en el navegador: este alto deja el pie fuera de la pantalla para que no salte. */}
+  <div class="min-h-svh">
   <h1 tabindex="-1" class="tipo-titulo text-marca focus:outline-none">Lista de cotización</h1>
 
   <noscript>
@@ -165,6 +167,7 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
         </div>
       </form>
     </div>
+  </div>
   </div>
 
   <template data-cot-fila>
