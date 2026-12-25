@@ -4,7 +4,7 @@ import AgregarCotizacion from './AgregarCotizacion.astro';
 import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
-import { modelosPorFamilia, opcionesProducto } from '../lib/catalogo';
+import { detallesProducto, modelosPorFamilia, opcionesProducto } from '../lib/catalogo';
 import { contarPublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
 import TextoPublico from './TextoPublico.astro';
 import { esRecorte, razonFoto } from '../lib/fotos';
@@ -28,17 +28,25 @@ const apaisada = razon > 1.1;
 const modelos = modelosPorFamilia(await getCollection('productos')).get(producto.id) ?? [];
 const opciones = d.capacidades ?? [];
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
-const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 font-semibold text-white';
+// Lo que asoma al pasar el ratón: hasta cuatro datos o, si no los hay, el resumen. --alto es el espacio que ocupan.
+const datos = detallesProducto(d).filter((e) => !e.valor.startsWith('Se confirma')).slice(0, 4);
+const conDatos = datos.length > 1;
+const alto = (conDatos ? datos.length * 1.75 : Math.min(4, Math.ceil(d.resumen.length / 36)) * 1.5) + 0.75;
+// Al abrir, la foto se achica para caber entera sobre los datos: 24rem es el alto mínimo de la vitrina.
+const cabe = (1 - alto / 24).toFixed(3);
+const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 font-semibold text-white';
 ---
 
 <article
   data-clases={clases.join(' ')}
   data-para={para}
   data-producto
+  style={`--alto: ${alto}rem; --cabe: ${cabe}`}
   class="producto sobre-marca group relative isolate flex flex-col overflow-clip rounded-xl text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
 >
-  <div class:list={['producto-vitrina relative flex-1 overflow-clip', !d.imagen && 'sin-foto flex items-center justify-center']}>
-    {d.imagen && apaisada && <Foto src={d.imagen} alt="" sizes="100px" width="800" height="640" loading="lazy" class="absolute inset-0 size-full scale-125 object-cover blur-2xl" />}
+  <div data-vitrina class:list={['producto-vitrina relative isolate flex-1 overflow-clip', !d.imagen && 'sin-foto flex items-center justify-center border-b border-white/15 bg-noche']}>
+    {/* Copia desenfocada: rellena los lados de las fotos de escena. */}
+    {d.imagen && !recorte && <Foto src={d.imagen} alt="" sizes="100px" width="800" height="640" loading="lazy" class="absolute inset-0 size-full scale-125 object-cover blur-2xl" />}
     {
       d.imagen ? (
         <Foto
@@ -50,10 +58,10 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
           height="1000"
           loading="lazy"
           style={apaisada ? `--medio: ${(50 / razon).toFixed(1)}cqw` : undefined}
-          class:list={['producto-foto absolute inset-0 size-full', recorte ? 'object-contain mix-blend-multiply' : apaisada ? 'producto-apaisada object-contain' : 'object-cover object-[50%_80%]']}
+          class:list={['producto-foto absolute inset-0 size-full', recorte ? 'producto-recorte object-contain px-2 pt-3 pb-2 mix-blend-multiply' : apaisada ? 'producto-apaisada object-contain' : 'object-cover object-[50%_80%]']}
         />
       ) : (
-        <Icono name={d.tipo === 'Accesorio' ? 'package' : d.tipo === 'Señalización' ? 'signpost' : 'flame'} class="size-32 text-llama" />
+        <Icono name={d.tipo === 'Accesorio' ? 'package' : d.tipo === 'Señalización' ? 'signpost' : 'flame'} class="producto-foto size-28 text-white/20" />
       )
     }
     {
@@ -65,25 +73,38 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
     }
     {
       certificado && (
-        <p class="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-lg bg-marca py-1.5 pr-3 pl-2 text-white shadow-elevada">
-          <Icono name="badge-check" class="size-6 text-chispa" />
-          <span class="sr-only">Certificación </span>
-          <span class="text-xl leading-none font-extrabold">{certificado}</span>
+        <p class="absolute right-3 bottom-3 inline-flex min-h-8 items-center gap-1.5 rounded-full bg-noche/80 px-3 text-sm font-semibold text-white">
+          <Icono name="badge-check" class="size-4 text-llama" />
+          <span><span class="sr-only">Certificación </span>{certificado}</span>
         </p>
       )
     }
   </div>
 
-  <div class="producto-datos relative p-4">
+  <div class="producto-datos relative isolate p-4 sm:p-5" >
     <h3 class="producto-titulo">
-      <a data-estirado href={href} class="enlace-estirado"><TextoPublico d={d} campo="titulo" /></a>
+      <a data-estirado href={href} class="enlace-estirado"><span class="producto-nombre block"><TextoPublico d={d} campo="titulo" /></span></a>
     </h3>
-    <div class="mt-3 flex items-center justify-between gap-3">
+    <div aria-hidden="true" class="producto-detalle absolute inset-x-4 text-white sm:inset-x-5">
+      {conDatos ? (
+        <dl>
+          {datos.map((e, k) => (
+            <div class="producto-punto flex h-7 items-center gap-3 border-t border-white/20 text-sm" style={`--k:${k}`}>
+              <dt class="shrink-0 text-white/80">{e.nombre}</dt>
+              <dd class="ml-auto truncate font-semibold">{e.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p class="producto-punto line-clamp-4 leading-snug" style="--k:0">{d.resumen}</p>
+      )}
+    </div>
+    <div class="mt-4 flex items-center justify-between gap-3">
       {
         // El enlace del título ya cubre la tarjeta: "Ver detalles" y "Ver modelos" solo lo señalan.
         modelos.length > 0 || opciones.length > 1 ? (
           <>
-            <p class="min-w-0 leading-tight font-medium text-white/85">
+            <p class="min-w-0 flex-1 leading-tight font-semibold text-white">
               {modelos.length > 0
                 ? PUBLICOS.map((p) => {
                     const n = contarPublico(modelos, p);
@@ -93,12 +114,12 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
             </p>
             <span aria-hidden="true" class={`${pastilla} bg-accion group-hover:bg-accion-hover`}>
               {modelos.length > 0 ? 'Ver modelos' : 'Ver detalles'}
-              <Icono name="arrow-right" class="size-5" />
+              <Icono name="arrow-right" class="producto-flecha size-5" />
             </span>
           </>
         ) : (
           <>
-          <span aria-hidden="true" class={`${pastilla} border border-white/70 transition-colors group-hover:bg-white group-hover:text-marca`}>Ver detalles</span>
+          <span aria-hidden="true" class={`${pastilla} border border-white/60 transition-colors group-hover:bg-white group-hover:text-noche`}>Ver detalles</span>
           <AgregarCotizacion
             tipo="producto"
             slug={producto.id}
@@ -117,45 +138,135 @@ const pastilla = 'inline-flex min-h-11 shrink-0 items-center justify-center gap-
 </article>
 
 <style>
-  .producto-titulo {
-    font-size: 1.5rem;
-    font-stretch: 68%;
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.005em;
-    text-wrap: balance;
-  }
   .producto {
     container-type: inline-size;
+  }
+  .producto-titulo {
+    font-size: 1.375rem;
+    font-stretch: 68%;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  /* El enlace nace en el panel: sube a cubrir también la foto, y la tarjeta recorta lo que sobra. */
+  .producto-titulo a::after {
+    top: -40rem;
   }
   /* La foto ocupa al menos el 70 % de la tarjeta, sea cual sea su ancho. */
   .producto-vitrina {
     min-height: clamp(24rem, 100cqw, 30rem);
-    background: radial-gradient(75% 70% at 50% 45%, var(--color-superficie) 35%, color-mix(in srgb, var(--color-marca) 24%, var(--color-superficie)) 100%);
+  }
+  .producto-vitrina:not(.sin-foto) {
+    background: linear-gradient(to top, var(--color-bruma), var(--color-superficie) 45%);
+  }
+  .producto {
+    box-shadow:
+      0 0 0 1px var(--color-linea),
+      var(--shadow-suave);
   }
   /* --medio es la mitad del alto que ocupa la foto: el fundido cae justo en sus bordes. */
   .producto-apaisada {
     mask-image: linear-gradient(to bottom, transparent calc(50% - var(--medio)), #000 calc(50% - var(--medio) + 6cqw), #000 calc(50% + var(--medio) - 6cqw), transparent calc(50% + var(--medio)));
   }
-  .sin-foto {
-    background: radial-gradient(60% 55% at 50% 50%, var(--color-accion) 0%, var(--color-noche) 100%);
+
+  /* El panel mide lo mismo siempre. Al abrir, su fondo y el título suben --alto y dejan sitio a los datos: nada se recoloca. */
+  .producto-foto {
+    transform-origin: 50% 0;
   }
-  .producto-datos {
-    background: linear-gradient(to bottom, var(--color-marca), var(--color-noche));
+  .producto-datos::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--alto)) 0 0;
+    z-index: -1;
+    background: var(--color-noche);
+    clip-path: inset(var(--alto) 0 0);
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .producto-detalle {
+    bottom: 4.75rem;
+    height: calc(var(--alto) - 0.75rem);
+    visibility: hidden;
+    @media (width >= 40rem) {
+      bottom: 5rem;
+    }
+  }
+  .producto-punto {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .producto:is(:hover, :has(:focus-visible)) {
+      & .producto-datos::before {
+        clip-path: inset(0);
+      }
+      /* El texto y no el enlace: así el enlace sigue cubriendo toda la tarjeta. */
+      & .producto-nombre {
+        transform: translateY(calc(-1 * var(--alto)));
+      }
+      & .producto-detalle {
+        visibility: visible;
+      }
+      & .producto-punto {
+        opacity: 1;
+        translate: 0 0;
+      }
+      & .producto-foto {
+        scale: var(--cabe);
+      }
+      & .producto-flecha {
+        translate: 0.25rem 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     .producto-foto {
-      transition: scale 0.6s var(--ease-salida);
+      transition: scale 0.45s var(--ease-salida);
     }
-    .producto:hover .producto-foto {
-      scale: 1.06;
+    .producto-datos::before {
+      transition: clip-path 0.45s var(--ease-salida);
     }
-    .producto {
-      transition: translate 0.4s var(--ease-salida), box-shadow 0.4s var(--ease-salida);
+    .producto-nombre {
+      transition: transform 0.45s var(--ease-salida);
     }
-    .producto:hover {
-      translate: 0 -0.375rem;
-      box-shadow: 0 1.25rem 2.5rem -0.75rem color-mix(in srgb, var(--color-marca) 55%, transparent);
+    .producto-detalle {
+      transition: visibility 0.15s;
+    }
+    .producto-flecha {
+      transition: translate 0.4s var(--ease-salida);
+    }
+    /* Salen juntos y rápido; entran por turnos. */
+    .producto-punto {
+      transition:
+        opacity 0.12s,
+        translate 0.12s;
+    }
+    .producto:is(:hover, :has(:focus-visible)) .producto-punto {
+      transition:
+        opacity 0.3s ease-out calc(90ms + var(--k) * 45ms),
+        translate 0.5s var(--ease-salida) calc(90ms + var(--k) * 45ms);
+    }
+
+    /* Al bajar, el producto se acerca hasta su lugar. En una variable: el compactador uniría animation y animation-timeline. */
+    @supports (animation-timeline: view()) {
+      .producto {
+        --al-ver: view();
+      }
+      .producto-recorte {
+        animation: producto-al-ver linear both;
+        animation-timeline: var(--al-ver);
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+  @keyframes producto-al-ver {
+    from {
+      transform: scale(0.92);
+    }
+    to {
+      transform: none;
     }
   }
 </style>

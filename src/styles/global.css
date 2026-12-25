@@ -169,6 +169,18 @@
   }
 }
 
+/* De la tarjeta a la ficha: la foto viaja a su lugar (el nombre lo pone Base.astro solo en esas dos páginas). */
+::view-transition-group(vitrina) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-salida);
+}
+::view-transition-old(vitrina),
+::view-transition-new(vitrina) {
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
 /* Las utilidades de display (flex, grid) no deben anular el atributo hidden */
 [hidden] { display: none !important; }
 

@@ -37,7 +37,7 @@ const campo =
   data-numero={whatsapp}
   data-entrega-final={entrega('final')}
   data-entrega-distribuidor={entrega('distribuidor')}
-  class:list={['flex flex-col', tarjeta ? 'z-10' : boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
+  class:list={['flex flex-col', tarjeta ? 'z-10 flex-1' : boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
 >
   <input type="hidden" name="tipo" value={tipo} />
   <input type="hidden" name="slug" value={slug} />
