@@ -33,9 +33,14 @@
       "grupo": "",
       "nombre": "Referencia de color",
       "valor": "NTP 399.010-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Vinil adhesivo, PVC o celtex, fotoluminiscente o acrílico"
     }
   ],
-  "descripcion": "¿Necesita otra señal u otra medida? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "descripcion": "Díganos el material y la medida al cotizar. ¿Necesita otra señal? Escríbanos por WhatsApp y le cotizamos la que busca.",
   "en_menu": false,
   "orden": 1
 }

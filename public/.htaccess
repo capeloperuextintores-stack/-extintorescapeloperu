@@ -4,7 +4,9 @@ DirectoryIndex index.html
 
 # 301 de las URLs del catálogo anterior. Solo se comprueban en Hostinger (astro preview no lee .htaccess).
 # El orden importa: gana la primera regla que coincide.
-RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/(rodante|rodante-ul)/?$ /productos/extintores-rodantes/$1/
+# "rodante" ya no existe: lo reemplazan los presurizados y los de botella
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul|extintores-rodantes)/rodante/?$ /productos/extintores-rodantes/
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/rodante-ul/?$ /productos/extintores-rodantes/rodante-ul/
 RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/([a-z0-9-]+)/?$ /productos/extintores-portatiles/$1/
 RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/?$ /productos/extintores-portatiles/
 RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-portatiles/
