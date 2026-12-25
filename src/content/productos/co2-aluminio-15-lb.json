@@ -8,8 +8,8 @@
     "Distribuidor"
   ],
   "resumen": "Extintor asiático de gas carbónico de 15 lb, con cilindro de aluminio, cargado con CO2. Con certificación ISO.",
-  "imagen": "/images/uploads/ref/prod-co2.jpg",
-  "imagen_alt": "Extintor rojo de gas carbónico con corneta negra",
+  "imagen": "/images/uploads/co2-aluminio-delgado.jpg",
+  "imagen_alt": "Extintor rojo de CO2 con válvula cromada, manguera y corneta negra",
   "clases_fuego": [
     "B",
     "C"
@@ -39,6 +39,6 @@
     }
   ],
   "orden": 2,
-  "imagen_referencia": true,
+  "imagen_referencia": false,
   "en_menu": false
 }
