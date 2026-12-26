@@ -1,0 +1,62 @@
+{
+  "titulo": "Extintor automático de 12 kg PQS-ABC",
+  "titulo_corto": "Automático 12 kg",
+  "titulo_distribuidor": "Extintor automático de 12 kg vacío, incluye accesorios",
+  "categoria": "extintores-portatiles",
+  "familia": "automatico-pqs-abc",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Extintor automático de 12 kg, vacío, para cargar con polvo químico seco ABC. Incluye válvula, manómetro y argolla.",
+  "resumen_distribuidor": "Extintor automático de 12 kg, vacío, para cargar con polvo químico seco ABC. Incluye válvula, manómetro y argolla.",
+  "imagen": "/images/uploads/automatico-pqs-12-kg.jpg",
+  "imagen_alt": "Extintor automático rojo de 12 kg colgado de su argolla y visto desde abajo, con la etiqueta de 12 kg",
+  "imagen_referencia": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-automatico-pqs-12-kg.jpg",
+      "alt": "Extintor automático de 12 kg PQS-ABC en tres vistas, para fuegos A, B y C"
+    }
+  ],
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Automático",
+  "certificacion": "Sin certificación",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "12 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Activación",
+      "valor": "Automática, por calor"
+    },
+    {
+      "grupo": "",
+      "nombre": "Montaje",
+      "valor": "Colgado de su argolla"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Válvula, manómetro y argolla para colgar"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false
+}

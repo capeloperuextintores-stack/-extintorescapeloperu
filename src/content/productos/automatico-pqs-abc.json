@@ -2,15 +2,33 @@
   "titulo": "Extintor automático asiático PQS-ABC",
   "titulo_tarjeta": "Extintor automático PQS ABC",
   "titulo_corto": "Automático PQS-ABC",
+  "titulo_distribuidor": "Extintor automático asiático PQS vacío, incluye accesorios",
   "categoria": "extintores-portatiles",
-  "publico": ["Cliente final"],
-  "presentaciones": ["Cargado"],
-  "resumen": "Extintor automático de polvo químico seco PQS-ABC, de procedencia asiática.",
-  "clases_fuego": ["A", "B", "C"],
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Vacío, para cargar con polvo químico seco ABC. Incluye válvula, manómetro y argolla para colgar.",
+  "resumen_distribuidor": "Vacío, para cargar con polvo químico seco ABC. Incluye válvula, manómetro y argolla para colgar.",
+  "imagen": "/images/uploads/automatico-pqs-abc.jpg",
+  "imagen_alt": "Extintor automático rojo colgado de su argolla, con la válvula y el manómetro abajo",
+  "imagen_referencia": false,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
   "agente": "PQS",
   "tipo": "Automático",
   "certificacion": "Sin certificación",
   "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "capacidades": [
+    "6 kg",
+    "9 kg",
+    "12 kg"
+  ],
   "en_menu": false,
   "orden": 3
 }
