@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Buckeye de CO2 de 5 libras, con certificación UL",
+  "titulo_corto": "Buckeye 5 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-bc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye 5CD de CO2 de 5 libras, para fuegos B y C. Con certificación UL.",
+  "imagen": "/images/uploads/co2-ul-buckeye-5-lb.jpg",
+  "imagen_alt": "Extintor Buckeye de CO2 de 5 libras, rojo, con corneta de descarga negra",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "5CD"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "5 libras (2.27 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono (CO2)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 5-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-30 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "9 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "1.2 a 2.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "44.1 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "21 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "6.3 kg"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}
