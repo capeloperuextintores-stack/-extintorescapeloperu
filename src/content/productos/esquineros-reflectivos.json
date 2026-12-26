@@ -1,0 +1,47 @@
+{
+  "titulo": "Esquineros reflectivos para columnas y paredes",
+  "titulo_corto": "Esquineros reflectivos",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Protectores negros con franjas amarillas reflectivas, para esquinas, columnas y paredes de estacionamientos.",
+  "imagen": "/images/uploads/pareja-esquineros-reflectivos.jpg",
+  "imagen_alt": "Tres esquineros en ángulo y dos protectores planos, negros con franjas amarillas reflectivas",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Esquinero en ángulo",
+    "Protector plano"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Modelos",
+      "valor": "Esquinero en ángulo y protector plano"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Negro con franjas amarillas reflectivas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Esquinas, columnas y paredes de estacionamientos, cocheras y almacenes"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Se confirma al cotizar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "Se confirman al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 11
+}

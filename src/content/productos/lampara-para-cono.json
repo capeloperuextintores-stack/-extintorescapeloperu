@@ -1,0 +1,53 @@
+{
+  "titulo": "Lámpara de advertencia para cono",
+  "titulo_corto": "Lámpara para cono",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Luz ámbar que se coloca sobre la punta del cono, para que se vea de noche o con poca luz.",
+  "imagen": "/images/uploads/pareja-lampara-para-cono.jpg",
+  "imagen_alt": "Dos conos rojos con lámpara ámbar en la punta, una apagada y otra encendida, junto a la lámpara sola",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Luz",
+      "valor": "Ámbar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Colocación",
+      "valor": "Sobre la punta del cono"
+    },
+    {
+      "grupo": "",
+      "nombre": "Base",
+      "valor": "Amarilla, en forma de cono"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Señalizar obras, desvíos y estacionamientos de noche o con poca luz"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alimentación",
+      "valor": "Se confirma al cotizar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cono incluido",
+      "valor": "Se confirma al cotizar"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "Se confirman al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 10
+}

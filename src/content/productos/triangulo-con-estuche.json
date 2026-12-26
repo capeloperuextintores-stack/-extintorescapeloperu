@@ -1,0 +1,48 @@
+{
+  "titulo": "Triángulo de seguridad plegable con estuche",
+  "titulo_corto": "Triángulo con estuche",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Triángulo reflectivo rojo y naranja para el vehículo. Se pliega y se guarda en su estuche.",
+  "imagen": "/images/uploads/pareja-triangulo-con-estuche.jpg",
+  "imagen_alt": "Triángulo de seguridad rojo y naranja armado, su estuche rojo y el triángulo plegado sobre el estuche",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo reflectivo con franja interior naranja"
+    },
+    {
+      "grupo": "",
+      "nombre": "Sistema",
+      "valor": "Plegable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Soporte",
+      "valor": "Patas negras plegables"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Estuche rojo rígido"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Advertir de un vehículo detenido en la vía"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "Se confirman al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 12
+}

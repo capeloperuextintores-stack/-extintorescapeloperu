@@ -72,3 +72,4 @@ Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto d
 - [x] Fotos parejas en el catálogo: mismo fondo blanco, base, alto y sombra (`pareja-*.jpg`); los originales se conservan. Sin emparejar por falta de una foto útil: luces de emergencia, mangueras de nitrilo, manguera para rodante y rodante UL. Sello ISO/UL arriba a la derecha.
 - [x] Tamaños a la vista bajo el título de cada tarjeta (`tallas()` los lee de las capacidades o de los modelos de la familia).
 - [x] Nombres cortos en las tarjetas (`titulo_tarjeta`, editable en el panel); origen, carga y tamaños pasan a la línea pequeña (`lineaTarjeta()`). El título completo sigue en la ficha.
+- [x] Cuatro productos nuevos en la familia de conos: lámpara para cono, esquineros reflectivos y dos triángulos de seguridad. Medidas y material, por confirmar con el cliente.
