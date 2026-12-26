@@ -69,3 +69,4 @@ Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto d
 - [x] Conos, barras y barreras: familia con 9 modelos, foto del cliente y ficha propia. Por confirmar: qué cono retráctil es de 45 y cuál de 60 cm, medidas de la barrera, y si el portacono (45 y 70 cm, para vehículos) incluye cono.
 - [x] Camilla rígida: producto nuevo con foto del cliente. Por confirmar: medidas, carga máxima y material.
 - [x] Tarjetas de producto premium: en la línea de las de servicios (panel noche que sube con los datos, título en mayúsculas, un solo color fuerte) y foto que viaja a la ficha (view transitions). La foto de la tarjeta ya abre la ficha: antes solo respondía el panel azul.
+- [x] Fotos parejas en el catálogo: mismo fondo blanco, base, alto y sombra (`pareja-*.jpg`); los originales se conservan. Sin emparejar por falta de una foto útil: luces de emergencia, mangueras de nitrilo, manguera para rodante y rodante UL. Sello ISO/UL arriba a la derecha.
