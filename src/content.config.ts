@@ -79,6 +79,8 @@ const productos = defineCollection({
     .object({
       titulo: z.string(),
       titulo_corto: opc(z.string()),
+      // Nombre breve para la tarjeta del catálogo; el completo sigue en la ficha.
+      titulo_tarjeta: opc(z.string()),
       // Lo que lee cada público (cargado o vacío); sin ellos, `titulo` y `resumen`.
       titulo_cliente: opc(z.string()),
       titulo_distribuidor: opc(z.string()),

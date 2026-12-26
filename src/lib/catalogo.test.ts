@@ -9,6 +9,7 @@ import {
   indiceCotizacion,
   megaMenuProductos,
   megaMenuServicios,
+  lineaTarjeta,
   modelosPorFamilia,
   opcionesProducto,
   tallas,
@@ -160,6 +161,18 @@ test('tallas: medidas únicas y ordenadas, con la unidad una sola vez', () => {
   assert.equal(tallas(['Manguera de 2.5" × 30 m', 'Manguera de 1.5" × 30 m']), '1.5" · 2.5"');
   assert.equal(tallas(['De piso', 'Rosca M10 con O-ring']), '');
   assert.equal(tallas([]), '');
+});
+
+test('lineaTarjeta: solo lo que el nombre no dice', () => {
+  const pqs = { nombre: 'Extintor PQS ABC asiático', origen: 'Asiático', agente: 'PQS', medidas: '1 · 2 · 4 · 6 · 9 · 12 kg', accesorios: true };
+  assert.equal(lineaTarjeta({ ...pqs, presentacion: 'Cargado' }), 'Cargado · 1 a 12 kg');
+  assert.equal(lineaTarjeta({ ...pqs, presentacion: 'Vacío' }), 'Vacío, con accesorios · 1 a 12 kg');
+  assert.equal(lineaTarjeta({ nombre: 'Extintor clase K', origen: 'Americano', agente: 'Acetato de potasio', presentacion: 'Cargado' }), 'Acetato de potasio · Americano · Cargado');
+  const botella = { nombre: 'Rodante con botella impulsora', origen: 'Asiático', agente: 'PQS', medidas: '25 · 50 kg', accesorios: true };
+  assert.equal(lineaTarjeta({ ...botella, presentacion: 'Cargado' }), 'Asiático · Cargado con PQS ABC · 25 y 50 kg');
+  assert.equal(lineaTarjeta({ ...botella, presentacion: 'Vacío' }), 'Asiático · Vacío, con accesorios · 25 y 50 kg');
+  assert.equal(lineaTarjeta({ nombre: 'Extintor de halotrón', origen: 'Americano', agente: 'Halotron', presentacion: 'Cargado' }), 'Americano · Cargado');
+  assert.equal(lineaTarjeta({ nombre: 'Bola' }), '');
 });
 
 test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {

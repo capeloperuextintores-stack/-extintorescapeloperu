@@ -229,6 +229,19 @@ export function tallas(textos: string[]): string {
   return unidad === '"' ? orden.map((v) => `${v}"`).join(' · ') : `${orden.join(' · ')} ${unidad}`;
 }
 
+/** Línea bajo el nombre corto de un extintor: lo que el nombre no dice de origen, agente, carga y tamaños. */
+export function lineaTarjeta(d: { nombre: string; origen?: string; agente?: string; presentacion?: string; accesorios?: boolean; medidas?: string }): string {
+  const plano = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const nombre = plano(d.nombre);
+  const falta = (v?: string) => (v && v !== 'No aplica' && !nombre.includes(plano(v).split(' ')[0]) ? v : '');
+  const vacio = d.presentacion === 'Vacío';
+  const agente = vacio ? '' : falta(d.agente);
+  const carga = vacio && d.accesorios ? 'Vacío, con accesorios' : agente === 'PQS' ? 'Cargado con PQS ABC' : (d.presentacion ?? '');
+  const valores = (d.medidas ?? '').split(' · ');
+  const medidas = valores.length > 1 ? `${valores[0]} ${valores.length > 2 ? 'a' : 'y'} ${valores.at(-1)}` : valores[0];
+  return [agente === 'PQS' ? '' : agente, falta(d.origen), carga, medidas].filter(Boolean).join(' · ');
+}
+
 /** Primeros ítems de la primera lista markdown, sin negritas ni punto final. */
 export function puntosIncluye(md = '', max = 3): string[] {
   const lista = md.match(/(?:^[-*] .*(?:\r?\n|$))+/m)?.[0] ?? '';

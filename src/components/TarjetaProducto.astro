@@ -4,8 +4,8 @@ import AgregarCotizacion from './AgregarCotizacion.astro';
 import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
-import { detallesProducto, modelosPorFamilia, opcionesProducto, tallas } from '../lib/catalogo';
-import { contarPublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
+import { detallesProducto, lineaTarjeta, modelosPorFamilia, opcionesProducto, tallas } from '../lib/catalogo';
+import { contarPublico, opcionesDePublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
 import TextoPublico from './TextoPublico.astro';
 import { esRecorte, razonFoto } from '../lib/fotos';
 
@@ -34,7 +34,22 @@ const talla = (p: Publico) => {
   // En gabinetes y mangueras los kilos son del extintor al que sirven.
   return d.tipo === 'Accesorio' && t.endsWith(' kg') ? `Para ${t}` : t;
 };
-const medidas = PUBLICOS.map((p) => ({ p, t: talla(p) })).filter((m) => m.t);
+// Con nombre corto, la línea también dice de un extintor lo que el nombre calla: agente, origen y si va cargado o vacío.
+const nombre = d.titulo_tarjeta;
+const extintor = d.tipo === 'Portátil' || d.tipo === 'Rodante' || d.tipo === 'Automático';
+const linea = (p: Publico) =>
+  nombre && extintor
+    ? lineaTarjeta({
+        nombre,
+        origen: d.origen,
+        agente: d.agente,
+        presentacion: opcionesDePublico(d.presentaciones ?? [], p)[0],
+        accesorios: !!d.titulo_distribuidor?.includes('accesorios'),
+        medidas: talla(p),
+      })
+    : talla(p);
+const lineas = publicos.map((p) => ({ p, t: linea(p) })).filter((m) => m.t);
+const lineaUnica = lineas.length === publicos.length && new Set(lineas.map((m) => m.t)).size === 1;
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
 // Lo que asoma al pasar el ratón: hasta cuatro datos o, si no los hay, el resumen. --alto es el espacio que ocupan.
 const datos = detallesProducto(d).filter((e) => !e.valor.startsWith('Se confirma')).slice(0, 4);
@@ -89,12 +104,12 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
 
   <div class="producto-datos relative isolate p-4 sm:p-5" >
     <h3 class="producto-titulo">
-      <a data-estirado href={href} class="enlace-estirado"><span class="producto-nombre block"><TextoPublico d={d} campo="titulo" /></span></a>
+      <a data-estirado href={href} class="enlace-estirado"><span class="producto-nombre block"><TextoPublico d={nombre ? { ...d, titulo: nombre, titulo_cliente: undefined, titulo_distribuidor: undefined } : d} campo="titulo" /></span></a>
     </h3>
-    {medidas.length > 0 && (
+    {lineas.length > 0 && (
       <p class="producto-tallas mt-2 leading-snug font-semibold text-pretty">
-        <span class="sr-only">Medidas: </span>
-        {new Set(medidas.map((m) => m.t)).size === 1 && medidas.length === PUBLICOS.length ? medidas[0].t : medidas.map((m) => <span data-para={m.p}>{m.t}</span>)}
+        {!(nombre && extintor) && <span class="sr-only">Medidas: </span>}
+        {lineaUnica ? lineas[0].t : lineas.map((m) => <span data-para={m.p}>{m.t}</span>)}
       </p>
     )}
     <div aria-hidden="true" class="producto-detalle absolute inset-x-4 text-white sm:inset-x-5">
@@ -190,7 +205,7 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
     inset: calc(-1 * var(--alto)) 0 0;
     z-index: -1;
     /* Lo que sube sobre la foto es translúcido: el producto se sigue viendo, quieto y a su tamaño. */
-    background: linear-gradient(to top, var(--color-noche) calc(100% - var(--alto)), color-mix(in srgb, var(--color-noche) 58%, transparent) calc(100% - var(--alto) * 0.88), color-mix(in srgb, var(--color-noche) 56%, transparent) calc(100% - var(--alto) * 0.5), color-mix(in srgb, var(--color-noche) 43%, transparent) calc(100% - 1.25rem), transparent);
+    background: linear-gradient(to top, var(--color-noche) calc(100% - var(--alto)), color-mix(in srgb, var(--color-noche) 62%, transparent) calc(100% - var(--alto) * 0.88), color-mix(in srgb, var(--color-noche) 60%, transparent) calc(100% - var(--alto) * 0.5), color-mix(in srgb, var(--color-noche) 43%, transparent) calc(100% - 1.25rem), transparent);
     clip-path: inset(var(--alto) 0 0);
   }
   .producto-detalle {

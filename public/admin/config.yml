@@ -55,6 +55,7 @@ collections:
     fields:
       - { name: titulo, label: Título, widget: string }
       - { name: titulo_corto, label: Título corto (menú), widget: string, required: false }
+      - { name: titulo_tarjeta, label: Nombre corto en la tarjeta, widget: string, required: false, hint: "Hasta 30 letras. Si lo deja vacío, la tarjeta usa el título completo." }
       - name: categoria
         label: Categoría
         widget: relation

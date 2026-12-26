@@ -71,3 +71,4 @@ Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto d
 - [x] Tarjetas de producto premium: en la línea de las de servicios (panel noche que sube con los datos, título en mayúsculas, un solo color fuerte) y foto que viaja a la ficha (view transitions). La foto de la tarjeta ya abre la ficha: antes solo respondía el panel azul.
 - [x] Fotos parejas en el catálogo: mismo fondo blanco, base, alto y sombra (`pareja-*.jpg`); los originales se conservan. Sin emparejar por falta de una foto útil: luces de emergencia, mangueras de nitrilo, manguera para rodante y rodante UL. Sello ISO/UL arriba a la derecha.
 - [x] Tamaños a la vista bajo el título de cada tarjeta (`tallas()` los lee de las capacidades o de los modelos de la familia).
+- [x] Nombres cortos en las tarjetas (`titulo_tarjeta`, editable en el panel); origen, carga y tamaños pasan a la línea pequeña (`lineaTarjeta()`). El título completo sigue en la ficha.
