@@ -2,6 +2,7 @@
 // Una sola vez por página. Los ids llevan prefijo "inicio-" para no chocar con FormularioContacto.
 import { getCollection } from 'astro:content';
 import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 import { ordenar } from '../../lib/catalogo';
 import { DISTRITOS } from '../../lib/distritos';
@@ -89,30 +90,26 @@ const campo =
 const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 ---
 
-<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-  <div class="sobre-marca mx-auto grid max-w-[76rem] gap-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-8 lg:grid-cols-[5fr_6fr] lg:gap-12">
-    <div class="flex min-w-0 flex-col gap-6">
-      <div>
-        <h2 id="inicio-contacto-titulo" class="tipo-seccion">{titulo}</h2>
-        <p class="tipo-entradilla mt-3 text-white/80">{subtitulo}</p>
-      </div>
-
-      <div data-pestanas hidden aria-label="Tipo de solicitud" aria-orientation="vertical" class="flex flex-col gap-3">
+<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-10 lg:py-12 sm:px-6 lg:px-8">
+  <TituloFuego id="inicio-contacto-titulo" {titulo} {subtitulo} />
+  <div class="sobre-marca mx-auto mt-6 grid max-w-[76rem] gap-5 lg:mt-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-6 lg:grid-cols-[5fr_6fr] lg:gap-12">
+    <div class="flex min-w-0 flex-col gap-5">
+      <div data-pestanas hidden aria-label="Tipo de solicitud" aria-orientation="vertical" class="grid grid-cols-2 gap-3 lg:grid-cols-1">
         {formularios.map((f) => (
-          <button type="button" data-panel={`inicio-${f.clave}`} class="group flex cursor-pointer items-center gap-3 rounded-xl border border-white/20 p-3 text-left transition-colors hover:bg-white/10 aria-selected:border-llama aria-selected:bg-white/15">
+          <button type="button" data-panel={`inicio-${f.clave}`} class="group flex cursor-pointer items-center gap-2 rounded-xl border border-white/20 p-2.5 sm:gap-3 sm:p-3 text-left transition-colors hover:bg-white/10 aria-selected:border-llama aria-selected:bg-white/15">
             <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10 group-aria-selected:bg-accion">
               <Icono name={f.icono} />
             </span>
             <span class="min-w-0 flex-1 leading-snug">
               <span class="tipo-tarjeta block">{f.pestana}</span>
-              <span class="block text-base text-white/80">{f.ayuda}</span>
+              <span class="block text-base text-white/80 max-sm:sr-only">{f.ayuda}</span>
             </span>
-            <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 group-aria-selected:border-[5px] group-aria-selected:border-llama" />
+            <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 max-sm:hidden group-aria-selected:border-[5px] group-aria-selected:border-llama" />
           </button>
         ))}
       </div>
 
-      <ol role="list" class="flex flex-col gap-2">
+      <ol role="list" class="flex flex-col gap-2 max-lg:hidden">
         {pasos.map((p, i) => (
           <li class="flex items-center gap-3">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 cifras text-sm font-bold" aria-hidden="true">{i + 1}</span>
@@ -121,7 +118,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
         ))}
       </ol>
 
-      <a href={wa} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-whatsapp p-4 text-noche">
+      <a href={wa} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-whatsapp px-4 py-3 text-noche">
         <Icono name="whatsapp" class="size-8 shrink-0" />
         <span class="flex-1 leading-snug">
           <span class="block text-base font-semibold">Escríbanos por WhatsApp</span>
@@ -130,7 +127,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
         <Icono name="arrow-right" />
       </a>
 
-      <div class="flex flex-col gap-4 text-base">
+      <div class="grid gap-4 text-base sm:max-lg:grid-cols-2">
         <div class="flex gap-3">
           <Icono name="clock" class="size-5 shrink-0 text-llama" />
           <p>
@@ -157,12 +154,12 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
         </p>
       </noscript>
       {formularios.map((f) => (
-        <div id={`inicio-${f.clave}`} class="rounded-xl bg-superficie p-4 text-tinta sm:p-6 [&_:focus-visible]:outline-marca">
-          <h3 class="tipo-tarjeta mb-4 flex items-center gap-3">
+        <div id={`inicio-${f.clave}`} class="rounded-xl bg-superficie p-4 text-tinta sm:p-5 [&_:focus-visible]:outline-marca">
+          <h3 class="tipo-tarjeta mb-3 flex items-center gap-3">
             <Icono name={f.icono} class="size-6 text-accion" />
             {f.titulo}
           </h3>
-          <form novalidate data-saludo={f.saludo} class="grid gap-4 sm:grid-cols-2">
+          <form novalidate data-saludo={f.saludo} class="grid gap-3 sm:grid-cols-2">
             {f.campos.map((c) => {
               const cid = `inicio-${f.clave}-${c.nombre}`;
               const comunes = {
@@ -187,7 +184,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                       {c.opciones?.map((o) => <option value={o}>{o}</option>)}
                     </select>
                   ) : c.tipo === 'textarea' ? (
-                    <textarea {...comunes} rows="3" maxlength={c.max} class={`${campo} py-2`} />
+                    <textarea {...comunes} rows="2" maxlength={c.max} class={`${campo} py-2`} />
                   ) : (
                     <input {...comunes} type={c.tipo ?? 'text'} inputmode={c.tipo === 'tel' ? 'tel' : undefined} maxlength={c.max} autocomplete={c.auto} />
                   )}

@@ -1,7 +1,7 @@
 {
   "categoria": "accesorios",
   "tipo": "Accesorio",
-  "titulo": "Gabinete metálico para extintor de 12 kg",
+  "titulo": "Gabinete metálico para extintor PQS-ABC de 12 kilos color rojo",
   "titulo_corto": "Metálico 12 kg",
   "familia": "gabinetes",
   "publico": [
@@ -9,8 +9,8 @@
     "Distribuidor"
   ],
   "resumen": "Gabinete metálico rojo con cerradura, para extintores de 9 y 12 kg.",
-  "imagen": "/images/uploads/pareja-gabinete-metal.jpg",
-  "imagen_alt": "Gabinete metálico rojo con puerta de vidrio",
+  "imagen": "/images/uploads/gabinete-metalico-12-kg.jpg",
+  "imagen_alt": "Gabinete metálico rojo alto y cerrado para extintor, con cerradura push a la derecha",
   "especificaciones": [
     {
       "grupo": "",
@@ -44,6 +44,6 @@
     }
   ],
   "orden": 5,
-  "imagen_referencia": true,
+  "imagen_referencia": false,
   "en_menu": false
 }

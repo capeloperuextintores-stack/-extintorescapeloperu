@@ -1,9 +1,13 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ClaseFuego from '../ClaseFuego.astro';
+import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
 import { opcionesProducto } from '../../lib/catalogo';
-import { CLASES_FUEGO, type ClaseFuegoId } from '../../lib/clases-fuego';
+import type { ClaseFuegoId } from '../../lib/clases-fuego';
+import type { Papel } from '../../lib/plan';
+import { opcionesDePublico } from '../../lib/publico';
 import { enlaceWhatsApp, obtenerSitio } from '../../lib/sitio';
 
 interface Props {
@@ -11,25 +15,47 @@ interface Props {
 }
 const { inicio } = Astro.props;
 const sitio = await obtenerSitio();
-const productos = await getCollection('productos');
-const reglas = inicio.plan_riesgos.map((r) => ({ id: r.id, clase: r.clase, productos: r.productos.map((p) => p.id) }));
-const clases = Object.keys(CLASES_FUEGO) as ClaseFuegoId[];
-const pasos = ['Lugar', 'Riesgos', 'Tamaño'];
-const opcion =
-  'flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-3 font-semibold hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
-const tecla = 'ml-auto hidden rounded-sm border border-current px-2 text-sm cifras pointer-fine:inline';
-const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-semibold';
+const riesgos = inicio.plan_riesgos;
+const todos = await getCollection('productos');
+// La zona del principal la pone cada lugar.
+const ZONAS: Record<Papel, string> = { general: '', electrico: 'Junto a tableros y equipos', cocina: 'En la cocina' };
+const roles = (['general', 'electrico', 'cocina'] as Papel[]).map((rol) => {
+  const p = todos.find((x) => x.id === inicio.plan_productos[rol].id);
+  if (!p) throw new Error(`Plan: no existe el producto "${inicio.plan_productos[rol].id}"`);
+  const d = p.data;
+  return {
+    rol,
+    slug: p.id,
+    titulo: d.titulo,
+    nombre: d.titulo_tarjeta ?? d.titulo,
+    ruta: `/productos/${d.categoria.id}/${p.id}/`,
+    imagen: d.imagen,
+    clases: (d.clases_fuego ?? []) as ClaseFuegoId[],
+    capacidades: d.capacidades ?? [],
+    opciones: opcionesDePublico(opcionesProducto(d.capacidades, d.presentaciones), 'final'),
+  };
+});
+const datos = {
+  numero: sitio.whatsapp,
+  pesos: inicio.plan_kilos,
+  riesgos: riesgos.map(({ id, clase, nombre }) => ({ id, clase, nombre })),
+  roles: roles.map(({ rol, slug, titulo, nombre, opciones }) => ({ rol, slug, titulo, nombre, opciones })),
+};
+const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-semibold transition-colors';
+const ficha =
+  'group/r inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-superficie bg-superficie py-1 pr-4 pl-1.5 text-left text-base leading-tight font-semibold text-noche transition-[background-color,border-color,color] aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white';
+const pildora =
+  'inline-flex min-h-12 items-center rounded-full border-2 border-linea px-5 font-semibold transition-colors peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca hover:border-marca';
+const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma text-marca group-aria-pressed/r:bg-white group-aria-pressed/r:text-marca';
 ---
 
-<section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-16 text-white md:py-24">
-  <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:px-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12" data-plan data-numero={sitio.whatsapp} data-reglas={JSON.stringify(reglas)}>
-    <header>
-      <h2 id="plan-titulo" class="tipo-seccion">{inicio.plan_titulo}</h2>
-      <p class="tipo-entradilla mt-3 text-white/85">{inicio.plan_subtitulo}</p>
-    </header>
+<section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-10 lg:py-12 text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-plan>
+    <script is:inline type="application/json" data-datos set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+    <TituloFuego id="plan-titulo" titulo={inicio.plan_titulo} subtitulo={inicio.plan_subtitulo} oscuro />
 
     {/* Sin JavaScript solo queda esta salida; el script la oculta. */}
-    <p data-sin-js class="sobre-marca lg:col-start-1">
+    <p data-sin-js class="sobre-marca mt-8 text-center">
       <a
         href={enlaceWhatsApp(sitio.whatsapp, 'Hola, Extintores Capelo. Quiero asesoría para mi plan de protección.')}
         target="_blank"
@@ -41,39 +67,18 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
       </a>
     </p>
 
-    <div hidden data-asistente class="self-start rounded-xl bg-superficie p-4 text-tinta sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      <ol role="list" class="grid grid-cols-3 gap-2">
-        {
-          pasos.map((p, i) => (
-            <li class="grid">
-              <button
-                type="button"
-                data-ir={i}
-                class="group min-h-14 min-w-0 cursor-pointer rounded-md border border-linea px-2 py-1 text-left hover:border-marca aria-[current=step]:border-accion aria-[current=step]:bg-papel"
-              >
-                <span class="cifras block text-base font-bold">
-                  {i + 1}. {p}
-                </span>
-                <span data-elegido={i} class="block truncate text-base text-tinta-suave">
-                  Sin elegir
-                </span>
-              </button>
-            </li>
-          ))
-        }
-      </ol>
-
-      <fieldset data-paso="0" class="mt-6">
-        <legend class="tipo-tarjeta mb-4">¿Qué lugar va a proteger?</legend>
-        <div class="grid gap-3 sm:grid-cols-2">
+    {/* overflow-clip y no hidden: la barra fija de móvil necesita que el panel no sea un contenedor de scroll. */}
+    <div hidden data-asistente class="min-w-0 mt-6 overflow-clip rounded-xl bg-superficie text-tinta">
+      <fieldset class="min-w-0 border-b border-linea">
+        <legend class="sr-only">¿Qué lugar va a proteger?</legend>
+        <div class="flex overflow-x-auto [scrollbar-width:none] sm:grid sm:grid-cols-7">
           {
-            inicio.plan_lugares.map((l, i) => (
-              <label class="relative">
-                <input type="radio" name="plan-lugar" value={l.id} data-nombre={l.nombre} class="peer sr-only" />
-                <span class={opcion}>
-                  <Icono name={l.icono} class="size-6 shrink-0 text-marca" />
+            inicio.plan_lugares.map((l) => (
+              <label class="relative grid cursor-pointer max-sm:w-26 max-sm:shrink-0">
+                <input type="radio" name="plan-lugar" value={l.id} data-nombre={l.nombre} data-zona={l.zona} data-metros={l.area} class="peer sr-only" />
+                <span class="flex min-h-18 flex-col items-center justify-center gap-1 border-b-3 border-transparent px-1 py-2 text-center text-base leading-tight font-semibold text-tinta-suave transition-colors peer-checked:border-accion peer-checked:bg-papel peer-checked:text-noche peer-focus-visible:outline-[3px] peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-marca hover:text-noche peer-checked:[&_svg]:text-accion">
+                  <Icono name={l.icono} class="size-6 text-marca" />
                   {l.nombre}
-                  <span aria-hidden="true" class={tecla}>{i + 1}</span>
                 </span>
               </label>
             ))
@@ -81,238 +86,378 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
         </div>
       </fieldset>
 
-      <fieldset data-paso="1" hidden class="mt-6">
-        <legend class="tipo-tarjeta mb-1">¿Qué riesgos hay?</legend>
-        <p class="mb-4 text-tinta-suave">Marque todos los que correspondan.</p>
-        <div class="grid gap-3 sm:grid-cols-2">
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_25rem]">
+        <div class="relative min-w-0">
           {
-            inicio.plan_riesgos.map((r, i) => (
-              <label class="relative">
-                <input type="checkbox" name="plan-riesgo" value={r.id} data-nombre={r.nombre} class="peer sr-only" />
-                <span class={opcion}>
-                  <Icono name="flame" class="size-6 shrink-0 text-marca" />
-                  {r.nombre}
-                  <span aria-hidden="true" class={tecla}>{i + 1}</span>
-                </span>
-              </label>
+            inicio.plan_lugares.map((l) => (
+              <div data-escena={l.id} hidden role="group" aria-label={`Qué hay en ${l.nombre.toLowerCase()}`} class="relative aspect-4/3 overflow-hidden bg-bruma sm:aspect-video">
+                {l.imagen && <Foto src={l.imagen} alt={l.imagen_alt ?? ''} sizes="(min-width: 1024px) 820px, 100vw" width="1030" height="687" loading="lazy" class="absolute inset-0 size-full object-cover" />}
+                {l.puntos.length > 0 && <span class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-noche/80 to-noche/0" />}
+                {l.puntos.map((p) => {
+                  const r = riesgos.find((x) => x.id === p.riesgo);
+                  return (
+                    r && (
+                      <button type="button" aria-pressed="false" data-riesgo={r.id} class={`punto absolute -translate-1/2 whitespace-nowrap shadow-elevada ${ficha}`} style={`--x:${p.x}%;--y:${p.y}`}>
+                        <span class={redondel}>
+                          <Icono name={r.icono} class="size-5 group-aria-pressed/r:hidden" />
+                          <Icono name="check" class="hidden size-5 group-aria-pressed/r:block" />
+                        </span>
+                        {p.nombre}
+                      </button>
+                    )
+                  );
+                })}
+                {l.puntos.length > 0 && (
+                  <p data-pista class="absolute inset-x-4 bottom-3 text-base font-semibold text-white">
+                    Toque lo que tenga en su lugar
+                  </p>
+                )}
+              </div>
             ))
           }
+
+          <div class="flex flex-col gap-4 p-4 sm:px-6">
+            {
+              inicio.plan_lugares.map((l) => {
+                // Los metales solo se preguntan donde el lugar los señala en su foto; en una casa no hay cocina industrial.
+                const otros = riesgos.filter((r) => r.clase !== 'D' && !(r.clase === 'K' && l.id === 'hogar') && !l.puntos.some((p) => p.riesgo === r.id));
+                return (
+                  l.id !== 'vehiculo' &&
+                  otros.length > 0 && (
+                    <div data-otros={l.id} hidden role="group" aria-label="¿Hay algo más?" class="flex flex-wrap items-center gap-2">
+                      <span class="mr-1 font-semibold">¿Hay algo más?</span>
+                      {otros.map((r) => (
+                        <button type="button" aria-pressed="false" data-riesgo={r.id} class={`${ficha} border-linea! hover:border-marca! aria-pressed:border-marca!`}>
+                          <span class={redondel}>
+                            <Icono name={r.icono} class="size-5 group-aria-pressed/r:hidden" />
+                            <Icono name="check" class="hidden size-5 group-aria-pressed/r:block" />
+                          </span>
+                          {r.nombre}
+                        </button>
+                      ))}
+                    </div>
+                  )
+                );
+              })
+            }
+
+            <fieldset data-zona-cocina hidden>
+              <legend class="font-semibold">¿Cómo es la cocina?</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {
+                  inicio.plan_cocinas.map((c, i) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="plan-cocina" value={c.nombre} data-peso={c.peso} checked={i === 0} class="peer sr-only" />
+                      <span class={pildora}>{c.nombre}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div data-zona-area>
+              <div class="flex items-baseline justify-between gap-3">
+                <label for="plan-area" class="font-semibold">¿Cuánto mide?</label>
+                <output for="plan-area" data-area class="cifras text-xl font-bold text-noche"></output>
+              </div>
+              <input id="plan-area" type="range" min="20" max="1000" step="10" value="100" class="barra mt-1 h-11 w-full cursor-pointer" />
+              <div aria-hidden="true" class="cifras flex justify-between text-base text-tinta-suave">
+                <span>20 m²</span>
+                <span>1000 m² o más</span>
+              </div>
+            </div>
+
+            <fieldset data-zona-vehiculo hidden>
+              <legend class="font-semibold">¿Qué vehículo es?</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {
+                  inicio.plan_vehiculos.map((v, i) => (
+                    <label class="cursor-pointer">
+                      <input type="radio" name="plan-vehiculo" value={v.nombre} data-peso={v.kilos} checked={i === 0} class="peer sr-only" />
+                      <span class={pildora}>{v.nombre}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <p data-evitar hidden class="flex gap-3 text-base leading-snug">
+              <Icono name="alert" class="size-6 shrink-0 text-accion" />
+              {
+                riesgos.map((r) => r.evitar && (
+                  <span data-evitar-de={r.id} hidden>
+                    {r.evitar}
+                  </span>
+                ))
+              }
+            </p>
+          </div>
+
+          {/* Móvil: el resultado queda abajo, así que lo elegido se ve siempre en esta barra. */}
+          <a href="#plan-resultado" data-barra class="sticky bottom-3 z-10 mr-20 mb-4 ml-4 flex min-h-14 items-center gap-3 rounded-lg bg-noche px-4 py-2 leading-tight text-white shadow-elevada lg:hidden">
+            <span class="min-w-0 flex-1">
+              <span data-barra-nombre class="block text-base"></span>
+              <strong data-barra-kilos class="cifras block text-lg"></strong>
+            </span>
+            <Icono name="chevron-down" class="size-6 shrink-0" />
+          </a>
         </div>
-      </fieldset>
 
-      <div data-paso="2" hidden class="mt-6">
-        <label class="flex flex-col gap-4">
-          <span class="tipo-tarjeta">¿Qué tamaño tiene?</span>
-          <select data-tamano class="min-h-12 rounded-md border border-borde-campo bg-superficie px-3 hover:border-marca">
-            <option value="">Elija un tamaño</option>
-            {inicio.plan_tamanos.map((t) => <option>{t}</option>)}
-          </select>
-        </label>
-      </div>
+        <div id="plan-resultado" class="scroll-mt-32 border-linea p-4 max-lg:border-t sm:px-6 lg:border-l">
+          <h3 data-titulo class="text-lg font-bold text-noche"></h3>
+          <p role="status" data-anuncio class="sr-only"></p>
+          <ul role="list" class="mt-2 divide-y divide-linea">
+            {
+              roles.map((r) => (
+                <li data-rol={r.rol} hidden class="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 py-3">
+                  <span class="extintor flex h-36 items-end justify-center overflow-hidden">
+                    {r.imagen ? (
+                      <Foto src={r.imagen} alt="" sizes="200px" width="300" height="375" loading="lazy" class="size-full object-cover" />
+                    ) : (
+                      <span class="grid size-full place-items-center rounded-lg bg-bruma">
+                        <ClaseFuego clase={r.clases[0]} tamano={56} />
+                      </span>
+                    )}
+                  </span>
+                  <div class="min-w-0">
+                    <p data-lugar-zona class="leading-snug font-semibold text-marca">{ZONAS[r.rol]}</p>
+                    <p>
+                      <strong data-kilos class="cifras block text-4xl leading-tight font-extrabold text-noche"></strong>
+                      <a href={r.ruta} class="leading-snug font-bold text-noche underline-offset-4 hover:underline">
+                        {r.nombre}
+                      </a>
+                    </p>
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <span class="flex gap-1.5">
+                        {r.clases.map((c) => (
+                          <ClaseFuego clase={c} tamano={28} />
+                        ))}
+                      </span>
+                      <label>
+                        <span class="sr-only">Cambiar el peso de {r.nombre}</span>
+                        <select data-cambiar class="cifras min-h-11 rounded-md border border-borde-campo bg-superficie px-2 text-base hover:border-marca">
+                          {r.capacidades.map((c) => (
+                            <option value={c}>{c}</option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p data-tecnico hidden class="mt-3 flex gap-3 rounded-lg bg-papel p-3 text-base leading-snug">
+            <Icono name="alert" class="size-6 shrink-0 text-accion" />
+            <span>
+              <strong>Metales: consulte a un técnico.</strong> Necesitan un agente específico.
+            </span>
+          </p>
 
-      <div class="mt-6 flex justify-between gap-3">
-        <button type="button" data-atras class={`${boton} border border-marca text-marca hover:bg-papel disabled:invisible`}>
-          Atrás
-        </button>
-        <button type="button" data-siguiente class={`${boton} bg-marca text-white hover:bg-marca-oscuro`}>Siguiente</button>
-      </div>
-      <p class="mt-3 hidden text-right text-base text-tinta-suave pointer-fine:block">También puede elegir con las teclas numéricas.</p>
-    </div>
-
-    <div hidden data-resultado tabindex="-1" class="sobre-marca self-start rounded-xl border border-white/25 p-5 lg:col-start-1">
-      <h3 class="tipo-tarjeta">Su sugerencia</h3>
-      <p data-resumen aria-live="polite" class="mt-2 text-white/85"></p>
-
-      {/* Todo lo de la sugerencia: oculto hasta que se elija algo o se pida. */}
-      <div data-detalle hidden>
-        <ul role="list" class="mt-4 flex flex-wrap gap-2">
-          {
-            clases.map((c) => (
-              <li data-clase={c} hidden class="flex items-center gap-2 rounded-md bg-superficie px-3 py-2 text-tinta">
-                <span aria-hidden="true" class="inline-flex">
-                  <ClaseFuego clase={c} tamano={36} />
-                </span>
-                <span class="text-base">
-                  <strong>Clase {c}</strong> · {CLASES_FUEGO[c]}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-
-        <ul class="mt-4 divide-y divide-white/20">
-          {
-            productos.map((p) => (
-              <li data-producto={p.id} data-titulo={p.data.titulo} data-opcion={opcionesProducto(p.data.capacidades, p.data.presentaciones)[0] ?? ''} hidden>
-                <a
-                  href={`/productos/${p.data.categoria.id}/${p.id}/`}
-                  class="flex min-h-11 items-center justify-between gap-3 py-2 font-semibold underline-offset-4 hover:underline"
-                >
-                  {p.data.titulo_corto ?? p.data.titulo}
-                  <Icono name="chevron-right" class="size-5 shrink-0" />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-
-        <p data-tecnico hidden class="mt-4 font-semibold text-chispa">
-          Para fuegos de metales (clase D) consulte a un técnico.
-        </p>
-        <p class="mt-4 rounded-md bg-superficie p-3 text-base font-semibold text-tinta">{inicio.plan_aviso}</p>
-
-        <div class="mt-4 flex flex-wrap gap-3">
-          <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60`}>
-            <Icono name="cart" class="size-5" />
-            Agregar a mi cotización
-          </button>
-          <button type="button" data-enviar class={`${boton} bg-whatsapp text-[#062E14]`}>
-            <Icono name="whatsapp" class="size-5" />
-            Enviar por WhatsApp
-          </button>
+          <div class="mt-3 grid gap-2">
+            <button type="button" data-agregar class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+              <Icono name="cart" class="size-5" />
+              <span data-agregar-texto></span>
+            </button>
+            <a data-enviar href={enlaceWhatsApp(sitio.whatsapp, '')} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14]`}>
+              <Icono name="whatsapp" class="size-5" />
+              Consultar por WhatsApp
+            </a>
+          </div>
+          <p role="status" data-aviso class="text-base not-empty:mt-3"></p>
+          <p class="mt-3 text-base leading-snug text-tinta-suave">{inicio.plan_aviso}</p>
         </div>
-        <p role="status" data-aviso-carrito class="mt-3 min-h-6 text-base"></p>
       </div>
     </div>
   </div>
 </section>
 
+<style>
+  /* El botón nunca se sale de la foto, esté donde esté el punto. */
+  .punto {
+    left: clamp(7.25rem, var(--x), 100% - 7.25rem);
+    top: calc(var(--y) * 1%);
+    /* Los puntos se marcan sobre la foto 3:2; en 16:9 se recorta arriba y abajo. */
+    @media (width >= 40rem) {
+      top: clamp(9%, 50% + (var(--y) - 50) * 1.185%, 86%);
+    }
+  }
+  .extintor {
+    transform: scale(var(--talla, 1));
+    transform-origin: bottom;
+  }
+  .barra {
+    accent-color: var(--color-marca);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .extintor {
+      transition: transform 0.45s var(--ease-salida);
+    }
+    /* Invita a tocar hasta que se elige algo. */
+    [data-escena]:not([data-tocada]) .punto::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 2px solid var(--color-superficie);
+      pointer-events: none;
+      animation: invitar 2s var(--ease-salida) 4;
+    }
+  }
+  @keyframes invitar {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.12, 1.4);
+    }
+  }
+</style>
+
 <script>
   import { cargar, guardar } from '../../lib/carrito.ts';
   import { mensajeFormulario } from '../../lib/contacto.ts';
-  import { recomendar, type Regla } from '../../lib/plan.ts';
+  import { pesosPara, recomendar, type Papel, type Pesos } from '../../lib/plan.ts';
   import { agregarSugeridos } from '../../lib/plan-envio.ts';
+
+  interface Rol { rol: Papel; slug: string; titulo: string; nombre: string; opciones: string[] }
 
   document.querySelectorAll<HTMLElement>('[data-plan]').forEach((raiz) => {
     const q = <T extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
     const qq = <T extends HTMLElement = HTMLElement>(s: string) => [...raiz.querySelectorAll<T>(s)];
+    const datos: { numero: string; pesos: Pesos[]; riesgos: { id: string; clase: string; nombre: string }[]; roles: Rol[] } = JSON.parse(
+      q('[data-datos]').textContent!,
+    );
 
-    const reglas: Regla[] = JSON.parse(raiz.dataset.reglas!);
-    const productos = qq('[data-producto]');
-    const catalogo = productos.map((p) => p.dataset.producto!);
     const lugares = qq<HTMLInputElement>('input[name="plan-lugar"]');
-    const riesgos = qq<HTMLInputElement>('input[name="plan-riesgo"]');
-    const tamano = q<HTMLSelectElement>('[data-tamano]');
-    const resultado = q('[data-resultado]');
-    const agregarBoton = q<HTMLButtonElement>('[data-agregar]');
-    const aviso = q('[data-aviso-carrito]');
-    let paso = 0;
-    let pedido = false; // se pulsó "Ver mi sugerencia"
+    const barra = q<HTMLInputElement>('#plan-area');
+    const elegidos = new Set<string>();
+    let ultimo = ''; // último riesgo tocado: su consejo es el que se muestra
+    const aMano = new Map<Papel, string>(); // pesos cambiados por la persona
+    const CORTO: Record<Papel, string> = { general: 'PQS', electrico: 'CO2', cocina: 'Clase K' };
 
-    const marcados = () => riesgos.filter((r) => r.checked);
-    const lugar = () => lugares.find((l) => l.checked)?.dataset.nombre ?? '';
-    const sugerencia = () => recomendar(marcados().map((r) => r.value), reglas, catalogo);
-    const sugeridos = () => {
-      const slugs = sugerencia().productos;
-      return slugs.map((s) => productos.find((p) => p.dataset.producto === s)!);
-    };
+    const lugar = () => lugares.find((l) => l.checked)!;
+    const vehiculo = () => lugar().value === 'vehiculo';
+    const rolDe = (r: Papel) => datos.roles.find((x) => x.rol === r)!;
+    const metros = () => (barra.value === barra.max ? '1000 m² o más' : `${barra.value} m²`);
+    const nombresRiesgos = () => datos.riesgos.filter((r) => elegidos.has(r.id)).map((r) => r.nombre);
+
+    const marcada = (nombre: string) => q<HTMLInputElement>(`input[name="${nombre}"]:checked`);
+    const clases = () => datos.riesgos.filter((r) => elegidos.has(r.id)).map((r) => r.clase);
+
+    function calcular() {
+      const pesos = vehiculo() ? { general: marcada('plan-vehiculo').dataset.peso! } : pesosPara(datos.pesos, lugar().value, Number(barra.value));
+      return recomendar(clases(), pesos ?? { general: '' }, marcada('plan-cocina').dataset.peso!).map((s) => ({
+        ...s,
+        ...rolDe(s.papel),
+        peso: aMano.get(s.papel) ?? s.peso,
+        zona: s.papel === 'general' ? lugar().dataset.zona! : q(`[data-rol="${s.papel}"] [data-lugar-zona]`).textContent!,
+      }));
+    }
 
     function pintar() {
-      const r = sugerencia();
-      const elegidos = [lugar(), marcados().map((x) => x.dataset.nombre).join(', '), tamano.value];
-      elegidos.forEach((v, i) => (q(`[data-elegido="${i}"]`).textContent = v || 'Sin elegir'));
-      const vacio = !pedido && elegidos.every((v) => !v);
-      // Sin nada elegido, el panel solo se ve en escritorio y con la invitación.
-      resultado.classList.toggle('max-lg:hidden', vacio);
-      q('[data-detalle]').hidden = vacio;
-      const nombres = marcados().map((x) => x.dataset.nombre!.toLowerCase()).join(', ');
-      let resumen: string;
-      if (vacio) resumen = 'Elija su lugar y sus riesgos: aquí verá qué extintores le convienen.';
-      else if (r.usoGeneral)
-        resumen = `${lugar() ? `${lugar()}, sin` : 'Sin'} riesgos marcados: uso general, polvo químico seco ABC.`;
-      else resumen = lugar() ? `${lugar()} · ${nombres}:` : `Para ${nombres}:`;
-      q('[data-resumen]').textContent = resumen;
-      qq('[data-clase]').forEach((c) => (c.hidden = !r.clases.includes(c.dataset.clase!)));
-      productos.forEach((p) => (p.hidden = !r.productos.includes(p.dataset.producto!)));
-      q('[data-tecnico]').hidden = !r.consultarTecnico;
-      agregarBoton.disabled = r.productos.length === 0;
-      aviso.textContent = '';
-    }
+      const lista = calcular();
 
-    function irA(n: number) {
-      paso = n;
-      qq('[data-paso]').forEach((p, i) => (p.hidden = i !== n));
-      qq('[data-ir]').forEach((b, i) => (i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-      q<HTMLButtonElement>('[data-atras]').disabled = n === 0;
-      q('[data-siguiente]').textContent = n === 2 ? 'Ver mi sugerencia' : 'Siguiente';
-    }
+      qq('[data-escena]').forEach((e) => {
+        e.hidden = e.dataset.escena !== lugar().value;
+        e.toggleAttribute('data-tocada', elegidos.size > 0);
+      });
+      qq('[data-pista]').forEach((p) => (p.hidden = elegidos.size > 0));
+      qq('[data-otros]').forEach((o) => (o.hidden = o.dataset.otros !== lugar().value));
+      qq('[data-riesgo]').forEach((b) => b.setAttribute('aria-pressed', String(elegidos.has(b.dataset.riesgo!))));
+      q('[data-zona-cocina]').hidden = !clases().includes('K');
+      q('[data-zona-area]').hidden = vehiculo();
+      q('[data-zona-vehiculo]').hidden = !vehiculo();
+      q('[data-area]').textContent = metros();
+      barra.setAttribute('aria-valuetext', metros());
+      const consejo = qq('[data-evitar-de]').map((e) => ((e.hidden = e.dataset.evitarDe !== ultimo), !e.hidden));
+      q('[data-evitar]').hidden = !consejo.includes(true);
 
-    qq('[data-ir]').forEach((b, i) => b.addEventListener('click', () => irA(i)));
-    q('[data-atras]').addEventListener('click', () => {
-      irA(paso - 1);
-      // El botón se oculta en el primer paso: el foco pasa a "Siguiente" para no perderse.
-      if (paso === 0) q('[data-siguiente]').focus();
-    });
-    q('[data-siguiente]').addEventListener('click', () => {
-      if (paso < 2) return irA(paso + 1);
-      pedido = true;
-      pintar();
-      resultado.focus();
-    });
-    raiz.addEventListener('change', pintar);
+      const titulo = lista.length === 1 ? 'Le conviene este extintor' : `Necesita ${lista.length} extintores, uno por zona`;
+      q('[data-titulo]').textContent = titulo;
+      q('[data-anuncio]').textContent = `${titulo}: ${lista.map((s) => `${s.zona}, ${s.nombre} de ${s.peso}`).join('; ')}.`;
+      qq('[data-rol]').forEach((e) => {
+        const s = lista.find((x) => x.papel === e.dataset.rol);
+        e.hidden = !s;
+        if (!s) return;
+        e.querySelector('[data-lugar-zona]')!.textContent = s.zona;
+        e.querySelector('[data-kilos]')!.textContent = s.peso;
+        e.querySelector<HTMLSelectElement>('[data-cambiar]')!.value = s.peso;
+        // El dibujo crece con el peso; no es a escala, solo ayuda a comparar.
+        e.querySelector<HTMLElement>('.extintor')!.style.setProperty('--talla', String(0.62 + 0.38 * Math.sqrt(Math.min(parseFloat(s.peso) || 12, 12) / 12)));
+      });
+      q('[data-tecnico]').hidden = !clases().includes('D');
+      q('[data-aviso]').textContent = '';
+      q('[data-agregar-texto]').textContent = lista.length === 1 ? 'Cotizar este extintor' : `Cotizar los ${lista.length}`;
+      q('[data-barra-nombre]').textContent = lista.length === 1 ? 'Le conviene' : `Necesita ${lista.length} extintores`;
+      q('[data-barra-kilos]').textContent = lista.map((s) => `${CORTO[s.papel]} ${s.peso}`.replaceAll(' ', '\u00a0')).join(' + ');
 
-    // Atajos numéricos: solo con el foco dentro del plan; el select conserva su teclado.
-    raiz.addEventListener('keydown', (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement) return;
-      const i = Number(e.key) - 1;
-      if (!Number.isInteger(i) || i < 0) return;
-      if (paso === 2) {
-        if (i + 1 >= tamano.options.length) return;
-        tamano.selectedIndex = i + 1;
-      } else {
-        const campo = (paso === 0 ? lugares : riesgos)[i];
-        if (!campo) return;
-        campo.checked = paso === 0 || !campo.checked;
-        campo.focus();
-      }
-      e.preventDefault();
-      pintar();
-    });
-
-    agregarBoton.addEventListener('click', () => {
-      const estado = cargar();
-      const items = agregarSugeridos(
-        estado.items,
-        sugeridos().map((p) => ({ slug: p.dataset.producto!, titulo: p.dataset.titulo!, opcion: p.dataset.opcion! })),
+      const sugeridos = lista.map((s) => `${s.nombre} de ${s.peso} (${s.zona.toLowerCase()})`);
+      if (clases().includes('D')) sugeridos.push('consultar a un técnico (metales)');
+      const mensaje = mensajeFormulario(
+        'Hola, Extintores Capelo. Quiero asesoría para mi plan de protección.',
+        [
+          ['Lugar', lugar().dataset.nombre!],
+          vehiculo() ? ['Vehículo', marcada('plan-vehiculo').value] : ['Área', metros()],
+          ['Riesgos', nombresRiesgos().join(', ')],
+          ['Cocina', clases().includes('K') ? marcada('plan-cocina').value : ''],
+          ['Sugerencia', sugeridos.join(' + ')],
+        ],
+        location.origin + location.pathname,
       );
-      const nuevos = items.length - estado.items.length;
-      if (nuevos && !guardar({ ...estado, items })) {
-        aviso.textContent = 'No se pudo guardar en este navegador. Envíe su plan por WhatsApp.';
+      q<HTMLAnchorElement>('[data-enviar]').href = `https://wa.me/${datos.numero}?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    function ponerLugar(l: HTMLInputElement) {
+      l.checked = true;
+      elegidos.clear();
+      ultimo = '';
+      aMano.clear();
+      q<HTMLInputElement>('input[name="plan-cocina"]').checked = true;
+      if (Number(l.dataset.metros)) barra.value = l.dataset.metros!;
+      pintar();
+    }
+
+    lugares.forEach((l) => l.addEventListener('change', () => ponerLugar(l)));
+    qq('[data-riesgo]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.riesgo!;
+        if (elegidos.delete(id)) ultimo = [...elegidos].at(-1) ?? '';
+        else elegidos.add((ultimo = id));
+        aMano.clear();
+        pintar();
+      }),
+    );
+    barra.addEventListener('input', () => (aMano.clear(), pintar()));
+    qq('input[name="plan-vehiculo"], input[name="plan-cocina"]').forEach((v) => v.addEventListener('change', () => (aMano.clear(), pintar())));
+    qq<HTMLSelectElement>('[data-cambiar]').forEach((s) =>
+      s.addEventListener('change', () => {
+        aMano.set(s.closest<HTMLElement>('[data-rol]')!.dataset.rol as Papel, s.value);
+        pintar();
+      }),
+    );
+
+    q('[data-agregar]').addEventListener('click', () => {
+      const estado = cargar();
+      const lista = calcular().map(({ slug, titulo, opciones, peso }) => ({
+        slug,
+        titulo,
+        opcion: opciones.find((o) => o === peso || o.startsWith(`${peso} · `)) ?? opciones[0] ?? '',
+      }));
+      const items = agregarSugeridos(estado.items, lista);
+      const aviso = q('[data-aviso]');
+      const nuevo = items.length > estado.items.length;
+      if (nuevo && !guardar({ ...estado, items })) {
+        aviso.textContent = 'No se pudo guardar en este navegador. Consulte por WhatsApp.';
         return;
       }
       const enlace = document.createElement('a');
       enlace.href = '/cotizacion/';
       enlace.textContent = 'Ver cotización';
-      enlace.className = 'font-semibold underline underline-offset-2';
-      aviso.replaceChildren(nuevos ? 'Productos agregados. ' : 'Ya estaban en su cotización. ', enlace);
-    });
-
-    q('[data-enviar]').addEventListener('click', () => {
-      const r = sugerencia();
-      const sugerido = [
-        ...sugeridos().map((p) => p.textContent!.trim()),
-        ...(r.consultarTecnico ? ['consultar a un técnico (clase D)'] : []),
-      ].join(', ');
-      const mensaje = mensajeFormulario(
-        'Hola, Extintores Capelo. Quiero asesoría para mi plan de protección.',
-        [
-          ['Lugar', lugar()],
-          ['Riesgos', marcados().map((x) => x.dataset.nombre).join(', ')],
-          ['Tamaño', tamano.value],
-          ['Sugerencia', sugerido],
-        ],
-        location.origin + location.pathname,
-      );
-      const url = `https://wa.me/${raiz.dataset.numero}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, '_blank', 'noopener');
-      // El navegador puede bloquear la ventana: queda el enlace a mano.
-      const enlace = document.createElement('a');
-      enlace.href = url;
-      enlace.target = '_blank';
-      enlace.rel = 'noopener';
-      enlace.textContent = 'este enlace';
-      enlace.className = 'font-semibold underline underline-offset-2';
-      aviso.replaceChildren('Si WhatsApp no se abrió, use ', enlace, '.');
+      enlace.className = 'font-semibold text-marca underline underline-offset-4';
+      aviso.replaceChildren(nuevo ? 'Agregado a su cotización. ' : 'Ya estaba en su cotización. ', enlace);
     });
 
     // Tarjetas de perfil: marcan el lugar sin recargar, para no perder lo ya escrito.
@@ -322,22 +467,16 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
         const elegido = lugares.find((l) => l.value === new URL(a.href).searchParams.get('lugar'));
         if (!elegido) return;
         e.preventDefault();
-        elegido.checked = true;
-        irA(1);
-        pintar();
+        ponerLugar(elegido);
         history.replaceState(history.state, '', a.href);
         raiz.closest('#plan')!.scrollIntoView();
-        riesgos[0]?.focus({ preventScroll: true });
+        elegido.focus({ preventScroll: true });
       }),
     );
 
     // Las tarjetas de perfil llegan con ?lugar=<id>#plan.
-    const previo = lugares.find((l) => l.value === new URLSearchParams(location.search).get('lugar'));
-    if (previo) previo.checked = true;
-    irA(previo ? 1 : 0);
-    pintar();
+    ponerLugar(lugares.find((l) => l.value === new URLSearchParams(location.search).get('lugar')) ?? lugares[0]);
     q('[data-sin-js]').hidden = true;
     q('[data-asistente]').hidden = false;
-    resultado.hidden = false;
   });
 </script>

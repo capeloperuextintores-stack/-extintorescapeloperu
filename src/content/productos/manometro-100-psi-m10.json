@@ -1,0 +1,42 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manómetro 100 PSI M10 diámetro 37 mm",
+  "familia": "manometros",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetro de 100 PSI con rosca M10, para extintores de agentes húmedos: agua, acetato de potasio y espuma.",
+  "imagen": "/images/uploads/manometro-100-psi-m10.jpg",
+  "imagen_alt": "Manómetro 100 PSI M10 diámetro 37 mm, visto de frente y por la rosca",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Presión",
+      "valor": "100 PSI"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Extintores de agentes húmedos: agua, acetato de potasio y espuma"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M10"
+    },
+    {
+      "grupo": "",
+      "nombre": "O-ring",
+      "valor": "No"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro de la esfera",
+      "valor": "37 mm"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}

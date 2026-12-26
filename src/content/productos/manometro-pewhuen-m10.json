@@ -1,0 +1,47 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manómetro 13.7 kg/cm² M10 diámetro 37 mm marca Pewhuen",
+  "familia": "manometros",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetro de 13.7 kg/cm² (195 PSI) con rosca M10, para extintores portátiles, por lo general asiáticos.",
+  "imagen": "/images/uploads/manometro-pewhuen-m10.jpg",
+  "imagen_alt": "Manómetro 13.7 kg/cm² M10 diámetro 37 mm marca Pewhuen, visto de frente y por la rosca",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Presión",
+      "valor": "13.7 kg/cm² (195 PSI)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Extintores portátiles, por lo general asiáticos"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M10"
+    },
+    {
+      "grupo": "",
+      "nombre": "O-ring",
+      "valor": "No"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro de la esfera",
+      "valor": "37 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Pewhuen"
+    }
+  ],
+  "orden": 7,
+  "en_menu": false
+}

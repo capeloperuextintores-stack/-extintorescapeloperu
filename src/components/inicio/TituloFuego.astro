@@ -1,33 +1,66 @@
 ---
-// Cabecera de sección del inicio: título centrado que se enciende, entradilla y, en el slot, los filtros.
+// Cabecera única de las secciones del inicio: título centrado con la última palabra en rojo y subrayada
+// con un trazo, entradilla y, en el slot, los filtros.
 interface Props {
   id: string;
   titulo: string;
   subtitulo?: string;
+  /** Sección de fondo oscuro. */
+  oscuro?: boolean;
 }
-const { id, titulo, subtitulo } = Astro.props;
+const { id, titulo, subtitulo, oscuro = false } = Astro.props;
 // El título se anima letra por letra; la última palabra va en rojo fuego.
 const palabras = titulo.trim().split(/\s+/);
 let letra = 0;
+// Los títulos largos no tardan más que los cortos en aparecer.
+const paso = Math.min(35, Math.round(560 / titulo.length));
 ---
 
-<div data-titulo-fuego>
+<div data-titulo-fuego class:list={['fuego-cabecera', oscuro && 'fuego-oscuro']} style={`--paso:${paso}ms`}>
   <div class="flex flex-col items-center text-center">
-    <h2 id={id} class="fuego-titulo text-noche">
+    <h2 id={id} class="fuego-titulo">
       <span class="sr-only">{titulo}</span>
-      <span aria-hidden="true" class="flex flex-wrap justify-center gap-x-[0.22em]">
-        {palabras.map((p, i) => (
-          <span class:list={['fuego-palabra', i === palabras.length - 1 && 'fuego-palabra-viva']}>{[...p].map((l) => <span class="fuego-letra" style={`--l:${letra++}`}>{l}</span>)}</span>
-        ))}
+      <span aria-hidden="true">
+        {palabras.map((p, i) => {
+          const viva = i === palabras.length - 1;
+          return (
+            <>
+              <span class:list={['fuego-caja', viva && 'fuego-palabra-viva']}>
+                <span class="fuego-palabra">{[...p].map((l) => <span class="fuego-letra" style={`--l:${letra++}`}>{l}</span>)}</span>
+                {viva && (
+                  <svg class="fuego-trazo" viewBox="0 0 200 12" preserveAspectRatio="none">
+                    <path d="M1 8C42 2.5 130-.5 198 1.5c2 .8 2 3.6 0 4.2C130 4.6 60 6.8 3 12 .5 11.6-.4 9.2 1 8Z" />
+                  </svg>
+                )}
+              </span>{' '}
+            </>
+          );
+        })}
       </span>
     </h2>
-    {subtitulo && <p class="fuego-sube tipo-entradilla mt-3 text-balance">{subtitulo}</p>}
+    {subtitulo && <p class="fuego-sube fuego-entradilla tipo-entradilla mt-3 text-balance lg:max-w-none">{subtitulo}</p>}
   </div>
-  <div class="fuego-sube mt-6" style="--l:6"><slot /></div>
+  {Astro.slots.has('default') && <div class="fuego-sube mt-4" style="--l:6"><slot /></div>}
 </div>
 
 <style>
+  .fuego-cabecera {
+    /* Rojo fuego: 3,7:1 sobre blanco, suficiente para letra de este tamaño. */
+    --viva: #ec3f0c;
+    --base: var(--color-noche);
+  }
+  .fuego-oscuro {
+    /* Más claro: sobre azul noche o una foto oscurecida se lee mejor. */
+    --viva: #ff7043;
+    --base: #fff;
+  }
+  .fuego-oscuro .fuego-entradilla {
+    color: rgb(255 255 255 / 0.85);
+  }
   .fuego-titulo {
+    color: var(--base);
+    padding-bottom: 0.16em;
+    word-spacing: 0.1em;
     font-size: clamp(2.125rem, 1.75rem + 1.6vw, 3.25rem);
     font-stretch: 62%;
     font-weight: 850;
@@ -35,6 +68,10 @@ let letra = 0;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     text-wrap: balance;
+  }
+  .fuego-caja {
+    position: relative;
+    display: inline-block;
   }
   .fuego-palabra {
     display: inline-flex;
@@ -44,9 +81,17 @@ let letra = 0;
   .fuego-letra {
     display: inline-block;
   }
-  /* Rojo fuego: 3,7:1 sobre blanco, suficiente para letra de este tamaño. */
   .fuego-palabra-viva {
-    color: #ec3f0c;
+    color: var(--viva);
+  }
+  /* Trazo de pincel: se dibuja de izquierda a derecha cuando la palabra ya se lee. */
+  .fuego-trazo {
+    position: absolute;
+    top: 96%;
+    left: 0;
+    width: 100%;
+    height: 0.17em;
+    fill: currentcolor;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -54,17 +99,23 @@ let letra = 0;
     [data-espera] .fuego-letra {
       translate: 0 115%;
     }
+    [data-espera] .fuego-trazo {
+      clip-path: inset(0 100% 0 0);
+    }
+    [data-entra] .fuego-trazo {
+      animation: trazo 0.6s var(--ease-salida) 0.75s backwards;
+    }
     [data-espera] .fuego-sube {
       opacity: 0;
       translate: 0 1.25rem;
     }
     [data-entra] .fuego-letra {
-      animation: letra-sube 0.7s var(--ease-salida) calc(var(--l) * 35ms) backwards;
+      animation: letra-sube 0.7s var(--ease-salida) calc(var(--l) * var(--paso)) backwards;
     }
     [data-entra] .fuego-palabra-viva .fuego-letra {
       animation:
-        letra-sube 0.7s var(--ease-salida) calc(var(--l) * 35ms) backwards,
-        encender 1.1s ease-out calc(var(--l) * 35ms) backwards,
+        letra-sube 0.7s var(--ease-salida) calc(var(--l) * var(--paso)) backwards,
+        encender 1.1s ease-out calc(var(--l) * var(--paso)) backwards,
         brasa 6s ease-in-out calc(2s + var(--l) * 90ms) infinite;
       animation-play-state: running, running, var(--respira, paused);
     }
@@ -77,6 +128,11 @@ let letra = 0;
       translate: 0 115%;
     }
   }
+  @keyframes trazo {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
   @keyframes texto-sube {
     from {
       opacity: 0;
@@ -85,7 +141,7 @@ let letra = 0;
   }
   @keyframes encender {
     from {
-      color: var(--color-noche);
+      color: var(--base);
     }
     45% {
       color: var(--color-llama);
@@ -96,7 +152,7 @@ let letra = 0;
     0%,
     24%,
     100% {
-      color: #ec3f0c;
+      color: var(--viva);
       transform: none;
     }
     10% {

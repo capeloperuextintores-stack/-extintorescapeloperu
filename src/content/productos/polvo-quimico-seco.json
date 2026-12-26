@@ -6,20 +6,18 @@
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Polvo químico seco Chempro, asiático y con certificación ISO, para recargar extintores.",
-  "certificacion": "ISO",
-  "origen": "Asiático",
+  "resumen": "Polvo químico seco Chempro y Pyro-Chem, para recargar extintores.",
   "agente": "PQS",
   "especificaciones": [
     {
       "grupo": "",
-      "nombre": "Marca",
-      "valor": "Chempro"
+      "nombre": "Marcas",
+      "valor": "Chempro y Pyro-Chem"
     },
     {
       "grupo": "",
       "nombre": "Procedencia",
-      "valor": "Asiática"
+      "valor": "Asiática y mexicana"
     }
   ],
   "en_menu": true,

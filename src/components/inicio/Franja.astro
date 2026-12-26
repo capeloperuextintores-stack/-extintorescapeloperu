@@ -15,18 +15,18 @@ const datos = [
 ];
 ---
 
-<section class="bg-noche py-10 text-white" aria-label="La empresa en datos">
+<section class="bg-noche py-7 text-white" aria-label="La empresa en datos">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <ul role="list" class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+    <ul role="list" class="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
       {
         datos.map((d) => (
           <li>
-            <strong class="tipo-display cifras block text-[clamp(3.5rem,6vw,5.375rem)]!">{d.valor}</strong>
-            <span class="mt-2 block text-white/80">{d.texto}</span>
+            <strong class="tipo-display cifras block text-[clamp(2.75rem,4.2vw,3.75rem)]!">{d.valor}</strong>
+            <span class="mt-1 block text-white/80">{d.texto}</span>
           </li>
         ))
       }
     </ul>
-    <p class="mt-8 border-t border-white/20 pt-4 font-semibold">Trabajamos con la NTP 350.043 y la NFPA 10</p>
+    <p class="mt-5 border-t border-white/20 pt-4 font-semibold">Trabajamos con la NTP 350.043 y la NFPA 10</p>
   </div>
 </section>

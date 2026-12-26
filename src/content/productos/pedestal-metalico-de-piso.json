@@ -1,0 +1,48 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pedestal metálico de piso",
+  "titulo_corto": "De piso",
+  "familia": "pedestales",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Pedestal de piso con base cúbica, para extintores de PQS de 4 a 12 kg.",
+  "imagen": "/images/uploads/pedestal-metalico-de-piso.jpg",
+  "imagen_alt": "Dos pedestales metálicos rojos de piso con base cúbica, uno vacío y otro con extintor de PQS",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad PQS",
+      "valor": "4, 6, 9 y 12 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad CO2",
+      "valor": "2 y 4 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "100 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Base",
+      "valor": "20 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Se coloca sobre la base cúbica"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática roja brillante"
+    }
+  ],
+  "orden": 6,
+  "imagen_referencia": false,
+  "en_menu": false
+}

@@ -130,6 +130,27 @@
   }
 }
 
+/* Productos: 2 por fila en celular, 3 en tablet y 4 en computadora, en toda la web. */
+@utility rejilla-productos {
+  --columnas: 2;
+  --hueco: 0.75rem;
+  --foto-min: 18rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--hueco);
+  & > * {
+    width: calc((100% - (var(--columnas) - 1) * var(--hueco)) / var(--columnas) - 0.01px);
+  }
+  @media (width >= 40rem) {
+    --columnas: 3;
+  }
+  @media (width >= 64rem) {
+    --columnas: 4;
+    --hueco: 1.25rem;
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-papel);

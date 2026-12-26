@@ -22,7 +22,7 @@ const enlace =
 const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:text-base xl:text-sm';
 ---
 
-<section id="servicios" class="overflow-x-clip bg-superficie py-16" aria-labelledby="titulo-servicios">
+<section id="servicios" class="overflow-x-clip bg-superficie py-10 lg:py-12" aria-labelledby="titulo-servicios">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-servicios>
     <TituloFuego id="titulo-servicios" titulo={titulo} subtitulo={subtitulo}>
     <div class="flex items-center justify-center gap-2">
@@ -60,7 +60,7 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
     <ul
       role="list"
       data-lista
-      class="rejilla-centrada mt-3 py-3 [--hueco:1rem] max-sm:-mx-4 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:flex-nowrap max-sm:justify-start max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] sm:[--columnas:2] sm:[--hueco:1.25rem] xl:[--columnas:4]"
+      class="rejilla-centrada mt-1 py-3 [--hueco:1rem] max-sm:-mx-4 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:flex-nowrap max-sm:justify-start max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] sm:[--columnas:2] sm:[--hueco:1.25rem] xl:[--columnas:4]"
     >
       {
         servicios.map((s, i) => {
@@ -72,7 +72,7 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
           const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim());
           return (
             <li data-grupo={d.grupo} class="servicio max-sm:w-[80%]! max-sm:shrink-0 max-sm:snap-start" style={`--i:${i}`}>
-              <article class="servicio-tarjeta sobre-marca group relative isolate flex aspect-[4/5] flex-col justify-between overflow-clip rounded-xl bg-noche p-4 text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca sm:p-5">
+              <article class="servicio-tarjeta sobre-marca group relative isolate flex aspect-[4/5] flex-col sm:aspect-square lg:aspect-[4/3] xl:aspect-[4/5] justify-between overflow-clip rounded-xl bg-noche p-4 text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca sm:p-5">
                 <div class="servicio-foto absolute inset-0 -z-10">
                   {foto ? (
                     <Foto
@@ -156,7 +156,7 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
       }
     </ul>
 
-    <div class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-md border border-linea bg-papel p-5">
+    <div class="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-md border border-linea bg-papel p-3">
       <p><strong>¿No sabe cuál necesita?</strong> <span class="text-tinta-suave">Le ayudamos a elegir.</span></p>
       <div class="flex flex-wrap gap-2">
         <a href="#plan" class={`${enlace} border-borde-campo bg-superficie hover:border-marca`}>

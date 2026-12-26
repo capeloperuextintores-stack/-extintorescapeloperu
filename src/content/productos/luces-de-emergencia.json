@@ -1,6 +1,6 @@
 {
-  "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
-  "imagen_alt": "Señal luminosa verde de salida de emergencia encendida",
+  "imagen": "/images/uploads/pareja-lamparas-emergencia.jpg",
+  "imagen_alt": "Lámparas de emergencia Opalux y Schubert, cada una con dos faros LED",
   "imagen_referencia": true,
   "titulo": "Lámparas de emergencia",
   "titulo_corto": "Lámparas de emergencia",
@@ -9,7 +9,7 @@
     "Cliente final",
     "Distribuidor"
   ],
-  "resumen": "Lámparas de emergencia. Consulte modelos y disponibilidad por WhatsApp.",
+  "resumen": "Lámparas de emergencia LED Opalux y Schubert, para alumbrar la salida cuando se va la luz.",
   "tipo": "Señalización",
   "en_menu": true,
   "orden": 2

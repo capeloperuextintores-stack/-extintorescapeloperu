@@ -217,10 +217,10 @@ export function fichaCorta(d: {
 export function tallas(textos: string[]): string {
   const porUnidad = new Map<string, Map<string, number>>();
   for (const t of textos) {
-    const m = /(\d+(?:\.\d+)?(?: (?:y|×) \d+(?:\.\d+)?)*)\s?(kg|lb|cm|mm|m|L|PSI|hilos|%|")(?![\p{L}\d])/u.exec(t.replace(/\([^)]*\)/g, ''));
+    const m = /(\d+(?:\.\d+)?(?:(?:,| y| ×) \d+(?:\.\d+)?)*)\s?(kg|lb|cm|mm|m|L|PSI|hilos|%|")(?![\p{L}\d])/u.exec(t.replace(/\([^)]*\)/g, ''));
     if (!m) continue;
     const valores = porUnidad.get(m[2]) ?? porUnidad.set(m[2], new Map()).get(m[2])!;
-    for (const v of m[1].split(' y ')) valores.set(v, (valores.get(v) ?? 0) + 1);
+    for (const v of m[1].split(/, | y /)) valores.set(v, (valores.get(v) ?? 0) + 1);
   }
   const veces = (v: Map<string, number>) => [...v.values()].reduce((a, b) => a + b, 0);
   const [unidad, valores] = [...porUnidad].sort((a, b) => veces(b[1]) - veces(a[1]))[0] ?? [];

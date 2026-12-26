@@ -33,7 +33,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 <Base titulo={inicio.seo_titulo} descripcion={inicio.seo_descripcion} completo>
   <HeroeSlider diapositivas={inicio.diapositivas} intervalo={inicio.intervalo_segundos} whatsapp={wa} numero={sitio.whatsapp} saludo={sitio.saludo_whatsapp} />
   <Beneficios beneficios={inicio.beneficios} />
-  <Perfiles titulo={inicio.perfiles_titulo} perfiles={inicio.perfiles} />
+  <Perfiles titulo={inicio.perfiles_titulo} subtitulo={inicio.perfiles_subtitulo} perfiles={inicio.perfiles} />
   <IndicePagina />
   <Servicios
     titulo={inicio.servicios_titulo}
@@ -46,9 +46,11 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     titulo={inicio.marcas_titulo}
     subtitulo={inicio.marcas_subtitulo}
     marcas={inicio.marcas}
+    numero={sitio.whatsapp}
   />
   <Proceso
     titulo={inicio.proceso_titulo}
+    subtitulo={inicio.proceso_subtitulo}
     imagen={inicio.proceso_imagen}
     imagenAlt={inicio.proceso_imagen_alt}
     pasos={inicio.proceso_pasos}
@@ -66,12 +68,13 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   />
   <Nosotros
     titulo={inicio.nosotros_titulo}
+    subtitulo={inicio.nosotros_subtitulo}
     imagen={inicio.nosotros_imagen}
     imagenAlt={inicio.nosotros_imagen_alt}
     pestanas={inicio.nosotros_pestanas}
     credenciales={sitio.credenciales}
   />
-  <Preguntas titulo={inicio.faq_titulo} preguntas={inicio.faq} whatsapp={wa} />
+  <Preguntas titulo={inicio.faq_titulo} subtitulo={inicio.faq_subtitulo} preguntas={inicio.faq} whatsapp={wa} />
   <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
 
   <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->

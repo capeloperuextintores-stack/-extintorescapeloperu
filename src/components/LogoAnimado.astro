@@ -1,0 +1,195 @@
+---
+/**
+ * Logo para fondo oscuro en cuatro piezas (public/logo-capelo-capas.webp): rombo, llama, arco y nombre, una bajo otra.
+ * Quieto se ve igual que el logo. La entrada se hace una vez: al abrir la web (encabezado) o al llegar a él (pie).
+ * En el encabezado la llama arde siempre, despacio; en el pie, solo con el ratón encima. Con el ratón pasa además un brillo. El nombre accesible lo pone el enlace que lo contiene.
+ */
+interface Props {
+  /** "abrir": una vez por visita. "ver": al aparecer en pantalla. */
+  entrada: 'abrir' | 'ver';
+  class?: string;
+}
+const { entrada, class: clase } = Astro.props;
+---
+
+<span aria-hidden="true" data-logo={entrada} class:list={['logo', clase]}>
+  <i class="logo-llama"></i><i class="logo-arco"></i><i class="logo-rombo"></i><i class="logo-nombre"></i>
+</span>
+{/* Antes de pintar: así el logo no se ve quieto y luego desaparece. */}
+{entrada === 'abrir' && (
+  <script is:inline>
+    try {
+      if (!sessionStorage.getItem('logo-visto')) {
+        document.querySelector('[data-logo=abrir]').classList.add('logo-entra');
+        sessionStorage.setItem('logo-visto', '1');
+      }
+    } catch {}
+  </script>
+)}
+
+<style>
+  .logo {
+    position: relative;
+    display: block;
+    aspect-ratio: 320 / 225;
+  }
+  .logo i,
+  .logo-llama::before,
+  .logo-rombo::after,
+  .logo-nombre::after {
+    position: absolute;
+    inset: 0;
+  }
+  .logo i:not(.logo-llama),
+  .logo-llama::before {
+    background: url('/logo-capelo-capas.webp') 0 var(--pieza) / 100% 400% no-repeat;
+  }
+  .logo-rombo {
+    --pieza: 0%;
+  }
+  .logo-llama {
+    --pieza: 33.3333%;
+    /* La entrada va en la pieza y el vaivén en su dibujo: solo transform, lo mueve la tarjeta gráfica. */
+    &::before {
+      content: '';
+      transform-origin: 50% 81%;
+    }
+  }
+  .logo-arco {
+    --pieza: 66.6667%;
+  }
+  .logo-nombre {
+    --pieza: 100%;
+  }
+  /* Brillo: una sola franja que cruza el rombo y el nombre, recortada a su silueta. */
+  .logo-rombo::after,
+  .logo-nombre::after {
+    content: '';
+    background: linear-gradient(110deg, transparent 46%, rgb(255 255 255 / 0.7) 50%, transparent 54%) 100% 0 / 300% 100% no-repeat;
+    mask: url('/logo-capelo-capas.webp') 0 var(--pieza) / 100% 400% no-repeat;
+  }
+  .logo-nombre::after {
+    --brillo: rgb(255 210 120 / 0.9);
+    background-image: linear-gradient(110deg, transparent 46%, var(--brillo) 50%, transparent 54%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo {
+      --arde: logo-arde 1.5s ease-in-out 1.05s 2;
+    }
+    /* La misma animación durante la entrada y después: al terminar esta, la llama sigue sin saltos. */
+    [data-logo='abrir'] {
+      --arde: logo-arde 3.4s ease-in-out 1.05s infinite;
+      & .logo-llama::before {
+        animation: var(--arde);
+      }
+    }
+    .logo-entra {
+      & .logo-rombo {
+        animation: logo-rombo 0.7s var(--ease-salida) backwards;
+      }
+      & .logo-llama {
+        animation: logo-sube 0.75s var(--ease-salida) 0.3s backwards;
+      }
+      & .logo-llama::before {
+        animation: var(--arde);
+      }
+      & .logo-arco {
+        animation: logo-arco 0.6s var(--ease-salida) 0.45s backwards;
+      }
+      & .logo-nombre {
+        animation: logo-nombre 0.7s var(--ease-salida) 0.55s backwards;
+      }
+      & .logo-rombo::after,
+      & .logo-nombre::after {
+        animation: logo-brillo 1s ease-in-out 1.15s;
+      }
+    }
+    @media (hover: hover) {
+      :global(a:is(:hover, :focus-visible)) > .logo:not(.logo-entra) {
+        &[data-logo='ver'] .logo-llama::before {
+          animation: logo-arde 1.5s ease-in-out infinite;
+        }
+        & .logo-rombo::after,
+        & .logo-nombre::after {
+          animation: logo-brillo-otra 1s ease-in-out;
+        }
+      }
+    }
+  }
+
+  @keyframes logo-rombo {
+    from {
+      opacity: 0;
+      transform: translateY(-22%) scale(0.8);
+    }
+  }
+  @keyframes logo-sube {
+    from {
+      clip-path: inset(81% 0 19%);
+      transform: translateY(8%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes logo-arde {
+    20% {
+      transform: skewX(-2.5deg) scaleY(1.035);
+    }
+    45% {
+      transform: skewX(1.5deg) scaleY(0.975);
+    }
+    70% {
+      transform: skewX(2.5deg) scaleY(1.03);
+    }
+  }
+  @keyframes logo-arco {
+    from {
+      clip-path: inset(0 50%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes logo-nombre {
+    from {
+      clip-path: inset(0 100% 0 0);
+      transform: translateX(-6%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes logo-brillo {
+    to {
+      background-position-x: 0;
+    }
+  }
+  /* Otro nombre: así vuelve a pasar al poner el ratón encima. */
+  @keyframes logo-brillo-otra {
+    to {
+      background-position-x: 0;
+    }
+  }
+</style>
+
+<script>
+  // Terminada la entrada (lo último es el brillo o, en el pie, la llama), queda libre para el ratón y no se repite.
+  document.querySelectorAll<HTMLElement>('[data-logo]').forEach((logo) =>
+    logo.addEventListener('animationend', (e) => {
+      if (e.animationName === (logo.dataset.logo === 'abrir' ? 'logo-brillo' : 'logo-arde')) logo.classList.remove('logo-entra');
+    }),
+  );
+  const mirar = new IntersectionObserver(
+    (entradas) => {
+      for (const { isIntersecting, target } of entradas) {
+        if (!isIntersecting) continue;
+        target.classList.add('logo-entra');
+        mirar.unobserve(target);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll('[data-logo=ver]').forEach((logo) => mirar.observe(logo));
+</script>

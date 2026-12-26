@@ -8,6 +8,10 @@
     "Cliente final"
   ],
   "resumen": "Extintor de químicos húmedos para grasas y aceites de cocina, clases K y A, con boquilla pulverizadora.",
+  "capacidades": [
+    "6 L",
+    "9 L"
+  ],
   "presentaciones": [
     "Cargado",
     "Vacío"

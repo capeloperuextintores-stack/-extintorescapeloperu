@@ -349,18 +349,159 @@
   "productos_titulo": "Nuestros productos",
   "productos_subtitulo": "Extintores portátiles y rodantes, accesorios y señalización.",
   "marcas_titulo": "Marcas que trabajamos",
+  "marcas_subtitulo": "Toque un logo para ver su producto. Extintores y accesorios con certificación ISO.",
   "marcas": [
     {
-      "nombre": "Amerex"
+      "nombre": "Capelo Perú",
+      "logo": "/images/uploads/marcas/capelo-peru.png",
+      "rubro": "Marca",
+      "pais": "Origen asiático, con certificación ISO",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-capelo-peru.jpg",
+      "imagen_alt": "Extintor de polvo químico de 12 kg y extintor de CO2 de 5 kg de la marca Capelo Perú",
+      "puntos": [
+        "Fabricada en China por encargo",
+        "La importamos y distribuimos",
+        "Normas técnicas peruanas",
+        "Por lo general, sin costura"
+      ]
     },
     {
-      "nombre": "Buckeye"
+      "nombre": "Ansul",
+      "logo": "/images/uploads/marcas/ansul.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-ansul.jpg",
+      "imagen_alt": "Extintor Ansul Sentry de polvo químico",
+      "imagen_referencia": true
     },
     {
-      "nombre": "Badger"
+      "nombre": "Amerex",
+      "logo": "/images/uploads/marcas/amerex.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-amerex.jpg",
+      "imagen_alt": "Extintor Amerex B456 de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Buckeye",
+      "logo": "/images/uploads/marcas/buckeye.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-buckeye.jpg",
+      "imagen_alt": "Extintor Buckeye de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Gloria",
+      "logo": "/images/uploads/marcas/gloria.png",
+      "rubro": "Extintores",
+      "pais": "Alemania",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-gloria.jpg",
+      "imagen_alt": "Extintor Gloria de polvo de 6 kg",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Kidde",
+      "logo": "/images/uploads/marcas/kidde.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-kidde.jpg",
+      "imagen_alt": "Extintor Kidde de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Pyro-Chem",
+      "logo": "/images/uploads/marcas/pyro-chem.png",
+      "rubro": "Polvo químico",
+      "pais": "México",
+      "enlace": "/productos/accesorios/polvo-quimico-seco/",
+      "enlace_texto": "Ver polvo químico",
+      "icono": "flask-flame",
+      "imagen": "/images/uploads/marcas/producto-pyro-chem.jpg",
+      "imagen_alt": "Dos bolsas de 25 kg de polvo químico seco Pyro-Chem ABC: una al 75 % y otra al 90 %",
+      "imagen_referencia": true,
+      "texto": "ABC al 75 y 90 %, bolsa de 25 kg."
+    },
+    {
+      "nombre": "Chempro",
+      "rubro": "Polvo químico",
+      "texto": "Certificación ISO. Al 40, 75 y 90 %.",
+      "enlace": "/productos/accesorios/polvo-quimico-seco/",
+      "enlace_texto": "Ver polvo químico",
+      "icono": "flask-flame",
+      "imagen": "/images/uploads/marcas/producto-polvo.jpg",
+      "imagen_alt": "Saco abierto de polvo químico seco",
+      "imagen_referencia": true,
+      "pais": "Origen asiático"
+    },
+    {
+      "nombre": "5ELEM",
+      "logo": "/images/uploads/marcas/5elem.png",
+      "rubro": "Mangueras",
+      "pais": "China",
+      "enlace": "/productos/accesorios/manguera-contra-incendio/",
+      "enlace_texto": "Ver mangueras",
+      "icono": "droplets",
+      "imagen": "/images/uploads/marcas/producto-5elem.jpg",
+      "imagen_alt": "Manguera contra incendio 5ELEM enrollada",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Pewhuen",
+      "rubro": "Manómetros",
+      "texto": "De 13.7 kg/cm² (195 PSI), rosca M10 o M8.",
+      "enlace": "/productos/accesorios/manometros/",
+      "enlace_texto": "Ver manómetros",
+      "icono": "gauge",
+      "imagen": "/images/uploads/marcas/producto-manometro.jpg",
+      "imagen_alt": "Manómetro Pewhuen para extintor, visto por delante y por detrás"
+    },
+    {
+      "nombre": "Opalux",
+      "logo": "/images/uploads/marcas/opalux.png",
+      "rubro": "Lámparas de emergencia",
+      "texto": "LED de dos faros, hasta 9 horas de luz.",
+      "enlace": "/productos/senalizacion-y-emergencia/lampara-emergencia-opalux/",
+      "enlace_texto": "Ver lámpara",
+      "icono": "package",
+      "imagen": "/images/uploads/marcas/producto-opalux.jpg",
+      "imagen_alt": "Lámpara de emergencia Opalux con dos faros LED",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Schubert",
+      "logo": "/images/uploads/marcas/schubert.png",
+      "rubro": "Lámparas de emergencia",
+      "texto": "LED de dos faros, hasta 9 horas de luz.",
+      "enlace": "/productos/senalizacion-y-emergencia/lampara-emergencia-schubert/",
+      "enlace_texto": "Ver lámpara",
+      "icono": "package",
+      "imagen": "/images/uploads/marcas/producto-schubert.jpg",
+      "imagen_alt": "Lámpara de emergencia Schubert con dos faros LED",
+      "imagen_referencia": true
     }
   ],
   "nosotros_titulo": "Extintores Capelo Perú",
+  "nosotros_subtitulo": "Protección contra incendios desde 2007, en Independencia, Lima.",
   "contacto_titulo": "Cotice o agende su visita",
   "contacto_subtitulo": "Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.",
   "beneficios": [
@@ -386,6 +527,7 @@
     }
   ],
   "perfiles_titulo": "¿Dónde necesita protección?",
+  "perfiles_subtitulo": "Elija su lugar y le mostramos qué extintores le convienen.",
   "perfiles": [
     {
       "icono": "home",
@@ -418,79 +560,325 @@
   "plan_banda_imagen_alt": "Válvula de extintor con manómetro y manguera sobre una mesa de trabajo",
   "plan_banda_imagen_referencia": true,
   "plan_titulo": "¿Qué extintor le conviene?",
-  "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
+  "plan_subtitulo": "Toque en la foto lo que hay en su lugar y vea qué extintor va en cada zona, con su peso.",
   "plan_lugares": [
     {
       "id": "hogar",
       "nombre": "Hogar",
-      "icono": "home"
+      "icono": "home",
+      "imagen": "/images/uploads/ref/lugar-hogar.jpg",
+      "imagen_alt": "Cocina de una casa con hornilla a gas",
+      "imagen_referencia": true,
+      "area": 80,
+      "puntos": [
+        {
+          "riesgo": "combustibles",
+          "nombre": "Cocina a gas",
+          "x": 22,
+          "y": 50
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Electrodomésticos",
+          "x": 52,
+          "y": 30
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Muebles de madera",
+          "x": 66,
+          "y": 80
+        }
+      ],
+      "zona": "Para la casa"
     },
     {
       "id": "oficina",
       "nombre": "Oficina",
-      "icono": "building"
+      "icono": "building",
+      "imagen": "/images/uploads/ref/lugar-oficina.jpg",
+      "imagen_alt": "Oficina con escritorios, computadoras y archivadores",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "electricos",
+          "nombre": "Computadoras",
+          "x": 76,
+          "y": 34
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Archivos y papeles",
+          "x": 38,
+          "y": 10
+        }
+      ],
+      "zona": "Para la oficina"
     },
     {
       "id": "tienda",
-      "nombre": "Tienda o restaurante",
-      "icono": "store"
+      "nombre": "Tienda",
+      "icono": "store",
+      "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+      "imagen_alt": "Tienda con estantes, caja y vitrina refrigerada",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "papel",
+          "nombre": "Ropa y cajas",
+          "x": 16,
+          "y": 58
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Vitrina y caja",
+          "x": 80,
+          "y": 34
+        }
+      ],
+      "zona": "Para la tienda"
+    },
+    {
+      "id": "restaurante",
+      "nombre": "Restaurante",
+      "icono": "cooking-pot",
+      "imagen": "/images/uploads/ref/lugar-restaurante.jpg",
+      "imagen_alt": "Restaurante con mesas y cocina a la vista",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "cocina",
+          "nombre": "Cocina industrial",
+          "x": 56,
+          "y": 26
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Equipos eléctricos",
+          "x": 14,
+          "y": 48
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Mesas y sillas",
+          "x": 52,
+          "y": 72
+        }
+      ],
+      "zona": "Para los comensales"
+    },
+    {
+      "id": "taller",
+      "nombre": "Taller o fábrica",
+      "icono": "wrench",
+      "imagen": "/images/uploads/ref/lugar-taller.jpg",
+      "imagen_alt": "Mesa de taller con tornillo de banco, herramientas y tablero eléctrico",
+      "imagen_referencia": true,
+      "area": 200,
+      "puntos": [
+        {
+          "riesgo": "electricos",
+          "nombre": "Tablero eléctrico",
+          "x": 38,
+          "y": 24
+        },
+        {
+          "riesgo": "metales",
+          "nombre": "Viruta de metal",
+          "x": 22,
+          "y": 60
+        }
+      ],
+      "zona": "Para el área de trabajo"
     },
     {
       "id": "industria",
-      "nombre": "Almacén o industria",
-      "icono": "package"
+      "nombre": "Almacén",
+      "icono": "package",
+      "imagen": "/images/uploads/ref/lugar-industria.jpg",
+      "imagen_alt": "Pasillo de almacén con cajas en estantes altos",
+      "imagen_referencia": true,
+      "area": 400,
+      "puntos": [
+        {
+          "riesgo": "papel",
+          "nombre": "Cajas y madera",
+          "x": 20,
+          "y": 56
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Tableros y luces",
+          "x": 50,
+          "y": 12
+        }
+      ],
+      "zona": "Para el almacén"
     },
     {
       "id": "vehiculo",
       "nombre": "Vehículo",
-      "icono": "truck"
+      "icono": "truck",
+      "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
+      "imagen_alt": "Furgoneta blanca estacionada en la calle",
+      "imagen_referencia": true,
+      "area": 0,
+      "puntos": [],
+      "zona": "Para el vehículo"
     }
   ],
   "plan_riesgos": [
     {
       "id": "cocina",
-      "nombre": "Cocina con aceites",
+      "nombre": "Cocina industrial",
       "clase": "K",
-      "productos": [
-        "acetato-de-potasio-k"
-      ]
+      "icono": "cooking-pot",
+      "evitar": "Con aceite encendido no eche agua: salpica y propaga el fuego."
     },
     {
       "id": "electricos",
-      "nombre": "Tableros eléctricos o servidores",
+      "nombre": "Equipos eléctricos",
       "clase": "C",
-      "productos": [
-        "co2-bc",
-        "co2-bc-ul"
-      ]
+      "icono": "zap",
+      "evitar": "Con equipos conectados no eche agua: puede conducir la corriente."
     },
     {
       "id": "combustibles",
       "nombre": "Combustibles",
       "clase": "B",
-      "productos": [
-        "pqs-abc",
-        "pqs-abc-ul"
-      ]
+      "icono": "fuel",
+      "evitar": "Con líquidos encendidos no eche agua a chorro: puede extender el fuego."
     },
     {
       "id": "papel",
-      "nombre": "Papel y madera",
+      "nombre": "Papel, madera y tela",
       "clase": "A",
-      "productos": [
-        "agua-presurizada",
-        "pqs-abc"
-      ]
+      "icono": "file-text",
+      "evitar": "Revise que no queden brasas: el papel y la madera pueden volver a encenderse."
+    },
+    {
+      "id": "metales",
+      "nombre": "Metales combustibles",
+      "icono": "bolt",
+      "evitar": "Los metales encendidos piden un agente específico, no un extintor común.",
+      "clase": "D"
     }
   ],
-  "plan_tamanos": [
-    "Hasta 50 m²",
-    "De 50 a 150 m²",
-    "De 150 a 500 m²",
-    "Más de 500 m²"
+  "plan_productos": {
+    "general": "pqs-abc",
+    "electrico": "co2-bc",
+    "cocina": "acetato-de-potasio-k"
+  },
+  "plan_kilos": [
+    {
+      "lugar": "hogar",
+      "desde": 0,
+      "general": "4 kg"
+    },
+    {
+      "lugar": "hogar",
+      "desde": 200,
+      "general": "6 kg"
+    },
+    {
+      "lugar": "oficina",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "oficina",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "tienda",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "tienda",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "restaurante",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "restaurante",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "taller",
+      "desde": 0,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "taller",
+      "desde": 500,
+      "general": "12 kg",
+      "electrico": "6 kg"
+    },
+    {
+      "lugar": "industria",
+      "desde": 0,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "industria",
+      "desde": 500,
+      "general": "12 kg",
+      "electrico": "6 kg"
+    }
   ],
-  "plan_aviso": "Sugerencia orientativa: la cantidad se define en la visita técnica.",
+  "plan_cocinas": [
+    {
+      "nombre": "Pequeña",
+      "peso": "6 L"
+    },
+    {
+      "nombre": "Grande o pollería",
+      "peso": "9 L"
+    }
+  ],
+  "plan_vehiculos": [
+    {
+      "nombre": "Auto",
+      "kilos": "2 kg"
+    },
+    {
+      "nombre": "Combi",
+      "kilos": "4 kg"
+    },
+    {
+      "nombre": "Camioneta",
+      "kilos": "6 kg"
+    },
+    {
+      "nombre": "Bus",
+      "kilos": "6 kg"
+    },
+    {
+      "nombre": "Camión",
+      "kilos": "9 kg"
+    }
+  ],
+  "plan_aviso": "Peso orientativo de cada extintor. La cantidad y la ubicación se definen en la visita técnica.",
   "proceso_titulo": "Cómo trabajamos",
+  "proceso_subtitulo": "Desde su primera consulta hasta la próxima recarga.",
   "proceso_imagen": "/images/uploads/taller-revision.jpg",
   "proceso_imagen_alt": "Técnico con tablilla revisa un extintor sobre la mesa del taller",
   "proceso_imagen_referencia": true,
@@ -538,6 +926,7 @@
     }
   ],
   "faq_titulo": "Resuelva sus dudas",
+  "faq_subtitulo": "Busque su pregunta o elija un tema.",
   "faq": [
     {
       "categoria": "Recarga y mantenimiento",

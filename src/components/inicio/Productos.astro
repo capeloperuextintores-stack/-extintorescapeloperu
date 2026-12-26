@@ -16,37 +16,39 @@ const categorias = ordenar(await getCollection('categorias'));
 const productos = sinModelos(await getCollection('productos'));
 const porCategoria = agruparPorCategoria(categorias, productos);
 const grupos = [
-  { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 6) },
+  { id: 'destacados', titulo: 'Destacados', todos: productos, lista: primerosPorPublico(productosPortada(productos, productos.length), 8) },
   ...categorias.map((c) => {
     const todos = porCategoria.get(c.id)!;
-    return { id: c.id, titulo: c.data.titulo, todos, lista: primerosPorPublico(todos, todos.length) };
+    return { id: c.id, titulo: c.data.titulo, todos, lista: primerosPorPublico(todos, 8) };
   }),
 ]
   .filter((g) => g.lista.length > 0)
   .map((g) => {
-    // En móvil bastan 4 por pestaña para cada público; el resto está en la categoría.
+    // Filas completas para cada público: 8 en computadora (4 por fila), 6 en tablet (3 por fila) y 4 en celular (2 por fila). El resto está en la categoría.
     const n = { final: 0, distribuidor: 0 };
     return {
       ...g,
       // Si solo le sirve a un público, la pestaña se oculta para el otro.
       para: PUBLICOS.find((p) => contarPublico(g.todos, p) === g.todos.length && contarPublico(g.todos, p === 'final' ? 'distribuidor' : 'final') === 0),
       lista: g.lista.map(({ item, para }) => {
-        const sobra = (para ? [para] : publicosDe(item.data)).filter((p) => ++n[p] > 4);
-        return { item, para, sobra: sobra.join(' ') || undefined };
+        const suyos = para ? [para] : publicosDe(item.data);
+        suyos.forEach((p) => n[p]++);
+        const pasan = (tope: number) => suyos.filter((p) => n[p] > tope).join(' ') || undefined;
+        return { item, para, sobra: pasan(4), sobraTablet: pasan(6) };
       }),
     };
   });
 ---
 
-<section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-16 md:py-24">
+<section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-10 lg:py-12">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-productos>
     <TituloFuego id="productos-titulo" titulo={inicio.productos_titulo} subtitulo={inicio.productos_subtitulo}>
-    <SelectorPublico nombre="publico-inicio" class="mb-5" />
+    <SelectorPublico nombre="publico-inicio" class="mb-3" />
     <div
       data-pestanas
       aria-label="Filtrar productos"
       hidden
-      class="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-linea bg-superficie p-2"
+      class="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-xl border border-linea bg-superficie p-2"
     >
       {
         grupos.map((g) => (
@@ -54,7 +56,7 @@ const grupos = [
             type="button"
             data-panel={`productos-${g.id}`}
             data-para={g.para}
-            class="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-4 font-semibold text-tinta-suave -outline-offset-4 hover:bg-papel hover:text-tinta aria-selected:bg-accion aria-selected:text-white aria-selected:outline-white"
+            class="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 sm:px-4 font-semibold text-tinta-suave -outline-offset-4 hover:bg-papel hover:text-tinta aria-selected:bg-accion aria-selected:text-white aria-selected:outline-white"
           >
             {g.titulo}
           </button>
@@ -65,17 +67,18 @@ const grupos = [
 
     {
       grupos.map((g) => (
-        <div id={`productos-${g.id}`} class="mt-8">
+        <div id={`productos-${g.id}`} class="mt-5">
           <p class="sr-only">{g.titulo}</p>
-          <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.lista.map(({ item: p, para, sobra }) => (
-              <li class="grid" data-para={para} data-sobra={sobra}>
+          {/* Dos filas siempre: 2 por fila en celular, 3 en tablet y 4 en computadora. */}
+          <ul role="list" class="rejilla-productos">
+            {g.lista.map(({ item: p, para, sobra, sobraTablet }) => (
+              <li class="grid min-w-0" data-para={para} data-sobra={sobra} data-sobra-tablet={sobraTablet}>
                 <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />
               </li>
             ))}
           </ul>
           {g.id !== 'destacados' && (
-            <p class="mt-6 text-center">
+            <p class="mt-3 text-center">
               <a href={`/productos/${g.id}/`} class="inline-flex min-h-11 items-center gap-2 font-semibold text-marca hover:underline">
                 <span>
                   Ver {PUBLICOS.map((p) => {
@@ -91,17 +94,17 @@ const grupos = [
       ))
     }
 
-    <p class="mt-10 text-center">
+    <p class="mt-6 text-center">
       <a
         href="/productos/"
         class="inline-flex min-h-12 items-center gap-2 rounded-full border border-marca px-6 font-semibold text-marca hover:bg-marca hover:text-white"
       >
         <span>Ver el catálogo completo {PUBLICOS.map((p) => <span data-para={p}>({contarPublico(productos, p)} productos)</span>)}</span>
-        <Icono name="arrow-right" class="size-5" />
+        <Icono name="arrow-right" class="size-5 shrink-0" />
       </a>
     </p>
 
-    <div class="sobre-marca relative isolate mt-14 flex flex-col gap-6 overflow-hidden rounded-xl bg-marca p-6 text-white md:flex-row md:items-center md:justify-between md:p-10">
+    <div class="sobre-marca relative isolate mt-6 flex flex-col gap-4 overflow-hidden rounded-xl bg-marca p-5 text-white md:flex-row md:items-center md:justify-between md:px-8">
       {inicio.plan_banda_imagen && (
         <>
           <Foto src={inicio.plan_banda_imagen} sizes="(max-width: 640px) 360px, 100vw" alt={inicio.plan_banda_imagen_alt ?? ''} loading="lazy" class="absolute inset-0 -z-10 size-full object-cover" />
@@ -110,8 +113,8 @@ const grupos = [
         </>
       )}
       <div>
-        <p class="tipo-seccion text-2xl! md:text-3xl!">{inicio.plan_banda_titulo}</p>
-        <p class="medida mt-2 text-white/85">{inicio.plan_banda_texto}</p>
+        <p class="tipo-seccion text-2xl!">{inicio.plan_banda_titulo}</p>
+        <p class="medida mt-1 text-white/85">{inicio.plan_banda_texto}</p>
       </div>
       <a
         href="#plan"
@@ -123,6 +126,15 @@ const grupos = [
     </div>
   </div>
 </section>
+
+<style>
+  @media (40rem <= width < 64rem) {
+    :global(:root:not([data-publico='distribuidor'])) [data-sobra-tablet~='final'],
+    :global(:root[data-publico='distribuidor']) [data-sobra-tablet~='distribuidor'] {
+      display: none;
+    }
+  }
+</style>
 
 <script>
   import { iniciarPestanas } from '../../lib/pestanas.ts';

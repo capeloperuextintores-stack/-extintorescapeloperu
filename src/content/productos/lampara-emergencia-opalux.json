@@ -1,0 +1,54 @@
+{
+  "titulo": "Lámpara de emergencia Opalux",
+  "titulo_corto": "Lámpara Opalux",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "luces-de-emergencia",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Lámpara LED de dos faros direccionables para pared. Hasta 9 horas de luz con los dos faros.",
+  "imagen": "/images/uploads/pareja-lampara-opalux.jpg",
+  "imagen_alt": "Lámpara de emergencia blanca Opalux con sus dos faros LED encendidos",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Opalux"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "9101SMD"
+    },
+    {
+      "grupo": "",
+      "nombre": "Luz",
+      "valor": "32 LED en dos faros direccionables"
+    },
+    {
+      "grupo": "",
+      "nombre": "Autonomía",
+      "valor": "9 horas con dos faros, 18 horas con uno"
+    },
+    {
+      "grupo": "",
+      "nombre": "Área cubierta",
+      "valor": "150 m²"
+    },
+    {
+      "grupo": "",
+      "nombre": "Colocación",
+      "valor": "Adosada a la pared"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Oficinas y centros comerciales"
+    }
+  ],
+  "en_menu": false,
+  "orden": 1
+}

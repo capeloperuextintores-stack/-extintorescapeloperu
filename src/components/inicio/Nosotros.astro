@@ -2,15 +2,17 @@
 import { marked } from 'marked';
 import Icono from '../Icono.astro';
 import ImagenTarjeta from '../ImagenTarjeta.astro';
+import TituloFuego from './TituloFuego.astro';
 
 interface Props {
   titulo: string;
+  subtitulo?: string;
   imagen?: string;
   imagenAlt?: string;
   pestanas: { titulo: string; texto: string }[];
   credenciales: string[];
 }
-const { titulo, imagen, imagenAlt = '', pestanas, credenciales } = Astro.props;
+const { titulo, subtitulo, imagen, imagenAlt = '', pestanas, credenciales } = Astro.props;
 const paneles = pestanas.map((p, i) => ({
   id: `nosotros-panel-${i + 1}`,
   titulo: p.titulo,
@@ -18,19 +20,19 @@ const paneles = pestanas.map((p, i) => ({
 }));
 ---
 
-<section id="nosotros" class="bg-superficie py-16" aria-labelledby="titulo-nosotros">
-  <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-    <ImagenTarjeta {imagen} alt={imagenAlt} {titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-md [&_svg]:size-16" />
+<section id="nosotros" class="bg-superficie py-10 lg:py-12" aria-labelledby="titulo-nosotros">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <TituloFuego id="titulo-nosotros" {titulo} {subtitulo} />
+  <div class="mt-6 grid items-start gap-6 lg:mt-8 lg:gap-10 lg:grid-cols-2">
+    <ImagenTarjeta {imagen} alt={imagenAlt} {titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-md sm:max-lg:aspect-[21/9]! [&_svg]:size-16" />
     <div class="min-w-0" data-nosotros>
-      <h2 id="titulo-nosotros" class="tipo-seccion text-noche">{titulo}</h2>
-
-      <div data-pestanas aria-label="Sobre la empresa" hidden class="mt-6 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-papel p-1">
+      <div data-pestanas aria-label="Sobre la empresa" hidden class="flex w-fit max-w-full gap-1 overflow-x-auto [scrollbar-width:none] rounded-md bg-papel p-1">
         {
           paneles.map((p) => (
             <button
               type="button"
               data-panel={p.id}
-              class="min-h-11 cursor-pointer rounded-sm px-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
+              class="min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-sm px-4 -outline-offset-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
             >
               {p.titulo}
             </button>
@@ -48,7 +50,7 @@ const paneles = pestanas.map((p, i) => ({
         ))
       }
 
-      <ul role="list" class="mt-8 grid gap-x-6 gap-y-3 border-t border-linea pt-6 sm:grid-cols-2">
+      <ul role="list" class="mt-5 grid gap-x-6 gap-y-2 border-t border-linea pt-5 sm:grid-cols-2">
         {
           credenciales.map((c) => (
             <li class="flex items-start gap-3">
@@ -62,6 +64,7 @@ const paneles = pestanas.map((p, i) => ({
         Conozca la empresa
       </a>
     </div>
+  </div>
   </div>
 </section>
 

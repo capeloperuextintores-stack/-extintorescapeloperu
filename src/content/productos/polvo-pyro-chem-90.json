@@ -1,0 +1,45 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Polvo químico seco Pyro-Chem al 90 %",
+  "titulo_corto": "Polvo Pyro-Chem 90 %",
+  "familia": "polvo-quimico-seco",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Polvo químico seco ABC Pyro-Chem al 90 %, hecho en México, en bolsa de 25 kg, para recargar extintores.",
+  "certificacion": "UL",
+  "agente": "PQS",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Concentración",
+      "valor": "90 %"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Pyro-Chem"
+    },
+    {
+      "grupo": "",
+      "nombre": "Contenido",
+      "valor": "25 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presentación",
+      "valor": "Bolsa"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "México"
+    }
+  ],
+  "orden": 5,
+  "en_menu": false,
+  "imagen": "/images/uploads/pareja-polvo-pyro-chem-90.jpg",
+  "imagen_alt": "Bolsa de 25 kg de polvo químico seco Pyro-Chem ABC al 90 %",
+  "imagen_referencia": true
+}

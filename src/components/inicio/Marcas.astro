@@ -1,32 +1,330 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
+import { enlaceWhatsApp } from '../../lib/sitio';
+
 interface Props {
   titulo: string;
   subtitulo?: string;
-  marcas: { nombre: string; logo?: string }[];
+  marcas: CollectionEntry<'inicio'>['data']['marcas'];
+  numero: string;
 }
-const { titulo, subtitulo, marcas } = Astro.props;
+const { titulo, subtitulo, marcas, numero } = Astro.props;
+const mando =
+  'flex size-11 cursor-pointer items-center justify-center rounded-full border border-borde-campo text-noche transition-colors hover:border-noche hover:bg-noche hover:text-white';
+const accion = 'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 font-semibold whitespace-nowrap transition-colors sm:gap-2 sm:px-5';
 ---
 
 {
   marcas.length > 0 && (
-    <section id="marcas" aria-labelledby="titulo-marcas" class="bg-papel py-16">
+    <section id="marcas" aria-labelledby="titulo-marcas" class="bg-papel py-10 lg:py-12">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="titulo-marcas" class="tipo-seccion text-noche">
-          {titulo}
-        </h2>
-        {subtitulo && <p class="tipo-entradilla mt-3">{subtitulo}</p>}
-        <ul role="list" class="mt-8 flex flex-wrap items-baseline gap-x-14 gap-y-4 border-t border-linea pt-8">
-          {marcas.map((m) => (
-            m.logo ? (
-              <li class="self-center">
-                <img src={m.logo} alt={m.nombre} loading="lazy" class="h-12 w-auto max-w-full object-contain sm:h-16" />
-              </li>
-            ) : (
-              <li class="tipo-seccion text-4xl! text-marca sm:text-6xl!">{m.nombre}</li>
-            )
-          ))}
-        </ul>
+        <TituloFuego id="titulo-marcas" {titulo} {subtitulo} />
+
+        {/* Un solo panel: a la izquierda la marca elegida con su producto; a la derecha, el muro con todos los logos. */}
+        <div data-marcas class="marcas mt-6 grid overflow-clip rounded-xl border border-linea bg-superficie shadow-suave lg:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
+          <div class="marcas-vitrina relative flex min-w-0 flex-col" data-marcas-vitrina>
+            <div class="grid flex-1 overflow-clip">
+              {marcas.map((m, i) => (
+                <div role="tabpanel" id={`marca-detalle-${i}`} aria-labelledby={`marca-${i}`} data-activa={i === 0 ? '' : undefined} class="marca-panel grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] grid-rows-[1fr] sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+                  {/* En celular los puntos ocupan todo el ancho, debajo de la foto; desde tableta van bajo el nombre. */}
+                  <div class="min-w-0 max-sm:contents sm:flex sm:flex-col sm:justify-center sm:p-8 sm:pt-6 sm:pr-2 sm:pb-22">
+                    <div data-marca-texto class="flex min-w-0 flex-col justify-center max-sm:p-4 max-sm:pr-0">
+                      {m.logo ? (
+                        <img src={m.logo} alt="" fetchpriority="low" decoding="async" class="h-16 w-full max-w-56 object-contain object-left mix-blend-multiply sm:h-20" />
+                      ) : (
+                        <span aria-hidden="true" class="marca-rotulo flex h-16 items-center gap-2.5 sm:h-20 sm:gap-3">
+                          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion text-white sm:size-14">
+                            <Icono name={m.icono ?? 'flame'} class="size-6 sm:size-8" />
+                          </span>
+                          {m.nombre}
+                        </span>
+                      )}
+                      <h3 class="tipo-tarjeta mt-3 text-noche sm:mt-4">{m.rubro} {m.nombre}</h3>
+                      {m.pais && <p class="mt-1 leading-snug">{m.pais}</p>}
+                      {m.texto && <p class="mt-1 text-base leading-snug text-tinta-suave">{m.texto}</p>}
+                    </div>
+                    {m.puntos && m.puntos.length > 0 && (
+                      <ul role="list" data-marca-texto class="grid gap-1 max-sm:col-span-full max-sm:row-start-2 max-sm:px-4 max-sm:pb-4 sm:mt-3">
+                        {m.puntos.map((t) => (
+                          <li class="flex gap-2 text-base leading-snug">
+                            <Icono name="check" class="mt-0.5 size-4.5 shrink-0 text-accion" />
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div class="marca-foto relative max-sm:col-start-2 max-sm:row-start-1 min-h-44 sm:min-h-76 lg:min-h-88">
+                    {m.imagen ? (
+                      <Foto src={m.imagen} alt={m.imagen_alt ?? ''} data-marca-foto sizes="(min-width: 1024px) 330px, 50vw" loading="lazy" draggable="false" class="absolute inset-0 size-full object-contain px-4 pt-4 pb-9 mix-blend-multiply sm:px-8 sm:pt-8 sm:pb-10" />
+                    ) : (
+                      <span class="absolute inset-0 grid place-items-center text-marca/20"><Icono name={m.icono ?? 'flame'} class="size-28" /></span>
+                    )}
+                    {m.imagen && m.imagen_referencia && <p class="absolute right-3 bottom-2 text-sm text-tinta-suave">Foto referencial</p>}
+                  </div>
+                  <div class="col-span-full flex flex-wrap gap-1 px-3 pb-3 sm:gap-2 sm:absolute sm:bottom-0 sm:left-0 sm:p-8">
+                    {m.enlace && (
+                      <a href={m.enlace} class={`${accion} border-noche bg-noche text-white hover:border-marca hover:bg-marca`}>
+                        {m.enlace_texto ?? 'Ver productos'}
+                      </a>
+                    )}
+                    <a
+                      href={enlaceWhatsApp(numero, `Hola, Extintores Capelo. Quisiera información sobre productos de la marca ${m.nombre}.`)}
+                      target="_blank"
+                      rel="noopener"
+                      class={`${accion} border-borde-campo bg-superficie text-tinta hover:border-noche`}
+                    >
+                      <Icono name="whatsapp" class="size-5" />
+                      <span>Preguntar<span class="sr-only"> por {m.nombre}</span></span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col border-linea max-lg:border-t lg:border-l">
+            <div class="marcas-muro grid flex-1 gap-px bg-linea" role="tablist" aria-label={titulo}>
+              {marcas.map((m, i) => (
+                <button type="button" role="tab" id={`marca-${i}`} aria-controls={`marca-detalle-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="marca-logo">
+                  {m.logo ? (
+                    <img src={m.logo} alt={m.nombre} draggable="false" fetchpriority="low" decoding="async" />
+                  ) : (
+                    <span class="marca-rotulo marca-rotulo-chico flex items-center gap-1 sm:gap-1.5">
+                      <Icono name={m.icono ?? 'flame'} class="size-6 shrink-0 text-accion" />
+                      {m.nombre}
+                    </span>
+                  )}
+                  <span aria-hidden="true" class="marca-avance" />
+                </button>
+              ))}
+            </div>
+            <div class="marcas-mandos flex items-center justify-between gap-3 border-t border-linea px-4 py-2">
+              <p class="cifras text-base text-tinta-suave"><span data-marcas-cuenta>1 de {marcas.length}</span> marcas</p>
+              <div class="flex gap-2">
+                <button type="button" class:list={[mando, 'group/pausa motion-reduce:hidden']} data-marcas-pausa aria-pressed="false" aria-label="Pausar el cambio de marcas">
+                  <Icono name="pause" class="size-5 group-aria-pressed/pausa:hidden" />
+                  <Icono name="play" class="hidden size-5 group-aria-pressed/pausa:block" />
+                </button>
+                <button type="button" class={mando} data-marcas-paso="-1" aria-label="Marca anterior">
+                  <Icono name="chevron-left" class="size-5" />
+                </button>
+                <button type="button" class={mando} data-marcas-paso="1" aria-label="Marca siguiente">
+                  <Icono name="chevron-right" class="size-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
 }
+
+<style>
+  .marcas {
+    touch-action: pan-y;
+  }
+  .marca-panel {
+    position: relative;
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .marca-panel[data-activa] {
+    visibility: visible;
+  }
+  .marcas-vitrina {
+    user-select: none; /* se desliza: arrastrar no debe marcar el texto */
+    background: linear-gradient(to top, var(--color-bruma), var(--color-superficie) 70%);
+  }
+  /* Marcas sin archivo de logo: nombre rotulado con el icono de su producto. */
+  .marca-rotulo {
+    color: var(--color-noche);
+    font-size: clamp(1.625rem, 1.3rem + 1.35vw, 2.625rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .marca-rotulo-chico {
+    font-size: clamp(1rem, 0.8rem + 0.9vw, 1.5rem);
+  }
+  .marcas-muro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    @media (40rem <= width < 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .marca-logo {
+    position: relative;
+    display: flex;
+    min-height: 4rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-superficie);
+    transition: background-color 0.25s;
+    @media (width >= 64rem) {
+      padding: 0.5rem 1.5rem;
+    }
+  }
+  .marca-logo img {
+    width: 100%;
+    height: 100%;
+    max-width: 9rem;
+    max-height: 3rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .marca-logo:hover {
+    background: var(--color-papel);
+  }
+  .marca-logo[aria-selected='true'] {
+    background: var(--color-bruma);
+  }
+  .marca-logo:focus-visible {
+    z-index: 1;
+    outline-offset: -3px;
+  }
+  /* Línea del logo elegido: se llena hasta que toca pasar a la marca siguiente. */
+  .marca-avance {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-accion);
+    transform-origin: left;
+    visibility: hidden;
+  }
+  .marca-logo[aria-selected='true'] .marca-avance {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marca-logo img,
+    .marca-rotulo-chico {
+      transition: scale 0.45s var(--ease-salida);
+    }
+    .marca-logo:hover :is(img, .marca-rotulo-chico) {
+      scale: 1.07;
+    }
+    .marcas[data-sola] .marca-logo[aria-selected='true'] .marca-avance {
+      animation: avance 4.5s linear;
+    }
+    .marcas[data-sola]:not([data-corre]) .marca-avance {
+      animation-play-state: paused !important;
+    }
+  }
+  @keyframes avance {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  /* Sin JavaScript: el muro de logos y, debajo, los datos de cada marca. */
+  @media (scripting: none) {
+    .marcas,
+    .marca-panel {
+      display: block;
+    }
+    .marca-panel {
+      grid-area: auto;
+      visibility: visible;
+    }
+    .marca-panel > * {
+      position: static;
+      padding-block: 0.5rem;
+    }
+    .marca-foto,
+    .marcas-mandos {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-marcas]')) {
+    const vitrina = raiz.querySelector<HTMLElement>('[data-marcas-vitrina]')!;
+    const muro = raiz.querySelector<HTMLElement>('[role="tablist"]')!;
+    const logos = [...muro.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const paneles = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const cuenta = raiz.querySelector<HTMLElement>('[data-marcas-cuenta]')!;
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-marcas-pausa]')!;
+    const n = logos.length;
+    let actual = 0;
+
+    const ir = (destino: number, sentido = Math.sign(destino - actual)) => {
+      const nuevo = (destino + n) % n;
+      if (nuevo === actual) return;
+      actual = nuevo;
+      logos.forEach((logo, k) => {
+        logo.setAttribute('aria-selected', String(k === nuevo));
+        logo.tabIndex = k === nuevo ? 0 : -1;
+        paneles[k].toggleAttribute('data-activa', k === nuevo);
+      });
+      cuenta.textContent = `${nuevo + 1} de ${n}`;
+      if (quieto.matches) return;
+      // La marca entra desde el lado hacia el que se avanza; la foto recorre más que el texto.
+      const entrar = (e: Element | null, x: number, ms: number) =>
+        e?.animate({ opacity: [0, 1], transform: [`translateX(${sentido * x}rem)`, 'none'] }, { duration: ms, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      paneles[nuevo].querySelectorAll('[data-marca-texto]').forEach((e) => entrar(e, 2, 550));
+      entrar(paneles[nuevo].querySelector('[data-marca-foto]'), 7, 750);
+    };
+
+    // Avanza sola a la vista; en cuanto la persona elige una marca, se queda quieta.
+    let visible = false;
+    let encima = false;
+    const pausada = () => pausa.getAttribute('aria-pressed') === 'true';
+    const revisar = () => {
+      raiz.toggleAttribute('data-sola', !pausada());
+      raiz.toggleAttribute('data-corre', visible && !encima && !raiz.contains(document.activeElement));
+    };
+    const pausar = (si: boolean) => {
+      pausa.setAttribute('aria-pressed', String(si));
+      revisar();
+    };
+    muro.addEventListener('animationend', (e) => (e.target as Element).matches('.marca-avance') && ir(actual + 1, 1));
+    new IntersectionObserver(([e]) => ((visible = e.isIntersecting), revisar()), { threshold: 0.4 }).observe(raiz);
+    raiz.addEventListener('pointerenter', (e) => ((encima = e.pointerType === 'mouse'), revisar()));
+    raiz.addEventListener('pointerleave', () => ((encima = false), revisar()));
+    raiz.addEventListener('focusin', revisar);
+    raiz.addEventListener('focusout', () => setTimeout(revisar));
+    pausa.addEventListener('click', () => {
+      pausar(!pausada());
+      // Con el foco en el botón no avanzaría: se suelta al reanudar con ratón o dedo.
+      if (!pausada() && !pausa.matches(':focus-visible')) pausa.blur();
+    });
+
+    const elegir = (i: number) => {
+      pausar(true);
+      ir(i);
+    };
+    logos.forEach((logo, i) => logo.addEventListener('click', () => elegir(i)));
+    raiz.querySelectorAll<HTMLButtonElement>('[data-marcas-paso]').forEach((b) => b.addEventListener('click', () => elegir(actual + Number(b.dataset.marcasPaso))));
+    muro.addEventListener('keydown', (e) => {
+      const fila = getComputedStyle(muro).gridTemplateColumns.split(' ').length;
+      const destino = { ArrowRight: actual + 1, ArrowLeft: actual - 1, ArrowDown: actual + fila, ArrowUp: actual - fila, Home: 0, End: n - 1 }[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      elegir(destino);
+      logos[actual].focus({ preventScroll: true });
+    });
+
+    // Deslizar la vitrina con el dedo o el ratón.
+    let inicio: number | null = null;
+    vitrina.addEventListener('pointerdown', (e) => (inicio = e.button === 0 ? e.clientX : null));
+    addEventListener('pointerup', (e) => {
+      if (inicio === null) return;
+      const dx = e.clientX - inicio;
+      inicio = null;
+      if (Math.abs(dx) > 40) elegir(actual - Math.sign(dx));
+    });
+    addEventListener('pointercancel', () => (inicio = null));
+    // Al arrastrar no se marca el texto ni se lleva el enlace.
+    vitrina.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+</script>

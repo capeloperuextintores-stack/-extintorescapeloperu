@@ -1,0 +1,53 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pedestal metálico 2 en 1 para extintor de 4, 6 y 9 kg",
+  "titulo_corto": "2 en 1",
+  "familia": "pedestales",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Pedestal con bandeja porta señal: el extintor va colgado del gancho o sobre la base cúbica.",
+  "imagen": "/images/uploads/pedestal-metalico-2-en-1.jpg",
+  "imagen_alt": "Pedestal metálico rojo con bandeja porta señal, gancho y base cúbica",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad PQS",
+      "valor": "4, 6 y 9 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad CO2",
+      "valor": "2 y 4 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "130 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Base",
+      "valor": "20 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Doble: colgado del gancho o sobre la base cúbica"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Letrero de señalización"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática roja brillante"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": false,
+  "en_menu": false
+}

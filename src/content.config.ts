@@ -143,11 +143,10 @@ const servicios = defineCollection({
 const paginaUnica = (archivo: string) =>
   glob({ pattern: archivo, base: './src/content/paginas' });
 
-const logos = z.array(z.object({ nombre: z.string(), logo: opc(z.string()) })).default([]);
 
 // Los mismos nombres que en Icono.astro y en los select de public/admin/config.yml.
-const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp']);
-const lugar = z.enum(['hogar', 'oficina', 'tienda', 'industria', 'vehiculo']);
+const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame']);
+const lugar = z.enum(['hogar', 'oficina', 'tienda', 'restaurante', 'taller', 'industria', 'vehiculo']);
 const tarjeta = { icono, titulo: z.string(), texto: z.string() };
 
 const inicio = defineCollection({
@@ -219,6 +218,7 @@ const inicio = defineCollection({
         .max(6),
       beneficios: z.array(z.object(tarjeta)),
       perfiles_titulo: z.string(),
+      perfiles_subtitulo: opc(z.string()),
       perfiles: z.array(
         z
           .object({ ...tarjeta, lugar, imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() })
@@ -231,20 +231,42 @@ const inicio = defineCollection({
       plan_banda_imagen_referencia: z.boolean().optional(),
       plan_titulo: z.string(),
       plan_subtitulo: opc(z.string()),
-      plan_lugares: z.array(z.object({ id: lugar, nombre: z.string(), icono })).min(1),
+      plan_lugares: z
+        .array(
+          z
+            .object({
+              id: lugar,
+              nombre: z.string(),
+              icono,
+              imagen: opc(z.string()),
+              imagen_alt: opc(z.string()),
+              imagen_referencia: z.boolean().optional(),
+              zona: z.string(),
+              area: z.number().min(0).default(100),
+              // Botones sobre la foto; x e y en % desde la esquina superior izquierda.
+              puntos: z.array(z.object({ riesgo: z.string(), nombre: z.string(), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).default([]),
+            })
+            .superRefine(conAlt),
+        )
+        .min(1),
       plan_riesgos: z
         .array(
           z.object({
             id: z.string(),
             nombre: z.string(),
+            icono: icono.default('flame'),
+            evitar: opc(z.string()),
             clase: z.enum(['A', 'B', 'C', 'D', 'K']),
-            productos: z.array(reference('productos')).default([]),
           }),
         )
         .min(1),
-      plan_tamanos: z.array(z.string()).min(1),
+      plan_productos: z.object({ general: reference('productos'), electrico: reference('productos'), cocina: reference('productos') }),
+      plan_kilos: z.array(z.object({ lugar, desde: z.number().min(0), general: z.string(), electrico: opc(z.string()) })).min(1),
+      plan_cocinas: z.array(z.object({ nombre: z.string(), peso: z.string() })).min(1),
+      plan_vehiculos: z.array(z.object({ nombre: z.string(), kilos: z.string() })).min(1),
       plan_aviso: z.string(),
       proceso_titulo: z.string(),
+      proceso_subtitulo: opc(z.string()),
       proceso_imagen: opc(z.string()),
       proceso_imagen_alt: opc(z.string()),
       proceso_imagen_referencia: z.boolean().optional(),
@@ -255,6 +277,7 @@ const inicio = defineCollection({
       opiniones: z.array(z.object({ nombre: z.string(), texto: z.string(), fuente: z.string() })).default([]),
       nosotros_pestanas: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
       faq_titulo: z.string(),
+      faq_subtitulo: opc(z.string()),
       faq: z.array(z.object({ categoria: z.string(), pregunta: z.string(), respuesta: z.string() })),
       servicios_titulo: z.string(),
       servicios_subtitulo: opc(z.string()),
@@ -262,8 +285,11 @@ const inicio = defineCollection({
       productos_subtitulo: opc(z.string()),
       marcas_titulo: z.string(),
       marcas_subtitulo: opc(z.string()),
-      marcas: logos,
+      marcas: z
+        .array(z.object({ nombre: z.string(), logo: opc(z.string()), rubro: opc(z.string()), pais: opc(z.string()), texto: opc(z.string()), puntos: z.array(z.string()).optional(), enlace: opc(z.string()), enlace_texto: opc(z.string()), icono: icono.optional(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }))
+        .default([]),
       nosotros_titulo: z.string(),
+      nosotros_subtitulo: opc(z.string()),
       nosotros_imagen: opc(z.string()),
       nosotros_imagen_alt: opc(z.string()),
       nosotros_imagen_referencia: z.boolean().optional(),

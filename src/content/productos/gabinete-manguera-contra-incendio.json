@@ -1,7 +1,7 @@
 {
   "categoria": "accesorios",
   "tipo": "Accesorio",
-  "titulo": "Gabinete para manguera contra incendio",
+  "titulo": "Gabinete metálico para manguera contra incendio color rojo",
   "titulo_corto": "Para manguera",
   "familia": "gabinetes",
   "publico": [
@@ -9,8 +9,8 @@
     "Distribuidor"
   ],
   "resumen": "Gabinete metálico rojo para manguera contra incendio, pitón y válvula.",
-  "imagen": "/images/uploads/pareja-gabinete-metal.jpg",
-  "imagen_alt": "Gabinete metálico rojo con puerta de vidrio",
+  "imagen": "/images/uploads/gabinete-manguera-contra-incendio.jpg",
+  "imagen_alt": "Gabinete metálico rojo ancho y cerrado para manguera, con cerradura push a la derecha",
   "especificaciones": [
     {
       "grupo": "",
@@ -49,6 +49,6 @@
     }
   ],
   "orden": 6,
-  "imagen_referencia": true,
+  "imagen_referencia": false,
   "en_menu": false
 }
