@@ -1,0 +1,100 @@
+{
+  "titulo": "Extintor Badger de Halotron de 15.5 libras, con certificación UL",
+  "titulo_corto": "Badger 15.5 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "halotron",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger 15.5 HB de Halotron de 15.5 libras, para fuegos A, B y C. Con certificación UL.",
+  "imagen": "/images/uploads/halotron-badger-15-5-lb.jpg",
+  "imagen_alt": "Extintor Badger de Halotron de 15.5 libras, rojo, con manómetro y manguera negra",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "Halotron",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "15.5 HB"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "15.5 libras (7 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Halotron I, agente limpio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A:10-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "125 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-40 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "14 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3.7 a 5.5 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "43.5 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "12 kg"
+    }
+  ],
+  "orden": 9,
+  "en_menu": false
+}

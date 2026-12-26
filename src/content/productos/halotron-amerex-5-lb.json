@@ -1,0 +1,99 @@
+{
+  "titulo": "Extintor Amerex de Halotron de 5 libras, con certificación UL",
+  "titulo_corto": "Amerex 5 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "halotron",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex B386T de Halotron de 5 libras, para fuegos B y C. Con certificación UL.",
+  "imagen": "/images/uploads/halotron-amerex-5-lb.jpg",
+  "imagen_alt": "Extintor Amerex de Halotron de 5 libras, rojo, con manómetro y boquilla fija",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "Halotron",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "B386T"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "5 libras (2.27 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Halotron I, agente limpio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 5-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-40 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Aluminio anodizado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "9 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "2.7 a 4.5 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "38.7 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "14.6 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "4.3 kg"
+    }
+  ],
+  "orden": 4,
+  "en_menu": false
+}
