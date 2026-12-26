@@ -7,9 +7,9 @@
   "publico": [
     "Cliente final"
   ],
-  "resumen": "Extintor portátil americano de polvo químico seco PQS-ABC, con certificación UL.",
-  "imagen": "/images/uploads/pareja-pqs-abc-ul.jpg",
-  "imagen_alt": "Extintor portátil rojo Amerex de PQS ABC, con manguera, manómetro y etiqueta de instrucciones",
+  "resumen": "El más versátil: sirve para sólidos, líquidos inflamables y equipos eléctricos. De 10, 20 y 30 libras, con certificación UL.",
+  "imagen": "/images/uploads/pqs-abc-ul-portada.jpg",
+  "imagen_alt": "Tres extintores rojos de PQS ABC de 10 libras, Buckeye, Amerex y Badger, con sus logos y el sello UL",
   "imagen_referencia": true,
   "presentaciones": [
     "Cargado",
@@ -25,5 +25,42 @@
   ],
   "agente": "PQS",
   "tipo": "Portátil",
-  "orden": 1
+  "orden": 1,
+  "capacidades": [
+    "10 libras",
+    "20 libras",
+    "30 libras"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso recomendado",
+      "valor": "Oficinas, comercios, almacenes, talleres y plantas industriales"
+    },
+    {
+      "grupo": "",
+      "nombre": "No usar en",
+      "valor": "Aceites de cocina ni metales combustibles"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marcas",
+      "valor": "Buckeye, Amerex y Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "UL"
+    }
+  ]
 }

@@ -1,0 +1,95 @@
+{
+  "titulo": "Extintor Buckeye PQS ABC de 30 libras, con certificación UL",
+  "titulo_corto": "Buckeye 30 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye de polvo químico seco de 30 libras, para fuegos A, B y C. Con válvula de latón y certificación UL.",
+  "imagen": "/images/uploads/pqs-abc-buckeye-30-lb.jpg",
+  "imagen_alt": "Extintor rojo Buckeye de polvo químico seco ABC de 30 libras, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "12905"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "30 libras (13.6 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-A:160-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-54 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Latón"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "32 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "7.6 a 9.1 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "69.4 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "23.7 kg con empaque"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false
+}
