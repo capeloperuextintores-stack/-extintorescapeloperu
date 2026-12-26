@@ -98,3 +98,4 @@ Certificados ISO y productos nacionales; capacidad del PQS (ficha 2/4 kg, foto d
 - [x] Esquineros: nombre del archivo del cliente, foto rehecha desde su original y detalles de cada modelo. Faltan las medidas.
 - [x] Bola AFO: nombre y foto del cliente; datos en que coinciden dos fichas técnicas (imimg.com y awarefire.com). Cobertura, decibeles, origen y certificación, por confirmar: las fuentes no coinciden.
 - [x] PQS ABC americano UL: foto del cliente (Amerex). Los textos pequeños de la etiqueta salen deformados: conviene una foto real.
+- [x] Galería opcional en la ficha de producto (`GaleriaProducto.astro`): fotos 4:5, miniaturas, flechas, deslizar y ampliar. Estrenada en la bola AFO. Fuera: la foto con marca de agua de otra empresa. La del lanzamiento se quitó por borrosa (273×185).

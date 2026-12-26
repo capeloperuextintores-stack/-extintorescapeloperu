@@ -5,6 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import MigasDePan from '../../../components/MigasDePan.astro';
 import Icono from '../../../components/Icono.astro';
 import Foto from '../../../components/Foto.astro';
+import GaleriaProducto from '../../../components/GaleriaProducto.astro';
 import ClaseFuego from '../../../components/ClaseFuego.astro';
 import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import SelectorEntrega from '../../../components/SelectorEntrega.astro';
@@ -47,6 +48,8 @@ const entrega = (p: Publico) => opcionesDePublico(d.presentaciones ?? [], p)[0];
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
 const recorte = !!d.imagen && (await esRecorte(d.imagen));
 const apaisada = !!d.imagen && !recorte && (await razonFoto(d.imagen)) > 1.05;
+// Con galería (opcional), la foto principal va primero.
+const fotos = d.imagen ? [{ imagen: d.imagen, alt: d.imagen_alt ?? nombre }, ...(d.galeria ?? [])] : [];
 const eligeEntrega = publicos.length > 1 && entrega('final') !== entrega('distribuidor');
 // En una familia los detalles van en cada modelo. En los demás, los primeros van junto a la foto y el resto debajo.
 const propios = modelos.length > 0 ? [] : detallesProducto(d);
@@ -64,7 +67,7 @@ const jsonld = {
   '@type': 'Product',
   name: d.titulo,
   description: d.resumen,
-  ...(d.imagen && { image: new URL(d.imagen, Astro.site).href }),
+  ...(d.imagen && { image: fotos.map((f) => new URL(f.imagen, Astro.site).href) }),
   category: cat.data.titulo,
   url: new URL(`/productos/${cat.id}/${producto.id}/`, Astro.site).href,
 };
@@ -84,9 +87,11 @@ const enlaceAccion =
   />
 
   <div class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-12">
-    <div class="lg:col-span-7">
+    <div class="min-w-0 lg:col-span-7">
       {
-        d.imagen ? (
+        fotos.length > 1 ? (
+          <GaleriaProducto nombre={nombre} fotos={fotos} />
+        ) : d.imagen ? (
           <>
           <button type="button" data-ampliar data-vitrina-ficha aria-haspopup="dialog" class="group/foto relative mx-auto block w-full max-w-xl cursor-zoom-in overflow-clip rounded-xl border border-linea bg-superficie lg:max-w-none">
             <Foto
@@ -125,19 +130,6 @@ const enlaceAccion =
               </span>
             )}
           </div>
-        )
-      }
-      {
-        d.galeria && d.galeria.length > 0 && (
-          <ul class="mt-4 flex flex-wrap gap-3">
-            {d.galeria.map((g) => (
-              <li>
-                <a href={g.imagen} class="block rounded-md border border-linea bg-superficie hover:border-marca">
-                  <Foto sizes="80px" src={g.imagen} alt={g.alt} width="96" height="96" loading="lazy" class="size-20 object-contain p-1" />
-                </a>
-              </li>
-            ))}
-          </ul>
         )
       }
     </div>
@@ -276,8 +268,8 @@ const enlaceAccion =
   }
 
   <script>
-    const visor = document.querySelector<HTMLDialogElement>('[data-visor]');
-    document.querySelector('[data-ampliar]')?.addEventListener('click', () => visor?.showModal());
+    const visor = document.querySelector<HTMLDialogElement>('[data-ampliar] + [data-visor]');
+    if (visor) document.querySelector('[data-ampliar]')?.addEventListener('click', () => visor.showModal());
     // Un clic fuera de la foto también cierra.
     visor?.addEventListener('click', (e) => e.target === visor && visor.close());
   </script>

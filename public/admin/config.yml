@@ -92,9 +92,12 @@ collections:
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: galeria
-        label: Galería
+        label: Galería de fotos
+        label_singular: Foto
         widget: list
         required: false
+        summary: "{{alt}}"
+        hint: "Opcional. Más fotos del producto; la imagen principal ya sale primero. Verticales 4:5, 1000×1250 px. Si la deja vacía, la ficha muestra solo la imagen principal"
         fields:
           - { name: imagen, label: Imagen, widget: image }
           - { name: alt, label: Texto alternativo, widget: string }

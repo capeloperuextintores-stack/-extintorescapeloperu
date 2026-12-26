@@ -1,0 +1,165 @@
+---
+/**
+ * Fotos de la ficha cuando el producto tiene galería (campo opcional del panel): la principal y las demás, en 4:5.
+ * Se pasa deslizando, con las flechas o con las miniaturas. Sin JavaScript se desliza igual y cada miniatura abre su foto.
+ */
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { esRecorte, razonFoto } from '../lib/fotos';
+
+interface Props {
+  nombre: string;
+  fotos: { imagen: string; alt: string }[];
+}
+const { nombre, fotos } = Astro.props;
+const total = fotos.length;
+// Las verticales llenan el cuadro; las cuadradas y apaisadas se ven enteras sobre blanco.
+const lista = await Promise.all(
+  fotos.map(async (f) => ({ ...f, llena: !(await esRecorte(f.imagen)) && (await razonFoto(f.imagen)) < 0.85 })),
+);
+const boton = 'inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-noche text-white hover:bg-accion disabled:invisible';
+---
+
+<div data-galeria class="mx-auto flex max-w-xl flex-col gap-3 lg:max-w-none lg:flex-row-reverse lg:justify-end">
+  <div data-vitrina-ficha class="relative w-full overflow-clip rounded-xl border border-linea bg-superficie lg:max-w-[35rem]">
+    <div data-pista tabindex="0" role="group" aria-label={`Fotos de ${nombre}`} class="pista flex cursor-zoom-in snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
+      {lista.map((f, i) => (
+        <div class="aspect-[4/5] w-full shrink-0 snap-center">
+          <Foto
+            sizes="(min-width: 1024px) 560px, 100vw"
+            src={f.imagen}
+            alt={f.alt}
+            width="1000"
+            height="1250"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']}
+          />
+        </div>
+      ))}
+    </div>
+    <div data-controles hidden>
+      <button type="button" data-mover="-1" aria-label="Foto anterior" class:list={[boton, 'absolute top-1/2 left-3 -translate-y-1/2']}><Icono name="chevron-left" class="size-6" /></button>
+      <button type="button" data-mover="1" aria-label="Foto siguiente" class:list={[boton, 'absolute top-1/2 right-3 -translate-y-1/2']}><Icono name="chevron-right" class="size-6" /></button>
+      <p class="cifras absolute bottom-3 left-3 rounded-full bg-noche px-3 py-1.5 text-sm font-semibold text-white"><span class="sr-only">Foto </span><span data-numero>1</span> de {total}</p>
+      <button type="button" data-ampliar aria-haspopup="dialog" class="absolute right-3 bottom-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-noche px-4 font-semibold text-white hover:bg-accion">
+        <Icono name="search" class="size-5" />
+        Ampliar
+      </button>
+    </div>
+  </div>
+
+  <div class="lg:relative lg:w-19 lg:shrink-0">
+    <ul data-miniaturas class="pista flex gap-2 overflow-x-auto p-0.5 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
+      {lista.map((f, i) => (
+        <li class="shrink-0">
+          <a
+            href={f.imagen}
+            data-ir={i}
+            data-alt={f.alt}
+            aria-label={`Ver foto ${i + 1} de ${total}: ${f.alt}`}
+            aria-current={i === 0 ? 'true' : undefined}
+            class="miniatura block aspect-[4/5] w-16 overflow-clip rounded-md border border-linea bg-superficie hover:border-noche lg:w-18"
+          >
+            <Foto sizes="72px" src={f.imagen} alt="" width="72" height="90" loading="lazy" class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog data-visor aria-label={`Fotos ampliadas: ${nombre}`} class="m-auto max-h-none max-w-none rounded-xl bg-superficie p-3 backdrop:bg-noche/85">
+    <div class="mb-2 flex items-center gap-2">
+      <button type="button" data-mover="-1" aria-label="Foto anterior" class={boton}><Icono name="chevron-left" class="size-6" /></button>
+      <button type="button" data-mover="1" aria-label="Foto siguiente" class={boton}><Icono name="chevron-right" class="size-6" /></button>
+      <p aria-live="polite" class="cifras px-1 font-semibold"><span class="sr-only">Foto </span><span data-numero>1</span> de {total}</p>
+      <form method="dialog" class="ml-auto">
+        <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-4 font-semibold hover:border-noche">
+          <Icono name="x" class="size-5" />
+          Cerrar
+        </button>
+      </form>
+    </div>
+    <img data-grande alt="" width="1000" height="1250" class="mx-auto h-[min(calc(100dvh-7rem),calc((100vw-3rem)*1.25))] w-auto object-contain" />
+  </dialog>
+</div>
+
+<style>
+  .pista {
+    scrollbar-width: none;
+  }
+  .miniatura[aria-current] {
+    border-color: var(--color-noche);
+    box-shadow: 0 0 0 1px var(--color-noche);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
+    const pista = galeria.querySelector<HTMLElement>('[data-pista]')!;
+    const tira = galeria.querySelector<HTMLElement>('[data-miniaturas]')!;
+    const minis = [...tira.querySelectorAll<HTMLAnchorElement>('[data-ir]')];
+    const visor = galeria.querySelector<HTMLDialogElement>('[data-visor]')!;
+    const grande = visor.querySelector<HTMLImageElement>('[data-grande]')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    let actual = 0;
+
+    const marcar = (n: number) => {
+      actual = n;
+      minis.forEach((m, i) => (i === n ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')));
+      galeria.querySelectorAll('[data-numero]').forEach((e) => (e.textContent = String(n + 1)));
+      galeria.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) => (b.disabled = !minis[n + Number(b.dataset.mover)]));
+      // Solo mueve la tira de miniaturas, nunca la página.
+      const caja = tira.getBoundingClientRect();
+      const mini = minis[n].getBoundingClientRect();
+      tira.scrollBy({ left: mini.left + mini.width / 2 - caja.left - caja.width / 2, top: mini.top + mini.height / 2 - caja.top - caja.height / 2 });
+      if (visor.open) mostrar();
+    };
+    const mostrar = () => {
+      grande.src = minis[actual].href;
+      grande.alt = minis[actual].dataset.alt ?? '';
+    };
+    const ir = (n: number, suave = true) => {
+      if (!minis[n]) return;
+      pista.scrollTo({ left: n * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      // Con el visor abierto la pista no se ve: el cambio es inmediato.
+      if (visor.open) marcar(n);
+    };
+    const ampliar = () => {
+      mostrar();
+      visor.showModal();
+    };
+
+    let espera = 0;
+    pista.addEventListener('scroll', () => {
+      cancelAnimationFrame(espera);
+      espera = requestAnimationFrame(() => {
+        const n = Math.round(pista.scrollLeft / pista.clientWidth);
+        if (n !== actual && !visor.open) marcar(n);
+      });
+    });
+    minis.forEach((m, i) =>
+      m.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        ir(i);
+      }),
+    );
+    galeria.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) => b.addEventListener('click', () => ir(actual + Number(b.dataset.mover), !visor.open)));
+    galeria.querySelector('[data-ampliar]')!.addEventListener('click', ampliar);
+    pista.addEventListener('click', ampliar);
+    galeria.addEventListener('keydown', (e) => {
+      const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      ir(actual + paso, !visor.open);
+    });
+    // Un clic fuera de la foto también cierra.
+    visor.addEventListener('click', (e) => e.target === visor && visor.close());
+    // Al girar el teléfono, la foto elegida sigue a la vista.
+    new ResizeObserver(() => pista.scrollTo({ left: actual * pista.clientWidth, behavior: 'instant' })).observe(pista);
+
+    galeria.querySelector<HTMLElement>('[data-controles]')!.hidden = false;
+    marcar(0);
+  });
+</script>

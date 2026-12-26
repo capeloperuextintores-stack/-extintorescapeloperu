@@ -65,5 +65,27 @@
       "valor": "Soporte metálico y caja"
     }
   ],
-  "descripcion": "Extintor en forma de bola para fuegos pequeños. Se deja fijo sobre el punto de riesgo y se activa solo cuando lo toca la llama, aunque no haya nadie cerca. También se puede lanzar o hacer rodar hacia el fuego.\n\n## Dónde se usa\n\n- Tableros eléctricos.\n- Cocinas.\n- Vehículos.\n- Oficinas, talleres y almacenes.\n\n## Tenga en cuenta\n\n- Es de un solo uso: se reemplaza después de activarse o al vencer.\n- Es para fuegos pequeños. Complementa a los extintores portátiles, no los reemplaza.\n- Protéjalo del agua, la lluvia y la humedad."
+  "descripcion": "Extintor en forma de bola para fuegos pequeños. Se deja fijo sobre el punto de riesgo y se activa solo cuando lo toca la llama, aunque no haya nadie cerca. También se puede lanzar o hacer rodar hacia el fuego.\n\n## Dónde se usa\n\n- Tableros eléctricos.\n- Cocinas.\n- Vehículos.\n- Oficinas, talleres y almacenes.\n\n## Tenga en cuenta\n\n- Es de un solo uso: se reemplaza después de activarse o al vencer.\n- Es para fuegos pequeños. Complementa a los extintores portátiles, no los reemplaza.\n- Protéjalo del agua, la lluvia y la humedad.",
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-afo-caja.jpg",
+      "alt": "Bola extintora AFO en su soporte negro, junto a su caja"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-tablero.jpg",
+      "alt": "Bola extintora AFO en su soporte dentro de un tablero eléctrico"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-modelos.jpg",
+      "alt": "Tres bolas extintoras AFO de distinto tamaño, dos con soporte y una con argolla, con sus cajas"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-llamas.jpg",
+      "alt": "Bola extintora AFO entre llamas, sobre fondo negro"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-activacion.jpg",
+      "alt": "Bola extintora AFO sobre llamas. El texto en inglés dice que se activa tras 3 a 5 segundos en contacto con una llama de 70 °C"
+    }
+  ]
 }
