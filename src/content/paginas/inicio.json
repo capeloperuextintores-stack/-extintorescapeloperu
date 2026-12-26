@@ -879,33 +879,207 @@
   "plan_aviso": "Peso orientativo de cada extintor. La cantidad y la ubicación se definen en la visita técnica.",
   "proceso_titulo": "Cómo trabajamos",
   "proceso_subtitulo": "Desde su primera consulta hasta la próxima recarga.",
-  "proceso_imagen": "/images/uploads/taller-revision.jpg",
-  "proceso_imagen_alt": "Técnico con tablilla revisa un extintor sobre la mesa del taller",
-  "proceso_imagen_referencia": true,
   "proceso_pasos": [
     {
+      "corto": "Contacto",
       "titulo": "Cuéntenos qué necesita",
-      "texto": "Escríbanos por WhatsApp o envíe su lista de cotización."
+      "texto": "Escríbanos por WhatsApp o envíe su lista de cotización, sea para recarga, mantenimiento o compra.",
+      "puntos": [
+        "Cuántos extintores tiene",
+        "De qué tipo y capacidad son",
+        "Cuándo vencen, si lo sabe"
+      ],
+      "imagen": "/images/uploads/proceso-contacto.jpg",
+      "imagen_alt": "Dueña de una bodega toma foto a su extintor para pedir el servicio",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Revisamos su caso",
-      "texto": "Si hace falta, hacemos una visita técnica."
+      "corto": "Inspección",
+      "titulo": "Revisamos sus equipos",
+      "texto": "Si hace falta, hacemos una inspección técnica antes de cotizar.",
+      "puntos": [
+        "Estado de la válvula, el manómetro y la manguera",
+        "Fechas de vencimiento",
+        "Repuestos que conviene cambiar"
+      ],
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "imagen_alt": "Técnico revisa un extintor colgado en el pasillo de un local",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Le cotizamos",
-      "texto": "Le enviamos una cotización clara."
+      "corto": "Cotización",
+      "titulo": "Le enviamos la cotización",
+      "texto": "Con las cantidades y los tipos claros, usted ve el precio y decide.",
+      "puntos": [
+        "El servicio que necesita cada extintor",
+        "Los repuestos, si hacen falta",
+        "Cuántos extintores le dejamos en préstamo"
+      ],
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "imagen_alt": "Asesora de Capelo Perú explica la cotización a un cliente, con un extintor en la pared",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Entregamos, recargamos o instalamos",
-      "texto": "Cada recarga o mantenimiento lleva su tarjeta de control."
+      "corto": "Recojo",
+      "titulo": "Recogemos y le dejamos préstamo",
+      "texto": "Mientras dura el servicio, su local sigue protegido con extintores nuestros.",
+      "puntos": [
+        "Revisamos cada extintor al recogerlo",
+        "El préstamo se queda hasta que volvemos con los suyos"
+      ],
+      "imagen": "/images/uploads/proceso-recojo.jpg",
+      "imagen_alt": "Técnico sube un extintor a la furgoneta, junto a otros dos bien sujetos",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Seguimiento",
-      "texto": "Le ayudamos con la próxima recarga y con lo que pida su inspección."
+      "corto": "Servicio",
+      "titulo": "Hacemos la recarga o el mantenimiento",
+      "texto": "Inspeccionamos el polvo, y su estado decide qué toca. Tardamos 1 o 2 días hábiles.",
+      "puntos": [
+        "Polvo suelto y sin usar: mantenimiento",
+        "Polvo compactado o extintor usado: recarga",
+        "Prueba de estanqueidad para detectar fugas",
+        "Más de 20 años de fabricación: se da de baja"
+      ],
+      "imagen": "/images/uploads/proceso-servicio.jpg",
+      "imagen_alt": "Técnico presuriza un extintor con un alicate de presión conectado al balón de nitrógeno, en el taller",
+      "imagen_referencia": true
+    },
+    {
+      "corto": "Entrega",
+      "titulo": "Entregamos con sus documentos",
+      "texto": "Le devolvemos sus extintores listos y recogemos los de préstamo.",
+      "puntos": [
+        "Factura",
+        "Certificado y protocolo de garantía del servicio",
+        "Número de serie, año de fabricación y vencimientos de la carga y de la prueba hidrostática",
+        "Memoria descriptiva, si la necesita: se cotiza aparte"
+      ],
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "imagen_alt": "Dueño de un restaurante firma la entrega de dos extintores recargados",
+      "imagen_referencia": true
+    },
+    {
+      "corto": "Seguimiento",
+      "titulo": "Seguimos en contacto",
+      "texto": "Le enseñamos a revisar sus extintores y guardamos sus datos para el seguimiento.",
+      "puntos": [
+        "Cada mes, mire la aguja, el precinto y la manguera",
+        "Anótelo en la tarjeta de inspección",
+        "Garantía de 1 año por el servicio"
+      ],
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "imagen_alt": "Encargado anota la inspección mensual en la tarjeta de su extintor",
+      "imagen_referencia": true
     }
   ],
   "proceso_whatsapp_titulo": "¿Prefiere hablarnos directamente?",
   "proceso_whatsapp_texto": "Escríbanos por WhatsApp en nuestro horario de atención.",
+  "casos_titulo": "¿Recarga, mantenimiento o garantía?",
+  "casos_subtitulo": "Elija qué le pasó a su extintor o marque cómo lo ve. Le decimos qué corresponde según la norma técnica peruana.",
+  "casos": [
+    {
+      "situacion": "Lo usé, aunque fue poco",
+      "respuesta": "Necesita recarga",
+      "texto": "Una vez usado pierde presión, aunque le quede polvo y la fecha siga vigente.",
+      "aguja": "baja",
+      "precinto": "roto",
+      "garantia": "no",
+      "norma": "Se recarga después de cualquier uso (NTP 350.043-1, 9.4.1.1).",
+      "puntos": [
+        "Sacamos el polvo que queda y revisamos la válvula y la manguera",
+        "Ponemos la carga completa y lo presurizamos con nitrógeno",
+        "Sale con precinto, etiqueta y tarjeta nuevos"
+      ]
+    },
+    {
+      "situacion": "Pasó un año y no lo usé",
+      "respuesta": "Le toca mantenimiento",
+      "texto": "Se revisa cada año, aunque la aguja siga en verde.",
+      "aguja": "verde",
+      "precinto": "intacto",
+      "norma": "Mantenimiento como máximo cada año (NTP 350.043-1, 9.3.1.1).",
+      "puntos": [
+        "Polvo suelto: basta el mantenimiento",
+        "Polvo compactado: toca recarga",
+        "El polvo certificado tiene garantía de 3 a 5 años"
+      ]
+    },
+    {
+      "situacion": "La aguja bajó sola",
+      "respuesta": "Le falta presión: es garantía",
+      "texto": "La aguja quedó a la izquierda, en RECARGA. Sin presión suficiente, el polvo no sale con fuerza.",
+      "puntos": [
+        "Suele ser una fuga pequeña en la válvula, el empaque o el manómetro",
+        "Buscamos la fuga, cambiamos la pieza y lo presurizamos otra vez",
+        "Vale con el precinto entero, sin uso ni golpes"
+      ],
+      "aguja": "baja",
+      "precinto": "intacto",
+      "garantia": "si",
+      "norma": "Con la presión fuera de rango va al taller (NTP 350.043-1, 9.2.2 y 9.2.4)."
+    },
+    {
+      "situacion": "La aguja subió sola",
+      "respuesta": "Tiene presión de más: es garantía",
+      "texto": "La aguja quedó a la derecha, en SOBRECARGA. El cilindro y la válvula trabajan con más presión de la debida.",
+      "puntos": [
+        "Humedad alta: el polvo se endurece en la parte de abajo y la aguja sube",
+        "Sol directo o calor: el gas se calienta y sube la presión",
+        "También puede ser exceso de nitrógeno o el manómetro dañado",
+        "Revisamos el polvo y el manómetro; si el polvo está compactado, lo cambiamos",
+        "No lo descargue usted: llévelo a un lugar seco y fresco, y avísenos",
+        "Vale con el precinto entero, sin uso ni golpes"
+      ],
+      "aguja": "alta",
+      "precinto": "intacto",
+      "garantia": "si",
+      "norma": "Con la presión fuera de rango va al taller (NTP 350.043-1, 9.2.2 y 9.2.4)."
+    },
+    {
+      "situacion": "Rompí el precinto o perdí la tarjeta",
+      "respuesta": "Revisión y precinto nuevo",
+      "texto": "Sin precinto no se sabe si alguien lo usó, aunque la aguja siga en verde.",
+      "aguja": "verde",
+      "precinto": "roto",
+      "garantia": "no",
+      "norma": "Sin precinto va al taller (NTP 350.043-1, 9.2.2 y 9.2.4).",
+      "puntos": [
+        "Comprobamos en el taller el peso y la presión",
+        "Si está completo, le ponemos un precinto nuevo; si le falta carga, se recarga",
+        "Si solo perdió la tarjeta de inspección, se repone",
+        "Tiene costo"
+      ]
+    },
+    {
+      "situacion": "Se cayó o se dañó una pieza",
+      "respuesta": "Revisión y cambio de repuesto",
+      "texto": "Un golpe puede dañar la válvula, la manguera o el propio cilindro.",
+      "aguja": "baja",
+      "precinto": "intacto",
+      "garantia": "no",
+      "norma": "El daño físico se examina en el taller (NTP 350.043-1, 9.2.4 y 10.4.1).",
+      "puntos": [
+        "Cambiamos la pieza dañada por un repuesto",
+        "Si perdió presión, lo recargamos",
+        "Si el cilindro tiene golpes u óxido, puede necesitar prueba hidrostática",
+        "Tiene costo"
+      ]
+    },
+    {
+      "situacion": "Es un extintor antiguo",
+      "respuesta": "Revisamos su año de fabricación",
+      "texto": "El año está marcado en el cilindro o en su etiqueta. De él depende si se puede seguir usando.",
+      "aguja": "verde",
+      "precinto": "intacto",
+      "norma": "Plazos de la NTP 350.043-1, 10.3.1, 10.3.6 y Anexo B.",
+      "puntos": [
+        "Más de 20 años: se da de baja y ya no se recarga",
+        "Menos de 20 años: prueba hidrostática cada 5 años como máximo",
+        "Con la prueba vencida, se hace antes de recargar"
+      ]
+    }
+  ],
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
   "nosotros_imagen": "/images/uploads/practica-fuego-real.jpg",
@@ -936,7 +1110,7 @@
     {
       "categoria": "Recarga y mantenimiento",
       "pregunta": "¿Qué es la prueba hidrostática?",
-      "respuesta": "Un ensayo de presión del cilindro que comprueba que sigue siendo seguro. Su frecuencia depende del tipo: según la NFPA 10, en general cada 5 años para CO2 y agua y cada 12 para polvo químico."
+      "respuesta": "Un ensayo de presión del cilindro que comprueba que sigue siendo seguro. Según la NTP 350.043-1, se hace como máximo cada 5 años, y un extintor con la prueba vencida no se puede recargar."
     },
     {
       "categoria": "Recarga y mantenimiento",

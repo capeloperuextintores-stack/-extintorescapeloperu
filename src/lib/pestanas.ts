@@ -49,3 +49,43 @@ export function iniciarPestanas(raiz: HTMLElement): void {
   activar(0);
   lista.hidden = false;
 }
+
+/**
+ * Variante para paneles apilados en la misma celda (la página no salta al cambiar): los roles ya vienen en el
+ * marcado y el panel elegido lleva data-activo. En las listas verticales valen también arriba y abajo.
+ */
+export function pestanasApiladas(raiz: HTMLElement, alCambiar?: (indice: number) => void) {
+  const pestanas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const paneles = pestanas.map((p) => document.getElementById(p.getAttribute('aria-controls')!)!);
+  let actual = 0;
+  const ir = (indice: number) => {
+    if (!pestanas[indice]) return;
+    actual = indice;
+    pestanas.forEach((p, i) => {
+      p.setAttribute('aria-selected', String(i === indice));
+      p.tabIndex = i === indice ? 0 : -1;
+      paneles[i].toggleAttribute('data-activo', i === indice);
+    });
+    alCambiar?.(indice);
+  };
+  pestanas.forEach((p, i) => {
+    p.addEventListener('click', () => ir(i));
+    p.addEventListener('keydown', (e) => {
+      const tecla = { ArrowDown: 'ArrowRight', ArrowUp: 'ArrowLeft' }[e.key] ?? e.key;
+      const j = destino(tecla, i, pestanas.length);
+      if (j === null || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      ir(j);
+      pestanas[j].focus();
+    });
+  });
+  return { ir, mover: (paso: number) => ir(actual + paso) };
+}
+
+/** Caso que corresponde a lo que se ve en el extintor: el que coincide en todo o, si no hay, el primero con ese precinto en mal estado. */
+export function casoPorEstado(casos: { aguja?: string; precinto?: string }[], aguja: string, precinto: string): number {
+  const exacto = casos.findIndex((c) => c.aguja === aguja && c.precinto === precinto);
+  if (exacto >= 0) return exacto;
+  // Precinto roto manda: siempre va al taller. Con el precinto entero, una aguja fuera del verde es el mismo caso suba o baje.
+  return casos.findIndex((c) => c.precinto === precinto && (precinto === 'roto' ? c.aguja === 'verde' : c.aguja !== 'verde'));
+}

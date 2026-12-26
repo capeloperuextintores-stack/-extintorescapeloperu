@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import HeroeSlider from '../components/HeroeSlider.astro';
 import Icono from '../components/Icono.astro';
 import Beneficios from '../components/inicio/Beneficios.astro';
+import Casos from '../components/inicio/Casos.astro';
 import Contacto from '../components/inicio/Contacto.astro';
 import Franja from '../components/inicio/Franja.astro';
 import IndicePagina from '../components/inicio/IndicePagina.astro';
@@ -51,14 +52,13 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   <Proceso
     titulo={inicio.proceso_titulo}
     subtitulo={inicio.proceso_subtitulo}
-    imagen={inicio.proceso_imagen}
-    imagenAlt={inicio.proceso_imagen_alt}
     pasos={inicio.proceso_pasos}
     whatsappTitulo={inicio.proceso_whatsapp_titulo}
     whatsappTexto={inicio.proceso_whatsapp_texto}
     whatsapp={wa}
     horario={sitio.horario}
   />
+  <Casos titulo={inicio.casos_titulo} subtitulo={inicio.casos_subtitulo} casos={inicio.casos} numero={sitio.whatsapp} />
   <Opiniones titulo={inicio.opiniones_titulo} opiniones={inicio.opiniones} />
   <Franja
     fundacion={sitio.fundacion}

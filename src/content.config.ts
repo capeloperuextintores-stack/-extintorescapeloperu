@@ -267,12 +267,16 @@ const inicio = defineCollection({
       plan_aviso: z.string(),
       proceso_titulo: z.string(),
       proceso_subtitulo: opc(z.string()),
-      proceso_imagen: opc(z.string()),
-      proceso_imagen_alt: opc(z.string()),
-      proceso_imagen_referencia: z.boolean().optional(),
-      proceso_pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+      proceso_pasos: z
+        .array(z.object({ corto: z.string(), titulo: z.string(), texto: z.string(), puntos: z.array(z.string()).optional(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }).superRefine(conAlt))
+        .min(2),
       proceso_whatsapp_titulo: z.string(),
       proceso_whatsapp_texto: z.string(),
+      casos_titulo: z.string(),
+      casos_subtitulo: opc(z.string()),
+      casos: z
+        .array(z.object({ situacion: z.string(), respuesta: z.string(), texto: z.string(), aguja: z.enum(['baja', 'verde', 'alta']), precinto: z.enum(['intacto', 'roto']), garantia: opc(z.enum(['si', 'no'])), norma: opc(z.string()), puntos: z.array(z.string()).optional() }))
+        .min(1),
       opiniones_titulo: z.string(),
       opiniones: z.array(z.object({ nombre: z.string(), texto: z.string(), fuente: z.string() })).default([]),
       nosotros_pestanas: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
@@ -297,7 +301,7 @@ const inicio = defineCollection({
       contacto_subtitulo: opc(z.string()),
     })
     .superRefine((d, ctx) => {
-      for (const campo of ['nosotros_imagen', 'plan_banda_imagen', 'proceso_imagen'] as const) {
+      for (const campo of ['nosotros_imagen', 'plan_banda_imagen'] as const) {
         if (d[campo] && !d[`${campo}_alt`]) {
           ctx.addIssue({ code: 'custom', path: [`${campo}_alt`], message: `${campo}_alt es obligatorio si hay imagen` });
         }

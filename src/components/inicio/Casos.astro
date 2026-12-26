@@ -1,0 +1,312 @@
+---
+/**
+ * ¿Recarga, mantenimiento o garantía?: el visitante elige lo que le pasó a su extintor y ve qué corresponde,
+ * con el manómetro y el precinto como los encontraría en su equipo. Sin JavaScript se leen todos los casos.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
+import { enlaceWhatsApp } from '../../lib/sitio';
+
+interface Props {
+  titulo: string;
+  subtitulo?: string;
+  casos: CollectionEntry<'inicio'>['data']['casos'];
+  numero: string;
+}
+const { titulo, subtitulo, casos, numero } = Astro.props;
+// Lo que se ve en el equipo y lo que significa.
+const vistas = [
+  {
+    campo: 'aguja',
+    pregunta: '¿Dónde está la aguja?',
+    opciones: [
+      { valor: 'baja', texto: 'A la izquierda', significa: 'Le falta presión' },
+      { valor: 'verde', texto: 'En el verde', significa: 'Presión correcta' },
+      { valor: 'alta', texto: 'A la derecha', significa: 'Tiene presión de más' },
+    ],
+  },
+  {
+    campo: 'precinto',
+    pregunta: '¿Cómo está el precinto?',
+    opciones: [
+      { valor: 'intacto', texto: 'Entero', significa: 'Sigue sellado' },
+      { valor: 'roto', texto: 'Roto o no está', significa: 'Pudo haberse usado' },
+    ],
+  },
+] as const;
+const garantias = { si: 'Lo cubre la garantía: 1 año desde el servicio', no: 'No lo cubre la garantía' };
+
+const punto = (g: number, r: number) => {
+  const a = ((g - 90) * Math.PI) / 180;
+  return `${(110 + r * Math.cos(a)).toFixed(1)} ${(110 + r * Math.sin(a)).toFixed(1)}`;
+};
+const arco = (de: number, a: number, r: number) => `M${punto(de, r)}A${r} ${r} 0 0 1 ${punto(a, r)}`;
+---
+
+<section id="casos" aria-labelledby="titulo-casos" class="bg-papel py-10 lg:py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-casos" {titulo} {subtitulo} />
+
+    <div data-casos class="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
+      <div role="tablist" aria-label="Qué le pasó a su extintor" aria-orientation="vertical" class="con-js grid grid-cols-2 gap-2 max-lg:*:last:odd:col-span-2 lg:grid-cols-1">
+        {casos.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`caso-${i}`}
+            aria-controls={`caso-detalle-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-aguja={c.aguja}
+            data-precinto={c.precinto}
+            class="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-lg border border-borde-campo bg-superficie px-3 py-2 text-left leading-snug font-semibold hover:border-noche aria-selected:border-noche aria-selected:bg-noche aria-selected:text-white sm:px-4"
+          >
+            {c.situacion}
+            <Icono name="chevron-right" class="size-5 shrink-0 max-lg:hidden" />
+          </button>
+        ))}
+      </div>
+
+      <div class="tarjeta grid content-start gap-5 rounded-xl border border-linea bg-superficie p-4 sm:p-6 lg:gap-6">
+        <div data-visual data-aguja={casos[0].aguja} data-precinto={casos[0].precinto} class="con-js grid grid-cols-2 gap-3 border-b border-linea pb-5 sm:gap-6">
+          {vistas.map((v) => (
+            <fieldset class="min-w-0">
+              <legend class="mb-2 leading-snug font-bold text-noche">{v.pregunta}</legend>
+              <div class="grid items-center gap-3 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
+                {v.campo === 'aguja' ? (
+                <svg viewBox="0 0 220 220" class="mx-auto w-28 cursor-pointer sm:w-full" data-manometro aria-hidden="true">
+                  {/* Como los del catálogo (195 PSI): esfera roja, solo la franja de arriba es verde. */}
+                  <defs>
+                    <path id="letra-recarga" d={arco(-92, -18, 53)} />
+                    <path id="letra-sobrecarga" d={arco(19, 101, 53)} />
+                  </defs>
+                  <circle cx="110" cy="110" r="107" fill="#8b8f9c" />
+                  <circle cx="110" cy="110" r="103" fill="#dfe1e8" />
+                  <circle cx="110" cy="110" r="96" fill="#c8141d" />
+                  <path d={`M110 110L${arco(-13, 13, 96).slice(1)}Z`} fill="#0f6b35" />
+                  <g fill="#fff" font-weight="700" text-anchor="middle">
+                    <path d="M108 15h4v14h-4zM108 60h4v10h-4z" />
+                    <text x="110" y="47" font-size="17">195</text>
+                    <g transform="rotate(-45 110 110)"><path d="M105 26h10v7h-10z" /></g>
+                    <g transform="rotate(45 110 110)"><path d="M105 26h10v7h-10z" /></g>
+                    <text x="32" y="115" font-size="13">0</text>
+                    <text x="188" y="115" font-size="13">300</text>
+                    <text x="110" y="180" font-size="13">PSI</text>
+                    <text font-size="10.5"><textPath href="#letra-recarga" startOffset="50%">RECARGA</textPath></text>
+                    <text font-size="10.5"><textPath href="#letra-sobrecarga" startOffset="50%">SOBRECARGA</textPath></text>
+                  </g>
+                  <g fill="none" stroke="#a9adba">
+                    <circle cx="110" cy="110" r="36" fill="#e9ebf0" stroke-width="2" />
+                    {[30, 24, 18, 12].map((r) => <circle cx="110" cy="110" r={r} stroke-width="1.5" />)}
+                  </g>
+                  <g data-manecilla>
+                    <path d="M110 34 116 82H104Z" fill="#ffd21f" stroke="#7a5b00" stroke-width="0.75" />
+                  </g>
+                  <circle cx="110" cy="110" r="6" fill="#8a6a2a" />
+                </svg>
+                ) : (
+                  <svg viewBox="0 0 220 220" class="mx-auto w-28 cursor-pointer sm:w-full" data-sello aria-hidden="true">
+                    {/* Palancas de la válvula, pasador con argolla y precinto amarillo que lo sujeta. */}
+                    <path d="M58 150h52v70H58z" fill="#c8141d" />
+                    <path d="M58 150h52v12H58z" fill="#9d0f17" />
+                    <path d="M66 128h36v22H66z" fill="#c9ccd6" />
+                    <path d="M66 136h36" stroke="#8b8f9c" stroke-width="3" />
+                    <path d="M48 62h66v66H48z" fill="#d9dbe3" />
+                    <path d="M48 62h66v10H48z" fill="#eceef3" />
+                    <path d="M36 42c40-4 96-22 142-34 12-3 22 3 22 12 0 8-6 13-15 15L104 58H48c-10 0-14-14-12-16z" fill="#23252d" />
+                    <path d="M46 108h134c12 0 20 6 20 15s-8 14-19 13l-77-8H46z" fill="#23252d" />
+                    <g data-pasador fill="none" stroke-linecap="round">
+                      <path d="M40 86h92" stroke="#6f7482" stroke-width="9" />
+                      <path d="M40 84h92" stroke="#c9ccd6" stroke-width="3" />
+                      <circle cx="154" cy="86" r="20" stroke="#6f7482" stroke-width="7" />
+                    </g>
+                    <g fill="none" stroke="#e0a800" stroke-width="5" stroke-linecap="round">
+                      <path data-sello-entero d="M150 66C132 50 128 112 132 132c4 18 34 20 40 2 6-20 0-44-22-68z" />
+                      <path data-sello-roto d="M133 100c-4 20-3 34 3 40 6 5 14 6 20 4" />
+                    </g>
+                    <g data-etiqueta>
+                      <path d="M136 142h38a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5h-38a5 5 0 0 1-5-5v-26a5 5 0 0 1 5-5z" fill="#ffd21f" stroke="#a87b00" stroke-width="2" />
+                      <path d="M140 154h30M140 165h20" stroke="#7a5b00" stroke-width="3" />
+                    </g>
+                  </svg>
+                )}
+                <div class="grid gap-1.5">
+                  {v.opciones.map((o) => (
+                    <label class="opcion flex min-h-11 cursor-pointer items-center rounded-lg border border-borde-campo px-3 leading-tight font-semibold hover:border-noche">
+                      <input type="radio" name={`caso-${v.campo}`} value={o.valor} checked={casos[0][v.campo] === o.valor} class="sr-only" />
+                      {o.texto}
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <p class="mt-2 min-h-[2lh] leading-snug font-bold text-tinta sm:min-h-0">{v.opciones.map((o) => <span data-significa={`${v.campo}-${o.valor}`}>{o.significa}</span>)}</p>
+            </fieldset>
+          ))}
+        </div>
+
+        <div class="pila">
+          {casos.map((c, i) => (
+            <div role="tabpanel" id={`caso-detalle-${i}`} aria-labelledby={`caso-${i}`} data-activo={i === 0 ? '' : undefined} class="panel">
+              <p class="sin-js font-semibold">{c.situacion}</p>
+              <h3 class="text-[clamp(1.5rem,1.25rem+1vw,2.125rem)] leading-tight font-[750] text-balance text-noche">{c.respuesta}</h3>
+              <p class="mt-2 max-w-[68ch] text-lg leading-relaxed text-tinta-suave">{c.texto}</p>
+              {c.puntos && (
+                <ul class="mt-3 grid gap-1.5">
+                  {c.puntos.map((t) => (
+                    <li class="flex items-start gap-2">
+                      <Icono name="check" class="mt-0.5 size-5 shrink-0 text-tinta-suave" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {c.garantia && (
+                <p class:list={['mt-3 flex items-center gap-2 font-bold', c.garantia === 'si' ? 'text-[#13703a]' : 'text-tinta']}>
+                  <Icono name={c.garantia === 'si' ? 'shield-check' : 'x'} class="size-5 shrink-0" />
+                  {garantias[c.garantia]}
+                </p>
+              )}
+              {c.norma && (
+                <p class="mt-3 flex items-start gap-2 text-tinta">
+                  <Icono name="file-text" class="mt-0.5 size-5 shrink-0" />
+                  {c.norma}
+                </p>
+              )}
+              <a
+                href={enlaceWhatsApp(numero, `Hola, tengo una consulta sobre mi extintor: «${c.situacion}».`)}
+                target="_blank"
+                rel="noopener"
+                class="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-[#062E14] hover:brightness-95 active:brightness-90"
+              >
+                <Icono name="whatsapp" class="size-6" />
+                Consultar mi caso
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pila {
+    display: grid;
+    gap: 2rem;
+  }
+  [data-manecilla] {
+    transform-origin: 110px 110px;
+  }
+  [data-aguja='baja'] [data-manecilla] {
+    transform: rotate(-45deg);
+  }
+  [data-aguja='alta'] [data-manecilla] {
+    transform: rotate(38deg);
+  }
+  .opcion:has(:checked) {
+    border-color: var(--color-noche);
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .opcion:has(:focus-visible) {
+    outline: 3px solid var(--color-noche);
+    outline-offset: 2px;
+  }
+  [data-significa],
+  [data-precinto='roto'] [data-sello-entero],
+  [data-precinto='intacto'] [data-sello-roto] {
+    display: none;
+  }
+  [data-aguja='baja'] [data-significa='aguja-baja'],
+  [data-aguja='verde'] [data-significa='aguja-verde'],
+  [data-aguja='alta'] [data-significa='aguja-alta'],
+  [data-precinto='intacto'] [data-significa='precinto-intacto'],
+  [data-precinto='roto'] [data-significa='precinto-roto'] {
+    display: inline;
+  }
+  [data-precinto='roto'] [data-pasador] {
+    transform: translateX(22px);
+  }
+  [data-precinto='roto'] [data-etiqueta] {
+    transform: translate(6px, 32px) rotate(16deg);
+  }
+  [data-etiqueta] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (scripting: enabled) {
+    .sin-js {
+      display: none;
+    }
+    .panel {
+      grid-area: 1 / 1;
+    }
+    .panel:not([data-activo]) {
+      visibility: hidden;
+    }
+  }
+  @media (scripting: none) {
+    .con-js {
+      display: none;
+    }
+    .tarjeta {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* La aguja se pasa un poco y vuelve, como la de un manómetro. */
+    [data-manecilla] {
+      transition: transform 0.7s cubic-bezier(0.3, 1.35, 0.5, 1);
+    }
+    [data-pasador],
+    [data-etiqueta] {
+      transition: transform 0.45s var(--ease-salida);
+    }
+    [data-movido] .panel[data-activo] {
+      animation: llegar 0.45s var(--ease-salida);
+    }
+  }
+  @keyframes llegar {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  import { casoPorEstado, pestanasApiladas } from '../../lib/pestanas.ts';
+
+  const raiz = document.querySelector<HTMLElement>('[data-casos]');
+  if (raiz) {
+    const visual = raiz.querySelector<HTMLElement>('[data-visual]')!;
+    const casos = [...raiz.querySelectorAll<HTMLElement>('[role="tab"]')].map((t) => t.dataset as { aguja: string; precinto: string });
+
+    const pintar = (aguja: string, precinto: string) => {
+      raiz.setAttribute('data-movido', '');
+      Object.assign(visual.dataset, { aguja, precinto });
+      for (const r of visual.querySelectorAll('input')) r.checked = r.value === aguja || r.value === precinto;
+    };
+    const lista = pestanasApiladas(raiz, (n) => pintar(casos[n].aguja, casos[n].precinto));
+
+    // Al revés: lo que ve en el equipo lleva al caso, sin perder lo que marcó.
+    const marcar = (cambio: { aguja?: string; precinto?: string }) => {
+      const { aguja, precinto } = { ...visual.dataset, ...cambio } as { aguja: string; precinto: string };
+      const n = casoPorEstado(casos, aguja, precinto);
+      if (n >= 0) lista.ir(n);
+      pintar(aguja, precinto);
+    };
+    visual.addEventListener('change', (e) => {
+      const r = e.target as HTMLInputElement;
+      marcar({ [r.name.replace('caso-', '')]: r.value });
+    });
+    // También se puede tocar el dibujo.
+    visual.querySelector('[data-manometro]')!.addEventListener('click', (e) => {
+      const caja = (e.currentTarget as Element).getBoundingClientRect();
+      const x = ((e as MouseEvent).clientX - caja.left) / caja.width;
+      marcar({ aguja: x < 0.38 ? 'baja' : x > 0.62 ? 'alta' : 'verde' });
+    });
+    visual.querySelector('[data-sello]')!.addEventListener('click', () => marcar({ precinto: visual.dataset.precinto === 'roto' ? 'intacto' : 'roto' }));
+  }
+</script>
