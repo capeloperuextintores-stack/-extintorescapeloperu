@@ -6,8 +6,8 @@
   "titulo": "Recarga de extintores",
   "grupo": "Mantenimiento",
   "resumen": "Recarga de extintores portátiles: inspección, descarga, limpieza, llenado, pruebas, etiquetado y revisión final.",
-  "dato": "Una vez al año. De 30 min a 1 h por extintor.",
-  "descripcion": "Proceso estándar de recarga de extintores portátiles.\n\n**Qué incluye**\n\n- Inspección inicial: manómetro en zona verde, daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Nueva etiqueta de servicio y registro.\n- Inspección visual final.\n\n**Frecuencia**\n\n- Recarga anual.\n- Prueba hidrostática cada 5 años si el extintor fue usado.\n- Verificación cada 30 días.\n\n**Duración:** de 30 min a 1 h por extintor.",
+  "dato": "Después de cada uso. De 30 min a 1 h por extintor.",
+  "descripcion": "Proceso estándar de recarga de extintores portátiles.\n\n**Qué incluye**\n\n- Inspección inicial: manómetro en zona verde, daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Nueva etiqueta de servicio y registro.\n- Inspección visual final.\n\n**Frecuencia, según la NTP 350.043-1**\n\n- Recarga: después de cualquier uso, aunque sea parcial, o cuando la inspección o el mantenimiento lo indiquen.\n- Mantenimiento: como máximo cada año, aunque el extintor no se haya usado.\n- Prueba hidrostática: como máximo cada 5 años, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.\n- Inspección: cada 30 días, a cargo de quien tiene el extintor.\n\n**Duración:** de 30 min a 1 h por extintor.",
   "en_menu": true,
   "orden": 1
 }
