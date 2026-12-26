@@ -32,8 +32,6 @@ const certificado = d.certificacion === 'Sin certificación' ? undefined : d.cer
 const datos = detallesProducto(d).filter((e) => !e.valor.startsWith('Se confirma')).slice(0, 4);
 const conDatos = datos.length > 1;
 const alto = (conDatos ? datos.length * 1.75 : Math.min(4, Math.ceil(d.resumen.length / 36)) * 1.5) + 0.75;
-// Al abrir, la foto se achica para caber entera sobre los datos: 24rem es el alto mínimo de la vitrina.
-const cabe = (1 - alto / 24).toFixed(3);
 const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 font-semibold text-white';
 ---
 
@@ -41,7 +39,7 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
   data-clases={clases.join(' ')}
   data-para={para}
   data-producto
-  style={`--alto: ${alto}rem; --cabe: ${cabe}`}
+  style={`--alto: ${alto}rem`}
   class="producto sobre-marca group relative isolate flex flex-col overflow-clip rounded-xl text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca"
 >
   <div data-vitrina class:list={['producto-vitrina relative isolate flex-1 overflow-clip', !d.imagen && 'sin-foto flex items-center justify-center border-b border-white/15 bg-noche']}>
@@ -89,8 +87,8 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
       {conDatos ? (
         <dl>
           {datos.map((e, k) => (
-            <div class="producto-punto flex h-7 items-center gap-3 border-t border-white/20 text-sm" style={`--k:${k}`}>
-              <dt class="shrink-0 text-white/80">{e.nombre}</dt>
+            <div class="producto-punto flex h-7 items-center gap-3 border-t border-white/30 text-sm" style={`--k:${k}`}>
+              <dt class="shrink-0">{e.nombre}</dt>
               <dd class="ml-auto truncate font-semibold">{e.valor}</dd>
             </div>
           ))}
@@ -172,15 +170,13 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
   }
 
   /* El panel mide lo mismo siempre. Al abrir, su fondo y el título suben --alto y dejan sitio a los datos: nada se recoloca. */
-  .producto-foto {
-    transform-origin: 50% 0;
-  }
   .producto-datos::before {
     content: '';
     position: absolute;
     inset: calc(-1 * var(--alto)) 0 0;
     z-index: -1;
-    background: var(--color-noche);
+    /* Lo que sube sobre la foto es translúcido: el producto se sigue viendo, quieto y a su tamaño. */
+    background: linear-gradient(to top, var(--color-noche) calc(100% - var(--alto)), color-mix(in srgb, var(--color-noche) 74%, transparent) calc(100% - var(--alto) * 0.75), color-mix(in srgb, var(--color-noche) 62%, transparent));
     clip-path: inset(var(--alto) 0 0);
   }
   .producto-detalle {
@@ -212,9 +208,6 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
         opacity: 1;
         translate: 0 0;
       }
-      & .producto-foto {
-        scale: var(--cabe);
-      }
       & .producto-flecha {
         translate: 0.25rem 0;
       }
@@ -222,9 +215,6 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .producto-foto {
-      transition: scale 0.45s var(--ease-salida);
-    }
     .producto-datos::before {
       transition: clip-path 0.45s var(--ease-salida);
     }
