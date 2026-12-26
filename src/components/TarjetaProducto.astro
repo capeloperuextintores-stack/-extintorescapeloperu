@@ -176,7 +176,7 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
     inset: calc(-1 * var(--alto)) 0 0;
     z-index: -1;
     /* Lo que sube sobre la foto es translúcido: el producto se sigue viendo, quieto y a su tamaño. */
-    background: linear-gradient(to top, var(--color-noche) calc(100% - var(--alto)), color-mix(in srgb, var(--color-noche) 74%, transparent) calc(100% - var(--alto) * 0.75), color-mix(in srgb, var(--color-noche) 62%, transparent));
+    background: linear-gradient(to top, var(--color-noche) calc(100% - var(--alto)), color-mix(in srgb, var(--color-noche) 58%, transparent) calc(100% - var(--alto) * 0.88), color-mix(in srgb, var(--color-noche) 56%, transparent) calc(100% - var(--alto) * 0.5), color-mix(in srgb, var(--color-noche) 43%, transparent) calc(100% - 1.25rem), transparent);
     clip-path: inset(var(--alto) 0 0);
   }
   .producto-detalle {
@@ -198,6 +198,10 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
         clip-path: inset(0);
       }
       /* El texto y no el enlace: así el enlace sigue cubriendo toda la tarjeta. */
+      & .producto-nombre,
+      & .producto-detalle {
+        text-shadow: 0 0 0.35rem var(--color-noche), 0 0 0.12rem var(--color-noche);
+      }
       & .producto-nombre {
         transform: translateY(calc(-1 * var(--alto)));
       }
