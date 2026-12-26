@@ -134,6 +134,8 @@ const servicios = defineCollection({
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
+      pasos_titulo: opc(z.string()),
+      pasos: z.array(z.object({ titulo: z.string(), texto: z.string(), imagen: z.string(), alt: z.string() })).default([]),
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })
@@ -364,7 +366,9 @@ const blog = defineCollection({
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
+      // [[pasos]] en una línea sola marca dónde van los pasos con foto de `pasos_servicio`.
       cuerpo: z.string(),
+      pasos_servicio: opc(reference('servicios')),
       borrador: z.boolean().optional(),
     })
     .superRefine(conAlt),

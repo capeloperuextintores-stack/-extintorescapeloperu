@@ -7,6 +7,7 @@ import MigasDePan from '../../components/MigasDePan.astro';
 import Foto from '../../components/Foto.astro';
 import AgregarCotizacion from '../../components/AgregarCotizacion.astro';
 import TarjetaServicio from '../../components/TarjetaServicio.astro';
+import PasosFoto from '../../components/PasosFoto.astro';
 import { relacionados } from '../../lib/catalogo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
@@ -84,6 +85,16 @@ const jsonld = {
       </div>
     </aside>
   </div>
+  {
+    d.pasos.length > 0 && (
+      <section class="mt-16">
+        <h2 class="tipo-seccion text-noche">{d.pasos_titulo ?? 'Paso a paso'}</h2>
+        <div class="mt-6">
+          <PasosFoto pasos={d.pasos} ancho />
+        </div>
+      </section>
+    )
+  }
   {
     otros.length > 0 && (
       <section class="mt-16">

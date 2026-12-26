@@ -1,9 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
 import Base from '../../layouts/Base.astro';
 import MigasDePan from '../../components/MigasDePan.astro';
+import PasosFoto from '../../components/PasosFoto.astro';
 import { fechaLarga } from '../../lib/fecha';
 import { jsonLd } from '../../lib/seo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
@@ -25,7 +26,10 @@ interface Props {
 const { post, otros } = Astro.props;
 const d = post.data;
 const sitio = await obtenerSitio();
-const html = await marked.parse(d.cuerpo);
+const [antes, ...resto] = d.cuerpo.split(/^\[\[pasos\]\][ \t]*$/m);
+const html = await marked.parse(antes);
+const htmlFinal = await marked.parse(resto.join('\n'));
+const pasos = d.pasos_servicio && resto.length ? ((await getEntry(d.pasos_servicio))?.data.pasos ?? []) : [];
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 const iso = d.fecha.toISOString().slice(0, 10);
 const organizacion = {
@@ -75,6 +79,8 @@ const articulo = {
       )
     }
     <div class="prosa medida mt-8" set:html={html} />
+    {pasos.length > 0 && <div class="mt-6 max-w-4xl"><PasosFoto pasos={pasos} /></div>}
+    {htmlFinal && <div class="prosa medida mt-8" set:html={htmlFinal} />}
   </article>
 
   <section class="mt-16 max-w-3xl border-t border-linea pt-8">

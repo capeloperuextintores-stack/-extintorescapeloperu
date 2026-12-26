@@ -184,7 +184,19 @@ collections:
         field: { name: opcion, label: Opción, widget: string }
       - { name: descripcion, label: Descripción, widget: richtext, required: false }
       - { name: norma, label: Norma, widget: string, required: false }
-              - { name: puntos, label: Detalles (por qué pasa y qué hacemos), label_singular: Detalle, widget: list, required: false, field: { name: punto, label: Detalle, widget: string } }
+      - { name: pasos_titulo, label: Título de los pasos, widget: string, required: false }
+      - name: pasos
+        label: Pasos con foto
+        label_singular: Paso
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: text }
+          - { name: imagen, label: Imagen, widget: image, hint: "Cuadrada, 1000×1000 px" }
+          - { name: alt, label: Texto alternativo de la imagen, widget: string, hint: Describa la foto para quien no la ve }
       - { name: en_menu, label: Mostrar en el menú, widget: boolean, required: false, default: true }
       - { name: orden, label: Orden, widget: number, value_type: int, required: false }
 
@@ -485,6 +497,7 @@ collections:
               - { name: situacion, label: Qué le pasó al extintor, widget: string }
               - { name: respuesta, label: Qué corresponde, widget: string }
               - { name: texto, label: Explicación, widget: text }
+              - { name: puntos, label: Detalles (por qué pasa y qué hacemos), label_singular: Detalle, widget: list, required: false, field: { name: punto, label: Detalle, widget: string } }
               - { name: aguja, label: Aguja del manómetro, widget: select, options: [{ label: Baja, value: baja }, { label: En verde, value: verde }, { label: Sobrecarga, value: alta }] }
               - { name: precinto, label: Precinto, widget: select, options: [{ label: Intacto, value: intacto }, { label: Roto, value: roto }] }
               - { name: garantia, label: ¿Lo cubre la garantía?, widget: select, required: false, options: [{ label: Sí, value: si }, { label: "No", value: "no" }], hint: Vacío si depende del caso }
@@ -596,7 +609,8 @@ collections:
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - { name: autor, label: Autor, widget: string, required: false }
-      - { name: cuerpo, label: Cuerpo, widget: richtext }
+      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo." }
+      - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
       - { name: borrador, label: Borrador (no se publica), widget: boolean, required: false, default: false }
 
   - name: galeria

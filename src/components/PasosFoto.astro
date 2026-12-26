@@ -1,0 +1,33 @@
+---
+import Foto from './Foto.astro';
+
+interface Props {
+  pasos: { titulo: string; texto: string; imagen: string; alt: string }[];
+  /** Cuatro en fila en escritorio; sin ella, dos. */
+  ancho?: boolean;
+}
+const { pasos, ancho } = Astro.props;
+---
+
+{/* En celular, foto a la izquierda y texto al lado: los pasos se leen seguidos. */}
+<ol role="list" class:list={['grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-10', ancho && 'lg:grid-cols-4']}>
+  {
+    pasos.map((p, i) => (
+      <li class="grid grid-cols-[8.5rem_1fr] items-center gap-4 sm:block">
+        <Foto
+          src={p.imagen}
+          alt={p.alt}
+          width="1000"
+          height="1000"
+          loading="lazy"
+          sizes={ancho ? '(min-width: 64rem) 300px, (min-width: 40rem) 45vw, 136px' : '(min-width: 40rem) 430px, 136px'}
+          class="aspect-square w-full rounded-md object-cover"
+        />
+        <div class="sm:mt-4">
+          <h3 class="tipo-tarjeta text-marca">{i + 1}. {p.titulo}</h3>
+          <p class="mt-1 text-tinta-suave">{p.texto}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

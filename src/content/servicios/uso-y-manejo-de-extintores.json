@@ -9,6 +9,33 @@
   "resumen": "Curso teórico y práctico de prevención y control de incendios, dictado por personal del Cuerpo General de Bomberos del Perú.",
   "dato": "Teoría y práctica, con personal del Cuerpo de Bomberos.",
   "descripcion": "Curso teórico y práctico de prevención y control de incendios, dictado por personal especializado en seguridad y salud en el trabajo, perteneciente al Cuerpo General de Bomberos del Perú.\n\n**Temas**\n\n- Identificación de riesgos de incendio.\n- Teoría del fuego: triángulo y clases de fuego A, B, C, D, K.\n- Métodos de extinción: sofocación, separación, inhibición y enfriamiento.\n- Tipos de extintor por clase de fuego.\n- Uso de extintores y partes del extintor.\n- Forma de uso (práctica).\n- Inspección de dispositivos.\n- Evaluación.\n\n**Objetivos**\n\n- Prevenir incendios.\n- Identificar las clases de fuego.\n- Seleccionar el extintor adecuado.\n- Usarlo correctamente.\n- Mantenerlo e inspeccionarlo.",
+  "pasos_titulo": "Cómo usar un extintor",
+  "pasos": [
+    {
+      "titulo": "Jalar",
+      "texto": "Jale el pasador de seguridad. Al salir, rompe el precinto y libera la palanca.",
+      "imagen": "/images/uploads/uso-1-jalar.jpg",
+      "alt": "Una mano jala la argolla del pasador de un extintor rojo"
+    },
+    {
+      "titulo": "Apuntar",
+      "texto": "Apunte la boquilla a la base del fuego, no a lo alto de las llamas.",
+      "imagen": "/images/uploads/uso-2-apuntar.jpg",
+      "alt": "Una persona sostiene el extintor inclinado, con la boquilla hacia delante"
+    },
+    {
+      "titulo": "Oprimir",
+      "texto": "Oprima la palanca con firmeza para que salga la descarga.",
+      "imagen": "/images/uploads/uso-3-oprimir.jpg",
+      "alt": "Una mano oprime la palanca y el extintor empieza a descargar"
+    },
+    {
+      "titulo": "Dirigir la descarga",
+      "texto": "Mueva la descarga de lado a lado sobre la base del fuego, hasta que se apague.",
+      "imagen": "/images/uploads/uso-4-dirigir.jpg",
+      "alt": "El extintor descarga y una flecha indica el movimiento de lado a lado"
+    }
+  ],
   "en_menu": true,
   "orden": 1
 }
