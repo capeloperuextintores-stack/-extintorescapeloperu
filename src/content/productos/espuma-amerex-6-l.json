@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Amerex de espuma química de 6 litros, con certificación UL",
+  "titulo_corto": "Amerex 6 L",
+  "categoria": "extintores-portatiles",
+  "familia": "espuma-quimica",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex de espuma química de 6 litros, para fuegos A y B. Con certificación UL.",
+  "imagen": "/images/uploads/espuma-amerex-6-l.jpg",
+  "imagen_alt": "Extintor Amerex de espuma química de 6 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B"
+  ],
+  "agente": "Espuma",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "254"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "6 litros (1.6 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma AFFF"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A:10-B"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "4.4 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "30 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 3.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "48.3 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "20.3 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío con empaque",
+      "valor": "3.4 kg"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false
+}
