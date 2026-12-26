@@ -225,6 +225,7 @@
   .prosa a { color: var(--color-marca); text-decoration: underline; text-underline-offset: 3px; }
   .prosa a:hover { color: var(--color-marca-oscuro); }
   .prosa table { width: 100%; border-collapse: collapse; }
+  .prosa img { width: 100%; height: auto; margin-block: 2rem; border-radius: var(--radius-md); }
   .prosa th, .prosa td { border: 1px solid var(--color-linea); padding: 0.5rem 0.75rem; text-align: left; }
 
   /* Tarjeta de control: especificaciones */

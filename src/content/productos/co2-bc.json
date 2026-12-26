@@ -11,7 +11,12 @@
   "imagen": "/images/uploads/pareja-co2-bc.jpg",
   "imagen_alt": "Extintor rojo de gas carbónico con corneta negra",
   "imagen_referencia": false,
-  "galeria": [],
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-co2-modo-de-uso.jpg",
+      "alt": "Persona sostiene un extintor de CO2: una mano en la palanca y la otra en la corneta"
+    }
+  ],
   "clases_fuego": [
     "B",
     "C"

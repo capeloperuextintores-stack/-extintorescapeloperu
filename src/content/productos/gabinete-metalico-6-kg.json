@@ -45,5 +45,11 @@
   ],
   "orden": 4,
   "imagen_referencia": false,
-  "en_menu": false
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+      "alt": "Técnico coloca un extintor en un gabinete metálico rojo en la pared, bajo la señal de extintor"
+    }
+  ]
 }
