@@ -4,7 +4,7 @@ import AgregarCotizacion from './AgregarCotizacion.astro';
 import ClaseFuego from './ClaseFuego.astro';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
-import { detallesProducto, modelosPorFamilia, opcionesProducto } from '../lib/catalogo';
+import { detallesProducto, modelosPorFamilia, opcionesProducto, tallas } from '../lib/catalogo';
 import { contarPublico, paraDe, PUBLICOS, publicosDe, type Publico } from '../lib/publico';
 import TextoPublico from './TextoPublico.astro';
 import { esRecorte, razonFoto } from '../lib/fotos';
@@ -27,6 +27,14 @@ const razon = d.imagen && !recorte ? await razonFoto(d.imagen) : 1;
 const apaisada = razon > 1.1;
 const modelos = modelosPorFamilia(await getCollection('productos')).get(producto.id) ?? [];
 const opciones = d.capacidades ?? [];
+// Los tamaños se ven siempre bajo el título. Si el título ya dice el único que hay, no se repite.
+const talla = (p: Publico) => {
+  const t = tallas(opciones.length > 0 ? opciones : modelos.filter((m) => contarPublico([m], p)).flatMap((m) => [m.data.titulo, ...(m.data.capacidades ?? [])]));
+  if (!t.includes('·') && d.titulo.includes(t)) return '';
+  // En gabinetes y mangueras los kilos son del extintor al que sirven.
+  return d.tipo === 'Accesorio' && t.endsWith(' kg') ? `Para ${t}` : t;
+};
+const medidas = PUBLICOS.map((p) => ({ p, t: talla(p) })).filter((m) => m.t);
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
 // Lo que asoma al pasar el ratón: hasta cuatro datos o, si no los hay, el resumen. --alto es el espacio que ocupan.
 const datos = detallesProducto(d).filter((e) => !e.valor.startsWith('Se confirma')).slice(0, 4);
@@ -83,6 +91,12 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
     <h3 class="producto-titulo">
       <a data-estirado href={href} class="enlace-estirado"><span class="producto-nombre block"><TextoPublico d={d} campo="titulo" /></span></a>
     </h3>
+    {medidas.length > 0 && (
+      <p class="producto-tallas mt-2 leading-snug font-semibold text-pretty">
+        <span class="sr-only">Medidas: </span>
+        {new Set(medidas.map((m) => m.t)).size === 1 && medidas.length === PUBLICOS.length ? medidas[0].t : medidas.map((m) => <span data-para={m.p}>{m.t}</span>)}
+      </p>
+    )}
     <div aria-hidden="true" class="producto-detalle absolute inset-x-4 text-white sm:inset-x-5">
       {conDatos ? (
         <dl>
@@ -199,10 +213,12 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
       }
       /* El texto y no el enlace: así el enlace sigue cubriendo toda la tarjeta. */
       & .producto-nombre,
+      & .producto-tallas,
       & .producto-detalle {
         text-shadow: 0 0 0.35rem var(--color-noche), 0 0 0.12rem var(--color-noche);
       }
-      & .producto-nombre {
+      & .producto-nombre,
+      & .producto-tallas {
         transform: translateY(calc(-1 * var(--alto)));
       }
       & .producto-detalle {
@@ -222,7 +238,8 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
     .producto-datos::before {
       transition: clip-path 0.45s var(--ease-salida);
     }
-    .producto-nombre {
+    .producto-nombre,
+    .producto-tallas {
       transition: transform 0.45s var(--ease-salida);
     }
     .producto-detalle {

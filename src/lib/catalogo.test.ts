@@ -11,6 +11,7 @@ import {
   megaMenuServicios,
   modelosPorFamilia,
   opcionesProducto,
+  tallas,
   ordenar,
   productosPortada,
   puntosIncluye,
@@ -149,6 +150,17 @@ test('indiceCotizacion: las opciones incluyen la presentación', () => {
 });
 
 const json = (ruta: string) => JSON.parse(readFileSync(new URL(`../content/${ruta}.json`, import.meta.url), 'utf8'));
+
+test('tallas: medidas únicas y ordenadas, con la unidad una sola vez', () => {
+  assert.equal(tallas(['12 kg', '1 kg', '2 kg']), '1 · 2 · 12 kg');
+  assert.equal(tallas(['6 L (1.5 gal)', '9 L (2.5 gal)']), '6 · 9 L');
+  assert.equal(tallas(['Cono de PVC de 45 cm (18")', 'Cono retráctil de 45 cm', 'Cono de PVC de 90 cm (36")', 'Barra, de 1.30 a 2.30 m']), '45 · 90 cm');
+  assert.equal(tallas(['Gabinete para extintor de 9 y 12 kg', 'Gabinete para extintor de 6 kg']), '6 · 9 · 12 kg');
+  assert.equal(tallas(['Botiquín de 20 × 30 cm', 'Botiquín de 18 × 24 cm']), '18 × 24 · 20 × 30 cm');
+  assert.equal(tallas(['Manguera de 2.5" × 30 m', 'Manguera de 1.5" × 30 m']), '1.5" · 2.5"');
+  assert.equal(tallas(['De piso', 'Rosca M10 con O-ring']), '');
+  assert.equal(tallas([]), '');
+});
 
 test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {
   assert.deepEqual(fichaCorta(json('productos/pqs-abc')), [
