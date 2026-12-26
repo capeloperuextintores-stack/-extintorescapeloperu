@@ -6,7 +6,7 @@
   "publico": [
     "Cliente final"
   ],
-  "resumen": "Luz ámbar que se coloca sobre la punta del cono, para que se vea de noche o con poca luz.",
+  "resumen": "Lámpara solar de luz ámbar que va sobre la punta del cono, para que se vea de noche o con poca luz. No incluye el cono.",
   "imagen": "/images/uploads/pareja-lampara-para-cono.jpg",
   "imagen_alt": "Dos conos rojos con lámpara ámbar en la punta, una apagada y otra encendida, junto a la lámpara sola",
   "imagen_referencia": false,
@@ -19,8 +19,18 @@
     },
     {
       "grupo": "",
+      "nombre": "Alimentación",
+      "valor": "Solar"
+    },
+    {
+      "grupo": "",
       "nombre": "Colocación",
       "valor": "Sobre la punta del cono"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cono incluido",
+      "valor": "No, se vende sola"
     },
     {
       "grupo": "",
@@ -31,16 +41,6 @@
       "grupo": "",
       "nombre": "Uso",
       "valor": "Señalizar obras, desvíos y estacionamientos de noche o con poca luz"
-    },
-    {
-      "grupo": "",
-      "nombre": "Alimentación",
-      "valor": "Se confirma al cotizar"
-    },
-    {
-      "grupo": "",
-      "nombre": "Cono incluido",
-      "valor": "Se confirma al cotizar"
     },
     {
       "grupo": "",

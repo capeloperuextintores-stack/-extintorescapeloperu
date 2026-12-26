@@ -6,7 +6,7 @@
   "publico": [
     "Cliente final"
   ],
-  "resumen": "Protectores negros con franjas amarillas reflectivas, para esquinas, columnas y paredes de estacionamientos.",
+  "resumen": "Protectores de caucho negro con franjas amarillas reflectivas, para esquinas, columnas y paredes de estacionamientos.",
   "imagen": "/images/uploads/pareja-esquineros-reflectivos.jpg",
   "imagen_alt": "Tres esquineros en ángulo y dos protectores planos, negros con franjas amarillas reflectivas",
   "imagen_referencia": false,
@@ -23,6 +23,11 @@
     },
     {
       "grupo": "",
+      "nombre": "Material",
+      "valor": "Caucho"
+    },
+    {
+      "grupo": "",
       "nombre": "Color",
       "valor": "Negro con franjas amarillas reflectivas"
     },
@@ -30,11 +35,6 @@
       "grupo": "",
       "nombre": "Uso",
       "valor": "Esquinas, columnas y paredes de estacionamientos, cocheras y almacenes"
-    },
-    {
-      "grupo": "",
-      "nombre": "Material",
-      "valor": "Se confirma al cotizar"
     },
     {
       "grupo": "",
