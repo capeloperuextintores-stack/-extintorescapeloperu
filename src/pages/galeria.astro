@@ -12,7 +12,7 @@ import { idYouTube } from '../lib/youtube';
 
 const sitio = await obtenerSitio();
 const canal = sitio.redes.youtube;
-const albumes = (await getCollection('galeria')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+const albumes = (await getCollection('galeria')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || a.id.localeCompare(b.id));
 const servicios = (await getCollection('servicios')).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
 
 // Los videos de los servicios salen solos: se cargan una vez, en el servicio.
