@@ -281,7 +281,20 @@ const inicio = defineCollection({
         .min(1),
       opiniones_titulo: z.string(),
       opiniones: z.array(z.object({ nombre: z.string(), texto: z.string(), fuente: z.string() })).default([]),
-      nosotros_pestanas: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
+      nosotros_temas: z
+        .array(
+          z.object({
+            titulo: z.string(),
+            icono,
+            encabezado: z.string(),
+            texto: z.string(),
+            puntos: z.array(z.string()).default([]),
+            enlace: opc(z.string()),
+            enlace_texto: opc(z.string()),
+            fotos: z.array(z.object({ imagen: z.string(), alt: z.string(), pie: z.string(), video: opc(z.string()), imagen_referencia: z.boolean().optional() })).min(1),
+          }),
+        )
+        .min(1),
       faq_titulo: z.string(),
       faq_subtitulo: opc(z.string()),
       faq: z.array(z.object({ categoria: z.string(), pregunta: z.string(), respuesta: z.string() })),
@@ -296,14 +309,11 @@ const inicio = defineCollection({
         .default([]),
       nosotros_titulo: z.string(),
       nosotros_subtitulo: opc(z.string()),
-      nosotros_imagen: opc(z.string()),
-      nosotros_imagen_alt: opc(z.string()),
-      nosotros_imagen_referencia: z.boolean().optional(),
       contacto_titulo: z.string(),
       contacto_subtitulo: opc(z.string()),
     })
     .superRefine((d, ctx) => {
-      for (const campo of ['nosotros_imagen', 'plan_banda_imagen'] as const) {
+      for (const campo of ['plan_banda_imagen'] as const) {
         if (d[campo] && !d[`${campo}_alt`]) {
           ctx.addIssue({ code: 'custom', path: [`${campo}_alt`], message: `${campo}_alt es obligatorio si hay imagen` });
         }

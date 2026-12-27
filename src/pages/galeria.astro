@@ -2,11 +2,14 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MigasDePan from '../components/MigasDePan.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
 import VideoYouTube from '../components/VideoYouTube.astro';
 import { obtenerSitio } from '../lib/sitio';
 import { idYouTube } from '../lib/youtube';
 import { fechaLarga } from '../lib/fecha';
 
+const boton = 'grid size-11 cursor-pointer place-items-center rounded-full bg-noche text-white hover:bg-accion disabled:invisible';
 const sitio = await obtenerSitio();
 const albumes = (await getCollection('galeria')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 const redes = Object.entries({
@@ -61,25 +64,27 @@ const redes = Object.entries({
           <section id={a.id} class="mt-12 scroll-mt-24">
             <h2 class="tipo-tarjeta">{a.data.titulo}</h2>
             <p class="cifras mt-1 text-base text-tinta-suave">
-              <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>
+              Actualizado el <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{fechaLarga(a.data.fecha)}</time>
             </p>
             {a.data.descripcion && <p class="medida mt-3">{a.data.descripcion}</p>}
             {a.data.fotos.length > 0 && (
-              <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+              <ul class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4" data-album>
                 {a.data.fotos.map((f) => (
                   <li>
                     <figure class="m-0">
                       <a
                         href={f.imagen}
-                        class="block overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+                        data-pie={f.pie}
+                        class="group block overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
                       >
-                        <img
+                        <Foto
+                          sizes="(min-width: 1024px) 300px, 50vw"
                           src={f.imagen}
                           alt={f.alt}
                           width="800"
                           height="600"
                           loading="lazy"
-                          class="aspect-[4/3] w-full object-cover"
+                          class="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                         />
                       </a>
                       {f.pie && <figcaption class="mt-2 text-base text-tinta-suave">{f.pie}</figcaption>}
@@ -102,4 +107,51 @@ const redes = Object.entries({
       </>
     )
   }
+
+  {/* Foto ampliada. Sin JavaScript, cada enlace abre la imagen. */}
+  <dialog data-ampliada aria-label="Foto ampliada" class="m-auto w-[min(100vw-2rem,80rem)] max-w-none rounded-xl bg-noche p-3 text-white backdrop:bg-noche/90">
+    <img alt="" class="mx-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full rounded-md" />
+    <div class="mt-3 flex items-center gap-3">
+      <p class="min-w-0 grow" aria-live="polite"><strong data-pie></strong> <span class="cifras text-white/80" data-cuenta></span></p>
+      <button type="button" data-paso="-1" aria-label="Foto anterior" class={boton}><Icono name="chevron-left" class="size-6" /></button>
+      <button type="button" data-paso="1" aria-label="Foto siguiente" class={boton}><Icono name="chevron-right" class="size-6" /></button>
+      <button type="button" data-cerrar aria-label="Cerrar" class={boton}><Icono name="x" class="size-6" /></button>
+    </div>
+  </dialog>
 </Base>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('[data-ampliada]')!;
+  const img = visor.querySelector('img')!;
+  const pasos = [...visor.querySelectorAll<HTMLButtonElement>('[data-paso]')];
+  let fotos: HTMLAnchorElement[] = [];
+  let actual = 0;
+  const ver = (n: number) => {
+    if (!fotos[n]) return;
+    actual = n;
+    img.src = fotos[n].href;
+    img.alt = fotos[n].querySelector('img')!.alt;
+    visor.querySelector('[data-pie]')!.textContent = fotos[n].dataset.pie ?? '';
+    visor.querySelector('[data-cuenta]')!.textContent = `${n + 1} de ${fotos.length}`;
+    pasos.forEach((b) => (b.disabled = !fotos[n + Number(b.dataset.paso)]));
+  };
+  document.querySelectorAll('[data-album]').forEach((album) => {
+    const enlaces = [...album.querySelectorAll('a')];
+    enlaces.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        fotos = enlaces;
+        ver(i);
+        visor.showModal();
+      }),
+    );
+  });
+  pasos.forEach((b) => b.addEventListener('click', () => ver(actual + Number(b.dataset.paso))));
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') ver(actual + 1);
+    if (e.key === 'ArrowLeft') ver(actual - 1);
+  });
+  visor.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => e.target === visor && visor.close());
+</script>

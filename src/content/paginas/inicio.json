@@ -1082,21 +1082,238 @@
   ],
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
-  "nosotros_imagen": "/images/uploads/practica-fuego-real.jpg",
-  "nosotros_imagen_alt": "Dos trabajadores con casco apagan un fuego real con un extintor en un patio industrial",
-  "nosotros_imagen_referencia": true,
-  "nosotros_pestanas": [
+  "nosotros_temas": [
     {
-      "titulo": "Qué hacemos",
-      "texto": "Vendemos, recargamos y damos mantenimiento a extintores, instalamos señales de seguridad y capacitamos en uso y manejo de extintores y en primeros auxilios."
+      "titulo": "La empresa",
+      "icono": "users",
+      "encabezado": "Extintores desde 2007",
+      "texto": "Somos EXTINTORES CAPELO PERU G&D E.I.R.L. Desde 2007 nos dedicamos a prevenir y controlar incendios desde Independencia, Lima.",
+      "puntos": [
+        "Importamos extintores y accesorios",
+        "Atendemos a empresas, tiendas, hogares y conductores",
+        "Local en la zona industrial de Naranjal"
+      ],
+      "enlace": "/nosotros/",
+      "enlace_texto": "Conozca la empresa",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/equipo-almacen.jpg",
+          "alt": "Cinco trabajadores de pie detrás de decenas de extintores de CO2 en un almacén",
+          "pie": "CO2 en almacén",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/galeria/AY9mzi13EqU.jpg",
+          "alt": "Estantes con extintores de Extintores Capelo Perú",
+          "pie": "Video de presentación",
+          "video": "https://www.youtube.com/watch?v=AY9mzi13EqU"
+        },
+        {
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Una asesora de Extintores Capelo Perú explica una cotización a un cliente",
+          "pie": "Asesoría y cotización",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "titulo": "Nuestro compromiso",
-      "texto": "Trabajamos con profesionalismo, puntualidad, seguridad y confianza, según la NTP 350.043 y la NFPA 10."
+      "titulo": "El taller",
+      "icono": "wrench",
+      "encabezado": "Recarga y mantenimiento",
+      "texto": "Revisamos cada extintor antes de recargarlo y lo devolvemos con su etiqueta de servicio.",
+      "puntos": [
+        "Inspección, limpieza y llenado",
+        "Pruebas de presión y revisión final",
+        "Según la NTP 350.043 y la NFPA 10"
+      ],
+      "enlace": "/servicios/recarga-de-extintores/",
+      "enlace_texto": "Ver la recarga",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/proceso-servicio.jpg",
+          "alt": "Un técnico trabaja en un extintor de Extintores Capelo Perú con una llave amarilla",
+          "pie": "Mantenimiento en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+          "alt": "Un técnico con uniforme de Extintores Capelo Perú revisa extintores en el taller",
+          "pie": "Área de revisión",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+          "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba",
+          "pie": "Prueba de presión",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "titulo": "A quién atendemos",
-      "texto": "Empresas e industrias, tiendas, restaurantes, oficinas, almacenes, hogares y conductores."
+      "titulo": "Productos",
+      "icono": "package",
+      "encabezado": "Extintores y accesorios",
+      "texto": "Vendemos extintores cargados y vacíos, repuestos y equipos de seguridad, por unidad y al por mayor.",
+      "puntos": [
+        "PQS, CO2, agua, espuma y acetato de potasio",
+        "Válvulas, mangueras, manómetros y gabinetes",
+        "Señales, botiquines, conos y luces de emergencia"
+      ],
+      "enlace": "/productos/",
+      "enlace_texto": "Ver el catálogo",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/nosotros-productos.jpg",
+          "alt": "Extintores de distintos tipos sobre una mesa, junto a un técnico con casco",
+          "pie": "Tipos de extintores",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/galeria/h4i9X8WCNZ8.jpg",
+          "alt": "Fila de extintores portátiles, un automático y uno rodante",
+          "pie": "Video de productos",
+          "video": "https://www.youtube.com/watch?v=h4i9X8WCNZ8"
+        },
+        {
+          "imagen": "/images/uploads/nosotros-repuestos.jpg",
+          "alt": "Manguera, pitones, válvulas y gabinetes rojos sobre una mesa",
+          "pie": "Repuestos y gabinetes",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Señales",
+      "icono": "signpost",
+      "encabezado": "Señales para su local",
+      "texto": "Suministramos e instalamos las señales de seguridad que necesita su local.",
+      "puntos": [
+        "Extintor y equipos contra incendios",
+        "Evacuación y salida",
+        "Advertencia, prohibición y obligación"
+      ],
+      "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+      "enlace_texto": "Ver la instalación",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+          "alt": "Un técnico con uniforme de Extintores Capelo Perú instala una señal de extintor",
+          "pie": "Instalación de señales",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Señales de salida, extintor, aforo, botiquín y pozo a tierra",
+          "pie": "Señales de seguridad",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal en la pared de un pasillo de oficinas",
+          "pie": "Extintor señalizado",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Capacitación",
+      "icono": "graduation-cap",
+      "encabezado": "Aprender con fuego real",
+      "texto": "Enseñamos a su personal a prevenir incendios y a usar bien un extintor, con teoría y práctica.",
+      "puntos": [
+        "Uso de extintores portátiles y rodantes",
+        "Dictada por personal del Cuerpo General de Bomberos del Perú",
+        "También primeros auxilios"
+      ],
+      "enlace": "/servicios/uso-y-manejo-de-extintores/",
+      "enlace_texto": "Ver la capacitación",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-fuego.jpg",
+          "alt": "Un trabajador descarga un extintor rodante sobre una fogata de madera mientras dos instructores observan",
+          "pie": "Fuego real"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+          "alt": "Un trabajador descarga polvo con la manguera de un extintor rodante mientras otro sujeta el equipo",
+          "pie": "Descarga de polvo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+          "alt": "Instructores y participantes reunidos junto a extintores rodantes en un patio",
+          "pie": "Explicación al grupo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-traslado.jpg",
+          "alt": "Dos trabajadores con casco trasladan un extintor rodante entre sus compañeros",
+          "pie": "Traslado del equipo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-manejo.jpg",
+          "alt": "Un instructor muestra la manguera de un extintor rodante a un grupo de trabajadores",
+          "pie": "Manejo de la manguera"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-preparacion.jpg",
+          "alt": "Un trabajador sostiene la manguera y otro sujeta el extintor rodante, listos para la práctica",
+          "pie": "Práctica en pareja"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-control.jpg",
+          "alt": "Un trabajador apunta la descarga a la base de una fogata cubierta de humo",
+          "pie": "Control del fuego"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-teoria.jpg",
+          "alt": "Un instructor con casco verde da una charla a trabajadores sentados en un almacén",
+          "pie": "Clase teórica"
+        },
+        {
+          "imagen": "/images/uploads/galeria/Ga2TmyZaiqo.jpg",
+          "alt": "Trabajadores con casco practican con extintores rodantes en un patio",
+          "pie": "Video con extintores rodantes",
+          "video": "https://www.youtube.com/watch?v=Ga2TmyZaiqo"
+        },
+        {
+          "imagen": "/images/uploads/heroe-auxilios.jpg",
+          "alt": "Una instructora practica compresiones en un maniquí",
+          "pie": "Primeros auxilios",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Compromiso",
+      "icono": "shield-check",
+      "encabezado": "Velando por su seguridad",
+      "texto": "Trabajamos con profesionalismo, puntualidad, seguridad y confianza, y atendemos a cada cliente de forma personalizada.",
+      "puntos": [
+        "Recogemos y entregamos sus extintores",
+        "Dejamos cada equipo con su etiqueta",
+        "Atendemos por WhatsApp, teléfono y en el local"
+      ],
+      "enlace": "/contacto/",
+      "enlace_texto": "Contáctenos",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/proceso-entrega.jpg",
+          "alt": "Un técnico entrega extintores en un restaurante mientras firman la conformidad",
+          "pie": "Entrega al cliente",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "alt": "Un técnico sube extintores a una furgoneta",
+          "pie": "Recojo de extintores",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "alt": "Una persona revisa la etiqueta de un extintor de Extintores Capelo Perú",
+          "pie": "Etiqueta de servicio",
+          "imagen_referencia": true
+        }
+      ]
     }
   ],
   "faq_titulo": "Resuelva sus dudas",

@@ -515,16 +515,32 @@ collections:
               - { name: fuente, label: Fuente, widget: string, hint: "p. ej. Google" }
           - { name: nosotros_titulo, label: Título de nosotros, widget: string }
           - { name: nosotros_subtitulo, label: Subtítulo de nosotros, widget: string, required: false }
-          - name: nosotros_pestanas
-            label: Pestañas de nosotros
+          - name: nosotros_temas
+            label: Temas de nosotros
             widget: list
             collapsed: true
+            summary: "{{fields.titulo}}"
+            hint: "Cada tema es un botón con sus fotos. Títulos de una o dos palabras; recomendado: 6 temas"
             fields:
-              - { name: titulo, label: Título, widget: string }
-              - { name: texto, label: Texto, widget: richtext }
-          - { name: nosotros_imagen, label: Imagen de nosotros, widget: image, required: false, hint: "4:3, 1200×900 px" }
-          - { name: nosotros_imagen_alt, label: Texto alternativo de la imagen de nosotros, widget: string, required: false, hint: Obligatorio si hay imagen }
-          - { name: nosotros_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+              - { name: titulo, label: Título del botón, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [users, wrench, package, signpost, graduation-cap, shield-check, truck, map-pin, clock, badge-check, flame, phone] }
+              - { name: encabezado, label: Encabezado, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: puntos, label: Puntos, widget: list, required: false, field: { name: punto, label: Punto, widget: string } }
+              - { name: enlace, label: Enlace, widget: string, required: false, hint: "p. ej. /productos/" }
+              - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+              - name: fotos
+                label: Fotos y videos
+                widget: list
+                collapsed: true
+                summary: "{{fields.pie}}"
+                hint: Al menos 3 por tema; si hay más, las miniaturas se deslizan
+                fields:
+                  - { name: imagen, label: Foto, widget: image, hint: "4:3, 1200×900 px. En un video es la portada" }
+                  - { name: alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }
+                  - { name: pie, label: Pie de foto, widget: string }
+                  - { name: video, label: Video de YouTube, widget: string, required: false, hint: Pegue el enlace del video }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
           - { name: faq_subtitulo, label: Subtítulo de preguntas frecuentes, widget: string, required: false }
           - name: faq
