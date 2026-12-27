@@ -1317,42 +1317,339 @@
     }
   ],
   "faq_titulo": "Resuelva sus dudas",
-  "faq_subtitulo": "Busque su pregunta o elija un tema.",
-  "faq": [
+  "faq_subtitulo": "Lo que más se pregunta en el Perú sobre extintores, ITSE y señales, según las normas.",
+  "faq_buscadas": [
+    "Memoria descriptiva",
+    "ITSE",
+    "Prueba hidrostática",
+    "Vencido",
+    "Altura",
+    "Cocina"
+  ],
+  "faq_temas": [
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Cada cuánto se recarga un extintor?",
-      "respuesta": "Se recomienda mantenimiento al menos una vez al año, y recarga después de cada uso, aunque sea parcial, o si el manómetro sale del verde. La NTP 350.043-1 y la NFPA 10 piden además revisiones mensuales y pruebas periódicas según el tipo."
+      "tema": "Recarga y vencimiento",
+      "icono": "gauge",
+      "preguntas": [
+        {
+          "pregunta": "¿Cada cuánto se recarga un extintor?",
+          "respuesta": "Después de cada uso, aunque haya sido corto, o cuando la revisión lo indique. Si no se usó, le toca mantenimiento como máximo cada año: ahí se ve si el polvo sigue suelto o si hay que cambiarlo.",
+          "dato": "1 año",
+          "dato_texto": "plazo máximo entre mantenimientos",
+          "norma": "NTP 350.043-1, 9.3.1.1 y 9.4.1.1",
+          "enlace": "/servicios/recarga-de-extintores/",
+          "enlace_texto": "Ver el servicio de recarga",
+          "imagen": "/images/uploads/proceso-servicio.jpg",
+          "imagen_alt": "Técnico presuriza un extintor con nitrógeno en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué es la prueba hidrostática?",
+          "respuesta": "Es una prueba de presión del cilindro, que confirma que resiste sin deformarse ni tener fugas. Un extintor con la prueba vencida no se puede recargar: primero se prueba el cilindro.",
+          "dato": "5 años",
+          "dato_texto": "plazo máximo entre pruebas",
+          "norma": "NTP 350.043-1, 10.3.1 y 10.3.6",
+          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+          "imagen_alt": "Extintor dentro de una cabina de prueba mientras un técnico anota los datos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "La aguja está en verde, ¿puede estar vencido?",
+          "respuesta": "Sí. La aguja solo indica la presión. El vencimiento se lee en la etiqueta y la tarjeta: fecha del último mantenimiento y de la última prueba hidrostática.",
+          "dato": "2 fechas",
+          "dato_texto": "mantenimiento y prueba hidrostática",
+          "norma": "NTP 350.043-1, 9.3.1.1 y 10.3.1",
+          "enlace": "/blog/cada-cuanto-recargar-un-extintor/",
+          "enlace_texto": "Leer los plazos completos",
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "imagen_alt": "Encargado revisa la tarjeta de un extintor colgado en la pared",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cuántos años dura un extintor?",
+          "respuesta": "Hasta 20 años desde su fabricación, si pasa sus mantenimientos y sus pruebas. Después se da de baja, aunque se vea bien. El año está marcado en el cilindro o en la etiqueta.",
+          "dato": "20 años",
+          "dato_texto": "desde el año de fabricación",
+          "norma": "NTP 350.043-1, Anexo B",
+          "imagen": "/images/uploads/equipo-almacen.jpg",
+          "imagen_alt": "Extintores en fila en un almacén, con el personal detrás"
+        },
+        {
+          "pregunta": "¿Qué debo revisar yo cada mes?",
+          "respuesta": "Que el extintor esté en su lugar, visible y sin nada delante; la aguja en verde; el precinto entero, y la manguera sin grietas. Anote la fecha en la tarjeta.",
+          "dato": "1 vez al mes",
+          "dato_texto": "la hace usted, en su local",
+          "norma": "NTP 350.043-1, inspección mensual",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "imagen_alt": "Persona revisa un extintor colgado en un pasillo",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Qué es la prueba hidrostática?",
-      "respuesta": "Un ensayo de presión del cilindro que comprueba que sigue siendo seguro. Según la NTP 350.043-1, se hace como máximo cada 5 años, y un extintor con la prueba vencida no se puede recargar."
+      "tema": "ITSE y memoria",
+      "icono": "clipboard-check",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué es la memoria descriptiva de extintores?",
+          "respuesta": "Es el documento que sustenta cuántos extintores tiene su local, de qué tipo son y dónde están. Incluye los protocolos de operatividad o mantenimiento de esos equipos. Si la necesita, se la cotizamos aparte.",
+          "dato": "3 datos",
+          "dato_texto": "cantidad, ubicación y tipo",
+          "norma": "Manual de ITSE del CENEPRED (R.J. 016-2018-CENEPRED/J)",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "imagen_alt": "Asesora explica un documento a un cliente, con un extintor en la pared",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Todos los locales deben presentarla?",
+          "respuesta": "Depende del riesgo de su local. En riesgo alto o muy alto se presenta la memoria o los protocolos. En riesgo bajo o medio se firma una declaración jurada, y el inspector comprueba en la visita la tarjeta y la constancia de cada extintor. Confirme la lista en su municipalidad.",
+          "dato": "4 niveles",
+          "dato_texto": "bajo, medio, alto y muy alto",
+          "norma": "D.S. 002-2018-PCM y Manual de ITSE del CENEPRED",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "imagen_alt": "Dueña de una bodega mira el extintor de su local",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué es la ITSE y quién da el certificado?",
+          "respuesta": "Es la Inspección Técnica de Seguridad en Edificaciones, que antes se conocía como la inspección de Defensa Civil. La hace y la certifica la municipalidad, no el INDECI ni la empresa de extintores.",
+          "dato": "2 años",
+          "dato_texto": "vigencia del certificado ITSE",
+          "norma": "D.S. 002-2018-PCM",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+          "imagen_alt": "Interior de una tienda",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué documentos entregan con el servicio?",
+          "respuesta": "El certificado y el protocolo de garantía, con el número de serie, el año de fabricación y los vencimientos de cada extintor. Además, su factura y la tarjeta en cada equipo. Guárdelos: respaldan lo que declara en la ITSE.",
+          "dato": "1 por equipo",
+          "dato_texto": "la tarjeta va en cada extintor",
+          "imagen": "/images/uploads/proceso-entrega.jpg",
+          "imagen_alt": "Dueño de un restaurante firma la entrega de dos extintores",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Entregan tarjeta de control?",
-      "respuesta": "Sí, con cada recarga o mantenimiento."
+      "tema": "Qué extintor elegir",
+      "icono": "flame",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué extintor necesito para mi local?",
+          "respuesta": "El de polvo ABC sirve para la mayoría de oficinas, tiendas y almacenes. Agregue uno de CO2 para equipos electrónicos y uno de clase K si cocina con aceite. La cantidad y el tamaño dependen del área y del riesgo.",
+          "dato": "ABC",
+          "dato_texto": "sólidos, líquidos y eléctricos",
+          "norma": "NTP 350.043-1, selección según el riesgo",
+          "enlace": "/productos/extintores-portatiles/",
+          "enlace_texto": "Ver los extintores",
+          "imagen": "/images/uploads/categoria-extintores-portatiles.jpg",
+          "imagen_alt": "Extintores portátiles de varios tipos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cuál va en la cocina de un restaurante?",
+          "respuesta": "Uno de clase K, de acetato de potasio, si usa freidora, plancha u otro equipo para freír. El polvo ABC no lo reemplaza: el aceite caliente puede volver a encenderse.",
+          "dato": "Clase K",
+          "dato_texto": "para aceites y grasas",
+          "norma": "RNE, Norma A.130, art. 165",
+          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/",
+          "enlace_texto": "Ver extintores clase K",
+          "imagen": "/images/uploads/acetato-portada.jpg",
+          "imagen_alt": "Tres extintores de acetato de potasio clase K",
+          "imagen_completa": true,
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿PQS o CO2 para un tablero eléctrico?",
+          "respuesta": "Los dos sirven para fuego en equipos con corriente. El CO2 no deja residuo, por eso conviene en tableros, servidores y computadoras. El polvo también apaga, pero ensucia y puede dañar los equipos.",
+          "dato": "CO2",
+          "dato_texto": "no deja residuo",
+          "norma": "Clase C: equipos eléctricos energizados",
+          "enlace": "/productos/extintores-portatiles/co2-bc/",
+          "enlace_texto": "Ver extintores de CO2",
+          "imagen": "/images/uploads/galeria-co2-modo-de-uso.jpg",
+          "imagen_alt": "Manos sujetan un extintor de CO2 con su corneta",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué significan las letras A, B, C y K?",
+          "respuesta": "A: sólidos como papel, tela o madera. B: líquidos y gases inflamables. C: equipos eléctricos con corriente. K: aceites y grasas de cocina. El extintor debe tener la letra de lo que se puede quemar.",
+          "dato": "4 letras",
+          "dato_texto": "una por cada clase de fuego",
+          "norma": "NTP 350.043-1",
+          "enlace": "/blog/clases-de-fuego-que-extintor-elegir/",
+          "enlace_texto": "Ver las clases de fuego",
+          "imagen": "/images/uploads/nosotros-productos.jpg",
+          "imagen_alt": "Extintores sobre una mesa, con los carteles de las clases A, B, C y K encima",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Es obligatorio en un vehículo?",
+          "respuesta": "Sí, en el transporte público, interprovincial, de carga y de materiales peligrosos. En 2023, la multa de la Sutran por no llevarlo era de S/ 247.50, y sube cuando sube la UIT. En un auto particular también conviene llevarlo.",
+          "dato": "Sí",
+          "dato_texto": "en transporte público y de carga",
+          "norma": "Sutran, infracción S2a (nota del 25/10/2023)",
+          "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
+          "imagen_alt": "Furgoneta blanca estacionada en la calle",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué extintor necesito?",
-      "respuesta": "PQS ABC para uso general; CO2 para equipos eléctricos y electrónicos; acetato de potasio (clase K) para cocinas con aceites; agua para fuegos de clase A. Si tiene dudas, le asesoramos."
+      "tema": "Ubicación y señales",
+      "icono": "signpost",
+      "preguntas": [
+        {
+          "pregunta": "¿A qué altura se coloca el extintor?",
+          "respuesta": "Si pesa hasta 18 kg, la parte más alta no debe pasar de 1.50 m del piso. Tiene que verse, estar señalizado y quedar libre: nada de mercadería delante.",
+          "dato": "1.50 m",
+          "dato_texto": "altura máxima, hasta 18 kg",
+          "norma": "NTP 350.043-1 y RNE A.130",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "imagen_alt": "Extintor colgado en un pasillo, con su señal encima",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cada cuántos metros va un extintor?",
+          "respuesta": "Para fuego de clase A, desde cualquier punto se debe llegar a uno caminando 22.9 m o menos, rodeando muebles y paredes. Con líquidos inflamables la distancia baja a 9 o 15 m, según el riesgo y el extintor.",
+          "dato": "22.9 m",
+          "dato_texto": "recorrido máximo en clase A",
+          "norma": "NTP 350.043-1, tablas 1 y 3",
+          "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+          "enlace_texto": "Ver el servicio de señales",
+          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+          "imagen_alt": "Técnico coloca la señal de extintor en un almacén",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué significan los colores de las señales?",
+          "respuesta": "Rojo: prohibición y equipos contra incendios. Verde: salidas y evacuación. Amarillo: advertencia de peligro. Azul: obligación, como usar casco.",
+          "dato": "4 colores",
+          "dato_texto": "rojo, verde, amarillo y azul",
+          "norma": "NTP 399.010-1:2016",
+          "enlace": "/productos/senalizacion-y-emergencia/senales-de-seguridad/",
+          "enlace_texto": "Ver las señales",
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "imagen_alt": "Señales de seguridad de varios colores sobre una mesa",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Todo local debe tener extintor?",
+          "respuesta": "Sí. El Reglamento Nacional de Edificaciones lo pide en toda edificación, salvo la vivienda unifamiliar. En casa no es obligatorio, pero un extintor pequeño ayuda a controlar un fuego que recién empieza.",
+          "dato": "Art. 163",
+          "dato_texto": "extintores según la NTP 350.043-1",
+          "norma": "RNE, Norma A.130, art. 163",
+          "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+          "imagen_alt": "Encargado saca un extintor de su gabinete en un local",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué significan las letras A, B, C y K?",
-      "respuesta": "A: sólidos como papel o madera. B: líquidos inflamables. C: equipos eléctricos energizados. K: aceites y grasas de cocina."
+      "tema": "Normas y garantía",
+      "icono": "shield-check",
+      "preguntas": [
+        {
+          "pregunta": "¿Quién aprueba las normas técnicas peruanas?",
+          "respuesta": "El INACAL, Instituto Nacional de Calidad. Antes lo hacía el Indecopi, por eso las normas más antiguas llevan su nombre. Para extintores portátiles se usa la NTP 350.043-1, de 2011.",
+          "dato": "INACAL",
+          "dato_texto": "Instituto Nacional de Calidad",
+          "norma": "Ley 30224",
+          "imagen": "/images/uploads/taller-revision.jpg",
+          "imagen_alt": "Técnico anota los datos de un extintor en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Es obligatorio cumplir la NTP?",
+          "respuesta": "Una norma técnica es voluntaria por sí sola. Pero la de extintores la exige el Reglamento Nacional de Edificaciones: por eso su local debe seguirla en el tipo, la cantidad, la señalización y el mantenimiento.",
+          "dato": "Sí",
+          "dato_texto": "porque la pide el reglamento",
+          "norma": "RNE, Norma A.130, art. 163",
+          "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+          "imagen_alt": "Técnico trabaja con extintores en un taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué garantía tiene el servicio?",
+          "respuesta": "Un año. Si la aguja se mueve sola, revisamos el extintor sin costo, siempre que tenga el precinto entero y no se haya usado ni golpeado.",
+          "dato": "1 año",
+          "dato_texto": "garantía de nuestro servicio",
+          "enlace": "#casos",
+          "enlace_texto": "Ver qué cubre la garantía",
+          "imagen": "/images/uploads/heroe-recarga.jpg",
+          "imagen_alt": "Técnico revisa un extintor en la mesa del taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Y si el producto o el servicio falla?",
+          "respuesta": "La ley le reconoce la reparación o el cambio del producto, que se haga de nuevo el servicio o la devolución de lo pagado, según el caso. Guarde su comprobante.",
+          "dato": "Ley 29571",
+          "dato_texto": "Código del Consumidor",
+          "norma": "Ley 29571, arts. 20 y 97",
+          "imagen": "/images/uploads/blog-recargar-extintor.jpg",
+          "imagen_alt": "Manos con guantes sujetan un extintor",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué diferencia hay entre UL e ISO?",
+          "respuesta": "UL indica que ese modelo de extintor fue probado y listado por Underwriters Laboratories. ISO 9001 indica que el fabricante tiene un sistema de calidad certificado.",
+          "dato": "UL · ISO",
+          "dato_texto": "el equipo y el fabricante",
+          "imagen": "/images/uploads/co2-ul-portada.jpg",
+          "imagen_alt": "Tres extintores de CO2 con sello UL",
+          "imagen_completa": true,
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué diferencia hay entre UL e ISO?",
-      "respuesta": "UL indica que ese modelo de extintor fue probado y listado por Underwriters Laboratories. ISO 9001 indica que el fabricante tiene un sistema de calidad certificado."
-    },
-    {
-      "categoria": "Cotización",
-      "pregunta": "¿Por qué no hay precios?",
-      "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp."
+      "tema": "Uso y compra",
+      "icono": "message-circle",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo se usa un extintor?",
+          "respuesta": "Quite el seguro, apunte a la base del fuego, apriete la manija y mueva la boquilla de lado a lado. Hágalo solo si el fuego es pequeño y tiene una salida detrás. Si crece, salga y llame al 116.",
+          "dato": "116",
+          "dato_texto": "Bomberos del Perú",
+          "enlace": "/blog/como-usar-un-extintor-metodo-pass/",
+          "enlace_texto": "Ver los cuatro pasos",
+          "imagen": "/images/uploads/blog-usar-extintor.jpg",
+          "imagen_alt": "Persona apunta un extintor a la base del fuego",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Dan capacitaciones?",
+          "respuesta": "Sí, con teoría y práctica, a cargo de personal del Cuerpo de Bomberos. Su equipo aprende a reconocer el fuego y a usar el extintor.",
+          "dato": "Práctica",
+          "dato_texto": "con extintor y fuego real",
+          "enlace": "/servicios/uso-y-manejo-de-extintores/",
+          "enlace_texto": "Ver la capacitación",
+          "imagen": "/images/uploads/practica-fuego-real.jpg",
+          "imagen_alt": "Práctica de uso del extintor con fuego real",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "Si se llevan mis extintores, ¿me quedo sin protección?",
+          "respuesta": "No. Le dejamos extintores en préstamo mientras hacemos el servicio, y los recogemos cuando le devolvemos los suyos.",
+          "dato": "1 o 2 días",
+          "dato_texto": "hábiles de servicio",
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "imagen_alt": "Técnico sube un extintor a la furgoneta, junto a otros dos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Por qué no hay precios?",
+          "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp.",
+          "dato": "WhatsApp",
+          "dato_texto": "le respondemos por ahí",
+          "enlace": "/cotizacion/",
+          "enlace_texto": "Armar mi lista",
+          "imagen": "/images/uploads/nosotros-repuestos.jpg",
+          "imagen_alt": "Extintores, gabinetes, mangueras y repuestos en una mesa",
+          "imagen_referencia": true
+        }
+      ]
     }
   ]
 }

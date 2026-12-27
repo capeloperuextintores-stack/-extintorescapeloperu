@@ -1,5 +1,8 @@
 ---
-// Sin JavaScript se ven todas las preguntas y el buscador queda oculto.
+// Temas con preguntas: la foto y el dato clave acompañan a la pregunta abierta. Al buscar se ven todos los temas.
+// Sin JavaScript se ven todas las preguntas, y el buscador y los temas quedan ocultos.
+import type { ComponentProps } from 'astro/types';
+import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import TituloFuego from './TituloFuego.astro';
 import { faqPage, jsonLd } from '../../lib/seo';
@@ -7,120 +10,341 @@ import { faqPage, jsonLd } from '../../lib/seo';
 interface Props {
   titulo: string;
   subtitulo?: string;
-  preguntas: { categoria: string; pregunta: string; respuesta: string }[];
-  /** Enlace wa.me para cuando no hay resultados. */
+  temas: {
+    tema: string;
+    icono: ComponentProps<typeof Icono>['name'];
+    preguntas: {
+      pregunta: string;
+      respuesta: string;
+      dato: string;
+      dato_texto: string;
+      norma?: string;
+      enlace?: string;
+      enlace_texto?: string;
+      imagen: string;
+      imagen_alt: string;
+      imagen_completa?: boolean;
+    }[];
+  }[];
+  /** Palabras que rellenan el buscador con un toque. */
+  buscadas: string[];
+  /** Enlace wa.me para quien no encuentra su pregunta. */
   whatsapp: string;
 }
-const { titulo, subtitulo, preguntas, whatsapp } = Astro.props;
-const categorias = [...new Set(preguntas.map((p) => p.categoria))];
-const filtros = [
-  { valor: '', nombre: 'Todas', total: preguntas.length },
-  ...categorias.map((c) => ({ valor: c, nombre: c, total: preguntas.filter((p) => p.categoria === c).length })),
-];
+const { titulo, subtitulo, temas, buscadas, whatsapp } = Astro.props;
 ---
 
-{
-  preguntas.length > 0 && (
-    <section id="preguntas" class="bg-papel py-10 lg:py-12" aria-labelledby="titulo-preguntas" data-preguntas>
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <TituloFuego id="titulo-preguntas" {titulo} {subtitulo} />
+<section id="preguntas" class="bg-papel py-10 lg:py-12" aria-labelledby="titulo-preguntas" data-preguntas>
+  <noscript>
+    <style is:inline>
+      [data-preguntas] .preg-panel { display: block !important; }
+      [data-preguntas] [data-controles] { display: none !important; }
+    </style>
+  </noscript>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-preguntas" {titulo} {subtitulo} />
 
-        <div class="mt-6 grid items-start gap-5 lg:mt-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
-          <div data-controles hidden class="min-w-0">
-            <label for="buscar-pregunta" class="mb-2 block font-semibold">Buscar en las preguntas</label>
-            <div class="relative">
-              <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
-              <input
-                id="buscar-pregunta"
-                type="search"
-                autocomplete="off"
-                class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie pr-3 pl-11"
-              />
-            </div>
-            <div class="mt-3 flex flex-wrap gap-2 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] lg:flex-col" role="group" aria-label="Filtrar por categoría">
-              {filtros.map((f, i) => (
-                <button
-                  type="button"
-                  data-categoria={f.valor}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                  class="flex min-h-11 shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-md border border-linea bg-superficie px-4 text-left font-semibold transition-colors hover:border-marca active:bg-linea aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white"
-                >
-                  {f.nombre}
-                  <span class="cifras text-sm">{f.total}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+    <div data-controles class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+        <div class="relative md:w-80 md:shrink-0">
+          <label for="buscar-pregunta" class="sr-only">Buscar en las preguntas</label>
+          <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
+          <input
+            id="buscar-pregunta"
+            type="search"
+            autocomplete="off"
+            placeholder="Escriba su duda"
+            class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie pr-3 pl-11 placeholder:text-tinta-suave"
+          />
+        </div>
+        <div class="flex min-w-0 items-center gap-x-5 whitespace-nowrap max-xl:overflow-x-auto max-xl:[scrollbar-width:none] max-sm:-mx-4 max-sm:px-4" role="group" aria-label="Lo más buscado">
+          <span class="text-tinta-suave">Lo más buscado:</span>
+          {buscadas.map((b) => (
+            <button type="button" data-buscada={b} class="min-h-11 shrink-0 cursor-pointer font-semibold underline decoration-linea decoration-2 underline-offset-4 hover:text-marca hover:decoration-marca">
+              {b}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div role="tablist" aria-label="Temas" class="preg-temas">
+        {
+          temas.map((t, i) => (
+            <button type="button" role="tab" id={`tema-${i}`} aria-controls={`tema-${i}-panel`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="preg-tema">
+              <Icono name={t.icono} class="size-5 shrink-0" />
+              {t.tema}
+            </button>
+          ))
+        }
+      </div>
+    </div>
 
-          <div class="min-w-0">
-            <p class="mb-2 text-base text-tinta-suave" role="status" data-conteo></p>
-            <ul class="border-t border-linea">
-              {preguntas.map((p) => (
-                <li class="border-b border-linea" data-item={p.categoria}>
-                  <details class="group">
-                    <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-2 tipo-tarjeta hover:text-marca [&::-webkit-details-marker]:hidden">
+    <p class="mt-4 text-tinta-suave empty:hidden" role="status" data-conteo></p>
+
+    <div class="mt-5 grid gap-8">
+      {
+        temas.map((t, i) => (
+          <div role="tabpanel" id={`tema-${i}-panel`} aria-labelledby={`tema-${i}`} data-activo={i === 0 ? '' : undefined} class="preg-panel">
+            <h3 class="preg-nombre tipo-tarjeta text-noche">{t.tema}</h3>
+            <ul role="list" class="border-t border-linea">
+              {t.preguntas.map((p, k) => (
+                <li class="border-b border-linea" data-item={t.tema}>
+                  <details name={`preguntas-${i}`} open={k === 0}>
+                    <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-2.5 tipo-tarjeta hover:text-marca [&::-webkit-details-marker]:hidden">
                       {p.pregunta}
-                      <Icono name="chevron-down" class="size-5 shrink-0 group-open:rotate-180" />
+                      <Icono name="chevron-down" class="preg-flecha size-5 shrink-0" />
                     </summary>
-                    <p class="medida pb-5 text-tinta-suave">{p.respuesta}</p>
+                    <div class="preg-respuesta">
+                      <figure class="preg-foto">
+                        <Foto
+                          src={p.imagen}
+                          alt={p.imagen_alt}
+                          width="900"
+                          height="600"
+                          loading="lazy"
+                          sizes="(min-width: 1024px) 500px, (min-width: 640px) 240px, 100vw"
+                          class:list={['aspect-[3/2] w-full', p.imagen_completa ? 'bg-superficie object-contain p-3' : 'object-cover']}
+                        />
+                        <figcaption>
+                          <b class="cifras">{p.dato}</b>
+                          <span>{p.dato_texto}</span>
+                        </figcaption>
+                      </figure>
+                      <div class="min-w-0 pb-5">
+                        <p class="medida">{p.respuesta}</p>
+                        {p.norma && (
+                          <p class="mt-3 flex items-start gap-2 text-base text-tinta-suave">
+                            <Icono name="file-text" class="mt-0.5 size-5 shrink-0" />
+                            <span>{p.norma}</span>
+                          </p>
+                        )}
+                        {p.enlace && (
+                          <a href={p.enlace} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-accion-hover underline-offset-4 hover:underline">
+                            {p.enlace_texto ?? 'Ver más'}
+                            <Icono name="arrow-right" class="size-5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </details>
                 </li>
               ))}
             </ul>
-            <div class="py-6" data-vacio hidden>
-              <p class="font-semibold">Sin resultados. Pruebe con otra palabra o consúltenos.</p>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener"
-                class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-[#062E14] hover:brightness-95 active:brightness-90"
-              >
-                <Icono name="whatsapp" class="size-6" />
-                Preguntar por WhatsApp
-              </a>
-            </div>
           </div>
-        </div>
-      </div>
-      <script is:inline type="application/ld+json" set:html={jsonLd(faqPage(preguntas))} />
-    </section>
-  )
-}
+        ))
+      }
+    </div>
+
+    <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <span>¿No encuentra su pregunta?</span>
+      <a href={whatsapp} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-whatsapp px-5 font-semibold text-[#062E14] hover:brightness-95 active:brightness-90">
+        <Icono name="whatsapp" class="size-5" />
+        Pregúntenos por WhatsApp
+      </a>
+    </p>
+  </div>
+  <script is:inline type="application/ld+json" set:html={jsonLd(faqPage(temas.flatMap((t) => t.preguntas)))} />
+</section>
+
+<style>
+  .preg-temas {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .preg-tema {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--color-superficie);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+  .preg-tema:hover {
+    background: var(--color-linea);
+  }
+  [data-preguntas]:not([data-buscando]) .preg-tema[aria-selected='true'] {
+    background: var(--color-noche);
+    color: #fff;
+  }
+
+  .preg-panel:not([data-activo]),
+  [data-preguntas]:not([data-buscando]) .preg-panel[data-activo] .preg-nombre {
+    display: none;
+  }
+  [data-buscando] .preg-panel:has([data-item]:not([hidden])) {
+    display: block;
+  }
+  [data-buscando] .preg-panel:not(:has([data-item]:not([hidden]))) {
+    display: none;
+  }
+  .preg-nombre {
+    margin-bottom: 0.5rem;
+  }
+
+  details[open] > summary {
+    color: var(--color-marca);
+  }
+  .preg-panel :global(.preg-flecha) {
+    transition: rotate 200ms var(--ease-salida);
+  }
+  .preg-panel details[open] :global(.preg-flecha) {
+    rotate: 180deg;
+  }
+
+  .preg-respuesta {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
+  .preg-foto {
+    align-self: start;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .preg-foto figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+    padding: 0.75rem 1rem;
+    line-height: 1.3;
+  }
+  .preg-foto b {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  @media (width >= 40rem) {
+    .preg-temas {
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+    }
+    .preg-respuesta {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-bottom: 1.25rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .preg-temas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0;
+      padding: 0;
+    }
+    .preg-tema {
+      justify-content: center;
+    }
+    /* La foto de la pregunta abierta ocupa siempre el mismo marco, a la izquierda. */
+    [data-preguntas]:not([data-buscando]) .preg-panel {
+      position: relative;
+      min-height: 27rem;
+      padding-left: calc(42% + 2.5rem);
+    }
+    [data-preguntas]:not([data-buscando]) .preg-respuesta {
+      display: block;
+      padding-bottom: 0;
+    }
+    [data-preguntas]:not([data-buscando]) .preg-foto {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      animation: preg-entra 400ms var(--ease-salida);
+    }
+    [data-preguntas]:not([data-buscando]) .preg-foto b {
+      font-size: 2.25rem;
+    }
+  }
+  @media (width >= 80rem) {
+    .preg-temas {
+      grid-template-columns: repeat(6, auto);
+      gap: 0.375rem;
+    }
+    .preg-tema {
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+  }
+  @keyframes preg-entra {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preg-foto,
+    .preg-panel :global(.preg-flecha) {
+      animation: none !important;
+      transition: none;
+    }
+  }
+</style>
 
 <script>
+  import { pestanasApiladas } from '../../lib/pestanas';
   import { coincide } from '../../lib/seo';
 
   const raiz = document.querySelector<HTMLElement>('[data-preguntas]');
   if (raiz) {
     const buscador = raiz.querySelector('input')!;
-    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('button[data-categoria]')];
     const items = [...raiz.querySelectorAll<HTMLElement>('[data-item]')];
     const conteo = raiz.querySelector('[data-conteo]')!;
-    const vacio = raiz.querySelector<HTMLElement>('[data-vacio]')!;
-    let categoria = '';
+    const temas = raiz.querySelector<HTMLElement>('[role="tablist"]')!;
+    const ancho = matchMedia('(width >= 64rem)');
+    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+    const enPregunta = (d: HTMLElement) => coincide(d.querySelector('summary')!.textContent!, buscador.value);
     const filtrar = () => {
+      const buscando = buscador.value.trim() !== '';
+      raiz.toggleAttribute('data-buscando', buscando);
       let n = 0;
+      let primera: HTMLDetailsElement | undefined;
       for (const item of items) {
-        const visible =
-          (!categoria || item.dataset.item === categoria) &&
-          coincide(`${item.dataset.item} ${item.textContent}`, buscador.value);
-        item.hidden = !visible;
-        if (visible) n++;
+        item.hidden = buscando && !coincide(`${item.dataset.item} ${item.textContent}`, buscador.value);
+        if (item.hidden) continue;
+        n++;
+        const d = item.querySelector('details')!;
+        // Se abre la que tiene lo buscado en la pregunta misma; si ninguna, la primera.
+        if (!primera || (!enPregunta(primera) && enPregunta(d))) primera = d;
       }
-      conteo.textContent = n === 1 ? '1 pregunta' : `${n} preguntas`;
-      vacio.hidden = n > 0;
+      if (buscando && primera) primera.open = true;
+      // Cada tema vuelve a tener una pregunta abierta: en computadora de ella sale la foto.
+      if (!buscando)
+        raiz.querySelectorAll('.preg-panel').forEach((p) => {
+          if (!p.querySelector('details[open]')) p.querySelector('details')!.open = true;
+        });
+      conteo.textContent = !buscando ? '' : n === 0 ? 'Sin resultados. Pruebe con otra palabra o elija un tema.' : n === 1 ? '1 pregunta' : `${n} preguntas`;
+    };
+    const buscar = (texto: string) => {
+      buscador.value = texto;
+      filtrar();
     };
 
+    pestanasApiladas(raiz, (i) => {
+      buscar('');
+      const t = temas.children[i] as HTMLElement;
+      temas.scrollTo({ left: t.offsetLeft - (temas.clientWidth - t.offsetWidth) / 2, behavior: suave });
+    });
     buscador.addEventListener('input', filtrar);
-    botones.forEach((boton) =>
-      boton.addEventListener('click', () => {
-        categoria = boton.dataset.categoria!;
-        botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
-        filtrar();
-      }),
-    );
-    filtrar();
-    raiz.querySelector('[data-controles]')!.removeAttribute('hidden');
+    raiz.querySelectorAll<HTMLElement>('[data-buscada]').forEach((b) => b.addEventListener('click', () => buscar(b.dataset.buscada!)));
+    raiz.addEventListener('click', (e) => {
+      const abierta = (e.target as Element).closest('summary')?.parentElement as HTMLDetailsElement | undefined;
+      if (abierta?.open && ancho.matches && !raiz.hasAttribute('data-buscando')) e.preventDefault();
+    });
   }
 </script>

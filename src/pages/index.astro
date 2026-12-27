@@ -63,7 +63,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     temas={inicio.nosotros_temas}
     credenciales={sitio.credenciales}
   />
-  <Preguntas titulo={inicio.faq_titulo} subtitulo={inicio.faq_subtitulo} preguntas={inicio.faq} whatsapp={wa} />
+  <Preguntas titulo={inicio.faq_titulo} subtitulo={inicio.faq_subtitulo} temas={inicio.faq_temas} buscadas={inicio.faq_buscadas} whatsapp={wa} />
   <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
 
   <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->

@@ -297,7 +297,32 @@ const inicio = defineCollection({
         .min(1),
       faq_titulo: z.string(),
       faq_subtitulo: opc(z.string()),
-      faq: z.array(z.object({ categoria: z.string(), pregunta: z.string(), respuesta: z.string() })),
+      faq_buscadas: z.array(z.string()).default([]),
+      faq_temas: z
+        .array(
+          z.object({
+            tema: z.string(),
+            icono,
+            preguntas: z
+              .array(
+                z.object({
+                  pregunta: z.string(),
+                  respuesta: z.string(),
+                  dato: z.string().max(12),
+                  dato_texto: z.string().max(40),
+                  norma: opc(z.string()),
+                  enlace: opc(z.string()),
+                  enlace_texto: opc(z.string()),
+                  imagen: z.string(),
+                  imagen_alt: z.string(),
+                  imagen_completa: z.boolean().optional(),
+                  imagen_referencia: z.boolean().optional(),
+                }),
+              )
+              .min(1),
+          }),
+        )
+        .min(1),
       servicios_titulo: z.string(),
       servicios_subtitulo: opc(z.string()),
       productos_titulo: z.string(),

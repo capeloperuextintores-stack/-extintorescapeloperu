@@ -543,14 +543,34 @@ collections:
                   - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
           - { name: faq_subtitulo, label: Subtítulo de preguntas frecuentes, widget: string, required: false }
-          - name: faq
-            label: Preguntas frecuentes
+          - { name: faq_buscadas, label: Lo más buscado, widget: list, required: false, hint: "Palabras separadas por comas. Al tocarlas se escriben en el buscador, así que deben aparecer en alguna pregunta" }
+          - name: faq_temas
+            label: Preguntas frecuentes por tema
+            label_singular: Tema
             widget: list
             collapsed: true
+            summary: "{{fields.tema}}"
             fields:
-              - { name: categoria, label: Categoría, widget: string }
-              - { name: pregunta, label: Pregunta, widget: string }
-              - { name: respuesta, label: Respuesta, widget: text }
+              - { name: tema, label: Tema, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - name: preguntas
+                label: Preguntas
+                label_singular: Pregunta
+                widget: list
+                collapsed: true
+                summary: "{{fields.pregunta}}"
+                fields:
+                  - { name: pregunta, label: Pregunta, widget: string }
+                  - { name: respuesta, label: Respuesta, widget: text }
+                  - { name: dato, label: Dato grande, widget: string, hint: "Máximo 12 letras. Por ejemplo: 5 años", pattern: ['^.{1,12}$', 'Máximo 12 letras'] }
+                  - { name: dato_texto, label: Texto del dato, widget: string, hint: "Máximo 40 letras. Por ejemplo: plazo máximo entre pruebas", pattern: ['^.{1,40}$', 'Máximo 40 letras'] }
+                  - { name: norma, label: Norma que lo respalda, widget: string, required: false }
+                  - { name: enlace, label: Enlace, widget: string, required: false }
+                  - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+                  - { name: imagen, label: Foto, widget: image, hint: "3:2, 900×600 px" }
+                  - { name: imagen_alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }
+                  - { name: imagen_completa, label: Mostrar la foto entera (productos con fondo blanco), widget: boolean, required: false }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
       - name: distribuidores
