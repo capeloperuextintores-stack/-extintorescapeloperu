@@ -1,16 +1,26 @@
 {
   "categoria": "accesorios",
   "tipo": "Accesorio",
-  "titulo": "Válvula de 9 hilos con manija roja",
-  "titulo_corto": "Válvula 9 hilos",
+  "titulo": "Válvula ergonómica para extintor PQS ABC, manija roja, 9 hilos, M30-M16",
+  "titulo_corto": "Válvula 9 hilos M30-M16",
   "familia": "valvulas-para-extintor",
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Válvula de repuesto de 9 hilos, con manija roja, para extintor.",
-  "imagen": "/images/uploads/pareja-valvula.jpg",
-  "imagen_alt": "Válvula de extintor con manija roja y manómetro",
+  "resumen": "Válvula ergonómica pesada de 9 hilos: rosca M30 al cilindro y M16 a la manguera. Para extintores PQS de 9 y 12 kg.",
+  "imagen": "/images/uploads/valvula-9-hilos-m30.jpg",
+  "imagen_alt": "Válvula ergonómica de 9 hilos con manija roja, cuerpo cromado, pasador y precinto rojo",
   "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Rosca al cilindro",
+      "valor": "M30"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca de la manguera",
+      "valor": "M16"
+    },
     {
       "grupo": "",
       "nombre": "Hilos",
@@ -19,10 +29,26 @@
     {
       "grupo": "",
       "nombre": "Manija",
-      "valor": "Roja"
+      "valor": "Roja, ergonómica"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "Pesado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "PQS ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores compatibles",
+      "valor": "9 kg y 12 kg. También se usa en 6 kg"
     }
   ],
   "orden": 3,
-  "imagen_referencia": true,
-  "en_menu": false
+  "imagen_referencia": false,
+  "en_menu": false,
+  "titulo_tarjeta": "Válvula ergonómica M30-M16, 9 hilos"
 }
