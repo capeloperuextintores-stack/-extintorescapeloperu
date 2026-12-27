@@ -131,6 +131,15 @@ const servicios = defineCollection({
       imagen_vertical: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
+      // En la ficha ocupa el lugar de `imagen`, que sigue en las tarjetas.
+      video: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
+      video_portada: opc(z.string()),
+      // Vertical, solo para celulares.
+      video_movil: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
+      video_portada_movil: opc(z.string()),
+      video_texto: opc(z.string()),
+      video_pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).optional(),
+      video_transcripcion: opc(z.string()),
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
@@ -139,7 +148,14 @@ const servicios = defineCollection({
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })
-    .superRefine(conAlt),
+    .superRefine((d, ctx) => {
+      conAlt(d, ctx);
+      for (const campo of ['video_portada', 'video_texto'] as const) {
+        if (d.video && !d[campo]) ctx.addIssue({ code: 'custom', path: [campo], message: `${campo} es obligatorio si hay video` });
+      }
+      if (d.video_movil && !d.video) ctx.addIssue({ code: 'custom', path: ['video'], message: 'video es obligatorio si hay video_movil' });
+      if (d.video_movil && !d.video_portada_movil) ctx.addIssue({ code: 'custom', path: ['video_portada_movil'], message: 'video_portada_movil es obligatorio si hay video_movil' });
+    }),
 });
 
 const paginaUnica = (archivo: string) =>

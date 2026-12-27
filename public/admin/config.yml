@@ -177,6 +177,23 @@ collections:
       - { name: imagen_vertical, label: Imagen vertical para la tarjeta del inicio, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, con lo importante en la mitad de arriba: abajo va el título. Sin ella se recorta la imagen de arriba." }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - { name: video, label: Video de la página del servicio, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 horizontal 16:9 de menos de 5 MB. En la página del servicio reemplaza a la imagen; en las tarjetas sigue la imagen." }
+      - { name: video_portada, label: Portada del video, widget: image, required: false, hint: "Obligatoria si hay video. Horizontal, del mismo tamaño que el video." }
+      - { name: video_movil, label: Video vertical para celular, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 de 648×960 px y menos de 5 MB, con los mismos tiempos que el horizontal. Sin él, en celular se ve el horizontal." }
+      - { name: video_portada_movil, label: Portada del video vertical, widget: image, required: false, hint: "Obligatoria si hay video vertical. 810×1200 px." }
+      - { name: video_texto, label: Texto debajo del video, widget: string, required: false, hint: "Obligatorio si hay video. Diga qué se ve y si tiene sonido." }
+      - name: video_pasos
+        label: Pasos del video
+        label_singular: Paso
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        hint: "Botones debajo del video: al tocarlos, el video salta a ese momento. En orden."
+        fields:
+          - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
+          - { name: titulo, label: Título, widget: string }
+      - { name: video_transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
       - name: opciones
         label: Opciones (se eligen al cotizar)
         widget: list

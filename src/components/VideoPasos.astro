@@ -1,0 +1,133 @@
+---
+import { existsSync } from 'node:fs';
+
+/**
+ * Video propio con sus pasos: tocar un paso lleva el video a ese momento, y el paso que suena queda marcado.
+ * Sin JavaScript queda el reproductor normal y los pasos se ven como lista.
+ */
+interface Props {
+  titulo: string;
+  video: string;
+  portada?: string;
+  /** Versión vertical (27:40) para pantallas de menos de 640 px. */
+  movil?: string;
+  portadaMovil?: string;
+  texto?: string;
+  pasos: { segundo: number; titulo: string }[];
+  transcripcion?: string;
+}
+const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion } = Astro.props;
+/** La copia WebP que crea scripts/optimizar-imagenes.mjs: pesa menos y la portada es lo primero que se ve. */
+const ligera = (src?: string, ancho = 1280) => {
+  const webp = src?.replace(/\.(jpe?g|png)$/i, `-${ancho}.webp`);
+  return webp && existsSync('public' + decodeURI(webp)) ? webp : src;
+};
+const poster = ligera(portada);
+const posterMovil = ligera(portadaMovil, 640);
+const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+---
+
+<figure data-video-pasos class="mt-6">
+  {/* preload="none": el video solo se descarga al darle a reproducir. */}
+  {poster && <link rel="preload" as="image" href={poster} media={movil && '(width >= 40rem)'} fetchpriority="high" />}
+  {movil && posterMovil && <link rel="preload" as="image" href={posterMovil} media="(width < 40rem)" fetchpriority="high" />}
+  <video
+    src={video}
+    poster={movil ? undefined : poster}
+    data-ancho={movil && JSON.stringify([video, poster])}
+    data-movil={movil && JSON.stringify([movil, posterMovil])}
+    controls
+    playsinline
+    preload="none"
+    aria-label={`Video: ${titulo}`}
+    class="aspect-video max-h-[88svh] w-full data-vertical:aspect-[27/40] rounded-md bg-noche object-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+  ></video>
+  {/* Antes de pintar: elige horizontal o vertical y descarga una sola portada. Al girar el celular cambia solo si aún no se reprodujo. */}
+  {movil && (
+    <script is:inline>
+      (() => {
+        const v = document.currentScript.previousElementSibling;
+        const celular = matchMedia('(width < 40rem)');
+        const elegir = () => {
+          if (v.readyState > 0 || !v.paused) return;
+          const [src, portada] = JSON.parse(celular.matches ? v.dataset.movil : v.dataset.ancho);
+          v.toggleAttribute('data-vertical', celular.matches);
+          v.poster = portada;
+          if (v.getAttribute('src') !== src) v.src = src;
+        };
+        elegir();
+        celular.addEventListener('change', elegir);
+      })();
+    </script>
+  )}
+  <figcaption>
+    {texto && <p class="mt-2 text-tinta-suave">{texto}</p>}
+    {
+      pasos.length > 0 && (
+        <>
+          <p class="mt-5 font-semibold text-noche">Vaya directo a un paso</p>
+          <ol class="mt-2 grid gap-2 sm:grid-cols-2">
+            {pasos.map((p, i) => (
+              <li>
+                <button
+                  type="button"
+                  data-segundo={p.segundo}
+                  class="paso flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-md border border-linea bg-superficie px-3 py-2 text-left font-medium text-tinta transition-colors duration-200 hover:border-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+                >
+                  <span class="numero cifras flex size-8 shrink-0 items-center justify-center rounded-sm bg-noche font-bold text-white transition-colors duration-200">{i + 1}</span>
+                  <span class="grow">{p.titulo}</span>
+                  <span class="cifras text-tinta-suave">{reloj(p.segundo)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      )
+    }
+    {
+      transcripcion && (
+        <details class="mt-4">
+          <summary class="flex min-h-11 w-fit cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Leer lo que dice el video</summary>
+          <p class="mt-1 max-w-[68ch] whitespace-pre-line text-tinta">{transcripcion}</p>
+        </details>
+      )
+    }
+  </figcaption>
+</figure>
+
+<style>
+  .paso[aria-current] {
+    border-color: var(--color-accion);
+    & .numero {
+      background: var(--color-accion);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-pasos]').forEach((caja) => {
+    const video = caja.querySelector('video')!;
+    const pasos = [...caja.querySelectorAll<HTMLButtonElement>('[data-segundo]')];
+    const segundo = (b: HTMLButtonElement) => Number(b.dataset.segundo);
+    const marcar = () => {
+      const actual = pasos.filter((b) => video.currentTime >= segundo(b) - 0.05).at(-1);
+      pasos.forEach((b) => (b === actual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    };
+    video.addEventListener('timeupdate', marcar);
+    pasos.forEach((b) =>
+      b.addEventListener('click', () => {
+        const ir = () => {
+          video.currentTime = segundo(b);
+          marcar();
+        };
+        // Con preload="none" todavía no se puede mover: se espera a que cargue.
+        if (video.readyState > 0) ir();
+        else video.addEventListener('loadedmetadata', ir, { once: true });
+        video.play().catch(() => {});
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // En el celular los pasos quedan debajo: se vuelve al video si no se ve entero.
+        if (video.getBoundingClientRect().top < 80) video.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
+      }),
+    );
+  });
+</script>
