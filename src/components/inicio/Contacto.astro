@@ -77,7 +77,7 @@ const visita: Pregunta[] = [
 ];
 const tipos = [
   { clave: 'cotizar', icono: 'clipboard-check' as const, pestana: 'Cotizar', ayuda: 'Extintores, recarga o capacitación', titulo: 'Cotizar por WhatsApp', saludo: 'Hola, Extintores Capelo. Quiero cotizar.' },
-  { clave: 'agendar', icono: 'calendar' as const, pestana: 'Agendar visita', ayuda: 'Un técnico revisa sus extintores', titulo: 'Agendar visita técnica', saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.' },
+  { clave: 'agendar', icono: 'calendar' as const, pestana: 'Agendar visita', ayuda: 'Sin costo, en su local', titulo: 'Agendar visita técnica', saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.' },
 ];
 
 const campo =
@@ -124,7 +124,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
             {f.clave === 'agendar' && (
               <fieldset data-etiqueta="Motivo" aria-describedby="inicio-motivo-error">
                 <legend class="text-base font-semibold">¿Para qué necesita la visita? <span class={opcional}>Puede marcar varias</span></legend>
-                {visitaTexto && <p class="text-base text-tinta-suave">{visitaTexto}</p>}
+                {visitaTexto && <p class="text-base">{visitaTexto}</p>}
                 <div class="mt-2 grid gap-2 sm:grid-cols-2">
                   {motivos.map((m) => (
                     <label class="group flex min-h-11 cursor-pointer items-start gap-2.5 rounded-md border border-borde-campo px-3 py-2 text-base leading-snug transition-colors duration-200 hover:border-marca has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
