@@ -9,8 +9,8 @@
   ],
   "resumen": "Extintor portátil asiático de polvo químico seco ABC de 2 kg, con sus accesorios.",
   "resumen_cliente": "Extintor portátil asiático de 2 kg, cargado con polvo químico seco ABC. Con certificación ISO.",
-  "imagen": "/images/uploads/pareja-pqs.jpg",
-  "imagen_alt": "Extintor rojo portátil de polvo químico seco con manguera y manómetro",
+  "imagen": "/images/uploads/pqs-vacio-2-kg.jpg",
+  "imagen_alt": "Extintor rojo pequeño sin manguera, con boquilla blanca y manómetro",
   "imagen_referencia": true,
   "clases_fuego": [
     "A",
@@ -98,7 +98,7 @@
     {
       "grupo": "",
       "nombre": "Incluye",
-      "valor": "Manguera, correa portamanguera y gancho de pared"
+      "valor": "Manómetro, boquilla y soporte metálico. Va sin manguera"
     }
   ],
   "orden": 2,

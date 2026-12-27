@@ -7,9 +7,9 @@
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Extintor PQS de 1 kg, vacío, para recargar y vender. Incluye manguera, manómetro, correa portamanguera y gancho de pared.",
-  "imagen": "/images/uploads/pareja-pqs.jpg",
-  "imagen_alt": "Extintor rojo portátil de polvo químico seco con manguera y manómetro",
+  "resumen": "Extintor PQS de 1 kg, vacío y sin manguera, para recargar y vender. Incluye boquilla y manómetro.",
+  "imagen": "/images/uploads/pqs-vacio-2-kg.jpg",
+  "imagen_alt": "Extintor rojo pequeño sin manguera, con boquilla blanca y manómetro",
   "imagen_referencia": true,
   "clases_fuego": [
     "A",
@@ -32,7 +32,7 @@
     {
       "grupo": "",
       "nombre": "Incluye",
-      "valor": "Manguera con boquilla, manómetro, correa portamanguera y gancho de pared"
+      "valor": "Válvula, manómetro y boquilla"
     },
     {
       "grupo": "",
