@@ -1,0 +1,99 @@
+{
+  "titulo": "Extintor Amerex de acetato de potasio de 6 litros, con certificación UL",
+  "titulo_corto": "Amerex 6 L",
+  "categoria": "extintores-portatiles",
+  "familia": "acetato-de-potasio-k",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex clase K de 6 litros, para aceites y grasas de cocina. Con certificación UL.",
+  "imagen": "/images/uploads/acetato-amerex-6-l.jpg",
+  "imagen_alt": "Extintor Amerex de acetato de potasio de 6 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "K",
+    "A"
+  ],
+  "agente": "Acetato de potasio",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "C260"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "6 litros (1.6 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Acetato de potasio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A:K"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "4.4 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "53 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 3.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "48.3 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "10.2 kg con empaque"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false
+}
