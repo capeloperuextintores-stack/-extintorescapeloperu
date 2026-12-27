@@ -164,13 +164,16 @@ const paso = Math.min(35, Math.round(560 / titulo.length));
 
 <script>
   for (const raiz of document.querySelectorAll<HTMLElement>('[data-titulo-fuego]')) {
-    // La entrada solo se prepara si el título aún no se ve: nada visible desaparece.
     const titulo = raiz.querySelector<HTMLElement>('.fuego-titulo')!;
-    if (titulo.getBoundingClientRect().top > innerHeight) raiz.setAttribute('data-espera', '');
     new IntersectionObserver(
       ([e], o) => {
-        // Con content-visibility, una sección lejana mide 0: tampoco se ha visto.
-        if (!e.isIntersecting && e.boundingClientRect.top > -1) return;
+        const { top, width } = e.boundingClientRect;
+        if (!e.isIntersecting && top > -1) {
+          // La entrada solo se prepara si el título aún no se ve: nada visible desaparece.
+          // Con content-visibility, una sección lejana mide 0. Medirla aquí y no con getBoundingClientRect evita maquetarla al cargar.
+          if (!width || top > innerHeight) raiz.setAttribute('data-espera', '');
+          return;
+        }
         o.disconnect();
         raiz.removeAttribute('data-espera');
         raiz.setAttribute('data-entra', '');

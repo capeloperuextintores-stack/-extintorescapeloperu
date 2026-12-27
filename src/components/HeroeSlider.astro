@@ -489,17 +489,28 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
     }
   }
   @media (prefers-reduced-motion: no-preference) {
+    /* Onda detrás del punto: solo transform y opacity, la mueve la tarjeta gráfica. */
     [data-activa] .heroe-punto[aria-pressed='false'] .heroe-pulso {
-      animation: pulso 2.4s ease-out infinite;
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        z-index: -1;
+        border-radius: 50%;
+        background: #fff;
+        animation: pulso 2.4s ease-out infinite;
+      }
     }
   }
   @keyframes pulso {
     0% {
-      box-shadow: 0 0 0 0 rgb(255 255 255 / 0.7);
+      opacity: 0.7;
     }
     70%,
     100% {
-      box-shadow: 0 0 0 14px rgb(255 255 255 / 0);
+      opacity: 0;
+      transform: scale(2.1);
     }
   }
   /* Móvil: velo arriba, detrás del título; lo de abajo queda limpio. */
