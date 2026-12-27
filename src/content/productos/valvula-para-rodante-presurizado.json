@@ -1,13 +1,50 @@
 {
-  "titulo": "Válvula para extintor rodante presurizado",
-  "titulo_corto": "Válvula para rodante",
+  "titulo": "Válvula para extintor rodante presurizado PQS ABC de 25 kg",
+  "titulo_corto": "Válvula rodante 25 kg",
   "categoria": "accesorios",
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Importamos y vendemos válvulas para extintor rodante presurizado. Consulte modelos y disponibilidad por WhatsApp.",
+  "resumen": "Válvula de bronce cromado con manija roja, para extintores rodantes asiáticos presurizados de PQS ABC de 25 kg.",
   "tipo": "Accesorio",
   "en_menu": false,
   "orden": 8,
-  "familia": "valvulas-para-extintor"
+  "familia": "valvulas-para-extintor",
+  "titulo_tarjeta": "Válvula para rodante de 25 kg",
+  "imagen": "/images/uploads/valvula-rodante-25-kg.jpg",
+  "imagen_alt": "Válvula de extintor rodante de 25 kg con manija roja, cuerpo de bronce cromado, pasador y precinto rojo",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "PQS ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Tipo",
+      "valor": "Rodante presurizado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cuerpo",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja"
+    },
+    {
+      "grupo": "",
+      "nombre": "Origen",
+      "valor": "Asiático"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores compatibles",
+      "valor": "Rodantes asiáticos presurizados de 25 kg"
+    }
+  ],
+  "descripcion": "**Cuándo se repara o se cambia**\n\n- La manija está rota.\n- La válvula ya no sella y el extintor pierde presión.\n\nTambién tenemos repuestos de sus partes: según la avería, puede bastar con cambiar la manija o el sello interior.\n\n**Antes de pedirla**\n\nMida la rosca de la salida a la manguera y la del cuello del cilindro, o envíenos una foto por WhatsApp."
 }
