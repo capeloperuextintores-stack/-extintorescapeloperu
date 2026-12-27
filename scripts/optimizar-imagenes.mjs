@@ -1,5 +1,5 @@
-// Crea las copias WebP (640 y 1280 px; también 960 y 1920 para las heroe-) de las fotos subidas. `npm run build` lo ejecuta solo.
-import { readdir, rm, stat } from 'node:fs/promises';
+// Crea las copias WebP (640 y 1280 px; también 960 para las del blog, y 960 y 1920 para las heroe-) de las fotos subidas. `npm run build` lo ejecuta solo.
+import { readFile, readdir, rm, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
 
@@ -19,6 +19,17 @@ for (const f of archivos.filter(esHeroe)) {
     // Si la foto nueva es más pequeña, esa copia sería la de la foto anterior.
     else await rm(origen.replace(/\.\w+$/, `-${ancho}.webp`), { force: true });
   }
+}
+// Fotos principales del blog: en el celular la de 640 no alcanza y la de 1280 pesa de más.
+const guias = 'src/content/blog';
+for (const f of (await readdir(guias)).filter((n) => n.endsWith('.json'))) {
+  const { imagen } = JSON.parse(await readFile(join(guias, f), 'utf8'));
+  if (!/\.(jpe?g|png)$/i.test(imagen ?? '')) continue;
+  const origen = join('public', decodeURI(imagen));
+  const meta = await sharp(origen).metadata().catch(() => null);
+  if (!meta) continue;
+  if (meta.autoOrient.width >= 960) trabajos.push([origen, 960]);
+  else await rm(origen.replace(/\.\w+$/, '-960.webp'), { force: true });
 }
 let creadas = 0;
 for (const [origen, ancho] of trabajos) {

@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import { marked } from 'marked';
 import Base from '../../layouts/Base.astro';
 import MigasDePan from '../../components/MigasDePan.astro';
 import Foto from '../../components/Foto.astro';
@@ -10,6 +9,7 @@ import TarjetaServicio from '../../components/TarjetaServicio.astro';
 import PasosFoto from '../../components/PasosFoto.astro';
 import SelectorVideos from '../../components/SelectorVideos.astro';
 import { relacionados } from '../../lib/catalogo';
+import { aHtml } from '../../lib/markdown';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -27,7 +27,7 @@ interface Props {
 const { servicio, relacionados: otros } = Astro.props;
 const d = servicio.data;
 const sitio = await obtenerSitio();
-const html = d.descripcion ? await marked.parse(d.descripcion) : '';
+const html = d.descripcion ? await aHtml(d.descripcion) : '';
 const wa = enlaceWhatsApp(sitio.whatsapp, `Hola, tengo una consulta sobre el servicio: ${d.titulo}`);
 const jsonld = {
   '@context': 'https://schema.org',

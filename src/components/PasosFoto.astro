@@ -10,7 +10,7 @@ const { pasos, ancho } = Astro.props;
 ---
 
 {/* En celular, foto a la izquierda y texto al lado: los pasos se leen seguidos. */}
-<ol role="list" class:list={['grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-10', ancho && 'lg:grid-cols-4']}>
+<ol role="list" class:list={['grid gap-x-6 gap-y-6 sm:grid-cols-2 sm:gap-y-10 print:grid-cols-4 print:gap-4', ancho && 'lg:grid-cols-4']}>
   {
     pasos.map((p, i) => (
       <li class="grid grid-cols-[8.5rem_1fr] items-center gap-4 sm:block">

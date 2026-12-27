@@ -80,6 +80,10 @@ El token es una clave que permite al CMS guardar cambios.
 
 **CMS online** (cuando la web ya esté publicada): abra `https://www.extintorescapeloperu.com.pe/admin/` → **Sign In with Token** → pegue el token. Cada vez que guarde, la web se actualiza sola en unos minutos. No lo use en computadoras ajenas.
 
+**Artículos programados:** si un artículo del blog tiene fecha futura, aparece solo ese día, poco después de medianoche. Si el repositorio pasa 60 días sin cambios, GitHub apaga esa tarea: se vuelve a encender en la pestaña **Actions → Deploy → Enable workflow**, o guardando cualquier cambio.
+
+El programa del panel es una copia propia en una versión fija (`public/admin/cms-5.14.0/`). Para actualizarlo, en la carpeta del proyecto ejecute `node scripts/actualizar-panel.mjs VERSIÓN` y pruebe el panel en su computadora antes de publicar.
+
 **CMS en su computadora** (no necesita token; requiere [Node.js](https://nodejs.org) 22 o superior):
 
 ```powershell

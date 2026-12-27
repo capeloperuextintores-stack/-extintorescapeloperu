@@ -17,7 +17,7 @@ const enlace =
   'relative inline-flex h-9 items-center gap-2 px-2.5 text-sm hover:bg-accion-hover focus-visible:-outline-offset-3 focus-visible:outline-white before:absolute before:inset-x-0 before:top-0 before:-bottom-2 before:z-50 before:content-[""]';
 ---
 
-<div data-barra data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class="hidden bg-accion text-white xl:block">
+<div role="region" aria-label="Contacto y horario" data-barra data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class="hidden bg-accion text-white xl:block">
   <div class="mx-auto grid h-9 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-6 lg:px-8">
     <div class="flex items-center">
       <a href={`tel:+51${tel.replace(/\s/g, '')}`} class={enlace} aria-label={`Llamar al ${tel}`}>

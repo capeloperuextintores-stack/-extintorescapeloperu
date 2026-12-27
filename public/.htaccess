@@ -24,6 +24,12 @@ RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-porta
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Ninguna otra web puede mostrar esta dentro de un marco.
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Content-Security-Policy "frame-ancestors 'self'"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Siempre por https, seis meses. El navegador lo ignora si llega por http.
+  Header set Strict-Transport-Security "max-age=15552000"
 
   # Caché larga solo para /_astro/: sus nombres llevan hash y cambian con el contenido.
   <IfModule mod_setenvif.c>

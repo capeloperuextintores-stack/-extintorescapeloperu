@@ -2,22 +2,43 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MigasDePan from '../components/MigasDePan.astro';
+import Icono from '../components/Icono.astro';
 import TarjetaGuia from '../components/TarjetaGuia.astro';
 import { ancla, publicado } from '../lib/blog';
-import { obtenerSitio } from '../lib/sitio';
+import { jsonLd } from '../lib/seo';
+import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
-// shortcut: sin paginación; agregarla cuando haya más de 24 posts.
 const posts = (await getCollection('blog', ({ data }) => publicado(data))).sort(
   (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
 );
-const [reciente, ...resto] = posts;
+const [reciente] = posts;
+const blogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Blog de ${sitio.nombre_comercial}`,
+  url: new URL('/blog/', Astro.site).href,
+  inLanguage: 'es-PE',
+  blogPost: posts.map(({ id, data }) => ({
+    '@type': 'BlogPosting',
+    headline: data.titulo,
+    description: data.resumen,
+    url: new URL(`/blog/${id}/`, Astro.site).href,
+    datePublished: data.fecha.toISOString().slice(0, 10),
+    dateModified: (data.actualizado ?? data.fecha).toISOString().slice(0, 10),
+    ...(data.imagen && { image: new URL(data.imagen, Astro.site).href }),
+  })),
+};
+/** Guías por página, además de las tres de la portada: doce llenan filas de dos y de tres. */
+const porPagina = 12;
+const boton =
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-borde-campo bg-superficie px-3 font-semibold tabular-nums transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white';
 const temas = [...new Set(posts.flatMap((p) => p.data.tema ?? []))];
 const chip =
   'inline-flex min-h-11 cursor-pointer items-center rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors duration-200 hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
 ---
 
-<Base titulo={`Blog | ${sitio.nombre_comercial}`} descripcion="Guías breves sobre extintores: clases de fuego, mantenimiento, recarga y cómo usarlos.">
+<Base titulo={`Blog | ${sitio.nombre_comercial}`} descripcion="Guías breves sobre extintores: clases de fuego, mantenimiento, recarga y cómo usarlos." imagen={reciente?.data.imagen} imagenAlt={reciente?.data.imagen_alt}>
   <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }]} />
   <h1 class="tipo-titulo mt-4 text-marca">Blog</h1>
   <p class="tipo-entradilla mt-3">Guías breves para elegir, mantener y usar bien un extintor.</p>
@@ -26,62 +47,81 @@ const chip =
     !reciente ? (
       <p class="mt-10">Pronto publicaremos guías sobre extintores.</p>
     ) : (
-      <>
-        {temas.length > 1 && (
-          <fieldset data-filtro class="mt-6">
-            <legend class="sr-only">Filtrar por tema</legend>
-            <div class="flex flex-wrap gap-2">
-              {['', ...temas].map((t) => (
-                <label class="relative">
-                  <input type="radio" name="tema" value={t && ancla(t)} checked={!t} class="peer sr-only" />
-                  <span class={chip}>{t || 'Todas'}</span>
-                </label>
-              ))}
-            </div>
-            <p aria-live="polite" data-conteo class="sr-only" />
-          </fieldset>
-        )}
-        <div data-tema={ancla(reciente.data.tema ?? '')} class="mt-6"><TarjetaGuia post={reciente} destacada /></div>
-        {resto.length > 0 && (
-          <ul role="list" class:list={['mt-6 grid gap-6 sm:grid-cols-2', resto.length > 2 && 'lg:grid-cols-3']}>
-            {resto.map((p) => (
-              <li data-tema={ancla(p.data.tema ?? '')}><TarjetaGuia post={p} /></li>
-            ))}
-          </ul>
-        )}
-      </>
+      <div data-lista={porPagina} class="scroll-mt-24">
+        <div data-filtro class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <form role="search" class="w-full sm:w-80">
+            <label class="relative block">
+              <span class="sr-only">Buscar en el blog</span>
+              <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
+              <input type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar una guía" class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie pr-3 pl-11 placeholder:text-tinta-suave" />
+            </label>
+          </form>
+          {temas.length > 1 && (
+            <fieldset data-temas class="min-w-0">
+              <legend class="sr-only">Filtrar por tema</legend>
+              <div class="flex flex-wrap gap-2">
+                {['', ...temas].map((t) => (
+                  <label class="relative">
+                    <input type="radio" name="tema" value={t && ancla(t)} checked={!t} class="peer sr-only" />
+                    <span class={chip}>{t || 'Todas'}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+        </div>
+        <p data-conteo tabindex="-1" aria-live="polite" class="cifras mt-5 text-tinta-suave focus:outline-none">
+          {posts.length === 1 ? '1 guía' : `${posts.length} guías`}
+        </p>
+        <div data-vacio hidden class="mt-5 rounded-lg border border-linea bg-superficie p-6">
+          <p data-vacio-texto class="tipo-tarjeta text-tinta" />
+          <p class="mt-1 text-tinta-suave">Pruebe con otra palabra o pregúntenos directamente.</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" data-ver-todas class="inline-flex min-h-12 cursor-pointer items-center rounded-full bg-marca px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca-oscuro">Ver todas las guías</button>
+            <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola')} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo px-6 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+              <Icono name="whatsapp" class="size-5" />
+              Preguntar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+            </a>
+          </div>
+        </div>
+
+        <ul role="list" data-portada={posts.length >= 3 ? '' : undefined} class="group/lista mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
+          {posts.map((p, i) => (
+            <li
+              data-guia={p.id}
+              data-tema={ancla(p.data.tema ?? '')}
+              data-extra={i >= porPagina + 3 ? '' : undefined}
+              class:list={[
+                'lg:col-span-4',
+                i === 0 && 'group-data-portada/lista:sm:col-span-2 lg:group-data-portada/lista:col-span-7 lg:group-data-portada/lista:row-span-2',
+                (i === 1 || i === 2) && 'lg:group-data-portada/lista:col-span-5',
+              ]}
+            >
+              <TarjetaGuia post={p} puesto={i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} />
+            </li>
+          ))}
+        </ul>
+
+        <nav data-paginas data-boton={boton} hidden aria-label="Páginas del blog" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <a data-anterior href="/blog/" class={boton} aria-label="Página anterior"><Icono name="chevron-left" class="size-5" /></a>
+          <ul role="list" class="flex flex-wrap items-center gap-2" />
+          <a data-siguiente href="/blog/" class={boton} aria-label="Página siguiente"><Icono name="chevron-right" class="size-5" /></a>
+        </nav>
+      </div>
     )
   }
+  <script type="application/ld+json" is:inline set:html={jsonLd(blogLd)} />
 </Base>
 
-<script>
-  const filtro = document.querySelector<HTMLFieldSetElement>('[data-filtro]');
-  if (filtro) {
-    const opciones = [...filtro.querySelectorAll<HTMLInputElement>('input')];
-    const guias = [...document.querySelectorAll<HTMLElement>('[data-tema]')];
-    const conteo = filtro.querySelector<HTMLElement>('[data-conteo]')!;
-    const aplicar = (tema: string) => {
-      for (const g of guias) g.hidden = !!tema && g.dataset.tema !== tema;
-      const n = guias.filter((g) => !g.hidden).length;
-      conteo.textContent = n === 1 ? '1 guía' : `${n} guías`;
-    };
-    const deLaUrl = () => {
-      const pedido = new URLSearchParams(location.search).get('tema');
-      const opcion = opciones.find((o) => o.value === pedido) ?? opciones[0];
-      opcion.checked = true;
-      if (opcion.value) aplicar(opcion.value);
-      else for (const g of guias) g.hidden = false;
-    };
-    filtro.addEventListener('change', (e) => {
-      const { value } = e.target as HTMLInputElement;
-      aplicar(value);
-      const url = new URL(location.href);
-      if (value) url.searchParams.set('tema', value);
-      else url.searchParams.delete('tema');
-      history.replaceState(null, '', url);
-    });
-    // Al volver atrás el navegador repone los botones: manda la dirección.
-    addEventListener('pageshow', deLaUrl);
-    deLaUrl();
+<style>
+  /* Antes de que cargue el código, solo la primera página: así la lista no se encoge a la vista. */
+  @media (scripting: enabled) {
+    [data-lista]:not([data-lista-js]) [data-extra] {
+      display: none;
+    }
   }
+</style>
+
+<script>
+  import '../scripts/blog.ts';
 </script>

@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { marked } from 'marked';
 import Base from '../../../layouts/Base.astro';
 import MigasDePan from '../../../components/MigasDePan.astro';
 import Icono from '../../../components/Icono.astro';
@@ -14,6 +13,7 @@ import TarjetaProducto from '../../../components/TarjetaProducto.astro';
 import { agruparPorCategoria, agruparEspecificaciones, detallesProducto, familiaDe, modelosPorFamilia, opcionesVendidas, relacionados, sinModelos } from '../../../lib/catalogo';
 import { contarPublico, opcionesDePublico, primerosPorPublico, PUBLICOS, publicosDe, type Publico } from '../../../lib/publico';
 import { esRecorte, razonFoto } from '../../../lib/fotos';
+import { aHtml } from '../../../lib/markdown';
 import { enlaceWhatsApp, obtenerSitio } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -60,7 +60,7 @@ const tablas = modelos.length > 0
   ? agruparEspecificaciones(guia.length > 0 ? [] : (d.especificaciones ?? []))
   : agruparEspecificaciones([...propios.slice(9), ...(d.especificaciones ?? []).filter((f) => f.grupo)]);
 const preguntar = enlaceWhatsApp(sitio.whatsapp, `Hola, Extintores Capelo. Quisiera más detalles de: ${d.titulo}`);
-const html = d.descripcion ? (marked.parse(d.descripcion, { async: false }) as string) : '';
+const html = d.descripcion ? await aHtml(d.descripcion) : '';
 const origen = d.origen && d.origen !== 'No aplica' ? d.origen : undefined;
 const jsonld = {
   '@context': 'https://schema.org',

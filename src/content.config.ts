@@ -439,6 +439,12 @@ const blog = defineCollection({
       pasos_servicio: opc(reference('servicios')),
       // El primer video de `pasos_servicio`, debajo de los pasos.
       con_video: z.boolean().optional(),
+      // Lista que el lector marca e imprime. [[lista]] en una línea sola dice dónde va; sin la marca, al final.
+      lista_titulo: opc(z.string()),
+      lista: z.array(z.string().max(90)).max(12).default([]),
+      // Tarjetas para cotizar, debajo del artículo.
+      productos_titulo: opc(z.string()),
+      productos: z.array(reference('productos')).max(8).default([]),
       // Bloque final; sin ellos, el texto general.
       cierre_titulo: opc(z.string()),
       cierre_texto: opc(z.string()),
@@ -448,8 +454,14 @@ const blog = defineCollection({
     })
     .superRefine(conAlt)
     .superRefine((d, ctx) => {
-      if (tieneMarca(d.cuerpo) && !d.pasos_servicio) {
+      if (tieneMarca(d.cuerpo, 'pasos') && !d.pasos_servicio) {
         ctx.addIssue({ code: 'custom', path: ['pasos_servicio'], message: 'El cuerpo tiene [[pasos]]: elija de qué servicio salen los pasos con foto' });
+      }
+      if (tieneMarca(d.cuerpo, 'lista') && !d.lista.length) {
+        ctx.addIssue({ code: 'custom', path: ['lista'], message: 'El cuerpo tiene [[lista]]: escriba los puntos de la lista de revisión' });
+      }
+      if (/!\[\s*\]\(/.test(d.cuerpo)) {
+        ctx.addIssue({ code: 'custom', path: ['cuerpo'], message: 'Una foto del cuerpo no tiene descripción (texto alternativo)' });
       }
       if (!!d.cierre_boton !== !!d.cierre_enlace) {
         ctx.addIssue({ code: 'custom', path: ['cierre_enlace'], message: 'El botón final necesita texto y enlace' });

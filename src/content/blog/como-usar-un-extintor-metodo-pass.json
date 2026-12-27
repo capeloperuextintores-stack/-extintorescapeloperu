@@ -5,7 +5,7 @@
   "titulo": "Cómo usar un extintor: el método PASS",
   "fecha": "2026-12-15",
   "resumen": "Los cuatro pasos del método PASS para usar un extintor portátil y qué hacer si el fuego crece.",
-  "cuerpo": "En un incendio pequeño, saber usar el extintor hace la diferencia. El método PASS resume los cuatro pasos en una sola palabra fácil de recordar.\n\n## Antes de empezar\n\nUse el extintor solo si el fuego es pequeño, tiene una salida despejada a su espalda y el extintor es el adecuado para ese tipo de fuego. Si tiene dudas, no se arriesgue: evacúe.\n\n## Los cuatro pasos\n\n[[pasos]]\n\nEl nombre PASS viene del inglés: *pull* (jalar), *aim* (apuntar), *squeeze* (oprimir) y *sweep* (barrer, de lado a lado).\n\n## A qué distancia\n\nColóquese a unos 2 o 3 metros del fuego. Si el fuego se reduce, puede acercarse con cuidado, sin perder de vista su salida.\n\n## Revise el extintor antes de la emergencia\n\nEl método solo funciona si el extintor está en condiciones. Ubique dónde están los extintores de su casa o negocio, verifique que el manómetro marque en verde y que nada bloquee el acceso. Los de CO2 no llevan manómetro: su carga se controla por peso, así que revise en la tarjeta de control cuándo se pesó por última vez. Conozca también qué clases de fuego cubre cada uno, porque usar uno inadecuado puede empeorar la situación.\n\n## Cuándo evacuar\n\nSi el fuego crece, si hay mucho humo o si el extintor se agota y las llamas siguen, deje de intentar apagarlo. Salga, cierre la puerta si puede hacerlo sin riesgo y llame a los bomberos al 116.\n\n## Después de usarlo\n\nAunque haya usado solo una parte, el extintor debe recargarse antes de volver a colocarlo en su lugar. Mientras tanto, no lo deje como si estuviera listo para usarse.\n\n## Practicar es parte de la prevención\n\nLeer los pasos ayuda, pero practicar ayuda más. Una capacitación en uso y manejo de extintores permite que usted y su personal ensayen el procedimiento antes de una emergencia.",
+  "cuerpo": "En un incendio pequeño, saber usar el extintor hace la diferencia. El método PASS resume los cuatro pasos en una sola palabra fácil de recordar.\n\n## Antes de empezar\n\n> **Atención:** Use el extintor solo si el fuego es pequeño, tiene una salida despejada a su espalda y el extintor es el adecuado para ese tipo de fuego. Si tiene dudas, no se arriesgue: evacúe.\n\n## Los cuatro pasos\n\n[[pasos]]\n\nEl nombre PASS viene del inglés: *pull* (jalar), *aim* (apuntar), *squeeze* (oprimir) y *sweep* (barrer, de lado a lado).\n\n## A qué distancia\n\nColóquese a unos 2 o 3 metros del fuego. Si el fuego se reduce, puede acercarse con cuidado, sin perder de vista su salida.\n\n## Revise el extintor antes de la emergencia\n\nEl método solo funciona si el extintor está en condiciones. Ubique dónde están los extintores de su casa o negocio, verifique que el manómetro marque en verde y que nada bloquee el acceso. Los de CO2 no llevan manómetro: su carga se controla por peso, así que revise en la tarjeta de control cuándo se pesó por última vez. Conozca también qué clases de fuego cubre cada uno, porque usar uno inadecuado puede empeorar la situación.\n\n## Cuándo evacuar\n\n> **Peligro:** Si el fuego crece, si hay mucho humo o si el extintor se agota y las llamas siguen, deje de intentar apagarlo. Salga, cierre la puerta si puede hacerlo sin riesgo y llame a los bomberos al 116.\n\n## Después de usarlo\n\nAunque haya usado solo una parte, el extintor debe recargarse antes de volver a colocarlo en su lugar. Mientras tanto, no lo deje como si estuviera listo para usarse.\n\n## Practicar es parte de la prevención\n\nLeer los pasos ayuda, pero practicar ayuda más. Una capacitación en uso y manejo de extintores permite que usted y su personal ensayen el procedimiento antes de una emergencia.",
   "pasos_servicio": "uso-y-manejo-de-extintores",
   "tema": "Uso del extintor",
   "con_video": true,
@@ -21,5 +21,11 @@
   ],
   "destacado": true,
   "imagen_foco": "Arriba a la izquierda",
-  "borrador": false
+  "borrador": false,
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "gabinete-metalico-6-kg",
+    "pedestal-metalico-de-piso"
+  ]
 }

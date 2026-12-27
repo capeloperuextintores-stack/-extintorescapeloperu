@@ -679,22 +679,26 @@ collections:
     fields:
       - { name: titulo, label: Título, widget: string }
       - { name: tema, label: Tema, widget: select, required: false, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas] }
-      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Con una fecha futura no se muestra todavía: aparece con el primer cambio que se publique desde ese día.' }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Con una fecha futura se publica sola ese día, en la madrugada.' }
       - { name: actualizado, label: Última actualización, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: Póngala cuando corrija el contenido de un artículo ya publicado }
       - name: resumen
         label: Resumen
         widget: text
         pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres']
       - { name: destacado, label: Mostrar en el inicio como importante, widget: boolean, required: false, default: false, hint: "El inicio muestra 4 artículos: primero los marcados aquí y, si faltan, los más recientes" }
-      - { name: puntos, label: Lo esencial (para el inicio), label_singular: Punto, widget: list, required: false, max: 3, hint: "Hasta 3 frases de 45 caracteres. Sin ellas se muestra el resumen", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,45}$', 'Máximo 45 caracteres'] } }
+      - { name: puntos, label: Lo esencial (en el inicio y al comenzar el artículo), label_singular: Punto, widget: list, required: false, max: 3, hint: "Hasta 3 frases de 45 caracteres. Sin ellas se muestra el resumen", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,45}$', 'Máximo 45 caracteres'] } }
       - { name: imagen, label: Imagen, widget: image, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-      - { name: imagen_foco, label: Dónde está lo importante de la foto, widget: select, required: false, options: [Centro, Izquierda, Derecha, Arriba, Arriba a la izquierda, Arriba a la derecha], hint: "El inicio recorta la foto. Elija dónde está la cara o el extintor" }
+      - { name: imagen_foco, label: Dónde está lo importante de la foto, widget: select, required: false, options: [Centro, Izquierda, Derecha, Arriba, Arriba a la izquierda, Arriba a la derecha], hint: "El inicio y la lista del blog recortan la foto. Elija dónde está la cara o el extintor" }
       - { name: autor, label: Autor, widget: string, required: false }
-      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo. Sin esa marca, van al final." }
+      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo. Sin esa marca, van al final. Para un cuadro de aviso, use una cita que empiece con Peligro:, Atención: o Consejo:. En una tabla con columnas A, B, C, D y K salen los símbolos de cada clase; escriba Sí o No en las celdas." }
       - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false, hint: "Obligatorio si el cuerpo tiene [[pasos]]" }
       - { name: con_video, label: Mostrar también el primer video de ese servicio, widget: boolean, required: false, default: false }
+      - { name: lista_titulo, label: Título de la lista de revisión, widget: string, required: false, hint: "Si se deja vacío: Lista de revisión" }
+      - { name: lista, label: Lista de revisión (se marca e imprime), label_singular: Punto, widget: list, required: false, max: 12, hint: "Escriba [[lista]] en una línea sola del cuerpo para elegir dónde va. Sin esa marca, va al final.", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,90}$', 'Máximo 90 caracteres'] } }
+      - { name: productos_titulo, label: Título de los productos, widget: string, required: false, hint: "Si se deja vacío: Productos para esta guía" }
+      - { name: productos, label: Productos para cotizar, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "Salen debajo del artículo, con botón Cotizar. Lo mejor son 4. Un producto principal con modelos muestra «Ver modelos» en vez de Cotizar. Cada comprador ve solo los suyos (cliente final o distribuidor)." }
       - { name: cierre_titulo, label: Título del bloque final, widget: string, required: false, hint: "Si se deja vacío: ¿Necesita extintores o una recarga?" }
       - { name: cierre_texto, label: Texto del bloque final, widget: text, required: false }
       - { name: cierre_boton, label: Texto del botón final, widget: string, required: false, hint: "Si se deja vacío: Pedir cotización" }

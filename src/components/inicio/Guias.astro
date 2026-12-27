@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import TituloFuego from './TituloFuego.astro';
-import { ancla, minutosLectura, paraPortada, publicado } from '../../lib/blog';
+import { ancla, minutosLectura, paraPortada, publicado, estiloFoco } from '../../lib/blog';
 
 interface Props {
   titulo: string;
@@ -19,7 +19,6 @@ const guias = paraPortada(posts, 4);
 const cuenta = new Map<string, number>();
 for (const { data } of posts) if (data.tema) cuenta.set(data.tema, (cuenta.get(data.tema) ?? 0) + 1);
 const temas = [...cuenta];
-const foco = { Centro: undefined, Izquierda: '12% 50%', Derecha: '88% 50%', Arriba: '50% 8%', 'Arriba a la izquierda': '12% 8%', 'Arriba a la derecha': '88% 8%' };
 ---
 
 {
@@ -33,7 +32,7 @@ const foco = { Centro: undefined, Izquierda: '12% 50%', Derecha: '88% 50%', Arri
             <article data-activa={i === 0 ? '' : undefined} class="guia relative flex min-w-0 overflow-hidden rounded-lg bg-superficie text-tinta">
               <div class="foto shrink-0 overflow-hidden bg-marca-oscuro">
                 {d.imagen ? (
-                  <Foto src={d.imagen} alt="" width="1280" height="720" loading="lazy" sizes="(min-width: 64rem) 640px, 100vw" class="size-full object-cover" style={d.imagen_foco && foco[d.imagen_foco] && `object-position:${foco[d.imagen_foco]}`} />
+                  <Foto src={d.imagen} alt="" width="1280" height="720" loading="lazy" sizes="(min-width: 64rem) 640px, 100vw" class="size-full object-cover" style={estiloFoco(d.imagen_foco)} />
                 ) : (
                   <span class="grid size-full place-items-center text-white"><Icono name="newspaper" class="size-10" /></span>
                 )}
