@@ -1,14 +1,14 @@
 {
   "categoria": "accesorios",
   "tipo": "Accesorio",
-  "titulo": "Pitón de policarbonato de 1.5\"",
+  "titulo": "Pitón de policarbonato de 1.5\" para manguera contra incendio",
   "titulo_corto": "Policarbonato 1.5\"",
   "familia": "pitones",
   "publico": [
     "Cliente final",
     "Distribuidor"
   ],
-  "resumen": "Pitón rociador de policarbonato para manguera contra incendio de 1.5 pulgadas.",
+  "resumen": "Pitón liviano para manguera contra incendio de 1.5 pulgadas. Al girarlo se abre, se regula o se cierra el agua.",
   "especificaciones": [
     {
       "grupo": "",
@@ -19,8 +19,33 @@
       "grupo": "",
       "nombre": "Diámetro",
       "valor": "1.5 pulgadas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Posiciones",
+      "valor": "Cierre, chorro directo y neblina"
+    },
+    {
+      "grupo": "",
+      "nombre": "Protección",
+      "valor": "Aro contra golpes en la boca"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Solo con agua"
     }
   ],
   "orden": 1,
-  "en_menu": false
+  "en_menu": false,
+  "titulo_tarjeta": "Pitón de policarbonato de 1.5\"",
+  "imagen": "/images/uploads/piton-policarbonato.jpg",
+  "imagen_alt": "Pitón rojo de policarbonato para manguera contra incendio, con protector negro en la boca",
+  "imagen_referencia": false,
+  "descripcion": "**Ventajas del policarbonato**\n\n- Resiste bien los golpes.\n- No se oxida ni se corroe con la humedad.\n- Pesa menos que uno de bronce, y se maneja con más facilidad.\n\n**Cómo funciona**\n\nSe enrosca en la punta de la manguera y se regula girando el cuerpo:\n\n- **Cierre:** corta el paso del agua.\n- **Chorro directo:** lanza el agua concentrada, para llegar más lejos.\n- **Neblina:** abre el agua en forma de cono, para enfriar y cubrir más área.\n\n**Precaución**\n\nNo lance agua sobre equipos eléctricos con corriente ni sobre aceite o combustible encendido. Antes de abrir el agua, sujete bien la manguera: el chorro empuja hacia atrás."
 }
