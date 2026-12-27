@@ -1,5 +1,5 @@
 {
-  "titulo": "Extintor PQS vacío de 2 kg",
+  "titulo": "Extintor PQS vacío de 2 kg, con soporte de pared",
   "titulo_corto": "PQS vacío 2 kg",
   "titulo_distribuidor": "Extintor PQS vacío de 2 kg, incluye accesorios",
   "categoria": "extintores-portatiles",
@@ -7,9 +7,9 @@
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Extintor PQS de 2 kg, vacío y sin manguera, para recargar y vender. Incluye boquilla, manómetro y soporte metálico.",
-  "imagen": "/images/uploads/pqs-vacio-2-kg.jpg",
-  "imagen_alt": "Extintor rojo vacío de 2 kg sin manguera, con boquilla blanca, manómetro y soporte metálico negro en la base",
+  "resumen": "Extintor PQS de 2 kg, vacío y sin manguera, para recargar y vender. Incluye boquilla, manómetro y soporte metálico de pared.",
+  "imagen": "/images/uploads/pqs-vacio-2-kg-frente.jpg",
+  "imagen_alt": "Extintor rojo vacío de 2 kg con boquilla blanca, manómetro y soporte metálico negro",
   "imagen_referencia": false,
   "clases_fuego": [
     "A",
@@ -32,7 +32,7 @@
     {
       "grupo": "",
       "nombre": "Incluye",
-      "valor": "Válvula, manómetro, boquilla y soporte metálico"
+      "valor": "Válvula, manómetro, boquilla y soporte metálico de pared"
     },
     {
       "grupo": "",
@@ -86,5 +86,15 @@
     }
   ],
   "orden": 2,
-  "en_menu": false
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/pqs-vacio-2-kg-lado.jpg",
+      "alt": "Vista lateral del extintor de 2 kg, sujeto por el cuello y la base con el soporte metálico"
+    },
+    {
+      "imagen": "/images/uploads/pqs-vacio-2-kg-soporte.jpg",
+      "alt": "Vista trasera del extintor de 2 kg, con los dos agujeros del soporte metálico para fijarlo a la pared"
+    }
+  ]
 }

@@ -8,8 +8,8 @@
     "Distribuidor"
   ],
   "resumen": "Extintor PQS de 12 kg, vacío y en su caja, para recargar y vender. Incluye manguera, manómetro, correa portamanguera y gancho de pared.",
-  "imagen": "/images/uploads/pqs-vacio-12-kg-caja.jpg",
-  "imagen_alt": "Extintor rojo vacío de 12 kg junto a su caja de cartón",
+  "imagen": "/images/uploads/pqs-vacio-12-kg.jpg",
+  "imagen_alt": "Extintor rojo vacío de 12 kg con manguera, manómetro, correa portamanguera y gancho de pared",
   "imagen_referencia": false,
   "clases_fuego": [
     "A",
@@ -75,12 +75,12 @@
       "valor": "-20 ºC a +60 ºC"
     }
   ],
-  "orden": 6,
+  "orden": 8,
   "en_menu": false,
   "galeria": [
     {
-      "imagen": "/images/uploads/pqs-vacio-12-kg.jpg",
-      "alt": "Extintor rojo vacío de 12 kg con manguera, manómetro, correa portamanguera y gancho de pared"
+      "imagen": "/images/uploads/pqs-vacio-12-kg-caja.jpg",
+      "alt": "Extintor rojo vacío de 12 kg junto a su caja de cartón"
     }
   ]
 }

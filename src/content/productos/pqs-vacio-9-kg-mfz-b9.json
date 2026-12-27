@@ -1,0 +1,91 @@
+{
+  "titulo": "Extintor PQS vacío de 9 kg, modelo MFZ-B9",
+  "titulo_corto": "PQS vacío 9 kg MFZ-B9",
+  "titulo_distribuidor": "Extintor PQS vacío de 9 kg, modelo MFZ-B9 bajo",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-vacio",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Modelo bajo, de 180 mm de diámetro. Vacío y en su caja, con manguera, manómetro, correa portamanguera y gancho de pared.",
+  "imagen": "/images/uploads/pqs-vacio-9-kg.jpg",
+  "imagen_alt": "Extintor rojo vacío de 9 kg con manguera, manómetro, correa portamanguera y gancho de pared",
+  "imagen_referencia": false,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "MFZ-B9 (bajo)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "180 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Empaque",
+      "valor": "Caja de cartón individual"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Manguera con boquilla, manómetro, correa portamanguera y gancho de pared"
+    },
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Propulsor para la recarga",
+      "valor": "Nitrógeno seco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de trabajo",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de ensayo",
+      "valor": "600 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero carbono #45 de 1.6 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-20 ºC a +60 ºC"
+    }
+  ],
+  "orden": 6,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/pqs-vacio-9-kg-caja.jpg",
+      "alt": "Extintor rojo vacío de 9 kg junto a su caja de cartón"
+    }
+  ]
+}

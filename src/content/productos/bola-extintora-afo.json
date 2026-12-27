@@ -1,5 +1,5 @@
 {
-  "titulo": "Extintor automático Fireball AFO 1.5 kg",
+  "titulo": "Extintor automático Fireball AFO 1.3 kg",
   "titulo_corto": "Bola extintora AFO",
   "categoria": "extintores-portatiles",
   "publico": [
@@ -27,7 +27,7 @@
     {
       "grupo": "",
       "nombre": "Peso",
-      "valor": "1.5 kg"
+      "valor": "1.3 kg"
     },
     {
       "grupo": "",
@@ -67,6 +67,10 @@
   ],
   "descripcion": "Extintor en forma de bola para fuegos pequeños. Se deja fijo sobre el punto de riesgo y se activa solo cuando lo toca la llama, aunque no haya nadie cerca. También se puede lanzar o hacer rodar hacia el fuego.\n\n## Dónde se usa\n\n- Tableros eléctricos.\n- Cocinas.\n- Vehículos.\n- Oficinas, talleres y almacenes.\n\n## Tenga en cuenta\n\n- Es de un solo uso: se reemplaza después de activarse o al vencer.\n- Es para fuegos pequeños. Complementa a los extintores portátiles, no los reemplaza.\n- Protéjalo del agua, la lluvia y la humedad.",
   "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-afo-cajas.jpg",
+      "alt": "Bola extintora AFO en su soporte negro, sobre dos cajas naranjas que muestran el frente y las cinco ventajas del producto"
+    },
     {
       "imagen": "/images/uploads/galeria-afo-caja.jpg",
       "alt": "Bola extintora AFO en su soporte negro, junto a su caja"

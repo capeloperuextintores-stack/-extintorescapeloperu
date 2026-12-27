@@ -8,9 +8,9 @@
     "Distribuidor"
   ],
   "resumen": "Extintor PQS de 4 kg, vacío, para recargar y vender. Incluye manguera, manómetro, correa portamanguera y gancho de pared.",
-  "imagen": "/images/uploads/pareja-pqs.jpg",
-  "imagen_alt": "Extintor rojo portátil de polvo químico seco con manguera y manómetro",
-  "imagen_referencia": true,
+  "imagen": "/images/uploads/pqs-vacio-4-kg.jpg",
+  "imagen_alt": "Extintor rojo vacío de 4 kg con manguera, manómetro, correa portamanguera y gancho de pared",
+  "imagen_referencia": false,
   "clases_fuego": [
     "A",
     "B",
