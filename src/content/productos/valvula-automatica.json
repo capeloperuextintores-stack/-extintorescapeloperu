@@ -1,0 +1,50 @@
+{
+  "titulo": "Válvula para extintor automático PQS ABC, tipo rociador",
+  "titulo_corto": "Válvula automática",
+  "categoria": "accesorios",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Válvula tipo rociador con ampolla de vidrio, para extintores automáticos asiáticos de PQS ABC. Se activa sola con el calor.",
+  "tipo": "Accesorio",
+  "en_menu": false,
+  "orden": 10,
+  "familia": "valvulas-para-extintor",
+  "titulo_tarjeta": "Válvula para extintor automático",
+  "imagen": "/images/uploads/valvula-automatica.jpg",
+  "imagen_alt": "Válvula de extintor automático con ampolla roja, deflector metálico y manómetro",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "PQS ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Tipo",
+      "valor": "Rociador (sprinkler) con ampolla de vidrio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Activación",
+      "valor": "Automática, por calor"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ampolla",
+      "valor": "Roja, 68 °C según el código de colores"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Manómetro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores compatibles",
+      "valor": "Automáticos asiáticos de PQS ABC"
+    }
+  ],
+  "descripcion": "**Cómo funciona**\n\nLa ampolla de vidrio lleva un líquido que se dilata con el calor. Cuando llega a su temperatura, la ampolla se rompe, la válvula se abre y el extintor descarga el polvo solo.\n\n**Cuándo se cambia**\n\nSiempre que el extintor se haya activado. Al romperse la ampolla, sus piezas salen despedidas y la válvula no se repara: se cambia completa antes de recargar.\n\n**Cuidado al instalarla**\n\nNo golpee la ampolla ni la acerque a una fuente de calor: si se rompe, el extintor se descarga."
+}
