@@ -1,0 +1,226 @@
+---
+import Icono from './Icono.astro';
+
+/** Visor a pantalla completa para los [data-album]: flechas, teclado, deslizar, miniaturas y acercar. */
+const boton =
+  'grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-noche text-white transition-colors duration-200 hover:bg-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-llama';
+---
+
+<dialog data-visor aria-label="Visor de fotos" class="visor fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none flex-col overflow-hidden bg-noche text-white open:flex">
+  <div class="flex items-center gap-2 p-3 sm:px-5">
+    <p class="min-w-0 grow leading-snug" aria-live="polite">
+      <strong data-pie></strong>
+      <span class="cifras block text-base text-white/80" data-cuenta></span>
+    </p>
+    <button type="button" data-acercar aria-pressed="false" aria-label="Acercar la foto" class={boton}><Icono name="zoom" class="size-6" /></button>
+    <button type="button" data-cerrar aria-label="Cerrar" class={boton}><Icono name="x" class="size-6" /></button>
+  </div>
+  <div class="relative min-h-0 grow touch-none overflow-hidden select-none" data-escena>
+    <img alt="" draggable="false" class="size-full object-contain" />
+    <button type="button" data-paso="-1" aria-label="Foto anterior" class={`${boton} absolute bottom-2 left-3 sm:top-1/2 sm:bottom-auto sm:left-5 sm:-translate-y-1/2`}><Icono name="chevron-left" class="size-7" /></button>
+    <button type="button" data-paso="1" aria-label="Foto siguiente" class={`${boton} absolute right-3 bottom-2 sm:top-1/2 sm:right-5 sm:bottom-auto sm:-translate-y-1/2`}><Icono name="chevron-right" class="size-7" /></button>
+  </div>
+  <div class="tira flex shrink-0 gap-2 overflow-x-auto p-3" role="group" aria-label="Todas las fotos" data-tira></div>
+</dialog>
+
+<style is:global>
+  html:has(.visor[open]) {
+    overflow: hidden;
+  }
+  .visor [data-escena] img {
+    cursor: zoom-in;
+    transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--z, 1));
+  }
+  .visor.cerca [data-escena] img {
+    cursor: grab;
+  }
+  .visor .tira {
+    scrollbar-color: var(--color-borde-campo) var(--color-noche);
+    /* Centra las miniaturas si caben todas; si no, empieza por la primera. */
+    justify-content: safe center;
+  }
+  .visor .tira button {
+    flex: none;
+    width: 5.5rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    opacity: 0.55;
+  }
+  .visor .tira button:is(:hover, [aria-current]) {
+    opacity: 1;
+  }
+  .visor .tira button[aria-current] {
+    outline: 3px solid var(--color-llama);
+    outline-offset: 1px;
+  }
+  .visor .tira img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .visor:not(.arrastra) [data-escena] img {
+      transition: transform 0.35s var(--ease-salida);
+    }
+    /* La foto del mosaico crece hasta ocupar el visor. */
+    ::view-transition-group(foto-visor) {
+      animation-duration: 0.4s;
+      animation-timing-function: var(--ease-salida);
+    }
+  }
+</style>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
+  const escena = visor.querySelector<HTMLElement>('[data-escena]')!;
+  const img = escena.querySelector('img')!;
+  const tira = visor.querySelector<HTMLElement>('[data-tira]')!;
+  const lupa = visor.querySelector<HTMLButtonElement>('[data-acercar]')!;
+  const CERCA = 2.5;
+  let fotos: HTMLAnchorElement[] = [];
+  let actual = 0;
+  let zoom = 1;
+  let x = 0;
+  let y = 0;
+
+  const mover = () => {
+    // La foto no se puede sacar de la pantalla.
+    const topeX = (escena.clientWidth * (zoom - 1)) / 2;
+    const topeY = (escena.clientHeight * (zoom - 1)) / 2;
+    if (zoom > 1) {
+      x = Math.max(-topeX, Math.min(topeX, x));
+      y = Math.max(-topeY, Math.min(topeY, y));
+    }
+    img.style.setProperty('--x', `${x}px`);
+    img.style.setProperty('--y', `${y}px`);
+    img.style.setProperty('--z', `${zoom}`);
+  };
+  /** Acerca hacia el punto tocado, o al centro. */
+  const acercar = (si: boolean, px = 0, py = 0) => {
+    zoom = si ? CERCA : 1;
+    x = si ? -px * (CERCA - 1) : 0;
+    y = si ? -py * (CERCA - 1) : 0;
+    visor.classList.toggle('cerca', si);
+    lupa.setAttribute('aria-pressed', String(si));
+    // De cerca hace falta la copia grande.
+    if (si && img.srcset) img.sizes = '250vw';
+    mover();
+  };
+  const ver = (n: number) => {
+    actual = (n + fotos.length) % fotos.length;
+    const a = fotos[actual];
+    acercar(false);
+    const chica = a.querySelector('img')!;
+    // La vista chica ya está descargada: se ve mientras llega la grande.
+    escena.style.background = `center / contain no-repeat url("${chica.currentSrc}")`;
+    const webp = a.querySelector<HTMLSourceElement>('source[type="image/webp"]');
+    img.removeAttribute('srcset');
+    if (webp) {
+      img.sizes = '100vw';
+      img.srcset = webp.srcset;
+    }
+    img.src = a.href;
+    img.alt = chica.alt;
+    visor.querySelector('[data-pie]')!.textContent = a.dataset.pie ?? '';
+    visor.querySelector('[data-cuenta]')!.textContent = `Foto ${actual + 1} de ${fotos.length}`;
+    [...tira.children].forEach((b, i) => (i === actual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    const b = tira.children[actual] as HTMLElement;
+    tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.clientWidth) / 2 });
+  };
+  const abrir = (enlaces: HTMLAnchorElement[], n: number) => {
+    fotos = enlaces;
+    tira.replaceChildren(
+      ...fotos.map((a, i) => {
+        const b = document.createElement('button');
+        const mini = new Image();
+        mini.src = a.querySelector('img')!.currentSrc || a.href;
+        mini.alt = '';
+        b.type = 'button';
+        b.setAttribute('aria-label', `Ver foto ${i + 1}${a.dataset.pie ? `: ${a.dataset.pie}` : ''}`);
+        b.append(mini);
+        b.addEventListener('click', () => ver(i));
+        return b;
+      }),
+    );
+    const una = fotos.length < 2;
+    tira.hidden = una;
+    visor.querySelectorAll<HTMLElement>('[data-paso]').forEach((p) => (p.hidden = una));
+    const mostrar = () => {
+      visor.showModal();
+      ver(n);
+    };
+    const chica = fotos[n].querySelector('img')!;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return mostrar();
+    chica.style.viewTransitionName = 'foto-visor';
+    const t = document.startViewTransition(() => {
+      chica.style.viewTransitionName = '';
+      mostrar();
+      img.style.viewTransitionName = 'foto-visor';
+    });
+    t.finished.finally(() => (img.style.viewTransitionName = ''));
+  };
+
+  document.querySelectorAll('[data-album]').forEach((album) => {
+    const enlaces = [...album.querySelectorAll('a')];
+    enlaces.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        abrir(enlaces, i);
+      }),
+    );
+  });
+  visor.querySelectorAll<HTMLElement>('[data-paso]').forEach((b) => b.addEventListener('click', () => ver(actual + Number(b.dataset.paso))));
+  visor.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+  lupa.addEventListener('click', () => acercar(zoom === 1));
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') ver(actual + 1);
+    else if (e.key === 'ArrowLeft') ver(actual - 1);
+    else if (e.key === 'Home') ver(0);
+    else if (e.key === 'End') ver(fotos.length - 1);
+    else if (e.key === '+') acercar(true);
+    else if (e.key === '-') acercar(false);
+    else return;
+    e.preventDefault();
+  });
+  // Al volver al mosaico, el foco queda en la última foto vista.
+  visor.addEventListener('close', () => fotos[actual]?.focus());
+
+  // Deslizar cambia de foto; con la foto cerca, la mueve. Un toque sin mover acerca o aleja.
+  let inicio: { x: number; y: number; ox: number; oy: number } | null = null;
+  escena.addEventListener('pointerdown', (e) => {
+    if (e.target !== img || !e.isPrimary || e.button !== 0) return;
+    inicio = { x: e.clientX, y: e.clientY, ox: x, oy: y };
+    img.setPointerCapture(e.pointerId);
+    visor.classList.add('arrastra');
+  });
+  escena.addEventListener('pointermove', (e) => {
+    if (!inicio || !e.isPrimary) return;
+    x = inicio.ox + e.clientX - inicio.x;
+    y = zoom > 1 ? inicio.oy + e.clientY - inicio.y : 0;
+    if (zoom === 1) escena.style.background = '';
+    mover();
+  });
+  const soltar = (e: PointerEvent) => {
+    if (!inicio || !e.isPrimary) return;
+    const dx = e.clientX - inicio.x;
+    const quieto = Math.hypot(dx, e.clientY - inicio.y) < 8;
+    inicio = null;
+    visor.classList.remove('arrastra');
+    if (e.type === 'pointerup' && quieto) {
+      const r = escena.getBoundingClientRect();
+      acercar(zoom === 1, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+    } else if (zoom === 1) {
+      if (e.type === 'pointerup' && Math.abs(dx) > 50 && fotos.length > 1) ver(actual + (dx < 0 ? 1 : -1));
+      else {
+        x = y = 0;
+        mover();
+      }
+    }
+  };
+  escena.addEventListener('pointerup', soltar);
+  escena.addEventListener('pointercancel', soltar);
+  img.addEventListener('load', () => (escena.style.background = ''));
+</script>

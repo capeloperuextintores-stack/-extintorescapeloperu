@@ -15,8 +15,10 @@ interface Props {
   texto?: string;
   pasos: { segundo: number; titulo: string }[];
   transcripcion?: string;
+  /** false: no adelanta la portada (el video no es lo primero que se ve). */
+  primero?: boolean;
 }
-const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion } = Astro.props;
+const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion, primero = true } = Astro.props;
 /** La copia WebP que crea scripts/optimizar-imagenes.mjs: pesa menos y la portada es lo primero que se ve. */
 const ligera = (src?: string, ancho = 1280) => {
   const webp = src?.replace(/\.(jpe?g|png)$/i, `-${ancho}.webp`);
@@ -27,10 +29,10 @@ const posterMovil = ligera(portadaMovil, 640);
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 ---
 
-<figure data-video-pasos class="mt-6">
+<figure data-video-pasos class="mt-4">
   {/* preload="none": el video solo se descarga al darle a reproducir. */}
-  {poster && <link rel="preload" as="image" href={poster} media={movil && '(width >= 40rem)'} fetchpriority="high" />}
-  {movil && posterMovil && <link rel="preload" as="image" href={posterMovil} media="(width < 40rem)" fetchpriority="high" />}
+  {primero && poster && <link rel="preload" as="image" href={poster} media={movil && '(width >= 40rem)'} fetchpriority="high" />}
+  {primero && movil && posterMovil && <link rel="preload" as="image" href={posterMovil} media="(width < 40rem)" fetchpriority="high" />}
   <video
     src={video}
     poster={movil ? undefined : poster}

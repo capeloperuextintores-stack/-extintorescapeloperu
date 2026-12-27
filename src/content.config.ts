@@ -117,6 +117,21 @@ const productos = defineCollection({
     .superRefine(conAlt),
 });
 
+/** Video subido a la web (no de YouTube): servicios y galería. */
+const videoPropio = z
+  .object({
+    titulo: z.string(),
+    video: z.string().regex(/\.mp4$/i, 'El video debe ser MP4'),
+    portada: z.string(),
+    // Vertical, solo para celulares.
+    movil: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
+    portada_movil: opc(z.string()),
+    texto: z.string(),
+    pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).default([]),
+    transcripcion: opc(z.string()),
+  })
+  .refine((v) => !v.movil || v.portada_movil, { path: ['portada_movil'], message: 'portada_movil es obligatoria si hay video vertical' });
+
 const servicios = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/servicios' }),
   schema: z
@@ -131,15 +146,8 @@ const servicios = defineCollection({
       imagen_vertical: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
-      // En la ficha ocupa el lugar de `imagen`, que sigue en las tarjetas.
-      video: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
-      video_portada: opc(z.string()),
-      // Vertical, solo para celulares.
-      video_movil: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
-      video_portada_movil: opc(z.string()),
-      video_texto: opc(z.string()),
-      video_pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).optional(),
-      video_transcripcion: opc(z.string()),
+      // En la ficha ocupan el lugar de `imagen`, que sigue en las tarjetas. Con dos o más salen botones para elegir.
+      videos: z.array(videoPropio).default([]),
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
@@ -148,14 +156,7 @@ const servicios = defineCollection({
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })
-    .superRefine((d, ctx) => {
-      conAlt(d, ctx);
-      for (const campo of ['video_portada', 'video_texto'] as const) {
-        if (d.video && !d[campo]) ctx.addIssue({ code: 'custom', path: [campo], message: `${campo} es obligatorio si hay video` });
-      }
-      if (d.video_movil && !d.video) ctx.addIssue({ code: 'custom', path: ['video'], message: 'video es obligatorio si hay video_movil' });
-      if (d.video_movil && !d.video_portada_movil) ctx.addIssue({ code: 'custom', path: ['video_portada_movil'], message: 'video_portada_movil es obligatorio si hay video_movil' });
-    }),
+    .superRefine(conAlt),
 });
 
 const paginaUnica = (archivo: string) =>
@@ -435,10 +436,12 @@ const galeria = defineCollection({
       fotos: z
         .array(z.object({ imagen: z.string(), alt: z.string().min(1), pie: opc(z.string()) }))
         .default([]),
+      videos_propios: z.array(videoPropio).default([]),
+      // De YouTube.
       videos: z.array(z.object({ titulo: z.string(), url: z.string(), miniatura: opc(z.string()) })).default([]),
     })
     .superRefine((d, ctx) => {
-      if (d.fotos.length === 0 && d.videos.length === 0) {
+      if (d.fotos.length + d.videos.length + d.videos_propios.length === 0) {
         ctx.addIssue({ code: 'custom', message: 'Agregue al menos una foto o un video' });
       }
       d.videos.forEach((v, i) => {

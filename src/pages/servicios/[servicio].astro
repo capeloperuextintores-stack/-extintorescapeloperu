@@ -8,7 +8,7 @@ import Foto from '../../components/Foto.astro';
 import AgregarCotizacion from '../../components/AgregarCotizacion.astro';
 import TarjetaServicio from '../../components/TarjetaServicio.astro';
 import PasosFoto from '../../components/PasosFoto.astro';
-import VideoPasos from '../../components/VideoPasos.astro';
+import SelectorVideos from '../../components/SelectorVideos.astro';
 import { relacionados } from '../../lib/catalogo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
@@ -54,8 +54,8 @@ const jsonld = {
       <h1 class="tipo-titulo text-marca">{d.titulo}</h1>
       <p class="tipo-entradilla mt-3">{d.resumen}</p>
       {
-        d.video ? (
-          <VideoPasos titulo={d.titulo} video={d.video} portada={d.video_portada} movil={d.video_movil} portadaMovil={d.video_portada_movil} texto={d.video_texto} pasos={d.video_pasos ?? []} transcripcion={d.video_transcripcion} />
+        d.videos.length > 0 ? (
+          <SelectorVideos videos={d.videos} />
         ) : d.imagen && (
           <Foto
             sizes="(min-width: 1024px) 700px, 100vw"
