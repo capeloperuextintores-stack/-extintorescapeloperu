@@ -12,5 +12,12 @@
   "cierre_boton": "Ver el servicio de recarga",
   "cierre_enlace": "/servicios/recarga-de-extintores/",
   "actualizado": "2026-12-27",
+  "puntos": [
+    "Cada mes: revíselo usted",
+    "Cada año: mantenimiento con una empresa",
+    "Después de cada uso: recárguelo"
+  ],
+  "destacado": true,
+  "imagen_foco": "Derecha",
   "borrador": false
 }

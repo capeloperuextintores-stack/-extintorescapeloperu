@@ -7,6 +7,7 @@ import Beneficios from '../components/inicio/Beneficios.astro';
 import Casos from '../components/inicio/Casos.astro';
 import Contacto from '../components/inicio/Contacto.astro';
 import Franja from '../components/inicio/Franja.astro';
+import Guias from '../components/inicio/Guias.astro';
 import IndicePagina from '../components/inicio/IndicePagina.astro';
 import Marcas from '../components/inicio/Marcas.astro';
 import Nosotros from '../components/inicio/Nosotros.astro';
@@ -64,6 +65,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     credenciales={sitio.credenciales}
   />
   <Preguntas titulo={inicio.faq_titulo} subtitulo={inicio.faq_subtitulo} temas={inicio.faq_temas} buscadas={inicio.faq_buscadas} whatsapp={wa} />
+  <Guias titulo={inicio.guias_titulo} subtitulo={inicio.guias_subtitulo} />
   <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} servicios={servicios} visitaTexto={inicio.contacto_visita_texto} motivos={inicio.contacto_visita_motivos} />
 
   <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->

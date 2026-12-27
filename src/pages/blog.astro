@@ -3,15 +3,18 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MigasDePan from '../components/MigasDePan.astro';
 import TarjetaGuia from '../components/TarjetaGuia.astro';
-import { publicado } from '../lib/blog';
+import { ancla, publicado } from '../lib/blog';
 import { obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
-// shortcut: sin paginación ni filtro por tema; agregarlos cuando haya más de 24 posts.
+// shortcut: sin paginación; agregarla cuando haya más de 24 posts.
 const posts = (await getCollection('blog', ({ data }) => publicado(data))).sort(
   (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
 );
 const [reciente, ...resto] = posts;
+const temas = [...new Set(posts.flatMap((p) => p.data.tema ?? []))];
+const chip =
+  'inline-flex min-h-11 cursor-pointer items-center rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors duration-200 hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
 ---
 
 <Base titulo={`Blog | ${sitio.nombre_comercial}`} descripcion="Guías breves sobre extintores: clases de fuego, mantenimiento, recarga y cómo usarlos.">
@@ -24,11 +27,25 @@ const [reciente, ...resto] = posts;
       <p class="mt-10">Pronto publicaremos guías sobre extintores.</p>
     ) : (
       <>
-        <div class="mt-8"><TarjetaGuia post={reciente} destacada /></div>
+        {temas.length > 1 && (
+          <fieldset data-filtro class="mt-6">
+            <legend class="sr-only">Filtrar por tema</legend>
+            <div class="flex flex-wrap gap-2">
+              {['', ...temas].map((t) => (
+                <label class="relative">
+                  <input type="radio" name="tema" value={t && ancla(t)} checked={!t} class="peer sr-only" />
+                  <span class={chip}>{t || 'Todas'}</span>
+                </label>
+              ))}
+            </div>
+            <p aria-live="polite" data-conteo class="sr-only" />
+          </fieldset>
+        )}
+        <div data-tema={ancla(reciente.data.tema ?? '')} class="mt-6"><TarjetaGuia post={reciente} destacada /></div>
         {resto.length > 0 && (
           <ul role="list" class:list={['mt-6 grid gap-6 sm:grid-cols-2', resto.length > 2 && 'lg:grid-cols-3']}>
             {resto.map((p) => (
-              <li><TarjetaGuia post={p} /></li>
+              <li data-tema={ancla(p.data.tema ?? '')}><TarjetaGuia post={p} /></li>
             ))}
           </ul>
         )}
@@ -36,3 +53,35 @@ const [reciente, ...resto] = posts;
     )
   }
 </Base>
+
+<script>
+  const filtro = document.querySelector<HTMLFieldSetElement>('[data-filtro]');
+  if (filtro) {
+    const opciones = [...filtro.querySelectorAll<HTMLInputElement>('input')];
+    const guias = [...document.querySelectorAll<HTMLElement>('[data-tema]')];
+    const conteo = filtro.querySelector<HTMLElement>('[data-conteo]')!;
+    const aplicar = (tema: string) => {
+      for (const g of guias) g.hidden = !!tema && g.dataset.tema !== tema;
+      const n = guias.filter((g) => !g.hidden).length;
+      conteo.textContent = n === 1 ? '1 guía' : `${n} guías`;
+    };
+    const deLaUrl = () => {
+      const pedido = new URLSearchParams(location.search).get('tema');
+      const opcion = opciones.find((o) => o.value === pedido) ?? opciones[0];
+      opcion.checked = true;
+      if (opcion.value) aplicar(opcion.value);
+      else for (const g of guias) g.hidden = false;
+    };
+    filtro.addEventListener('change', (e) => {
+      const { value } = e.target as HTMLInputElement;
+      aplicar(value);
+      const url = new URL(location.href);
+      if (value) url.searchParams.set('tema', value);
+      else url.searchParams.delete('tema');
+      history.replaceState(null, '', url);
+    });
+    // Al volver atrás el navegador repone los botones: manda la dirección.
+    addEventListener('pageshow', deLaUrl);
+    deLaUrl();
+  }
+</script>

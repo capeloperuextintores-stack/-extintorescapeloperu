@@ -12,5 +12,11 @@
   "cierre_boton": "Ver el catálogo",
   "cierre_enlace": "/productos/",
   "actualizado": "2026-12-27",
+  "puntos": [
+    "Uso general: PQS ABC",
+    "Equipos eléctricos: CO2, no deja residuo",
+    "Cocinas con aceite: acetato de potasio"
+  ],
+  "destacado": true,
   "borrador": false
 }

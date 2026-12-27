@@ -4,7 +4,7 @@
     {
       "titulo": "Extintor recargado,",
       "titulo_acento": "listo para actuar",
-      "texto": "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10. Se lo entregamos con su tarjeta de control.",
+      "texto": "Recargamos y damos mantenimiento según la NTP 350.043-1 y la NFPA 10. Se lo entregamos con su tarjeta de control.",
       "imagen_alt": "Técnico realizando el mantenimiento de un extintor",
       "imagen_referencia": true,
       "boton_texto": "Programar recarga",
@@ -502,6 +502,8 @@
   ],
   "nosotros_titulo": "Extintores Capelo Perú",
   "nosotros_subtitulo": "Protección contra incendios desde 2007, en Independencia, Lima.",
+  "guias_titulo": "Guías para su seguridad",
+  "guias_subtitulo": "Lo más importante de nuestro blog. Elija una guía y vea lo esencial.",
   "contacto_titulo": "Cotice o agende su visita",
   "contacto_subtitulo": "Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.",
   "contacto_visita_texto": "Visita sin costo: un técnico va a su local, revisa y le dice qué hace falta.",
@@ -530,7 +532,7 @@
   "beneficios": [
     {
       "icono": "clipboard-check",
-      "titulo": "Normas NTP 350.043 y NFPA 10",
+      "titulo": "Normas NTP 350.043-1 y NFPA 10",
       "texto": "Recargamos y damos mantenimiento según estas normas."
     },
     {
@@ -1147,7 +1149,7 @@
       "puntos": [
         "Inspección, limpieza y llenado",
         "Pruebas de presión y revisión final",
-        "Según la NTP 350.043 y la NFPA 10"
+        "Según la NTP 350.043-1 y la NFPA 10"
       ],
       "enlace": "/servicios/recarga-de-extintores/",
       "enlace_texto": "Ver la recarga",

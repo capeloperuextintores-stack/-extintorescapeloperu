@@ -355,6 +355,8 @@ const inicio = defineCollection({
         .default([]),
       nosotros_titulo: z.string(),
       nosotros_subtitulo: opc(z.string()),
+      guias_titulo: z.string(),
+      guias_subtitulo: opc(z.string()),
       contacto_titulo: z.string(),
       contacto_subtitulo: opc(z.string()),
       contacto_visita_texto: opc(z.string()),
@@ -426,6 +428,12 @@ const blog = defineCollection({
       autor: opc(z.string()),
       tema: opc(z.enum(['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas'])),
       actualizado: opc(z.coerce.date()),
+      // Para la sección del blog en el inicio.
+      destacado: z.boolean().optional(),
+      // Cada punto cabe en una línea del panel abierto.
+      puntos: z.array(z.string().max(45)).max(3).default([]),
+      // Dónde está lo importante de la foto, para cuando el panel la recorta.
+      imagen_foco: opc(z.enum(['Centro', 'Izquierda', 'Derecha', 'Arriba', 'Arriba a la izquierda', 'Arriba a la derecha'])),
       // [[pasos]] en una línea sola marca dónde van los pasos con foto de `pasos_servicio`; sin la marca, van al final.
       cuerpo: z.string(),
       pasos_servicio: opc(reference('servicios')),

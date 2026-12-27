@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { indexar, minutosLectura, partirCuerpo, publicado, tieneMarca } from './blog.ts';
+import { indexar, minutosLectura, paraPortada, partirCuerpo, publicado, tieneMarca } from './blog.ts';
 
 test('publicado: oculta borradores y fechas futuras, con la hora de Lima', () => {
   const fecha = new Date('2026-12-15');
@@ -34,4 +34,12 @@ test('indexar: ids sin tildes, únicos y con el texto limpio', () => {
 test('minutosLectura: nunca menos de 1', () => {
   assert.equal(minutosLectura('hola'), 1);
   assert.equal(minutosLectura('a '.repeat(600)), 3);
+});
+
+test('paraPortada: importantes primero, luego recientes, y no cambia la lista original', () => {
+  const p = (id: string, dia: string, destacado?: boolean) => ({ id, data: { fecha: new Date(dia), destacado } });
+  const lista = [p('viejo', '2026-01-01', true), p('medio', '2026-02-01'), p('nuevo', '2026-03-01', false)];
+  assert.deepEqual(paraPortada(lista, 2).map((x) => x.id), ['viejo', 'nuevo']);
+  assert.equal(lista[0].id, 'viejo');
+  assert.equal(paraPortada(lista, 9).length, 3);
 });

@@ -14,5 +14,12 @@
   "cierre_boton": "Ver la capacitación",
   "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/",
   "actualizado": "2026-12-27",
+  "puntos": [
+    "Jale, apunte, oprima y barra",
+    "Colóquese a unos 2 o 3 metros del fuego",
+    "Si el fuego crece, salga y llame al 116"
+  ],
+  "destacado": true,
+  "imagen_foco": "Arriba a la izquierda",
   "borrador": false
 }

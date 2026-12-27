@@ -600,6 +600,8 @@ collections:
                   - { name: imagen_alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }
                   - { name: imagen_completa, label: Mostrar la foto entera (productos con fondo blanco), widget: boolean, required: false }
                   - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: guias_titulo, label: Título de la sección del blog, widget: string }
+          - { name: guias_subtitulo, label: Subtítulo de la sección del blog, widget: string, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
           - { name: contacto_visita_texto, label: "Visita técnica: explicación", widget: string, required: false }
@@ -683,9 +685,12 @@ collections:
         label: Resumen
         widget: text
         pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres']
+      - { name: destacado, label: Mostrar en el inicio como importante, widget: boolean, required: false, default: false, hint: "El inicio muestra 4 artículos: primero los marcados aquí y, si faltan, los más recientes" }
+      - { name: puntos, label: Lo esencial (para el inicio), label_singular: Punto, widget: list, required: false, max: 3, hint: "Hasta 3 frases de 45 caracteres. Sin ellas se muestra el resumen", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,45}$', 'Máximo 45 caracteres'] } }
       - { name: imagen, label: Imagen, widget: image, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - { name: imagen_foco, label: Dónde está lo importante de la foto, widget: select, required: false, options: [Centro, Izquierda, Derecha, Arriba, Arriba a la izquierda, Arriba a la derecha], hint: "El inicio recorta la foto. Elija dónde está la cara o el extintor" }
       - { name: autor, label: Autor, widget: string, required: false }
       - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo. Sin esa marca, van al final." }
       - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false, hint: "Obligatorio si el cuerpo tiene [[pasos]]" }
