@@ -17,16 +17,12 @@ import Preguntas from '../components/inicio/Preguntas.astro';
 import Proceso from '../components/inicio/Proceso.astro';
 import Productos from '../components/inicio/Productos.astro';
 import Servicios from '../components/inicio/Servicios.astro';
-import { agruparPorCategoria } from '../lib/catalogo';
 import { jsonLd, localBusiness } from '../lib/seo';
 import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
 const inicio = (await getEntry('inicio', 'inicio'))!.data;
-const productos = await getCollection('productos');
 const servicios = await getCollection('servicios');
-const porCategoria = agruparPorCategoria(await getCollection('categorias'), productos);
-const categoriasConProductos = [...porCategoria.values()].filter((p) => p.length > 0).length;
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 ---
@@ -60,12 +56,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   />
   <Casos titulo={inicio.casos_titulo} subtitulo={inicio.casos_subtitulo} casos={inicio.casos} numero={sitio.whatsapp} />
   <Opiniones titulo={inicio.opiniones_titulo} opiniones={inicio.opiniones} />
-  <Franja
-    fundacion={sitio.fundacion}
-    productos={productos.length}
-    servicios={servicios.length}
-    categorias={categoriasConProductos}
-  />
+  <Franja fundacion={sitio.fundacion} marcas={inicio.marcas} />
   <Nosotros
     titulo={inicio.nosotros_titulo}
     subtitulo={inicio.nosotros_subtitulo}
