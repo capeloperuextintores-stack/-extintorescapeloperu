@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { fechaLarga } from '../lib/fecha';
+import { minutosLectura } from '../lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** La primera de la lista: foto al lado y título mayor. */
+  destacada?: boolean;
+  /** h3 cuando la lista ya va bajo un h2. */
+  titulo?: 'h2' | 'h3';
+}
+const { post, destacada = false, titulo: Titulo = 'h2' } = Astro.props;
+const d = post.data;
+---
+
+{/* Toda la tarjeta abre el artículo: el enlace del título se estira sobre ella. */}
+<article
+  class:list={[
+    'group relative flex h-full flex-col overflow-hidden rounded-lg border border-linea bg-superficie shadow-suave transition-[box-shadow,translate,border-color] duration-300 ease-salida hover:-translate-y-1 hover:border-marca/30 hover:shadow-elevada has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca motion-reduce:hover:translate-y-0',
+    destacada && 'md:grid md:grid-cols-2 lg:grid-cols-[7fr_5fr]',
+  ]}
+>
+  {d.imagen ? (
+    <Foto
+      src={d.imagen}
+      alt={d.imagen_alt ?? ''}
+      width="1280"
+      height="720"
+      loading={destacada ? 'eager' : 'lazy'}
+      fetchpriority={destacada ? 'high' : undefined}
+      sizes={destacada ? '(min-width: 80rem) 720px, (min-width: 64rem) 58vw, (min-width: 48rem) 50vw, 100vw' : '(min-width: 80rem) 600px, (min-width: 40rem) 50vw, 100vw'}
+      class:list={['aspect-video w-full object-cover', destacada && 'md:aspect-auto md:h-full md:min-h-72']}
+    />
+  ) : (
+    <div class:list={['grid aspect-video w-full place-items-center bg-noche text-white', destacada && 'md:aspect-auto md:h-full md:min-h-72']}>
+      <Icono name="newspaper" class="size-12" />
+    </div>
+  )}
+  <div class:list={['flex flex-1 flex-col gap-3 p-5', destacada && 'md:justify-center lg:p-8']}>
+    <Titulo class:list={[destacada ? 'titulo-guia' : 'tipo-tarjeta']}>
+      <a href={`/blog/${post.id}/`} data-estirado class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
+    </Titulo>
+    <p class="text-tinta-suave">{d.resumen}</p>
+    <p class="cifras flex flex-wrap gap-x-4 gap-y-1 text-base text-tinta-suave">
+      {d.tema && <span class="font-semibold text-tinta">{d.tema}</span>}
+      <time datetime={d.fecha.toISOString().slice(0, 10)}>{fechaLarga(d.fecha)}</time>
+      <span class="inline-flex items-center gap-1.5"><Icono name="clock" class="size-4" />{minutosLectura(d.cuerpo)} min de lectura</span>
+    </p>
+    <span aria-hidden="true" class:list={['inline-flex min-h-11 items-center gap-2 self-start font-semibold text-marca group-hover:underline group-hover:underline-offset-4', !destacada && 'mt-auto']}>
+      Leer la guía
+      <Icono name="arrow-right" class="size-5" />
+    </span>
+  </div>
+</article>

@@ -218,6 +218,8 @@
   .prosa { max-width: 68ch; }
   .prosa > * + * { margin-top: 1rem; }
   .prosa h2 { margin-top: 2.5rem; margin-bottom: 0.75rem; font-size: var(--text-h2); font-weight: 800; font-stretch: 75%; line-height: 1.15; }
+  /* Artículos del blog: subtítulos más bajos que el título; el margen es para el índice, que salta a ellos. */
+  .prosa-guia h2, .titulo-guia { font-size: clamp(1.5rem, 1.35rem + 0.6vw, 2rem); font-weight: 800; font-stretch: 75%; line-height: 1.15; text-wrap: balance; scroll-margin-top: 7rem; }
   .prosa h3 { margin-top: 2rem; margin-bottom: 0.5rem; font-size: var(--text-h3); font-weight: 600; line-height: 1.25; }
   .prosa ul { list-style: disc; padding-left: 1.5rem; }
   .prosa ol { list-style: decimal; padding-left: 1.5rem; }

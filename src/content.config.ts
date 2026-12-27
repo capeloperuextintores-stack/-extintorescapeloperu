@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { idYouTube } from './lib/youtube.ts';
+import { tieneMarca } from './lib/blog.ts';
 
 const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
@@ -423,12 +424,29 @@ const blog = defineCollection({
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
-      // [[pasos]] en una línea sola marca dónde van los pasos con foto de `pasos_servicio`.
+      tema: opc(z.enum(['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas'])),
+      actualizado: opc(z.coerce.date()),
+      // [[pasos]] en una línea sola marca dónde van los pasos con foto de `pasos_servicio`; sin la marca, van al final.
       cuerpo: z.string(),
       pasos_servicio: opc(reference('servicios')),
+      // El primer video de `pasos_servicio`, debajo de los pasos.
+      con_video: z.boolean().optional(),
+      // Bloque final; sin ellos, el texto general.
+      cierre_titulo: opc(z.string()),
+      cierre_texto: opc(z.string()),
+      cierre_boton: opc(z.string()),
+      cierre_enlace: opc(z.string().regex(/^\//, 'El enlace debe empezar con /')),
       borrador: z.boolean().optional(),
     })
-    .superRefine(conAlt),
+    .superRefine(conAlt)
+    .superRefine((d, ctx) => {
+      if (tieneMarca(d.cuerpo) && !d.pasos_servicio) {
+        ctx.addIssue({ code: 'custom', path: ['pasos_servicio'], message: 'El cuerpo tiene [[pasos]]: elija de qué servicio salen los pasos con foto' });
+      }
+      if (!!d.cierre_boton !== !!d.cierre_enlace) {
+        ctx.addIssue({ code: 'custom', path: ['cierre_enlace'], message: 'El botón final necesita texto y enlace' });
+      }
+    }),
 });
 
 const galeria = defineCollection({

@@ -676,7 +676,9 @@ collections:
     sortable_fields: [fecha, titulo]
     fields:
       - { name: titulo, label: Título, widget: string }
-      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { name: tema, label: Tema, widget: select, required: false, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas] }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Con una fecha futura no se muestra todavía: aparece con el primer cambio que se publique desde ese día.' }
+      - { name: actualizado, label: Última actualización, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: Póngala cuando corrija el contenido de un artículo ya publicado }
       - name: resumen
         label: Resumen
         widget: text
@@ -685,8 +687,13 @@ collections:
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - { name: autor, label: Autor, widget: string, required: false }
-      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo." }
-      - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
+      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo. Sin esa marca, van al final." }
+      - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false, hint: "Obligatorio si el cuerpo tiene [[pasos]]" }
+      - { name: con_video, label: Mostrar también el primer video de ese servicio, widget: boolean, required: false, default: false }
+      - { name: cierre_titulo, label: Título del bloque final, widget: string, required: false, hint: "Si se deja vacío: ¿Necesita extintores o una recarga?" }
+      - { name: cierre_texto, label: Texto del bloque final, widget: text, required: false }
+      - { name: cierre_boton, label: Texto del botón final, widget: string, required: false, hint: "Si se deja vacío: Pedir cotización" }
+      - { name: cierre_enlace, label: Enlace del botón final, widget: string, required: false, hint: "Página de esta web, por ejemplo /servicios/recarga-de-extintores/" }
       - { name: borrador, label: Borrador (no se publica), widget: boolean, required: false, default: false }
 
   - name: galeria
