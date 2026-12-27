@@ -565,7 +565,7 @@ collections:
                   - { name: dato, label: Dato grande, widget: string, hint: "Máximo 12 letras. Por ejemplo: 5 años", pattern: ['^.{1,12}$', 'Máximo 12 letras'] }
                   - { name: dato_texto, label: Texto del dato, widget: string, hint: "Máximo 40 letras. Por ejemplo: plazo máximo entre pruebas", pattern: ['^.{1,40}$', 'Máximo 40 letras'] }
                   - { name: norma, label: Norma que lo respalda, widget: string, required: false }
-                  - { name: enlace, label: Enlace, widget: string, required: false }
+                  - { name: enlace, label: Enlace, widget: string, required: false, hint: "Una página de la web o un documento (Word, PDF o Excel), que se descarga" }
                   - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
                   - { name: imagen, label: Foto, widget: image, hint: "3:2, 900×600 px" }
                   - { name: imagen_alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }

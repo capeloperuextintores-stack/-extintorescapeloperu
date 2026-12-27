@@ -1,13 +1,55 @@
 {
-  "titulo": "Válvula para extintor de gas carbónico (CO2) de 13 hilos",
+  "titulo": "Válvula para extintor de CO2 BC, manija roja, 13 hilos",
   "titulo_corto": "Válvula CO2 13 hilos",
   "categoria": "accesorios",
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Importamos y vendemos válvulas para extintor de gas carbónico (CO2) de 13 hilos. Consulte modelos y disponibilidad por WhatsApp.",
+  "resumen": "Válvula pesada de 13 hilos con rosca cónica, para extintores asiáticos de gas carbónico (CO2) de 5, 10 y 15 lb.",
   "tipo": "Accesorio",
   "en_menu": false,
   "orden": 9,
-  "familia": "valvulas-para-extintor"
+  "familia": "valvulas-para-extintor",
+  "titulo_tarjeta": "Válvula de CO2, 13 hilos",
+  "imagen": "/images/uploads/valvula-co2-13-hilos.jpg",
+  "imagen_alt": "Válvula de CO2 de 13 hilos con manija roja, cuerpo cromado, pasador y precinto rojo",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono (CO2)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Hilos",
+      "valor": "13"
+    },
+    {
+      "grupo": "",
+      "nombre": "Tipo de rosca",
+      "valor": "Cónica"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "Pesado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cuerpo",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores compatibles",
+      "valor": "Asiáticos de 2 kg (5 lb), 5 kg (10 lb) y 6 kg (15 lb)"
+    }
+  ],
+  "descripcion": "**Cuándo se cambia**\n\nLa parte de la válvula que se cuelga del soporte de pared puede romperse si el extintor queda mal instalado o torcido, por el peso del cilindro. En ese caso se reemplaza la válvula.\n\nInstale el soporte firme y nivelado para que no vuelva a pasar.\n\n**Antes de pedirla**\n\nCompare el número de hilos y el diámetro de la rosca con los de su válvula, o envíenos una foto por WhatsApp."
 }

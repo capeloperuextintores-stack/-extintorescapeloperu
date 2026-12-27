@@ -1396,6 +1396,8 @@
           "dato": "3 datos",
           "dato_texto": "cantidad, ubicación y tipo",
           "norma": "Manual de ITSE del CENEPRED (R.J. 016-2018-CENEPRED/J)",
+          "enlace": "/documentos/modelo-memoria-descriptiva-extintores.docx",
+          "enlace_texto": "Descargar un modelo en Word",
           "imagen": "/images/uploads/proceso-cotizacion.jpg",
           "imagen_alt": "Asesora explica un documento a un cliente, con un extintor en la pared",
           "imagen_referencia": true

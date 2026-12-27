@@ -32,6 +32,8 @@ interface Props {
   whatsapp: string;
 }
 const { titulo, subtitulo, temas, buscadas, whatsapp } = Astro.props;
+/** Un documento se descarga en vez de abrirse. */
+const esArchivo = (ruta: string) => /\.(docx?|pdf|xlsx?)$/i.test(ruta);
 ---
 
 <section id="preguntas" class="bg-papel py-10 lg:py-12" aria-labelledby="titulo-preguntas" data-preguntas>
@@ -118,9 +120,9 @@ const { titulo, subtitulo, temas, buscadas, whatsapp } = Astro.props;
                           </p>
                         )}
                         {p.enlace && (
-                          <a href={p.enlace} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-accion-hover underline-offset-4 hover:underline">
+                          <a href={p.enlace} download={esArchivo(p.enlace) || undefined} class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-accion-hover underline-offset-4 hover:underline">
                             {p.enlace_texto ?? 'Ver más'}
-                            <Icono name="arrow-right" class="size-5" />
+                            <Icono name="arrow-right" class={esArchivo(p.enlace) ? 'size-5 rotate-90' : 'size-5'} />
                           </a>
                         )}
                       </div>
