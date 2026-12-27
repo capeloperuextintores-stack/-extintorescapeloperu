@@ -148,6 +148,9 @@ const servicios = defineCollection({
       imagen_referencia: z.boolean().optional(),
       // En la ficha ocupan el lugar de `imagen`, que sigue en las tarjetas. Con dos o más salen botones para elegir.
       videos: z.array(videoPropio).default([]),
+      // Pregunta propia en «Cotice o agende su visita», además de las de su grupo.
+      pregunta: opc(z.string()),
+      pregunta_opciones: z.array(z.string()).default([]),
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
@@ -353,6 +356,8 @@ const inicio = defineCollection({
       nosotros_subtitulo: opc(z.string()),
       contacto_titulo: z.string(),
       contacto_subtitulo: opc(z.string()),
+      contacto_visita_texto: opc(z.string()),
+      contacto_visita_motivos: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
     })
     .superRefine((d, ctx) => {
       for (const campo of ['plan_banda_imagen'] as const) {

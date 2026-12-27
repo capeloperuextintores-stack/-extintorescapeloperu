@@ -504,6 +504,29 @@
   "nosotros_subtitulo": "Protección contra incendios desde 2007, en Independencia, Lima.",
   "contacto_titulo": "Cotice o agende su visita",
   "contacto_subtitulo": "Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.",
+  "contacto_visita_texto": "Un técnico va a su local, revisa y le dice qué hace falta.",
+  "contacto_visita_motivos": [
+    {
+      "titulo": "Revisar el estado de mis extintores",
+      "texto": "Aguja, válvula, manguera y precinto"
+    },
+    {
+      "titulo": "Saber si les toca recarga o mantenimiento",
+      "texto": "Si se usaron, están vencidos o por vencer"
+    },
+    {
+      "titulo": "Ver una falla o un defecto",
+      "texto": "Fuga, golpe, óxido o aguja fuera del verde"
+    },
+    {
+      "titulo": "Saber qué extintores necesito",
+      "texto": "Tipo, cantidad y ubicación según su local"
+    },
+    {
+      "titulo": "Saber qué señales colocar",
+      "texto": "Cuáles le corresponden y dónde van"
+    }
+  ],
   "beneficios": [
     {
       "icono": "clipboard-check",

@@ -174,6 +174,8 @@ collections:
         pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
       - { name: imagen, label: Imagen, widget: image, required: false, hint: "Cuadrada, 800×800 px" }
       - { name: dato, label: Dato corto en la tarjeta del inicio, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 caracteres'], hint: "Lo más útil para decidir. Ejemplo: Una vez al año · 30 min a 1 h por extintor" }
+      - { name: pregunta, label: Pregunta para cotizar este servicio, widget: string, required: false, hint: "Sale en «Cotice o agende su visita». Ejemplo: ¿Qué señales busca?" }
+      - { name: pregunta_opciones, label: Respuestas de esa pregunta, label_singular: Respuesta, widget: list, required: false, hint: "Una por respuesta. El cliente puede marcar varias" }
       - { name: imagen_vertical, label: Imagen vertical para la tarjeta del inicio, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, con lo importante en la mitad de arriba: abajo va el título. Sin ella se recorta la imagen de arriba." }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
@@ -600,6 +602,17 @@ collections:
                   - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
+          - { name: contacto_visita_texto, label: "Visita técnica: explicación", widget: string, required: false }
+          - name: contacto_visita_motivos
+            label: "Visita técnica: motivos"
+            label_singular: Motivo
+            widget: list
+            collapsed: true
+            summary: '{{titulo}}'
+            hint: "Para qué pide la visita el cliente. Los servicios de la cotización salen solos de «Servicios»."
+            fields:
+              - { name: titulo, label: Motivo, widget: string }
+              - { name: texto, label: Explicación corta, widget: string }
       - name: distribuidores
         label: Distribuidores
         file: src/content/paginas/distribuidores.json

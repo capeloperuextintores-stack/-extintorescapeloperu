@@ -64,7 +64,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     credenciales={sitio.credenciales}
   />
   <Preguntas titulo={inicio.faq_titulo} subtitulo={inicio.faq_subtitulo} temas={inicio.faq_temas} buscadas={inicio.faq_buscadas} whatsapp={wa} />
-  <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} />
+  <Contacto titulo={inicio.contacto_titulo} subtitulo={inicio.contacto_subtitulo} servicios={servicios} visitaTexto={inicio.contacto_visita_texto} motivos={inicio.contacto_visita_motivos} />
 
   <!-- Encima del botón de WhatsApp; el ancla lleva también el foco al contenido. -->
   <a
@@ -86,6 +86,12 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
   #contenido:has([data-indice]) > section:nth-of-type(n + 3) {
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
+  }
+  /* En el celular el pedido es mucho más alto: sin esto, al llegar la página salta. */
+  @media (width < 64rem) {
+    #contenido > #contacto {
+      contain-intrinsic-size: auto 1800px;
+    }
   }
 </style>
 

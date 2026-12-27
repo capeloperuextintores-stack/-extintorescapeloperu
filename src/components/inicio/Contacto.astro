@@ -1,122 +1,240 @@
 ---
-// Una sola vez por página. Los ids llevan prefijo "inicio-" para no chocar con FormularioContacto.
-import { getCollection } from 'astro:content';
+// Dos pedidos (cotizar y agendar visita): las preguntas cambian según lo elegido y se arma el mensaje de WhatsApp a la vista. Una sola vez por página: los ids llevan "inicio-".
+import type { CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
+import Preguntas, { type Pregunta } from './PreguntasPedido.astro';
 import TituloFuego from './TituloFuego.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
-import { ordenar } from '../../lib/catalogo';
+import { GRUPOS_SERVICIO, ordenar } from '../../lib/catalogo';
 import { DISTRITOS } from '../../lib/distritos';
 
 interface Props {
-  titulo?: string;
+  titulo: string;
   subtitulo?: string;
-  id?: string;
+  /** Todos los del panel: uno nuevo aparece aquí sin tocar el código. */
+  servicios: CollectionEntry<'servicios'>[];
+  visitaTexto?: string;
+  motivos: CollectionEntry<'inicio'>['data']['contacto_visita_motivos'];
 }
-const {
-  titulo = 'Cotice o agende su visita',
-  subtitulo = 'Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.',
-  id = 'contacto',
-} = Astro.props;
+const { titulo, subtitulo, visitaTexto, motivos } = Astro.props;
+// Por grupo: primero mantenimiento (la recarga).
+const servicios = GRUPOS_SERVICIO.flatMap((g) => ordenar(Astro.props.servicios).filter((s) => s.data.grupo === g));
 
 const sitio = await obtenerSitio();
-const servicios = [
-  'Compra de extintores',
-  ...ordenar(await getCollection('servicios')).map((s) => s.data.titulo),
-  'Otro',
-];
 const direccion = sitio.direcciones[0];
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
-  urlWeb: new URL('/', Astro.site).href,
+  urlWeb: new URL('/', Astro.site).href.replace(/\/$/, ''),
   horario: sitio.horario,
   feriados: sitio.feriados.map((f) => f.fecha),
 }).replace(/</g, '\\u003c');
 
-interface Campo {
-  nombre: string;
-  etiqueta: string;
-  rotulo?: string;
-  tipo?: 'tel' | 'select' | 'textarea';
-  obligatorio?: boolean;
-  opciones?: readonly string[];
-  ancho?: boolean;
-  max?: number;
-  auto?: string;
-  /** Mensaje de error de un campo opcional que valida su formato. */
-  error?: string;
+const LOCAL: Pregunta = { nombre: 'local', texto: '¿Cómo es su local?', etiqueta: 'Local', tipo: 'una', opciones: ['Tienda', 'Oficina', 'Restaurante', 'Almacén', 'Industria', 'Otro'] };
+/** Un servicio nuevo hereda las preguntas de su grupo; en el panel se le puede sumar una propia. Ninguna es obligatoria. */
+const porGrupo: Record<CollectionEntry<'servicios'>['data']['grupo'], Pregunta[]> = {
+  Mantenimiento: [
+    { nombre: 'tipo', texto: '¿Qué extintores tiene?', etiqueta: 'Extintores', tipo: 'varias', opciones: ['Polvo ABC', 'CO2', 'Rodante', 'Otro o no sé'] },
+    { nombre: 'cantidad', texto: '¿Cuántos son?', etiqueta: 'Cantidad', tipo: 'cantidad', inicial: 1 },
+    { nombre: 'estado', texto: '¿Cómo están?', etiqueta: 'Estado', tipo: 'varias', opciones: ['Se usaron', 'Vencidos o por vencer', 'La aguja no está en verde', 'No lo sé'] },
+  ],
+  Capacitaciones: [{ nombre: 'personas', texto: '¿Cuántas personas?', etiqueta: 'Personas', tipo: 'cantidad', inicial: 10, salto: 5 }],
+  Instalaciones: [LOCAL],
+};
+interface Pedido {
+  clave: string;
+  titulo: string;
+  ayuda?: string;
+  enlace?: { texto: string; href: string };
+  lista: Pregunta[];
 }
-const nombre: Campo = { nombre: 'nombre', etiqueta: 'Nombre', obligatorio: true, max: 80, auto: 'name' };
-const servicio: Campo = { nombre: 'servicio', etiqueta: 'Servicio', tipo: 'select', obligatorio: true, opciones: servicios };
-const distrito: Campo = { nombre: 'distrito', etiqueta: 'Distrito', tipo: 'select', obligatorio: true, opciones: DISTRITOS };
-
-const formularios: { clave: string; icono: 'clipboard-check' | 'calendar'; pestana: string; ayuda: string; titulo: string; saludo: string; campos: Campo[] }[] = [
+const pedidos: Pedido[] = [
   {
-    clave: 'cotizar',
-    icono: 'clipboard-check',
-    pestana: 'Cotizar',
-    ayuda: 'Extintores, recarga o capacitación',
-    titulo: 'Cotizar por WhatsApp',
-    saludo: 'Hola, Extintores Capelo. Quiero cotizar.',
-    campos: [
-      nombre,
-      { nombre: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', max: 20, auto: 'tel', error: 'Escriba un teléfono válido, por ejemplo 954 150 054.' },
-      servicio,
-      distrito,
-      { nombre: 'detalle', etiqueta: 'Detalle', tipo: 'textarea', ancho: true, max: 500 },
+    clave: 'comprar',
+    titulo: 'Comprar extintores',
+    ayuda: '¿No sabe cuál le conviene?',
+    enlace: { texto: 'Arme su plan', href: '#plan' },
+    lista: [
+      { nombre: 'tipo', texto: '¿Qué extintor busca?', etiqueta: 'Extintor', tipo: 'varias', opciones: ['Polvo ABC', 'CO2', 'Clase K (cocinas)', 'Agua o espuma', 'No sé cuál'] },
+      { nombre: 'cantidad', texto: '¿Cuántos necesita?', etiqueta: 'Cantidad', tipo: 'cantidad', inicial: 1 },
+      { nombre: 'lugar', texto: '¿Para dónde es?', etiqueta: 'Para', tipo: 'una', opciones: ['Local o empresa', 'Casa', 'Vehículo', 'Para revender'] },
     ],
   },
-  {
-    clave: 'agendar',
-    icono: 'calendar',
-    pestana: 'Agendar visita',
-    ayuda: 'Elija día y franja',
-    titulo: 'Agendar visita técnica',
-    saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.',
-    campos: [
-      { ...nombre, ancho: true },
-      { ...servicio, ancho: true },
-      { nombre: 'dia', etiqueta: 'Día', tipo: 'select', obligatorio: true },
-      { nombre: 'franja', etiqueta: 'Franja', tipo: 'select', obligatorio: true },
-      distrito,
-      { nombre: 'referencia', etiqueta: 'Referencia', rotulo: 'Dirección o referencia', max: 160, auto: 'street-address' },
+  ...servicios.map(({ id, data: s }) => ({
+    clave: id,
+    titulo: s.titulo_corto ?? s.titulo,
+    ayuda: s.dato ?? s.resumen,
+    lista: [
+      ...(s.pregunta && s.pregunta_opciones.length
+        ? [{ nombre: 'propia', texto: s.pregunta, etiqueta: s.pregunta.replace(/[¿?]/g, ''), tipo: 'varias' as const, opciones: s.pregunta_opciones }]
+        : []),
+      ...porGrupo[s.grupo],
     ],
-  },
+  })),
 ];
-const pasos = ['Complete sus datos', 'Se abre WhatsApp con su mensaje listo', 'Le respondemos y confirmamos por ahí'];
+const visita: Pregunta[] = [
+  { nombre: 'cuantos', texto: '¿Cuántos extintores tiene?', etiqueta: 'Extintores', tipo: 'una', opciones: ['Ninguno todavía', '1 a 5', '6 a 20', 'Más de 20'] },
+];
+const tipos = [
+  { clave: 'cotizar', icono: 'clipboard-check' as const, pestana: 'Cotizar', ayuda: 'Extintores, recarga o capacitación', titulo: 'Cotizar por WhatsApp', saludo: 'Hola, Extintores Capelo. Quiero cotizar.' },
+  { clave: 'agendar', icono: 'calendar' as const, pestana: 'Agendar visita', ayuda: 'Un técnico revisa sus extintores', titulo: 'Agendar visita técnica', saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.' },
+];
 
 const campo =
   'w-full min-h-11 rounded-md border border-borde-campo bg-superficie px-3 font-normal text-tinta hover:border-marca aria-[invalid=true]:border-2 aria-[invalid=true]:border-error';
+const rotulo = 'mb-1 block text-base font-semibold';
+const fallo = 'mt-1 text-base font-semibold text-error';
+const opcional = 'font-normal text-tinta-suave';
 const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 ---
 
-<section id={id} aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-10 lg:py-12 sm:px-6 lg:px-8">
+<section id="contacto" aria-labelledby="inicio-contacto-titulo" data-contacto-inicio class="bg-superficie px-4 py-10 lg:py-12 sm:px-6 lg:px-8">
   <TituloFuego id="inicio-contacto-titulo" {titulo} {subtitulo} />
-  <div class="sobre-marca mx-auto mt-6 grid max-w-[76rem] gap-5 lg:mt-8 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-6 lg:grid-cols-[5fr_6fr] lg:gap-12">
-    <div class="flex min-w-0 flex-col gap-5">
-      <div data-pestanas hidden aria-label="Tipo de solicitud" aria-orientation="vertical" class="grid grid-cols-2 gap-3 lg:grid-cols-1">
-        {formularios.map((f) => (
-          <button type="button" data-panel={`inicio-${f.clave}`} class="group flex cursor-pointer items-center gap-2 rounded-xl border border-white/20 p-2.5 sm:gap-3 sm:p-3 text-left transition-colors hover:bg-white/10 aria-selected:border-llama aria-selected:bg-white/15">
-            <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10 group-aria-selected:bg-accion">
-              <Icono name={f.icono} />
-            </span>
-            <span class="min-w-0 flex-1 leading-snug">
-              <span class="tipo-tarjeta block">{f.pestana}</span>
-              <span class="block text-base text-white/80 max-sm:sr-only">{f.ayuda}</span>
-            </span>
-            <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 max-sm:hidden group-aria-selected:border-[5px] group-aria-selected:border-llama" />
-          </button>
-        ))}
-      </div>
+  <div class="sobre-marca mx-auto mt-6 grid max-w-[76rem] gap-5 rounded-xl bg-noche p-4 text-white shadow-suave sm:p-6 lg:mt-8 lg:grid-cols-[5fr_6fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
+    <div data-pestanas hidden aria-label="Tipo de solicitud" aria-orientation="vertical" class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+      {tipos.map((f) => (
+        <button type="button" data-panel={`inicio-${f.clave}`} class="group flex cursor-pointer items-center gap-2 rounded-xl border border-white/20 p-2.5 text-left transition-colors hover:bg-white/10 aria-selected:border-llama aria-selected:bg-white/15 sm:gap-3 sm:p-3">
+          <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10 transition-colors group-aria-selected:bg-accion">
+            <Icono name={f.icono} />
+          </span>
+          <span class="min-w-0 flex-1 leading-snug">
+            <span class="tipo-tarjeta block">{f.pestana}</span>
+            <span class="block text-base text-white/80 max-sm:sr-only">{f.ayuda}</span>
+          </span>
+          <span aria-hidden="true" class="size-4 shrink-0 rounded-full border-2 border-white/60 group-aria-selected:border-[5px] group-aria-selected:border-llama max-sm:hidden"></span>
+        </button>
+      ))}
+    </div>
 
-      <ol role="list" class="flex flex-col gap-2 max-lg:hidden">
-        {pasos.map((p, i) => (
-          <li class="flex items-center gap-3">
-            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-white/10 cifras text-sm font-bold" aria-hidden="true">{i + 1}</span>
-            {p}
-          </li>
-        ))}
-      </ol>
+    <div class="flex min-w-0 flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <noscript>
+        <p>
+          Los formularios necesitan JavaScript. Puede escribirnos directamente por
+          <a href={wa} target="_blank" rel="noopener" class={enlace}>WhatsApp</a>.
+        </p>
+      </noscript>
+      {tipos.map((f) => (
+        <div id={`inicio-${f.clave}`} class="rounded-xl bg-superficie p-4 text-tinta sm:p-5 lg:grow [&_:focus-visible]:outline-marca">
+          <form novalidate data-saludo={f.saludo} class="flex h-full flex-col gap-4">
+            <h3 class="tipo-tarjeta flex items-center gap-3">
+              <Icono name={f.icono} class="size-6 text-accion" />
+              {f.titulo}
+            </h3>
+
+            {f.clave === 'agendar' && (
+              <fieldset data-etiqueta="Motivo" aria-describedby="inicio-motivo-error">
+                <legend class="text-base font-semibold">¿Para qué necesita la visita? <span class={opcional}>Puede marcar varias</span></legend>
+                {visitaTexto && <p class="text-base text-tinta-suave">{visitaTexto}</p>}
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                  {motivos.map((m) => (
+                    <label class="group flex min-h-11 cursor-pointer items-start gap-2.5 rounded-md border border-borde-campo px-3 py-2 text-base leading-snug transition-colors duration-200 hover:border-marca has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
+                      <input type="checkbox" name="motivo" value={m.titulo} class="sr-only" />
+                      <span aria-hidden="true" class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-sm border-2 border-borde-campo group-has-checked:border-accion group-has-checked:bg-accion"><Icono name="check" class="hidden size-4 group-has-checked:block" /></span>
+                      <span><strong class="block">{m.titulo}</strong> <span class="block max-sm:sr-only">{m.texto}</span></span>
+                    </label>
+                  ))}
+                </div>
+                <p id="inicio-motivo-error" data-error hidden class={fallo}>Marque al menos un motivo.</p>
+              </fieldset>
+            )}
+
+            {f.clave === 'cotizar' && (
+              <>
+                <fieldset data-etiqueta="Servicio" aria-describedby="inicio-servicio-error">
+                  <legend class={rotulo}>¿Qué quiere cotizar?</legend>
+                  <div class="flex flex-wrap gap-2">
+                    {[...pedidos, { clave: 'otra', titulo: 'Otra consulta' }].map((p) => (
+                      <label class="ficha-pedido">
+                        <input type="radio" name="servicio" value={p.clave} data-texto={p.titulo} class="sr-only" />
+                        {p.titulo}
+                      </label>
+                    ))}
+                  </div>
+                  <p id="inicio-servicio-error" data-error hidden class={fallo}>Elija qué quiere cotizar.</p>
+                </fieldset>
+                {pedidos.map((p) => (
+                  <div data-para={p.clave} hidden class="aparece rounded-md bg-papel p-3 sm:p-4">
+                    <p class="text-base text-tinta-suave">
+                      {p.ayuda}{p.enlace && ' '}{p.enlace && <a href={p.enlace.href} class="font-semibold text-marca underline underline-offset-4">{p.enlace.texto}</a>}
+                    </p>
+                    <Preguntas prefijo={`inicio-${p.clave}`} lista={p.lista} />
+                  </div>
+                ))}
+              </>
+            )}
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div data-etiqueta="Nombre">
+                <label for={`inicio-${f.clave}-nombre`} class={rotulo}>Nombre o empresa</label>
+                <input id={`inicio-${f.clave}-nombre`} type="text" required maxlength="80" autocomplete="name" aria-describedby={`inicio-${f.clave}-nombre-error`} class={campo} />
+                <p id={`inicio-${f.clave}-nombre-error`} data-error hidden class={fallo}>Escriba su nombre.</p>
+              </div>
+              {f.clave === 'cotizar' && (
+                <>
+                <div data-etiqueta="Teléfono">
+                  <label for="inicio-telefono" class={rotulo}>Teléfono <span class={opcional}>(opcional)</span></label>
+                  <input id="inicio-telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="inicio-telefono-error" class={campo} />
+                  <p id="inicio-telefono-error" data-error hidden class={fallo}>Escriba un teléfono válido, por ejemplo 954 150 054.</p>
+                </div>
+                </>
+              )}
+              <div data-etiqueta="Distrito" class:list={[f.clave === 'cotizar' && 'sm:col-span-2']}>
+                <label for={`inicio-${f.clave}-distrito`} class={rotulo}>Distrito</label>
+                <select id={`inicio-${f.clave}-distrito`} required aria-describedby={`inicio-${f.clave}-distrito-error`} class={campo}>
+                  <option value="">Elija su distrito</option>
+                  {DISTRITOS.map((d) => <option>{d}</option>)}
+                </select>
+                <p id={`inicio-${f.clave}-distrito-error`} data-error hidden class={fallo}>Elija su distrito.</p>
+              </div>
+            </div>
+
+            {f.clave === 'cotizar' ? (
+              <>
+                <div data-etiqueta="Detalle">
+                  <label for="inicio-detalle" class={rotulo}><span data-rotulo-detalle>¿Algo más que debamos saber?</span> <span data-opcional class={opcional}>(opcional)</span></label>
+                  <textarea id="inicio-detalle" rows="2" maxlength="500" aria-describedby="inicio-detalle-error" class={`${campo} py-2`}></textarea>
+                  <p id="inicio-detalle-error" data-error hidden class={fallo}>Cuéntenos su consulta.</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <div data-etiqueta="Dirección">
+                  <label for="inicio-direccion" class={rotulo}>Dirección o referencia <span class={opcional}>(opcional)</span></label>
+                  <input id="inicio-direccion" type="text" maxlength="160" autocomplete="street-address" class={campo} />
+                </div>
+                <Preguntas prefijo="inicio-visita" lista={visita} />
+                <fieldset data-etiqueta="Día" aria-describedby="inicio-dia-error">
+                  <legend class={rotulo}>¿Qué día prefiere?</legend>
+                  <div data-dias class="grid grid-cols-3 gap-2 sm:grid-cols-6"></div>
+                  <p id="inicio-dia-error" data-error hidden class={fallo}>Elija un día.</p>
+                </fieldset>
+                <fieldset data-etiqueta="Horario" aria-describedby="inicio-franja-error">
+                  <legend class={rotulo}>¿En qué horario?</legend>
+                  <div data-franjas class="flex flex-wrap gap-2"></div>
+                  <p data-elija-dia class="text-base text-tinta-suave">Primero elija el día.</p>
+                  <p id="inicio-franja-error" data-error hidden class={fallo}>Elija un horario.</p>
+                </fieldset>
+              </>
+            )}
+
+            <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 lg:mt-auto">
+              <Icono name="whatsapp" class="size-6" />
+              Enviar por WhatsApp
+            </button>
+            <p data-enviado role="status" hidden class="text-base">
+              Su mensaje se abrió en WhatsApp: solo falta que presione enviar. Si no se abrió, <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>use este enlace</a>.
+            </p>
+          </form>
+        </div>
+      ))}
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-5">
+      <div class="rounded-xl bg-white/10 p-3 sm:p-4">
+        <p class="font-semibold">Así llegará su mensaje</p>
+        <p data-vista class="mt-2 ml-auto w-fit max-w-full rounded-md rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-base leading-snug whitespace-pre-wrap text-tinta [overflow-wrap:anywhere]">Hola, Extintores Capelo. Quiero cotizar.</p>
+        <p class="mt-2 text-base text-white/80">Se abre en WhatsApp y usted lo envía. Esta web no guarda sus datos.</p>
+      </div>
 
       <a href={wa} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-xl bg-whatsapp px-4 py-3 text-noche">
         <Icono name="whatsapp" class="size-8 shrink-0" />
@@ -130,86 +248,24 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
       <div class="grid gap-4 text-base sm:max-lg:grid-cols-2">
         <div class="flex gap-3">
           <Icono name="clock" class="size-5 shrink-0 text-llama" />
-          <p>
+          <div>
             <strong class="tipo-etiqueta block">Horario de atención</strong>
             {sitio.horario.map((h) => <span class="cifras block text-white/80">{h.dias}: {h.horas}</span>)}
-          </p>
+            <p data-estado class="mt-1 flex items-center gap-2 font-semibold" hidden>
+              <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full bg-llama in-data-abierto:bg-whatsapp"></span>
+              <span data-estado-texto></span>
+            </p>
+          </div>
         </div>
         <div class="flex gap-3">
           <Icono name="map-pin" class="size-5 shrink-0 text-llama" />
           <p>
             <strong class="tipo-etiqueta block">Dónde estamos</strong>
             <span class="block text-white/80">{direccion.direccion}</span>
-            {direccion.maps_url && <a href={direccion.maps_url} target="_blank" rel="noopener" class={enlace}>Ver en el mapa</a>}
+            {direccion.maps_url && <a href={direccion.maps_url} target="_blank" rel="noopener" class={`${enlace} inline-flex min-h-11 items-center`}>Ver en el mapa</a>}
           </p>
         </div>
       </div>
-    </div>
-
-    <div class="flex min-w-0 flex-col gap-6">
-      <noscript>
-        <p>
-          Los formularios necesitan JavaScript. Puede escribirnos directamente por
-          <a href={wa} target="_blank" rel="noopener" class={enlace}>WhatsApp</a>.
-        </p>
-      </noscript>
-      {formularios.map((f) => (
-        <div id={`inicio-${f.clave}`} class="rounded-xl bg-superficie p-4 text-tinta sm:p-5 [&_:focus-visible]:outline-marca">
-          <h3 class="tipo-tarjeta mb-3 flex items-center gap-3">
-            <Icono name={f.icono} class="size-6 text-accion" />
-            {f.titulo}
-          </h3>
-          <form novalidate data-saludo={f.saludo} class="grid gap-3 sm:grid-cols-2">
-            {f.campos.map((c) => {
-              const cid = `inicio-${f.clave}-${c.nombre}`;
-              const comunes = {
-                id: cid,
-                name: c.nombre,
-                class: campo,
-                required: c.obligatorio,
-                'data-etiqueta': c.etiqueta,
-                'aria-describedby': c.obligatorio || c.error ? `${cid}-error` : undefined,
-              };
-              const texto = c.rotulo ?? c.etiqueta;
-              const error = c.error ?? (c.obligatorio ? `Complete: ${texto.toLowerCase()}.` : undefined);
-              return (
-                <div class:list={['flex min-w-0 flex-col gap-1', c.ancho && 'sm:col-span-2']}>
-                  <label for={cid} class="text-base font-semibold">
-                    {texto}
-                    {!c.obligatorio && <span class="font-normal text-tinta-suave"> (opcional)</span>}
-                  </label>
-                  {c.tipo === 'select' ? (
-                    <select {...comunes}>
-                      <option value="">Elija una opción</option>
-                      {c.opciones?.map((o) => <option value={o}>{o}</option>)}
-                    </select>
-                  ) : c.tipo === 'textarea' ? (
-                    <textarea {...comunes} rows="2" maxlength={c.max} class={`${campo} py-2`} />
-                  ) : (
-                    <input {...comunes} type={c.tipo ?? 'text'} inputmode={c.tipo === 'tel' ? 'tel' : undefined} maxlength={c.max} autocomplete={c.auto} />
-                  )}
-                  {error && (
-                    <p id={`${cid}-error`} hidden class="text-base font-semibold text-error">{error}</p>
-                  )}
-                </div>
-              );
-            })}
-            <div class="rounded-md bg-papel p-3 sm:col-span-2">
-              <p class="mb-2 text-base font-semibold text-tinta-suave">Así llegará su mensaje</p>
-              <p data-vista class="ml-auto w-fit max-w-full whitespace-pre-wrap rounded-md bg-whatsapp/15 px-3 py-2 text-base [overflow-wrap:anywhere]"></p>
-            </div>
-            <p data-resumen role="alert" hidden class="text-base font-semibold text-error sm:col-span-2"></p>
-            <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2">
-              <Icono name="whatsapp" class="size-6" />
-              Enviar por WhatsApp
-            </button>
-            <p class="text-base text-tinta-suave sm:col-span-2">Se abrirá WhatsApp con su mensaje; nada se guarda en esta web.</p>
-            <p data-enviado role="status" hidden class="text-base sm:col-span-2">
-              Si WhatsApp no se abrió, <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>use este enlace</a>.
-            </p>
-          </form>
-        </div>
-      ))}
     </div>
   </div>
   <script type="application/json" data-datos set:html={datos} />
@@ -218,3 +274,17 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 <script>
   import '../../scripts/inicio-contacto.ts';
 </script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .aparece {
+      animation: aparece 0.35s var(--ease-salida);
+    }
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+</style>
