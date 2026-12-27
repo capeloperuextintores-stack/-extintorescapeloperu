@@ -1,0 +1,79 @@
+{
+  "titulo": "Extintores PQS vacíos para distribuidores",
+  "titulo_tarjeta": "Extintor PQS vacío",
+  "titulo_corto": "PQS vacío",
+  "categoria": "extintores-portatiles",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Extintores vacíos con sus accesorios, para que usted los recargue y los venda. De 1 a 12 kg, con certificación ISO.",
+  "imagen": "/images/uploads/pqs-vacio-portada.jpg",
+  "imagen_alt": "Tres extintores rojos vacíos: uno de 2 kg con boquilla, uno de 9 kg y uno de 12 kg",
+  "imagen_referencia": false,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "capacidades": [
+    "1 kg",
+    "2 kg",
+    "4 kg",
+    "6 kg",
+    "9 kg",
+    "12 kg"
+  ],
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Propulsor para la recarga",
+      "valor": "Nitrógeno seco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de trabajo",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de ensayo",
+      "valor": "600 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero carbono #45 de 1.6 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-20 ºC a +60 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "ISO"
+    },
+    {
+      "grupo": "",
+      "nombre": "Venta",
+      "valor": "Por mayor, a distribuidores y talleres de recarga"
+    }
+  ],
+  "descripcion": "Extintores portátiles de origen asiático, sin polvo ni presión. Llegan con su válvula y su manómetro para que su taller los cargue, los presurice y les ponga su propia etiqueta.\n\n## Qué recibe\n\n- **De 1, 4, 6, 9 y 12 kg:** cilindro con válvula, manómetro, manguera con boquilla, correa portamanguera y gancho de pared.\n- **De 2 kg:** cilindro con válvula, manómetro, boquilla y soporte metálico.\n\n## Cómo cotizar por mayor\n\n- Elija los modelos y agréguelos a su cotización.\n- Indique las cantidades, su RUC y el rubro de su empresa.\n\n## Para completar su taller\n\nTambién importamos [polvo químico seco](/productos/accesorios/polvo-quimico-seco/), [manómetros](/productos/accesorios/manometros/), [válvulas](/productos/accesorios/valvulas-para-extintor/) y [mangueras](/productos/accesorios/manguera-para-extintor/).\n\n¿Lo necesita listo para usar? Vea el [extintor PQS ABC cargado](/productos/extintores-portatiles/pqs-abc/).",
+  "en_menu": true,
+  "destacado": true,
+  "orden": 1
+}

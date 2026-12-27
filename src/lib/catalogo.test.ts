@@ -179,8 +179,9 @@ test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {
   assert.deepEqual(fichaCorta(json('productos/pqs-abc')), [
     { nombre: 'Capacidad', valor: '1 kg · 2 kg · 4 kg · 6 kg · 9 kg · 12 kg' },
     { nombre: 'Agente', valor: 'PQS' },
-    { nombre: 'Presentación', valor: 'Cargado / Vacío' },
+    { nombre: 'Presentación', valor: 'Cargado' },
   ]);
+  assert.deepEqual(fichaCorta({ presentaciones: ['Cargado', 'Vacío'] }), [{ nombre: 'Presentación', valor: 'Cargado / Vacío' }]);
   assert.deepEqual(fichaCorta(json('productos/manometros')), []);
   assert.deepEqual(fichaCorta({ agente: 'No aplica', origen: 'Nacional', capacidades: [] }), [
     { nombre: 'Origen', valor: 'Nacional' },

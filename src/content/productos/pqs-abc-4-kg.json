@@ -2,16 +2,13 @@
   "titulo": "Extintor PQS ABC de 4 kg",
   "titulo_corto": "PQS 4 kg",
   "titulo_cliente": "Extintor PQS ABC de 4 kg, cargado",
-  "titulo_distribuidor": "Extintor PQS de 4 kg vacío, incluye accesorios",
   "categoria": "extintores-portatiles",
   "familia": "pqs-abc",
   "publico": [
-    "Cliente final",
-    "Distribuidor"
+    "Cliente final"
   ],
   "resumen": "Extintor portátil asiático de polvo químico seco ABC de 4 kg, con sus accesorios.",
   "resumen_cliente": "Extintor portátil asiático de 4 kg, cargado con polvo químico seco ABC. Con certificación ISO.",
-  "resumen_distribuidor": "Extintor portátil asiático de 4 kg, vacío. Incluye manguera, correa portamanguera y gancho de pared. Con certificación ISO.",
   "imagen": "/images/uploads/pareja-pqs.jpg",
   "imagen_alt": "Extintor rojo portátil de polvo químico seco con manguera y manómetro",
   "imagen_referencia": true,
@@ -25,8 +22,7 @@
   "certificacion": "ISO",
   "origen": "Asiático",
   "presentaciones": [
-    "Cargado",
-    "Vacío"
+    "Cargado"
   ],
   "especificaciones": [
     {
