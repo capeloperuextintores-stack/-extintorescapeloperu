@@ -82,7 +82,7 @@ El token es una clave que permite al CMS guardar cambios.
 
 **Artículos programados:** si un artículo del blog tiene fecha futura, aparece solo ese día, poco después de medianoche. Si el repositorio pasa 60 días sin cambios, GitHub apaga esa tarea: se vuelve a encender en la pestaña **Actions → Deploy → Enable workflow**, o guardando cualquier cambio.
 
-El programa del panel es una copia propia en una versión fija (`public/admin/cms-5.14.0/`). Para actualizarlo, en la carpeta del proyecto ejecute `node scripts/actualizar-panel.mjs VERSIÓN` y pruebe el panel en su computadora antes de publicar.
+El programa del panel es una copia propia en una versión fija (`public/admin/cms-5.14.0/`). Para actualizarlo, en la carpeta del proyecto ejecute `node scripts/actualizar-panel.mjs VERSIÓN`, revise las versiones de `public/admin/.htaccess` y pruebe el panel en su computadora antes de publicar.
 
 **CMS en su computadora** (no necesita token; requiere [Node.js](https://nodejs.org) 22 o superior):
 
@@ -143,5 +143,11 @@ Si falla:
 - [ ] `https://www.extintorescapeloperu.com.pe` abre con el candado.
 - [ ] `http://extintorescapeloperu.com.pe` (sin www) lleva a la dirección con https y www.
 - [ ] Agregar un producto a la cotización y enviarla: se abre WhatsApp con el mensaje correcto.
+- [ ] En la **Galería**, desde un celular:
+  - Tocar una foto y usar **«atrás»** del celular: la foto se cierra y usted sigue en la Galería.
+  - Tocar una foto y separar dos dedos: la foto se acerca. Al juntarlos, vuelve a su tamaño.
+  - Tocar el botón de WhatsApp de una foto, enviársela a usted mismo y abrir el enlace: sale esa misma foto.
+  - Reproducir un video de la web y luego uno de YouTube: el primero se pausa.
+- [ ] Abrir la web en [securityheaders.com](https://securityheaders.com): debe aparecer `Content-Security-Policy`. Si no aparece, el hosting no está leyendo el archivo `.htaccess`.
 - [ ] Entrar a `/admin/`, hacer un cambio pequeño y verlo publicado a los pocos minutos.
 - [ ] En [Google Search Console](https://search.google.com/search-console) agregar el dominio, verificarlo y en **Sitemaps** enviar `https://www.extintorescapeloperu.com.pe/sitemap-index.xml`.

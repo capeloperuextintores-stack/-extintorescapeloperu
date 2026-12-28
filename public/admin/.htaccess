@@ -1,0 +1,7 @@
+# Aquí se escribe la clave de GitHub: solo corre el programa del panel que está en esta web.
+# Las excepciones son cuatro piezas del panel, en versión fija: tildes en los nombres de archivo, fechas, datos de las fotos
+# y texto pegado. Al cambiar la versión del panel, revisar las suyas.
+# Se conecta con GitHub (contenido), unpkg.com (idioma del panel) y cdn.jsdelivr.net (letras).
+<IfModule mod_headers.c>
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://unpkg.com/@sindresorhus/transliterate@3.1.0/ https://unpkg.com/dayjs@1.11.23/ https://unpkg.com/exifr@7.1.3/ https://unpkg.com/turndown@7.2.5/; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob:; frame-src blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://unpkg.com; manifest-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>

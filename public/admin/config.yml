@@ -814,6 +814,7 @@ collections:
       - { name: descripcion, label: Descripción, widget: text, required: false }
       - name: fotos
         label: Fotos
+        hint: "Desde 3 fotos, horizontales 16:9 (1280×720 px o más). La primera sale grande. Use solo fotos de trabajos suyos y, si salen clientes o su local, con su permiso."
         widget: list
         required: false
         fields:
