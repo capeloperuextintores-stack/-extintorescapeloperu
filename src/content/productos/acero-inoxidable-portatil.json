@@ -28,18 +28,13 @@
     },
     {
       "grupo": "",
-      "nombre": "6 L, manguera tipo lluvia",
+      "nombre": "6 L y 9 L, manguera tipo lluvia",
       "valor": "Solo acetato de potasio"
     },
     {
       "grupo": "",
       "nombre": "6 L, manguera en punta",
       "valor": "Agua presurizada o espuma química"
-    },
-    {
-      "grupo": "",
-      "nombre": "9 L",
-      "valor": "Acetato de potasio, agua desmineralizada, agua presurizada (A), agua desionizada (AC) o espuma AFFF al 3 %"
     }
   ],
   "en_menu": true,
