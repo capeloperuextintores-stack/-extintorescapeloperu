@@ -1,20 +1,35 @@
 {
-  "imagen": "/images/uploads/ref/prod-manguera-nitrilo.jpg",
-  "imagen_alt": "Mangueras contra incendio rojas enrolladas",
-  "imagen_referencia": true,
-  "titulo": "Manguera de nitrilo rojo de 1.5\" × 30 m",
-  "titulo_corto": "Nitrilo 1.5\"",
+  "imagen": "/images/uploads/manguera-5elem-5esf15-300.jpg",
+  "imagen_alt": "Manguera contra incendio roja 5ELEM enrollada, con sus dos acoples dorados",
+  "imagen_referencia": false,
+  "titulo": "Manguera contra incendio 5ELEM 5ESF15-300 de 1.5\", FM Approved",
+  "titulo_corto": "5ELEM 1.5\"",
   "categoria": "accesorios",
   "publico": [
     "Cliente final",
     "Distribuidor"
   ],
-  "resumen": "Manguera contra incendio de nitrilo rojo, 1.5 pulgadas × 30 metros.",
+  "resumen": "Manguera contra incendio 5ELEM de nitrilo rojo, de 1.5 pulgadas × 30 metros, con acoples de rosca en los dos extremos.",
   "tipo": "Accesorio",
   "en_menu": false,
   "orden": 3,
   "familia": "manguera-contra-incendio",
   "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "5ELEM"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "5ESF15-300"
+    },
+    {
+      "grupo": "",
+      "nombre": "Aprobación",
+      "valor": "FM Approved"
+    },
     {
       "grupo": "",
       "nombre": "Material",
@@ -29,6 +44,25 @@
       "grupo": "",
       "nombre": "Largo",
       "valor": "30 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acoples",
+      "valor": "De rosca, macho y hembra"
+    }
+  ],
+  "galeria": [
+    {
+      "imagen": "/images/uploads/manguera-5elem-5esf15-300-rollo.jpg",
+      "alt": "Manguera 5ELEM enrollada, vista de frente, con un acople en cada extremo"
+    },
+    {
+      "imagen": "/images/uploads/manguera-5elem-5esf15-300-acoples.jpg",
+      "alt": "Acoples de rosca de la manguera 5ELEM: uno macho y uno hembra"
+    },
+    {
+      "imagen": "/images/uploads/manguera-5elem-5esf15-300-lateral.jpg",
+      "alt": "Costado de la manguera, con el modelo 5ESF15-300 y el sello FM Approved impresos"
     }
   ]
 }
