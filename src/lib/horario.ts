@@ -86,3 +86,13 @@ export function avisoFeriado(horario: Tramo[], feriados: { fecha: string; nombre
   const dia = formatoDia({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${f.fecha}T12:00:00-05:00`)).replace(',', '');
   return `${f.fecha === hoy ? 'Hoy' : `El ${dia}`} no atendemos por feriado: ${f.nombre}.`;
 }
+
+/** Los próximos siete días desde hoy, con su tramo de atención (sin tramo: cerrado). Cada fecha cae a mediodía de Lima. */
+export function semana(horario: Tramo[], ahora: Date, feriados: string[] = []): { fecha: Date; tramo?: Tramo }[] {
+  const mediodia = Date.parse(`${fechaLima(ahora)}T12:00:00-05:00`);
+  return Array.from({ length: 7 }, (_, i) => {
+    const fecha = new Date(mediodia + i * UN_DIA);
+    const { dia } = enLima(fecha);
+    return { fecha, tramo: feriados.includes(fechaLima(fecha)) ? undefined : horario.find((t) => t.dias_semana.includes(dia)) };
+  });
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { avisoFeriado, estadoAtencion, estaAbierto, horasTexto, proximosDias } from './horario.ts';
+import { avisoFeriado, estadoAtencion, estaAbierto, horasTexto, proximosDias, semana } from './horario.ts';
 
 const HORARIO = [
   { dias_semana: [1, 2, 3, 4, 5], desde: '08:30', hasta: '18:00' },
@@ -91,4 +91,10 @@ test('avisoFeriado: solo el que cae en día de atención y está cerca', () => {
   assert.equal(avisoFeriado(HORARIO, feriados, lima('2027-01-01T10:00')), 'Hoy no atendemos por feriado: Año Nuevo.');
   assert.equal(avisoFeriado(HORARIO, feriados, lima('2026-12-20T10:00')), undefined);
   assert.equal(avisoFeriado(HORARIO, feriados, lima('2027-01-02T10:00')), undefined);
+});
+
+test('la semana empieza hoy y marca domingos y feriados como cerrados', () => {
+  const s = semana(HORARIO, lima('2026-12-28T23:30'), ['2027-01-01']);
+  assert.deepEqual(dias(s.map((x) => x.fecha)), ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']);
+  assert.deepEqual(s.map((x) => x.tramo?.hasta), ['18:00', '18:00', '18:00', '18:00', undefined, '16:00', undefined]);
 });
