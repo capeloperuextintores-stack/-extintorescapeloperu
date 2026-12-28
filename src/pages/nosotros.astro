@@ -174,7 +174,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
           <TituloFuego id="respaldo" titulo={d.respaldo_titulo} subtitulo={d.respaldo_texto} />
           <ul role="list" class="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
             {d.respaldo.map((r) => (
-              <li class="grid grid-cols-[7.5rem_1fr] items-center gap-x-4 gap-y-3 sm:flex sm:flex-col sm:items-stretch sm:text-center">
+              <li class="grid grid-cols-[7.5rem_1fr] items-center gap-x-4 gap-y-3 sm:flex sm:flex-col sm:items-stretch sm:text-center sm:max-lg:last:odd:col-span-2 sm:max-lg:last:odd:mx-auto sm:max-lg:last:odd:w-[calc(50%-0.75rem)]">
                 <span class="grid h-22 place-items-center rounded-lg border border-linea bg-superficie px-3 sm:h-28" aria-hidden="true">
                   {r.logo ? (
                     <Foto src={r.logo} alt="" sizes="200px" loading="lazy" class="h-18 w-full max-w-48 object-contain mix-blend-multiply sm:h-22" />
