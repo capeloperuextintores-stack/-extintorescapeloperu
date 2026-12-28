@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+  "imagen_alt": "Extintor con su señal en el pasillo de un edificio",
+  "imagen_referencia": true,
+  "titulo": "Extintores en edificios y condominios",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué equipos contra incendios pide la norma según los pisos del edificio y qué debe revisar la junta o el administrador.",
+  "puntos": [
+    "Extintores en todas las áreas comunes",
+    "Las áreas comunes son de todos",
+    "La escalera siempre libre"
+  ],
+  "cuerpo": "En un edificio, el descuido de un piso afecta a todos. Los extintores de los pasillos, el sótano y la azotea los cuida la junta de propietarios o el administrador.\n\n## Qué pide la norma según los pisos\n\nTodo edificio debe tener extintores, aunque sea de pocos pisos. Solo se exceptúan las casas de una sola familia. Además, la Norma A.130 fija estos equipos según la altura:\n\n| Edificio | Qué debe tener |\n|---|---|\n| Más de 5 pisos | Extintores, red de agua contra incendios, detección y alarma |\n| Más de 10, hasta 20 pisos | Además, gabinetes con manguera en todos los pisos y bomba contra incendios |\n| Más de 20 pisos | Además, rociadores automáticos en todo el edificio |\n\nSi el estacionamiento subterráneo suma más de 750 m² techados, también se piden rociadores en esa zona.\n\n> **Atención:** si su edificio es antiguo o tiene tiendas y oficinas, pueden corresponderle otras exigencias. Consúltelo con un ingeniero o en su municipalidad.\n\nVea también [quién necesita detectores y alarma](/blog/detectores-de-humo-y-alarmas/) y [qué debe tener un gabinete con manguera](/blog/gabinete-con-manguera-contra-incendio/).\n\n## Dónde conviene un extintor\n\n- **En cada piso**, en el pasillo común y cerca de la escalera.\n- **Sótano y estacionamiento:** polvo ABC, protegido de los golpes.\n- **Cuarto de tableros, ascensor y bombas:** CO2, que no deja residuo.\n- **Azotea, lavandería y parrillas:** polvo ABC, en gabinete si está a la intemperie.\n\n## Lo que más falla\n\n- Bicicletas, cajas o macetas en la escalera.\n- Puertas cortafuego sujetas con una cuña. Deben quedar cerradas.\n- Extintores vencidos porque nadie es responsable.\n- Gabinetes de manguera sin manguera o sin pitón.\n\n## Qué puede hacer la junta\n\n1. Nombrar a un responsable de los equipos.\n2. Llevar un [registro mensual de los extintores](/blog/formato-inspeccion-mensual-de-extintores/).\n3. Programar la recarga de todos en la misma fecha.\n4. Mostrar el plano de evacuación en el ingreso.\n5. Hacer un simulacro al año con los vecinos y el portero.\n\n## Revise las áreas comunes\n\n[[lista]]\n\n## Si hay un incendio en el edificio\n\nLlame al **116**, avise a los vecinos y baje por la escalera. No use el ascensor. Si el humo ya llena la escalera, quédese en su departamento, cierre la puerta, tape las rendijas con telas húmedas y hágase ver por la ventana.\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 66 a 70 y 163.\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.",
+  "lista_titulo": "Áreas comunes",
+  "lista": [
+    "Escaleras y pasillos libres en todos los pisos",
+    "Puertas de la escalera cerradas, sin cuñas",
+    "Extintores con la aguja en verde y el precinto puesto",
+    "Fecha de recarga vigente en todos",
+    "Gabinetes con manguera y pitón",
+    "Luces de emergencia que encienden al probarlas",
+    "Señales de salida y de extintor en su sitio",
+    "Teléfonos de emergencia a la vista en portería"
+  ],
+  "productos_titulo": "Para su edificio",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "gabinetes",
+    "luces-de-emergencia"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Quién paga la recarga de los extintores?",
+      "respuesta": "Los de áreas comunes suelen pagarse con el mantenimiento del edificio. Revise lo que dice su reglamento interno."
+    },
+    {
+      "pregunta": "¿Debo tener uno en mi departamento?",
+      "respuesta": "Es recomendable, sobre todo cerca de la salida de la cocina. Uno pequeño de polvo ABC sirve para los fuegos más comunes."
+    },
+    {
+      "pregunta": "¿Se pueden dejar bicicletas en la escalera?",
+      "respuesta": "No. La escalera es la ruta de salida y debe estar siempre libre."
+    },
+    {
+      "pregunta": "¿Pueden recargarlos sin dejar el edificio desprotegido?",
+      "respuesta": "Sí. Pida que el servicio se haga por partes o que le dejen equipos de reemplazo mientras tanto."
+    }
+  ],
+  "cotizar_texto": "¿Administra un edificio? Le cotizamos",
+  "cierre_titulo": "¿Cuántos extintores tiene su edificio?",
+  "cierre_texto": "Envíenos la cantidad, el tipo y la fecha de vencimiento. Le cotizamos la recarga de todos.",
+  "cierre_boton": "Cotizar la recarga",
+  "cierre_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores&cantidad=1",
+  "destacado": false,
+  "borrador": false
+}

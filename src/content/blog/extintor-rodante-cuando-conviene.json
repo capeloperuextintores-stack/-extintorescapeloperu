@@ -1,0 +1,58 @@
+{
+  "imagen": "/images/uploads/capacitacion-rodante-control.jpg",
+  "imagen_alt": "Dos personas con casco apagan un fuego con un extintor rodante",
+  "titulo": "Extintor rodante: cuándo conviene",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Para qué locales sirve un extintor rodante de 25 o 50 kg, qué ventajas tiene frente al portátil y cómo se usa y se guarda.",
+  "puntos": [
+    "Para fuegos que superan a un portátil",
+    "Necesita piso plano y paso libre",
+    "No reemplaza a los portátiles"
+  ],
+  "cuerpo": "Un extintor rodante lleva mucho más polvo que uno de mano y va sobre ruedas. Sirve donde el fuego puede crecer rápido y uno portátil se quedaría corto.\n\n## Rodante o portátil\n\n| Portátil | Rodante |\n|---|---|\n| Hasta 12 kg de polvo, en los más usados | 25 o 50 kg |\n| Lo lleva una persona en la mano | Se empuja sobre ruedas |\n| Llega a cualquier ambiente | Necesita pasillos anchos y sin gradas |\n| Para el inicio del fuego | Más polvo y más alcance |\n\n## Dónde conviene\n\n- **Gasocentros de GLP:** es obligatorio. Vea [qué pide la norma](/blog/extintores-en-grifos-y-talleres/).\n- Almacenes grandes, sobre todo con mercadería que arde rápido.\n- Fábricas y talleres con pinturas, solventes o combustibles.\n- Patios de maniobra, cocheras y zonas de carga.\n- Plantas con pocas personas por turno, donde hace falta más capacidad por equipo.\n\n> **Atención:** el rodante se suma a los portátiles, no los reemplaza. Un fuego pequeño se ataca antes con el que está más cerca.\n\n## Cuál elegir\n\n| Tipo | Para qué |\n|---|---|\n| Polvo ABC de 25 kg | Talleres y almacenes medianos |\n| Polvo ABC de 50 kg | Industria, patios y combustibles |\n| Espuma de 50 L | Líquidos inflamables, papel y madera. No en equipos con corriente |\n\nSi una norma o su aseguradora le pide una capacidad certificada, como 40A:240BC, revise la etiqueta antes de comprar. Los kilos no bastan para saberlo.\n\n[[cotizar]]\n\n## Cómo se usa\n\nLo ideal es que lo manejen **dos personas** que ya practicaron.\n\n1. Llévelo hasta una distancia segura, con el viento a su espalda.\n2. Párelo y desenrolle toda la manguera.\n3. Quite el seguro y abra la válvula como indica la etiqueta.\n4. Sujete fuerte la boquilla: la salida empuja.\n5. Apunte a la base del fuego y barra de lado a lado.\n6. Retroceda sin dar la espalda.\n\nLos modelos con botella externa tienen un paso más: abrir la botella que da la presión. Practique con el modelo que tiene.\n\n## Dónde guardarlo\n\n- En el piso, sobre sus ruedas. No hace falta colgarlo.\n- Con el camino libre hasta la zona de riesgo.\n- Señalizado y bajo techo o con funda, si está en un patio.\n- Lejos de gradas, sardineles y rampas fuertes.\n\n## Revise su rodante\n\n[[lista]]\n\n**Vea también:** [Cuántos extintores necesita su local](/blog/cuantos-extintores-necesita-mi-local/) y [Capacitación en extintores para empresas](/blog/capacitacion-en-extintores-para-empresas/).\n\n## Fuentes\n\n- [Osinergmin: informe sobre extintores en grifos y gasocentros, diciembre de 2025](https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/Documentos/Comercializacion/Documentos-Tecnicos/21-Informe-GSE-DSR-3720-2025.pdf).\n- [NFPA: guía de extintores portátiles, en inglés](https://www.nfpa.org/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículo 163.",
+  "lista_titulo": "Rodante listo para usar",
+  "lista": [
+    "Aguja en verde, si tiene manómetro",
+    "Precinto puesto y tarjeta al día",
+    "Ruedas que giran y no están bajas",
+    "Manguera completa, sin grietas ni nudos",
+    "Boquilla limpia y sin obstrucciones",
+    "Camino libre desde su lugar hasta el riesgo",
+    "Señal visible desde lejos",
+    "Dos personas por turno que ya practicaron"
+  ],
+  "productos_titulo": "Extintores rodantes",
+  "productos": [
+    "rodante-presurizado",
+    "rodante-con-botella-externa",
+    "rodante-espuma-quimica-50-l",
+    "rodante-ul"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Un rodante reemplaza a varios portátiles?",
+      "respuesta": "No. Los portátiles deben estar cerca de cada zona. El rodante es un refuerzo para un riesgo mayor."
+    },
+    {
+      "pregunta": "¿Puede usarlo una sola persona?",
+      "respuesta": "Algunos modelos sí, pero es más seguro entre dos: una lleva la boquilla y la otra abre la válvula y ayuda con la manguera."
+    },
+    {
+      "pregunta": "¿Cada cuánto se recarga?",
+      "respuesta": "Siga la fecha de su tarjeta, igual que con un portátil. Si se usó, aunque sea un poco, hay que recargarlo."
+    },
+    {
+      "pregunta": "¿Sirve para una tienda o una oficina?",
+      "respuesta": "Casi nunca. Es pesado y ocupa espacio. Para esos locales convienen varios portátiles bien ubicados."
+    }
+  ],
+  "cotizar_texto": "¿Necesita un rodante? Le cotizamos",
+  "cierre_titulo": "¿De 25 o de 50 kg?",
+  "cierre_texto": "Cuéntenos qué guarda y cuánto mide su local, y le decimos cuál conviene.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

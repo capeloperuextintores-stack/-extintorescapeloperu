@@ -14,6 +14,25 @@
   ],
   "imagen_foco": "Derecha",
   "borrador": false,
+  "preguntas": [
+    {
+      "pregunta": "¿Dónde veo la fecha de vencimiento?",
+      "respuesta": "En la etiqueta y en la tarjeta que cuelga del extintor. Busque la fecha del último servicio y cuente un año."
+    },
+    {
+      "pregunta": "Mi extintor no tiene tarjeta ni fecha. ¿Qué hago?",
+      "respuesta": "Trátelo como vencido. Llévelo a un taller para que lo revisen y le pongan una tarjeta nueva."
+    },
+    {
+      "pregunta": "Compré uno nuevo. ¿También vence?",
+      "respuesta": "Sí. El mantenimiento toca cada año como máximo, aunque no lo haya usado."
+    },
+    {
+      "pregunta": "¿Puedo botar un extintor viejo a la basura?",
+      "respuesta": "No. Puede tener presión y causar una lesión. Llévelo a un taller para que lo descargue y lo dé de baja."
+    }
+  ],
+  "cotizar_texto": "¿Venció? Le cotizamos la recarga",
   "cierre_titulo": "¿Venció su extintor?",
   "cierre_texto": "Envíenos una foto de la etiqueta y le decimos qué servicio necesita.",
   "cierre_boton": "Ver el servicio de recarga",

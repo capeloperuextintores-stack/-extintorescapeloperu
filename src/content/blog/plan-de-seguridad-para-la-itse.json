@@ -1,0 +1,58 @@
+{
+  "imagen": "/images/uploads/capacitacion-teoria.jpg",
+  "imagen_alt": "Un instructor con casco verde da una charla a trabajadores sentados en un almacén",
+  "titulo": "Plan de seguridad para la ITSE: qué debe llevar",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Quién necesita el plan de seguridad, qué debe contener, quién lo firma y los errores que retrasan la inspección.",
+  "puntos": [
+    "Lo piden en riesgo alto y muy alto",
+    "Lleva planos, brigadas y capacitación",
+    "Firmado en todas sus hojas"
+  ],
+  "cuerpo": "El plan de seguridad explica cómo actuará su local en una emergencia: quién hace qué, por dónde se sale y con qué equipos cuenta. La municipalidad lo revisa en la ITSE.\n\n## ¿Mi local lo necesita?\n\n| Su local | ¿Lo piden? |\n|---|---|\n| Riesgo alto o muy alto | Sí. Se presenta con la solicitud |\n| Riesgo bajo o medio, de dos pisos a más | Sí. Usted declara que lo tiene |\n| Riesgo bajo o medio, de un piso | No figura en la declaración jurada, pero conviene tener uno sencillo |\n\nSi no sabe su nivel, vea [qué riesgo suele tener cada negocio](/blog/requisitos-itse-segun-nivel-de-riesgo/).\n\n## Qué debe contener\n\nSegún la Municipalidad de Lima, incluye:\n\n- Directivas: qué se hace en cada emergencia.\n- Plano de señales y plano de rutas de evacuación.\n- Cálculo del tiempo de evacuación.\n- Comité de seguridad y [brigadas](/blog/brigada-de-emergencia-en-su-empresa/), con sus funciones.\n- Cronograma de capacitación del personal.\n- Declaración jurada de que su personal está capacitado en primeros auxilios, uso de extintores y evacuación.\n- Lista de los equipos de seguridad y su cronograma de mantenimiento.\n\n## Qué va en los planos\n\nLas rutas y salidas, las luces de emergencia, los extintores, los gabinetes, los detectores, las señales y las zonas seguras.\n\n> **Consejo:** antes de dibujar, ponga cada extintor y cada señal en su sitio definitivo. Si el plano no coincide con el local, se lo observarán.\n\n## Quién lo firma\n\n- **Todas las hojas:** el dueño, conductor o administrador, y el responsable de la seguridad del local.\n- **Los planos de señales y evacuación:** un arquitecto colegiado y habilitado.\n\n## Errores que retrasan el trámite\n\n- Copiar el plan de otro local.\n- Poner en la brigada a personas que ya no trabajan ahí.\n- Declarar una capacitación que no se hizo.\n- Anotar extintores que no existen o están vencidos.\n\n## Antes de presentarlo\n\n[[lista]]\n\n## ¿Hay multa por no tenerlo?\n\nSí. La tabla de la Municipalidad de Lima sanciona no contar con plan de seguridad en locales de dos pisos a más. Vea [las multas de la municipalidad](/blog/multas-municipales-por-extintores/).\n\n**Vea también:** [Memoria descriptiva de extintores](/blog/memoria-descriptiva-de-extintores/) y [Pozo a tierra: certificado y medición](/blog/pozo-a-tierra-certificado-y-medicion/).\n\n## Fuentes\n\n- [Municipalidad de Lima: requisitos para la ITSE](https://www.munlima.gob.pe/images/Recomendaciones_generales_-_ITSE_-_Requisitos_para_Inspecciones_T%C3%A9cnicas.pdf).\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf), código 05-0120.",
+  "lista_titulo": "Plan de seguridad",
+  "lista": [
+    "Dirección, actividad y aforo correctos",
+    "Los planos coinciden con el local de hoy",
+    "Extintores, luces y señales ubicados en el plano",
+    "Brigadas con personal que trabaja ahora",
+    "Fechas de capacitación del año",
+    "Constancias de la capacitación guardadas",
+    "Cronograma de mantenimiento de los equipos",
+    "Todas las hojas firmadas"
+  ],
+  "productos_titulo": "Equipos que figuran en el plan",
+  "productos": [
+    "pqs-abc",
+    "luces-de-emergencia",
+    "senales-de-seguridad",
+    "botiquin"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Es lo mismo que el plan de evacuación?",
+      "respuesta": "No. La evacuación es una parte. El plan de seguridad incluye también las brigadas, la capacitación y los equipos."
+    },
+    {
+      "pregunta": "¿Es lo mismo que la memoria descriptiva?",
+      "respuesta": "No. La memoria trata de los equipos contra incendios: cuántos son, dónde están y en qué estado se encuentran."
+    },
+    {
+      "pregunta": "¿Puedo usar un modelo de internet?",
+      "respuesta": "Como guía, sí. Pero los planos, los nombres y los riesgos tienen que ser los de su local."
+    },
+    {
+      "pregunta": "¿Cada cuánto se actualiza?",
+      "respuesta": "Cuando cambie la distribución, el aforo, el personal de la brigada o los equipos. Revíselo al menos una vez al año."
+    }
+  ],
+  "cotizar_texto": "¿Falta capacitar a su personal? Cotice",
+  "cierre_titulo": "Capacite a su personal",
+  "cierre_texto": "El plan pide personal preparado en extintores y primeros auxilios. Coordinamos la capacitación con usted.",
+  "cierre_boton": "Cotizar capacitación",
+  "cierre_enlace": "/cotizacion/?tipo=servicio&slug=uso-y-manejo-de-extintores&cantidad=1",
+  "destacado": false,
+  "borrador": false
+}

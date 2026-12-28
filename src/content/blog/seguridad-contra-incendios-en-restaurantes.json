@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/lugar-restaurante.jpg",
+  "imagen_alt": "Restaurante con la cocina a la vista, mesas y sillas de madera",
+  "imagen_referencia": true,
+  "titulo": "Restaurantes: cómo evitar un incendio en la cocina",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Gas, campana, freidora y extintores: lo que debe revisar en su restaurante para trabajar seguro y llegar bien a la ITSE.",
+  "puntos": [
+    "Extintor clase K si tiene freidora",
+    "Campana y ducto sin grasa",
+    "Balones de gas ventilados"
+  ],
+  "cuerpo": "En la cocina de un restaurante se juntan fuego, aceite y gas durante horas. La mayoría de los problemas se evita con limpieza y con cada cosa en su lugar.\n\n## Qué extintor necesita\n\n| Zona | Extintor |\n|---|---|\n| Freidora, plancha y cocina con vapores de grasa | Acetato de potasio (clase K) |\n| Salón, almacén y barra | Polvo ABC |\n| Tablero eléctrico y caja | CO2 |\n\nEl de polvo no reemplaza al de clase K. Vea [por qué el aceite necesita otro extintor](/blog/extintor-para-cocina-casa-y-restaurante/).\n\n## Los balones de gas\n\nLa declaración jurada de la ITSE pide que los balones de GLP estén:\n\n- En un lugar ventilado y lejos del calor.\n- A más de 0.30 m de los interruptores y a más de 0.50 m de los tomacorrientes.\n- Fuera de sótanos, escaleras, pasillos comunes y la vía pública.\n- Con la manguera sin rajaduras ni grasa, y sujeta con abrazaderas.\n\nLos balones grandes, de más de 25 kg, necesitan tubería de cobre o de fierro galvanizado.\n\n## La campana y el ducto\n\nLa grasa que se pega en el ducto puede arder y llevar el fuego hasta el techo. La norma internacional NFPA 96 da esta frecuencia de revisión:\n\n| Cómo cocina | Revise el ducto |\n|---|---|\n| Con leña o carbón | Cada mes |\n| Mucha fritura o plancha, o 24 horas | Cada 3 meses |\n| Uso moderado | Cada 6 meses |\n\nSi tiene grasa acumulada, límpielo aunque no toque. Los filtros se lavan mucho más seguido.\n\n> **Atención:** en la tabla de la Municipalidad de Lima, no tener campana o ducto, o tenerlos sucios o sin funcionar, cuesta 2 UIT: S/ 11,000 en 2026.\n\n## Al cerrar cada noche\n\n[[lista]]\n\n## Riesgo medio o alto\n\nUn restaurante para hasta 50 personas suele tener riesgo medio. Con más de 50 pasa a alto, y la inspección es antes de abrir. Vea [qué papeles presenta en cada caso](/blog/requisitos-itse-segun-nivel-de-riesgo/).\n\nLa declaración jurada también pide un sistema de detección y alarma. Se exceptúan los restaurantes con menos de 300 m² construidos.\n\n**Vea también:** [Fuga de gas: qué hacer paso a paso](/blog/fuga-de-gas-que-hacer/).\n\n## Fuentes\n\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf), código 02-0312.\n- [Matriz de riesgos de la ITSE, publicada por la Municipalidad de Jaén](https://munijaen.gob.pe/documentos/licenciafuncionamiento/otros/1%20MATRIZ%20DE%20RIESGO.pdf).\n- [Frecuencia de limpieza de campanas según NFPA 96](https://fireandsafetyequipment.com/restaurant-hood-cleaning-frequency-nfpa-96/), en inglés.",
+  "lista_titulo": "Cierre de cocina",
+  "lista": [
+    "Hornillas, freidora y horno apagados",
+    "Llave del gas cerrada",
+    "Aceite tapado y frío",
+    "Filtros de la campana limpios",
+    "Trapos y cartones lejos de las hornillas",
+    "Equipos que no se usan, desenchufados",
+    "Extintor clase K a la vista y sin nada delante",
+    "Salida libre de cajas y basura"
+  ],
+  "productos_titulo": "Para su restaurante",
+  "productos": [
+    "acetato-de-potasio-k",
+    "pqs-abc",
+    "manta-ignifuga",
+    "co2-bc"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Necesito clase K si no tengo freidora?",
+      "respuesta": "Si en su cocina se producen humos y vapores de grasa, sí: la declaración jurada de la ITSE también incluye ese caso."
+    },
+    {
+      "pregunta": "¿Qué hago si se prende la freidora?",
+      "respuesta": "Corte el gas o la corriente si puede hacerlo sin quemarse y use el extintor clase K. Nunca eche agua. Si crece, salga y llame al 116."
+    },
+    {
+      "pregunta": "¿Dónde coloco el extintor de la cocina?",
+      "respuesta": "En el camino hacia la salida, a la vista. No lo ponga encima ni pegado a la freidora."
+    },
+    {
+      "pregunta": "¿Puedo tener el balón de gas en el pasadizo?",
+      "respuesta": "No. Los balones no deben estar en pasillos comunes, escaleras, sótanos ni en la vía pública."
+    }
+  ],
+  "cotizar_texto": "¿Tiene un restaurante? Le cotizamos",
+  "cierre_titulo": "¿Qué le falta a su cocina?",
+  "cierre_texto": "Díganos si tiene freidora, plancha o parrilla y cuántas personas entran. Le decimos qué extintores necesita.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/categoria-senalizacion.jpg",
+  "imagen_alt": "Pizarra verde junto a una señal de salida en una pared blanca",
+  "imagen_referencia": true,
+  "titulo": "Seguridad en colegios: extintores y simulacros",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué extintores necesita un colegio, dónde van, qué hace la brigada escolar y las fechas de los simulacros nacionales de 2027.",
+  "puntos": [
+    "Extintores a la vista y sin llave",
+    "Rutas libres en patios y pasillos",
+    "Tres simulacros nacionales en 2027"
+  ],
+  "cuerpo": "En un colegio hay muchas personas que dependen de unos pocos adultos. Por eso los equipos tienen que estar a la vista y todos deben saber por dónde salir.\n\n## Qué extintor va en cada ambiente\n\n| Ambiente | Extintor |\n|---|---|\n| Aulas, biblioteca y oficinas | Polvo ABC |\n| Sala de cómputo y tableros eléctricos | CO2 |\n| Cocina o quiosco con freidora | Acetato de potasio (clase K) |\n| Laboratorio | Según los productos que guarda |\n\nDesde cualquier punto con papel, madera o tela se debe llegar a un extintor caminando 22.9 m o menos. Vea [cómo calcular cuántos necesita](/blog/cuantos-extintores-necesita-mi-local/).\n\n## Cómo deben estar\n\nLa guía de simulacros del Ministerio de Educación encarga a la brigada revisar que los extintores estén:\n\n- En su gancho, soporte o gabinete.\n- En lugares visibles y de fácil acceso.\n- En gabinetes **sin llave**.\n\n> **Consejo:** si teme que los alumnos jueguen con ellos, use un gabinete con cierre fácil de abrir y revise el precinto cada semana.\n\n## La inspección de la municipalidad\n\nEn la matriz de riesgos de la ITSE, un colegio de hasta 3 pisos figura con riesgo **alto**. Eso significa inspección antes de abrir y más documentos, entre ellos el [plan de seguridad](/blog/plan-de-seguridad-para-la-itse/) y la [memoria de los extintores](/blog/memoria-descriptiva-de-extintores/).\n\n## Simulacros nacionales de 2027\n\n| Simulacro | Fecha | Hora |\n|---|---|---|\n| Primero | Lunes 31 de mayo | 10:00 a. m. |\n| Segundo | Lunes 16 de agosto | 3:00 p. m. |\n| Tercero | Miércoles 13 de octubre | 8:00 p. m. |\n\nSon las fechas aprobadas en 2025. Confírmelas en la página del INDECI antes de programar su actividad.\n\n## Revise su colegio cada mes\n\n[[lista]]\n\n## Fuentes\n\n- [INDECI: simulacros aprobados para 2025, 2026 y 2027](https://www.gob.pe/institucion/indeci/noticias/1115355-indeci-informa-sobre-la-aprobacion-de-simulacros-y-simulaciones-para-el-periodo-2025-2027).\n- [Ministerio de Educación: guía de simulacros 2026](https://web.ugelmelgar.edu.pe/wp-content/uploads/2026/05/GUIA-DE-SIMULACROS-Y-ANEXOS-2026-1.pdf), publicada por la UGEL Melgar.\n- [Matriz de riesgos de la ITSE, publicada por la Municipalidad de Jaén](https://munijaen.gob.pe/documentos/licenciafuncionamiento/otros/1%20MATRIZ%20DE%20RIESGO.pdf).\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.",
+  "lista_titulo": "Colegio seguro",
+  "lista": [
+    "Pasillos, escaleras y puertas sin muebles ni cajas",
+    "Extintores visibles, con su señal y la fecha vigente",
+    "Gabinetes sin llave",
+    "Señales de salida en todo el recorrido",
+    "Luces de emergencia que encienden al probarlas",
+    "Plano de evacuación en un lugar visible",
+    "Botiquín completo",
+    "Brigada con nombres y tareas al día"
+  ],
+  "productos_titulo": "Para su colegio",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "gabinetes",
+    "senales-evacuacion"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Los alumnos deben usar el extintor?",
+      "respuesta": "No. Su tarea es evacuar con calma. El extintor lo usa un adulto capacitado, y solo si el fuego es pequeño."
+    },
+    {
+      "pregunta": "¿Puedo guardar los extintores bajo llave?",
+      "respuesta": "No. La guía del Ministerio de Educación pide verificar que los gabinetes no estén cerrados con llave."
+    },
+    {
+      "pregunta": "¿A quién se capacita?",
+      "respuesta": "Al personal docente, administrativo y de limpieza, para que siempre haya alguien preparado en cada turno."
+    },
+    {
+      "pregunta": "¿Qué número llamo si hay un incendio?",
+      "respuesta": "Al 116, el de los bomberos. Primero dé la alarma y empiece la evacuación."
+    }
+  ],
+  "cotizar_texto": "¿Equipa un colegio? Le cotizamos",
+  "cierre_titulo": "¿Su colegio está listo?",
+  "cierre_texto": "Díganos cuántos pisos y ambientes tiene y le decimos qué extintores y señales necesita.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

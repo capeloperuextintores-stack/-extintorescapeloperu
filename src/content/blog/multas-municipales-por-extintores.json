@@ -21,6 +21,25 @@
     "luces-de-emergencia",
     "botiquin-30x40"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Me pueden cerrar el local por un extintor vencido?",
+      "respuesta": "Sí. En la tabla de la Municipalidad de Lima, además de la multa se ordena la clausura hasta que lo corrija."
+    },
+    {
+      "pregunta": "Tengo el extintor, pero está tapado con cajas. ¿Me multan?",
+      "respuesta": "Sí. En Lima, obstruirlo cuesta 1 UIT: S/ 5,500 en 2026. Es más que no tenerlo."
+    },
+    {
+      "pregunta": "¿Los montos son iguales en todos los distritos?",
+      "respuesta": "No. Cada municipalidad aprueba su propia tabla. Pregunte en la suya."
+    },
+    {
+      "pregunta": "¿Cambian los montos cada año?",
+      "respuesta": "Sí, porque se calculan con la UIT y esta cambia cada año."
+    }
+  ],
+  "cotizar_texto": "¿Al día antes de la inspección? Le cotizamos",
   "cierre_titulo": "¿Se le vence el extintor?",
   "cierre_texto": "Le dejamos extintores en préstamo mientras hacemos el servicio, para que su local no se quede sin protección.",
   "cierre_boton": "Ver el servicio de recarga",

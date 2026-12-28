@@ -13,6 +13,25 @@
     "Demora de 1 a 2 días hábiles"
   ],
   "cuerpo": "Recargar un extintor no es solo llenarlo. Hay que abrirlo, revisarlo por dentro y comprobar que no pierde presión. Esto es lo que debe pasar en el taller.\n\n## El servicio, paso a paso\n\n1. **Inspección.** Se mira el cilindro, la etiqueta y las fechas. Si le toca prueba hidrostática, se hace antes de recargar.\n2. **Vaciado.** Se saca el agente y se libera la presión.\n3. **Desarmado.** Se retiran la manguera, la boquilla y la válvula.\n4. **Limpieza y sellos.** Se limpia por dentro y se cambian los empaques gastados.\n5. **Llenado.** Se pone el agente que corresponde, con el peso exacto.\n6. **Presión.** Los de polvo se presurizan con nitrógeno.\n7. **Prueba de fuga.** Se comprueba que no pierde presión.\n8. **Etiqueta, precinto y tarjeta.** Quedan anotadas la fecha y el próximo vencimiento.\n\n> **Peligro:** no abra un extintor en casa, aunque parezca vacío. Puede tener presión y lanzar la válvula con fuerza.\n\n## ¿Recarga o mantenimiento?\n\n- **Recarga:** si lo usó, aunque sea poco, o si el polvo está compactado.\n- **Mantenimiento:** si no lo usó y el polvo sigue suelto. Toca una vez al año.\n\nNuestro técnico lo revisa y le dice cuál de los dos necesita.\n\n## Cuánto demora\n\nCada extintor toma entre 30 minutos y una hora de trabajo. Se los devolvemos en 1 o 2 días hábiles. Mientras tanto, le dejamos extintores en préstamo.\n\n## Qué le deben entregar\n\n- El extintor con precinto, etiqueta y tarjeta nuevos.\n- El certificado, con el número de serie de cada equipo.\n- La garantía por escrito.\n- La factura.\n\n> **Consejo:** al recibirlo, compare el número de serie del certificado con el del extintor. Así sabe que le devolvieron el suyo.\n\n## Cuándo no se puede recargar\n\n- El cilindro no pasó la prueba hidrostática.\n- Tiene óxido profundo, golpes fuertes o soldaduras.\n- Cumplió 20 años de fabricado.\n\nEn esos casos se da de baja y se reemplaza.\n\nVea también [cuánto cuesta recargar un extintor](/blog/cuanto-cuesta-recargar-un-extintor/) y [qué cubre la garantía](/blog/garantia-de-la-recarga-que-cubre/).\n\n## Fuentes\n\n- NTP 350.043-1: numerales 9.3.1.1, 9.4.1.1, 10.3.1, 10.3.6 y Anexo B.\n- [Electro Puno: bases del servicio de recarga y mantenimiento](https://cdn.www.gob.pe/uploads/document/file/9474760/7757148-1-servicio-de-recarga-y-mantenimiento-de-extintores-de-electro-puno-s-a-a-v3-r.pdf).\n- [CENARES: términos de referencia del servicio de recarga, 2025](https://cdn.www.gob.pe/uploads/document/file/8096314/6788267-terminos-de-referencia-para-la-contratacion-de-servicios-de-recarga-de-extintores-en-general-nueva-ley-2025-mayo-sg.pdf).",
+  "preguntas": [
+    {
+      "pregunta": "¿Me quedo sin protección mientras lo recargan?",
+      "respuesta": "No. En Capelo le dejamos extintores en préstamo hasta devolverle los suyos."
+    },
+    {
+      "pregunta": "¿En cuánto tiempo me lo devuelven?",
+      "respuesta": "En 1 o 2 días hábiles."
+    },
+    {
+      "pregunta": "¿Puedo cambiar el tipo de agente al recargarlo?",
+      "respuesta": "No. El extintor se llena con el agente que indica su etiqueta. Si necesita otro, hay que comprar otro equipo."
+    },
+    {
+      "pregunta": "¿Qué pasa si mi extintor ya no se puede recargar?",
+      "respuesta": "Se da de baja y se reemplaza. Pasa si no aprueba la prueba hidrostática, si está muy dañado o si cumplió 20 años."
+    }
+  ],
+  "cotizar_texto": "¿Le cotizamos la recarga?",
   "cierre_titulo": "¿Necesita recargar sus extintores?",
   "cierre_texto": "Los recogemos, le dejamos préstamo y se los devolvemos listos.",
   "cierre_boton": "Ver el servicio de recarga",

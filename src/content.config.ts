@@ -415,6 +415,16 @@ const distribuidores = defineCollection({
     .superRefine(conAlt),
 });
 
+// Lo que se ofrece con un toque en /cotizacion/. Los servicios salen solos, todos.
+const paginaCotizacion = defineCollection({
+  loader: paginaUnica('cotizacion.json'),
+  schema: z.object({
+    titulo: z.string(),
+    texto: opc(z.string()),
+    productos: z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(8).default([]),
+  }),
+});
+
 const paginaBlog = defineCollection({
   loader: paginaUnica('blog.json'),
   schema: z.object({
@@ -463,6 +473,10 @@ const blog = defineCollection({
       // Lista que el lector marca e imprime. [[lista]] en una línea sola dice dónde va; sin la marca, al final.
       lista_titulo: opc(z.string()),
       lista: z.array(z.string().max(90)).max(12).default([]),
+      // Antes de las fuentes; [[preguntas]] en una línea sola las pone en otro lugar.
+      preguntas: z.array(z.object({ pregunta: z.string().max(90), respuesta: z.string().max(400) })).max(6).default([]),
+      // Frase del botón de WhatsApp. Sale a la mitad de la guía, o donde diga [[cotizar]].
+      cotizar_texto: opc(z.string().max(60)),
       // Tarjetas para cotizar, debajo del artículo.
       productos_titulo: opc(z.string()),
       productos: z.array(reference('productos')).max(8).default([]),
@@ -516,4 +530,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, blog, galeria };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, blog, galeria, cotizacion: paginaCotizacion };

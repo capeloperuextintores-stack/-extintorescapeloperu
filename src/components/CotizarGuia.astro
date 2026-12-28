@@ -1,0 +1,19 @@
+---
+import Icono from './Icono.astro';
+
+interface Props {
+  texto: string;
+  /** Enlace wa.me con el mensaje ya escrito. */
+  href: string;
+  class?: string;
+}
+const { texto, href, class: clase } = Astro.props;
+---
+
+<div data-cotizar-guia class:list={['rounded-lg border border-linea bg-bruma p-5 print:hidden', clase]}>
+  <p class="tipo-tarjeta text-noche">{texto}</p>
+  <a {href} target="_blank" rel="noopener" class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-whatsapp px-5 font-semibold text-[#062E14] hover:brightness-95 active:brightness-90">
+    <Icono name="whatsapp" class="size-5" />
+    Cotizar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+  </a>
+</div>

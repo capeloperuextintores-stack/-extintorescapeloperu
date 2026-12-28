@@ -33,6 +33,25 @@
     "gabinete-metalico-6-kg",
     "senales-contra-incendio"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿El inspector prueba los extintores?",
+      "respuesta": "Lo que figura en el formato oficial es la vigencia, la cantidad, la tarjeta, la altura y la constancia. No los descargue para probarlos: tendría que recargarlos."
+    },
+    {
+      "pregunta": "¿Los extintores deben estar numerados?",
+      "respuesta": "Sí. El acta oficial incluye como observación que falte numerarlos."
+    },
+    {
+      "pregunta": "¿A qué altura deben estar?",
+      "respuesta": "La parte más alta, a 1.50 m del piso o menos."
+    },
+    {
+      "pregunta": "¿Cómo demuestro que ya corregí?",
+      "respuesta": "Con una declaración jurada y fotos, dentro del plazo que figura en el acta."
+    }
+  ],
+  "cotizar_texto": "¿Inspección pronto? Le cotizamos",
   "cierre_titulo": "¿Tiene inspección pronto?",
   "cierre_texto": "Díganos qué hay en su local y le ayudamos a dejar los extintores en regla.",
   "cierre_boton": "Ver el servicio de recarga",

@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+  "imagen_alt": "Interior de una tienda con estantes y mostrador",
+  "imagen_referencia": true,
+  "titulo": "Extintor para bodega y minimarket",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Qué extintor pide la norma para una bodega, dónde se coloca y qué más revisan en la inspección de un local pequeño.",
+  "puntos": [
+    "Uno de polvo ABC de 6 kg",
+    "A la vista, no detrás de la mercadería",
+    "Salida señalada y con luz"
+  ],
+  "cuerpo": "Si tiene una bodega en su casa, hay una norma hecha para usted. Pide pocas cosas y dice exactamente qué extintor necesita.\n\n## Qué extintor necesita\n\n**Como mínimo, uno de polvo ABC de 6 kg** o de capacidad 2A. Así lo pide el Ministerio de Vivienda para las bodegas de hasta 50 m² que funcionan en el primer o segundo piso de una vivienda.\n\nPara un minimarket o un local más grande, la cantidad depende del área y del recorrido. Vea [cómo calcularla](/blog/cuantos-extintores-necesita-mi-local/).\n\n## Dónde va\n\n- En un lugar accesible, de preferencia camino a la salida.\n- La parte alta, a no más de 1.50 m del piso.\n- La base, al menos a 0.20 m del piso.\n- Con su número, su tarjeta al día y su constancia de operatividad.\n\n> **Atención:** el error más común es taparlo con mercadería. Si no se ve o no se alcanza, es como no tenerlo.\n\n## Qué más revisan\n\n| Tema | Qué debe cumplir |\n|---|---|\n| Salida | Libre, con señal y con luz de emergencia en la puerta |\n| Puerta | Abre hacia afuera o queda fija y abierta mientras atiende |\n| Escalera | Nada guardado ni exhibido debajo |\n| Tablero eléctrico | Con tapa, llaves termomagnéticas, diferencial y señal de riesgo |\n| Cables | Dentro de tubos o canaletas, sin exceso de extensiones |\n| Congeladoras y exhibidoras | Enchufe con espiga de tierra |\n| [Pozo a tierra](/blog/pozo-a-tierra-certificado-y-medicion/) | Certificado de menos de un año, con 25 ohmios o menos |\n\n## Cómo es la inspección de una bodega\n\n1. Recibe una licencia provisional de funcionamiento.\n2. En los seis meses siguientes, la municipalidad le avisa la fecha de la visita.\n3. La visita se hace en el sétimo mes.\n4. Si hay observaciones, tiene hasta tres meses para corregir.\n\nEl certificado dura dos años. [La renovación](/blog/renovar-el-certificado-itse/) se pide 30 días antes de que venza.\n\n## Revise su bodega\n\n[[lista]]\n\n## Si vende balones de gas\n\nEs otro riesgo y tiene sus propias reglas. Consulte en su municipalidad y en Osinergmin antes de guardarlos.\n\n## Fuentes\n\n- [Lineamientos para la ITSE de bodegas, R.M. 181-2021-VIVIENDA](https://www.gob.pe/institucion/vivienda/normas-legales/1992036-181-2021-vivienda), artículos 5, 7 y 15 y Formato 1.\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.",
+  "lista_titulo": "Bodega segura",
+  "lista": [
+    "Extintor ABC de 6 kg a la vista",
+    "Aguja en verde, precinto puesto y tarjeta al día",
+    "Pasadizos sin cajas ni sacos",
+    "Señal de salida en la puerta",
+    "Luz de emergencia que enciende al probarla",
+    "Nada debajo de la escalera",
+    "Congeladoras enchufadas sin extensión",
+    "Tablero con tapa y sin mercadería delante"
+  ],
+  "productos_titulo": "Para su bodega",
+  "productos": [
+    "pqs-abc-6-kg",
+    "luces-de-emergencia",
+    "senales-evacuacion",
+    "senales-contra-incendio"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Me sirve uno de 1 o 2 kg?",
+      "respuesta": "No para la inspección de la bodega. La norma pide 6 kg como mínimo o una capacidad de 2A."
+    },
+    {
+      "pregunta": "¿Necesito uno de CO2 para las congeladoras?",
+      "respuesta": "No es obligatorio. El de polvo ABC sirve para equipos eléctricos, aunque los ensucia. El de CO2 no deja residuo."
+    },
+    {
+      "pregunta": "Tengo un minimarket de más de 50 m², ¿es igual?",
+      "respuesta": "No. Pasa por la inspección general, según el nivel de riesgo que le asigne la municipalidad."
+    },
+    {
+      "pregunta": "¿Puedo dejar el extintor en el piso?",
+      "respuesta": "No. Debe ir colgado, en un soporte o en un gabinete, con la base al menos a 0.20 m del piso."
+    }
+  ],
+  "cotizar_texto": "¿Tiene una bodega? Le cotizamos",
+  "cierre_titulo": "Equipe su bodega",
+  "cierre_texto": "Le cotizamos el extintor de 6 kg, la señal y la luz de emergencia.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

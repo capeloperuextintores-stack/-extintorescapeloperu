@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/nosotros-practica.jpg",
+  "imagen_alt": "Trabajador con casco y guantes usa un extintor en una práctica",
+  "imagen_referencia": true,
+  "titulo": "SUNAFIL y los extintores: qué puede revisar",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué pide la ley laboral sobre incendios, qué conviene tener listo para SUNAFIL y cuánto puede costar una falta grave.",
+  "puntos": [
+    "No es lo mismo que la ITSE",
+    "Falta grave si no hay medidas",
+    "Guarde la prueba de cada capacitación"
+  ],
+  "cuerpo": "Tener el certificado de la municipalidad no lo cubre ante SUNAFIL. La municipalidad mira el local. SUNAFIL mira si usted protege a sus trabajadores.\n\n## Qué dice la ley\n\nEl reglamento de la Ley 29783 pide que el empleador:\n\n- Ofrezca primeros auxilios, extinción de incendios y evacuación a todos los que están en el lugar de trabajo.\n- Forme a su personal y haga ejercicios periódicos de emergencia.\n\nLa ley pide, además, **cuatro capacitaciones al año** como mínimo en seguridad y salud en el trabajo. Una de ellas puede ser sobre incendios.\n\n## Qué tener listo\n\n| Tema | Cómo lo demuestra |\n|---|---|\n| Extintores en buen estado | Tarjeta al día y [constancia de operatividad](/blog/certificado-de-operatividad-de-extintores/) |\n| Personal capacitado | Lista firmada, fecha, tema y nombre del instructor |\n| Simulacros | Registro con fecha y resultados |\n| Revisión del local | [Hoja mensual de extintores](/blog/formato-inspeccion-mensual-de-extintores/) |\n| Primeros auxilios | Botiquín completo y personas a cargo |\n\n## Cuánto puede costar\n\nNo tomar medidas contra incendios, primeros auxilios y evacuación es una falta **grave**. Estos son los montos con la UIT de 2026, de S/ 5,500:\n\n| Empresa | Multa por falta grave |\n|---|---|\n| Microempresa | De S/ 605 a S/ 2,475 |\n| Pequeña empresa | De S/ 2,475 a S/ 24,750 |\n| Las demás | De S/ 8,635 a S/ 143,660 |\n\nEl monto sube con el número de trabajadores afectados. Para usar las dos primeras filas, la empresa debe estar inscrita en el REMYPE.\n\n> **Atención:** si el inspector ve un peligro grave e inmediato, puede paralizar el trabajo o cerrar el área hasta que se corrija.\n\n## Si le encuentran una falta\n\n1. Lea qué le piden corregir y en qué plazo.\n2. Corrija dentro del plazo y guarde fotos, facturas y constancias.\n3. Preséntelo a tiempo. Si corrige en el plazo que le dio el inspector, la fiscalización termina con un informe que lo deja anotado.\n\n## Revise su empresa\n\n[[lista]]\n\n**Vea también:** [Capacitación en extintores para empresas](/blog/capacitacion-en-extintores-para-empresas/) y [Brigada de emergencia: cómo formarla](/blog/brigada-de-emergencia-en-su-empresa/).\n\n## Fuentes\n\n- [Ley 29783 y su reglamento, El Peruano](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=38): artículo 35 de la ley y artículo 83 del reglamento.\n- [Reglamento de la Ley General de Inspección del Trabajo, El Peruano](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=47): artículos 17, 21, 27.10 y 48.",
+  "lista_titulo": "Listo para SUNAFIL",
+  "lista": [
+    "Extintores con la aguja en verde y la tarjeta al día",
+    "Acceso libre y señal encima de cada uno",
+    "Salidas y pasillos sin cajas",
+    "Botiquín completo",
+    "Lista firmada de las capacitaciones del año",
+    "Registro del último simulacro",
+    "Teléfonos de emergencia a la vista",
+    "El personal nuevo ya recibió su charla"
+  ],
+  "productos_titulo": "Para su centro de trabajo",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "botiquin",
+    "senales-de-seguridad"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿SUNAFIL pide el certificado ITSE?",
+      "respuesta": "El ITSE lo da y lo controla la municipalidad. SUNAFIL revisa las obligaciones con sus trabajadores, aunque su local ya tenga ese certificado."
+    },
+    {
+      "pregunta": "¿Sirve una capacitación virtual?",
+      "respuesta": "Debe ser presencial al contratar a la persona y cuando cambia su puesto o la tecnología. En los demás casos puede usar otros medios. Para aprender a usar un extintor, lo mejor es practicar."
+    },
+    {
+      "pregunta": "¿Puedo cobrar la capacitación al trabajador?",
+      "respuesta": "No. El costo lo paga la empresa y se hace dentro de la jornada de trabajo."
+    },
+    {
+      "pregunta": "¿Cuántos extintores exige SUNAFIL?",
+      "respuesta": "La cantidad depende del tamaño y del riesgo de cada zona. Se calcula con la norma técnica de extintores, no con una tabla de SUNAFIL."
+    }
+  ],
+  "cotizar_texto": "¿Falta capacitar a su personal? Cotice",
+  "cierre_titulo": "Capacite a su personal",
+  "cierre_texto": "Coordinamos una práctica de uso de extintores para su equipo.",
+  "cierre_boton": "Cotizar capacitación",
+  "cierre_enlace": "/cotizacion/?tipo=servicio&slug=uso-y-manejo-de-extintores&cantidad=1",
+  "destacado": false,
+  "borrador": false
+}

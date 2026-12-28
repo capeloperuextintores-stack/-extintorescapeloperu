@@ -14,6 +14,25 @@
     "Pida certificado y garantía por escrito"
   ],
   "borrador": false,
+  "preguntas": [
+    {
+      "pregunta": "¿Por qué no publican un precio fijo?",
+      "respuesta": "Porque depende del agente, los kilos y el estado del extintor. Dos del mismo tamaño pueden necesitar trabajos distintos."
+    },
+    {
+      "pregunta": "¿Qué necesito para que me coticen rápido?",
+      "respuesta": "Cuántos extintores tiene, de qué tipo, de cuántos kilos, la fecha del último servicio y su distrito. Una foto de la etiqueta ayuda mucho."
+    },
+    {
+      "pregunta": "¿La prueba hidrostática está incluida?",
+      "respuesta": "No siempre. Se suma si pasaron 5 años desde la última. Pregunte si viene en el precio que le dan."
+    },
+    {
+      "pregunta": "¿Conviene recargar o comprar uno nuevo?",
+      "respuesta": "Si el cilindro está sano y tiene menos de 20 años, se puede recargar. Compare las dos cotizaciones, sobre todo en los más pequeños."
+    }
+  ],
+  "cotizar_texto": "¿Quiere el precio de su recarga?",
   "cierre_titulo": "Pida su cotización",
   "cierre_texto": "Díganos cuántos extintores tiene y de qué tipo. Le respondemos por WhatsApp.",
   "cierre_boton": "Ver el servicio de recarga",

@@ -20,6 +20,25 @@
     "co2-bc-2-kg",
     "halotron"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿El CO2 daña las computadoras?",
+      "respuesta": "No deja residuo, por eso se prefiere para esos equipos. El polvo, en cambio, puede dañarlos."
+    },
+    {
+      "pregunta": "¿Cuál conviene para la casa?",
+      "respuesta": "El de polvo ABC, porque cubre más casos: papel, tela, combustibles y equipos eléctricos."
+    },
+    {
+      "pregunta": "¿Cómo sé si el de CO2 está lleno?",
+      "respuesta": "Por su peso. No tiene aguja, así que un taller lo pesa y lo compara con el que indica el equipo."
+    },
+    {
+      "pregunta": "¿Puedo tener los dos?",
+      "respuesta": "Sí, y en una oficina es lo recomendable: polvo ABC para el papel y los muebles, y CO2 junto a los servidores."
+    }
+  ],
+  "cotizar_texto": "¿CO2 o polvo? Le cotizamos los dos",
   "cierre_titulo": "¿Todavía con dudas?",
   "cierre_texto": "Díganos qué hay en su local y le recomendamos el extintor correcto.",
   "cierre_boton": "Pedir cotización",

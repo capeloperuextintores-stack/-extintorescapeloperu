@@ -24,6 +24,9 @@ const datos: { whatsapp: string; saludoDistribuidor?: string; urlWeb: string; in
 const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel)!;
 const vacia = $('[data-cot-vacia]');
 const lista = $('[data-cot-lista]');
+const sugeridos = $('[data-cot-sugeridos]');
+const sugeridosPanel = $('[data-cot-sugeridos-panel]');
+const abrirSugeridos = $('[data-cot-abrir]');
 const panelForm = $('[data-cot-form]');
 const deshacerPanel = $('[data-cot-deshacer]');
 const estadoVivo = $('[data-cot-estado]');
@@ -55,6 +58,14 @@ function marcarError(k: keyof Cliente, texto = '') {
   p.hidden = !texto;
   if (texto) campos[k].setAttribute('aria-invalid', 'true');
   else campos[k].removeAttribute('aria-invalid');
+}
+
+/** Con la lista ya empezada, lo que se agrega con un toque queda cerrado y debajo de ella. */
+function plegar(cerrado: boolean) {
+  abrirSugeridos.hidden = !cerrado;
+  sugeridosPanel.hidden = cerrado;
+  if (cerrado) lista.after(sugeridos);
+  else lista.before(sugeridos);
 }
 
 const anunciar = (t: string) => {
@@ -101,7 +112,7 @@ function crearFila(item: Item): HTMLLIElement {
   const suyas = opcionesDePublico(entrada?.opciones ?? [], publicoActual());
   const opciones = suyas.includes(item.opcion) ? suyas : [item.opcion, ...suyas];
   if (suyas.length > 0 && opciones.length >= 2) {
-    for (const o of opciones) select.append(new Option(o || 'Sin opción', o, false, o === item.opcion));
+    for (const o of opciones) select.append(new Option(o || 'Aún no lo sé', o, false, o === item.opcion));
     select.value = item.opcion;
     texto.hidden = true;
   } else {
@@ -132,9 +143,14 @@ function render() {
   const hay = estado.items.length > 0;
   vacia.hidden = hay;
   lista.hidden = !hay;
-  // El distribuidor puede pedir por escrito, sin armar la lista.
-  panelForm.hidden = !hay && !mayorista();
-  comentarioOpcional.hidden = mayorista() && (!hay || estado.cliente.rubro === 'Otro');
+  // Solo si estaba cerrado: moverlo otra vez le quitaría el foco al botón pulsado.
+  if (!hay && sugeridosPanel.hidden) plegar(false);
+  for (const b of sugeridosPanel.querySelectorAll<HTMLElement>('[data-sugerido]')) {
+    b.setAttribute('aria-pressed', String(estado.items.some((i) => `${i.tipo}:${i.slug}` === b.dataset.sugerido)));
+  }
+  // También se puede pedir por escrito, sin armar la lista.
+  panelForm.hidden = false;
+  comentarioOpcional.hidden = !hay || (mayorista() && estado.cliente.rubro === 'Otro');
   if (hay) deshacerPanel.hidden = true;
   for (const tipo of ['producto', 'servicio'] as Tipo[]) {
     const bloque = $(`[data-cot-bloque="${tipo}"]`);
@@ -162,6 +178,23 @@ function cambiar(fn: (items: Item[]) => Item[]) {
   const estado = cargar();
   guardar({ ...estado, items: fn(estado.items) });
 }
+
+sugeridosPanel.addEventListener('click', (e) => {
+  const clave = (e.target as Element).closest<HTMLElement>('[data-sugerido]')?.dataset.sugerido;
+  const entrada = clave && datos.indice[clave];
+  if (!entrada) return;
+  const [tipo, slug] = clave.split(':') as [Tipo, string];
+  const esta = cargar().items.some((i) => i.tipo === tipo && i.slug === slug);
+  // Entra sin capacidad: se elige en la lista, o queda «Aún no lo sé» y se conversa por WhatsApp.
+  cambiar((x) => (esta ? x.filter((i) => i.tipo !== tipo || i.slug !== slug) : agregar(x, { tipo, slug, titulo: entrada.titulo, opcion: '', cantidad: 1 })));
+  anunciar(`${esta ? 'Quitado' : 'Agregado'}: ${entrada.titulo}.`);
+});
+
+abrirSugeridos.addEventListener('click', () => {
+  abrirSugeridos.hidden = true;
+  sugeridosPanel.hidden = false;
+  $('[data-sugerido]', sugeridosPanel).focus();
+});
 
 lista.addEventListener('click', (e) => {
   const boton = (e.target as Element).closest('button');
@@ -213,7 +246,6 @@ form.addEventListener('submit', (e) => {
     campos[primero].focus();
     return;
   }
-  if (!estado.items.length && !mayorista()) return;
   const { url, mensaje, excede } = enlaceCotizacion(datos.whatsapp, estado.items, estado.cliente, datos.urlWeb, publicoActual(), mayorista() ? datos.saludoDistribuidor : undefined);
   largo.hidden = !excede;
   if (excede) $<HTMLTextAreaElement>('textarea', largo).value = mensaje;
@@ -265,4 +297,5 @@ window.addEventListener('storage', (e) => {
 });
 
 procesarQuery();
+plegar(cargar().items.length > 0);
 render();

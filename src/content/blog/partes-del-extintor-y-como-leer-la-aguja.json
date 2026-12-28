@@ -20,6 +20,25 @@
     "manometros",
     "manguera-para-extintor"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué significa la aguja en rojo?",
+      "respuesta": "A la izquierda, le falta presión. A la derecha, tiene de más. En los dos casos pida que lo revisen."
+    },
+    {
+      "pregunta": "Se rompió el precinto, pero no lo usé. ¿Pasa algo?",
+      "respuesta": "Sí: ya no se puede saber si alguien lo usó. Pida que revisen el peso y la presión, y que pongan uno nuevo."
+    },
+    {
+      "pregunta": "¿Puedo cambiar yo la manguera?",
+      "respuesta": "No. Algunas piezas solo se cambian después de quitarle la presión. Llévelo a un taller."
+    },
+    {
+      "pregunta": "¿Dónde está el año de fabricación?",
+      "respuesta": "Marcado en el cilindro o en la etiqueta. A los 20 años se da de baja."
+    }
+  ],
+  "cotizar_texto": "¿Algo no se ve bien? Le cotizamos",
   "cierre_titulo": "¿La aguja no está en verde?",
   "cierre_texto": "Envíenos una foto y le decimos si necesita recarga o revisión.",
   "cierre_boton": "Ver el servicio de recarga",

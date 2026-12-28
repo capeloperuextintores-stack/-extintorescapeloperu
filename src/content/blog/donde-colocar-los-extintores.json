@@ -30,6 +30,25 @@
     "pedestal-metalico-de-piso",
     "senales-contra-incendio"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Puede estar en el piso?",
+      "respuesta": "No es buena idea: ahí lo golpean y lo tapan. Cuélguelo o use un pedestal o un gabinete."
+    },
+    {
+      "pregunta": "¿Puedo ponerlo dentro de un gabinete con llave?",
+      "respuesta": "No lo cierre con candado. En una emergencia debe abrirse en segundos."
+    },
+    {
+      "pregunta": "¿La señal es obligatoria?",
+      "respuesta": "Sí, los equipos contra incendio deben señalizarse. En Lima, tener el extintor sin señal también se multa."
+    },
+    {
+      "pregunta": "¿Puede quedar a la intemperie?",
+      "respuesta": "Solo si está protegido, por ejemplo en un gabinete. La lluvia y el sol lo dañan."
+    }
+  ],
+  "cotizar_texto": "¿Se los instalamos? Pida su precio",
   "cierre_titulo": "¿Los quiere instalados?",
   "cierre_texto": "Le llevamos el extintor, el soporte y la señal, y los dejamos en su lugar.",
   "cierre_boton": "Pedir cotización",

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { conPortada, indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca, tituloPagina } from './blog.ts';
+import { conMarcas, conPortada, indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca, tituloPagina } from './blog.ts';
 
 test('publicado: oculta borradores y fechas futuras, con la hora de Lima', () => {
   const fecha = new Date('2026-12-15');
@@ -24,6 +24,15 @@ test('la marca de pasos se reconoce con espacios, escapada y con CRLF', () => {
   // Sin marca van al final; repetida o sin datos no sale.
   assert.deepEqual(partirCuerpo('a\n[[lista]]\n[[lista]]\n[[pasos]]', ['lista']).map((p) => ('texto' in p ? p.texto.trim() : p.bloque)), ['a', 'lista']);
   assert.deepEqual(partirCuerpo('a', ['pasos', 'lista']), [{ texto: 'a' }, { bloque: 'pasos' }, { bloque: 'lista' }]);
+});
+
+test('conMarcas: cotizar a la mitad y preguntas antes de las fuentes, salvo que el autor elija', () => {
+  const orden = (c: string) => partirCuerpo(conMarcas(c), ['cotizar', 'preguntas']).map((p) => ('texto' in p ? p.texto.match(/## \w+|intro/g)!.join() : p.bloque));
+  const guia = 'intro\n\n## A\n\na\n\n## B\n\nb\n\n## C\n\nc\n\n## D\n\nd\n\n## Fuentes\n\n- x';
+  assert.deepEqual(orden(guia), ['intro,## A,## B', 'cotizar', '## C,## D', 'preguntas', '## Fuentes']);
+  assert.deepEqual(orden(guia.replace('## D', '[[cotizar]]\n\n## D').replace('## A', '[[preguntas]]\n\n## A')), ['intro', 'preguntas', '## A,## B,## C', 'cotizar', '## D,## Fuentes']);
+  assert.deepEqual(orden('intro'), ['intro', 'preguntas', 'cotizar']);
+  assert.deepEqual(orden('intro\n\n### Fuentes'), ['intro,## Fuentes', 'preguntas', 'cotizar']);
 });
 
 test('indexar: ids sin tildes, únicos y con el texto limpio', () => {

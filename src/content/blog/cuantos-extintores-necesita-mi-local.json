@@ -20,6 +20,25 @@
     "acetato-amerex-6-l",
     "senales-contra-incendio"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Con un extintor basta para una tienda pequeña?",
+      "respuesta": "Puede bastar si desde cualquier punto se llega a él caminando 22.9 m o menos y no hay riesgos especiales, como una freidora."
+    },
+    {
+      "pregunta": "¿Se cuenta un extintor por cada piso?",
+      "respuesta": "Sí, haga el cálculo en cada piso. No cuente con uno que obliga a usar la escalera."
+    },
+    {
+      "pregunta": "¿Dos pequeños reemplazan a uno grande?",
+      "respuesta": "No siempre. La capacidad que se pide depende del riesgo del local. Consúltelo antes de comprar."
+    },
+    {
+      "pregunta": "¿En mi casa es obligatorio?",
+      "respuesta": "No en una vivienda unifamiliar. Aun así, conviene tener uno para un fuego que recién empieza."
+    }
+  ],
+  "cotizar_texto": "¿No sabe cuántos? Le ayudamos",
   "cierre_titulo": "¿No sabe cuántos necesita?",
   "cierre_texto": "Le hacemos una visita técnica sin costo y le decimos cuántos y dónde van.",
   "cierre_boton": "Agendar una visita",

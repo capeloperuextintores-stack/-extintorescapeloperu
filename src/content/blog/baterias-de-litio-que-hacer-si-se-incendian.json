@@ -13,6 +13,25 @@
     "Puede volver a encenderse"
   ],
   "borrador": false,
+  "preguntas": [
+    {
+      "pregunta": "¿Puedo echar agua a una batería de litio encendida?",
+      "respuesta": "No lo intente. Los Bomberos de Nueva York advierten que el agua puede no detener el fuego. Salga, cierre la puerta y llame al 116."
+    },
+    {
+      "pregunta": "¿Existe un extintor para baterías de litio?",
+      "respuesta": "Se venden algunos con ese nombre. Antes de comprar, pida la ficha del fabricante y vea para qué tamaño de batería fue probado."
+    },
+    {
+      "pregunta": "Mi batería está hinchada. ¿Qué hago?",
+      "respuesta": "Deje de usarla y no la cargue. No la bote a la basura: llévela a un punto de reciclaje."
+    },
+    {
+      "pregunta": "¿Puedo dejar el scooter cargando toda la noche?",
+      "respuesta": "No. Cárguelo mientras alguien esté despierto, desconéctelo al terminar y no lo deje junto a la puerta de salida."
+    }
+  ],
+  "cotizar_texto": "¿Quiere proteger su local?",
   "cierre_titulo": "Prepare a su equipo",
   "cierre_texto": "En la capacitación, su personal aprende cuándo usar un extintor y cuándo salir.",
   "cierre_boton": "Ver la capacitación",

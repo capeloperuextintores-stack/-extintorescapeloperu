@@ -19,6 +19,25 @@
     "pedestal-metalico-de-piso",
     "senales-contra-incendio"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Quién puede llenar el formato?",
+      "respuesta": "La persona a cargo de los extintores. No necesita herramientas ni ser técnico: solo mirar y anotar."
+    },
+    {
+      "pregunta": "¿El Excel funciona en Google Sheets?",
+      "respuesta": "Está hecho para Excel. En otro programa los colores o las fórmulas pueden verse distinto. Si tiene problemas, use el PDF."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo guardo las hojas?",
+      "respuesta": "Guarde al menos las de los últimos 12 meses. Así puede mostrarlas en una inspección."
+    },
+    {
+      "pregunta": "Tengo más de 30 extintores. ¿Qué hago?",
+      "respuesta": "Use una copia del archivo por cada piso o por cada local."
+    }
+  ],
+  "cotizar_texto": "¿Alguno falló? Le cotizamos el servicio",
   "cierre_titulo": "¿Encontró un extintor con problemas?",
   "cierre_texto": "Díganos qué falló y le indicamos si necesita recarga, mantenimiento o cambio.",
   "cierre_boton": "Ver el servicio de recarga",

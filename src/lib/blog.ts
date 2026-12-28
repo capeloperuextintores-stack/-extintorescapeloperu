@@ -4,9 +4,9 @@ import { fechaLima } from './horario.ts';
 export const publicado = (d: { fecha: Date; borrador?: boolean }, ahora = new Date()) =>
   !d.borrador && d.fecha.toISOString().slice(0, 10) <= fechaLima(ahora);
 
-export type Marca = 'pasos' | 'lista';
-/** [[pasos]] o [[lista]] en su propia línea. Tolera espacios y las barras con que el editor del panel puede escapar los corchetes. */
-const MARCA = /^[ \t]*(?:\\?\[){2}[ \t]*(pasos|lista)[ \t]*(?:\\?\]){2}[ \t]*\r?$/im;
+export type Marca = 'pasos' | 'lista' | 'cotizar' | 'preguntas';
+/** [[pasos]], [[lista]], [[cotizar]] o [[preguntas]] en su propia línea. Tolera espacios y las barras con que el editor del panel puede escapar los corchetes. */
+const MARCA = /^[ \t]*(?:\\?\[){2}[ \t]*(pasos|lista|cotizar|preguntas)[ \t]*(?:\\?\]){2}[ \t]*\r?$/im;
 /** El cuerpo en trozos, en orden: los pares son texto y los impares, la marca que va entre ellos. */
 const trozos = (cuerpo: string) => cuerpo.split(new RegExp(MARCA.source, 'gim'));
 export const tieneMarca = (cuerpo: string, marca: Marca) => trozos(cuerpo).some((t, i) => i % 2 === 1 && t.toLowerCase() === marca);
@@ -24,6 +24,15 @@ export function partirCuerpo(cuerpo: string, bloques: Marca[]): ({ texto: string
     return faltan.delete(bloque) ? [{ bloque }] : [];
   });
   return [...partes, ...[...faltan].map((bloque) => ({ bloque }))];
+}
+
+/** Pone las marcas que el autor no escribió: el botón de cotizar, a la mitad de la guía; las preguntas, antes de las fuentes. Siempre delante de un subtítulo. */
+export function conMarcas(cuerpo: string): string {
+  const [guia, ...fuentes] = cuerpo.split(/^(?=## Fuentes\b)/m);
+  const secciones = guia.split(/^(?=## )/m);
+  if (!tieneMarca(cuerpo, 'cotizar') && secciones.length > 2) secciones.splice(Math.ceil(secciones.length / 2), 0, '\n[[cotizar]]\n\n');
+  const preguntas = tieneMarca(cuerpo, 'preguntas') ? '' : '\n\n[[preguntas]]\n\n';
+  return secciones.join('') + preguntas + fuentes.join('');
 }
 
 /** Minutos de lectura, a 200 palabras por minuto. */

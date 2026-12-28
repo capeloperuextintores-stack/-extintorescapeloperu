@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/lugar-clinica.jpg",
+  "imagen_alt": "Pasillo amplio e iluminado de un centro de salud",
+  "imagen_referencia": true,
+  "titulo": "Extintores en clínicas y consultorios",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Qué extintor conviene en consultorio, laboratorio, sala de pacientes y resonancia, y qué exige la norma según su local.",
+  "puntos": [
+    "El tipo cambia según el ambiente",
+    "Resonancia: solo equipo no magnético",
+    "Desde dos pisos, detección y alarma"
+  ],
+  "cuerpo": "Un consultorio y una sala de operaciones no llevan el mismo extintor. El polvo apaga bien, pero ensucia equipos y dificulta respirar. Donde hay pacientes hay que elegir con más cuidado.\n\n## Qué conviene en cada ambiente\n\n| Ambiente | Extintor que se suele elegir |\n|---|---|\n| Consultorio, recepción y archivo | Polvo ABC |\n| Almacén y depósitos | Polvo ABC |\n| Laboratorio y equipos eléctricos | CO2 |\n| Hospitalización, UCI y quirófano | Agua desmineralizada pulverizada |\n| Servidores | Agente limpio (Halotron) o agua desmineralizada pulverizada |\n| Cocina con frituras | Clase K |\n| Resonancia magnética | Solo un modelo **no magnético** |\n\nEs una orientación basada en la guía de un fabricante. La elección final la hace un técnico después de ver el local.\n\n> **Peligro:** no entre a la sala de resonancia con un extintor común. El imán atrae el acero con mucha fuerza y puede lanzarlo contra una persona. Pida que la etiqueta diga que es no magnético y para qué potencia de equipo sirve.\n\n## Qué exige la norma\n\n| Su local | Además de extintores, señales y luces |\n|---|---|\n| Puesto de salud | Nada más en la tabla de la norma |\n| Centro de salud de 2 pisos o más | Detección y alarma |\n| Centro de salud de 3 pisos o más | También sistema de agua contra incendios |\n| Hospital de menos de 50 camas | Detección y alarma. Con 3 pisos o más, también sistema de agua |\n| Hospital de 50 camas o más | Detección, alarma y sistema de agua. Los más grandes, también rociadores |\n\n## Qué riesgo tiene para la ITSE\n\n| Tipo | Riesgo de incendio |\n|---|---|\n| Consultorio, sin camas | Bajo |\n| Centro médico o policlínico, sin camas | Medio |\n| Centro médico con camas | Alto |\n| Clínica u hospital | Muy alto |\n\n[[cotizar]]\n\n## Cuidado con el oxígeno\n\nEl oxígeno no se quema, pero hace que todo arda mucho más rápido.\n\n- Guarde los balones parados, sujetos y lejos del calor.\n- No ponga grasa ni aceite en válvulas o conexiones.\n- Ponga la señal de no fumar.\n- Si hay fuego cerca y puede hacerlo sin riesgo, cierre la válvula. Antes, el personal de salud debe asegurar al paciente que lo usa.\n\n## Cómo evacuar a los pacientes\n\n1. Primero, quienes están más cerca del fuego.\n2. Llévelos a una zona segura del mismo piso, detrás de una puerta cerrada, si la hay.\n3. Defina antes quién ayuda a cada paciente que no puede caminar.\n\n## Revise su local\n\n[[lista]]\n\n**Vea también:** [CO2 o polvo químico: cuál le conviene](/blog/co2-o-polvo-quimico-cual-conviene/) y [Detectores de humo y alarmas](/blog/detectores-de-humo-y-alarmas/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 81 a 86, 163 y 165.\n- [Matriz de riesgo para la ITSE, D.S. 002-2018-PCM](https://munijaen.gob.pe/documentos/licenciafuncionamiento/otros/1%20MATRIZ%20DE%20RIESGO.pdf).\n- [Amerex: guía de extintores para centros de atención de salud](https://www.amerex-peru.com/wp-content/uploads/2020/04/CATALOGO-guia-de-extintores-para-centros-de-atenci%C3%B3n-de-salud.pdf).",
+  "lista_titulo": "Local de salud",
+  "lista": [
+    "Cada ambiente tiene el tipo de extintor correcto",
+    "Aguja en verde y tarjeta al día (el de CO2 no lleva aguja)",
+    "Pasillos sin camillas ni equipos guardados",
+    "Balones de oxígeno parados y sujetos",
+    "Ningún equipo de acero en la sala de resonancia",
+    "Luces de emergencia que encienden al probarlas",
+    "Personal asignado a los pacientes que no caminan",
+    "Simulacro hecho este año"
+  ],
+  "productos_titulo": "Para su local de salud",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "agua-pulverizada",
+    "halotron"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "Tengo un consultorio pequeño, ¿qué pongo?",
+      "respuesta": "Uno de polvo ABC suele cubrirlo. Si tiene equipos delicados, sume uno de CO2."
+    },
+    {
+      "pregunta": "¿Puedo usar CO2 donde hay pacientes?",
+      "respuesta": "No es lo mejor. En un ambiente cerrado desplaza el oxígeno y sale tan frío que puede quemar la piel."
+    },
+    {
+      "pregunta": "¿El polvo ABC daña los equipos médicos?",
+      "respuesta": "Puede dañarlos, porque deja un residuo fino que se mete en los circuitos. Aun así, si es lo único que hay y el fuego es pequeño, úselo."
+    },
+    {
+      "pregunta": "¿Una veterinaria sigue esta guía?",
+      "respuesta": "Los consejos por ambiente le sirven. La clasificación para la ITSE puede ser otra: consulte en su municipalidad."
+    }
+  ],
+  "cotizar_texto": "¿No sabe qué tipo poner? Pregúntenos",
+  "cierre_titulo": "El extintor correcto en cada ambiente",
+  "cierre_texto": "Cuéntenos qué ambientes tiene y le proponemos los equipos.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

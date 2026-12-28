@@ -195,6 +195,9 @@ test('rucValido: 11 dígitos, prefijo y dígito de control', () => {
 test('erroresCliente: al cliente final solo el nombre; al distribuidor, los datos de su empresa', () => {
   assert.deepEqual(erroresCliente(cli({ nombre: 'Ana' }), 'final', true), {});
   assert.deepEqual(Object.keys(erroresCliente(cli(), 'final', true)), ['nombre']);
+  // Sin lista, el pedido va escrito en el comentario.
+  assert.deepEqual(Object.keys(erroresCliente(cli({ nombre: 'Ana', comentario: ' ' }), 'final', false)), ['comentario']);
+  assert.deepEqual(erroresCliente(cli({ nombre: 'Ana', comentario: '3 de 6 kg' }), 'final', false), {});
   assert.deepEqual(Object.keys(erroresCliente(cli(), 'distribuidor', true)), ['nombre', 'ruc', 'empresa', 'rubro', 'distrito']);
   const bueno = cli({ nombre: 'Ana', ruc: '20131312955', empresa: 'Taller SAC', rubro: 'Ferretería', distrito: 'Ica' });
   assert.deepEqual(erroresCliente(bueno, 'distribuidor', true), {});

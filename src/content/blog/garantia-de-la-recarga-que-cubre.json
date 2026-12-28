@@ -13,6 +13,25 @@
     "El precinto debe estar entero"
   ],
   "cuerpo": "En Capelo, la recarga y el mantenimiento tienen un año de garantía. Aquí le decimos qué cubre, para que sepa qué reclamar y cuándo.\n\n## Qué cubre, sin costo\n\nEl precinto debe estar entero, y el extintor sin uso ni golpes.\n\n- **La aguja bajó sola.** Hay una fuga en la válvula, el empaque o el manómetro. La buscamos, cambiamos la pieza y volvemos a presurizar.\n- **La aguja subió sola.** Puede ser por calor, humedad, exceso de nitrógeno o un manómetro dañado. Lo revisamos y lo corregimos.\n\n> **Peligro:** si la aguja pasó a la zona de sobrecarga, no lo descargue ni lo abra. Llévelo a un lugar fresco, lejos del sol, y avísenos.\n\n## Qué no cubre\n\n| Caso | Qué se hace |\n|---|---|\n| Usó el extintor, aunque sea un segundo | Se recarga, con costo |\n| El precinto está roto | Se revisan el peso y la presión, y se pone un precinto nuevo, con costo |\n| Tiene un golpe o una pieza dañada | Se evalúa y se cotiza el repuesto |\n| Perdió la tarjeta | Se revisa el extintor y se le da otra, con costo |\n\n## Qué documentos debe guardar\n\n- La factura.\n- El certificado y el protocolo de garantía. Llevan el número de serie, el año de fabricación y los vencimientos de cada extintor.\n- La tarjeta que va colgada en el equipo.\n\n> **Consejo:** tome una foto de los documentos el día de la entrega. Si se pierde el papel, tendrá los datos.\n\n## Cómo pedir la garantía\n\n1. Tome una foto de la aguja y otra del precinto.\n2. Busque el número de serie en la etiqueta.\n3. Envíenos las fotos por WhatsApp y le decimos qué corresponde.\n\n## Qué dice la ley\n\nLa garantía de la empresa no reemplaza sus derechos como consumidor:\n\n- Si el problema viene del servicio, puede pedir que se repare de nuevo sin pagar, dentro de los 30 días de recibido el producto.\n- También le reconoce la reparación, un nuevo servicio o la devolución del dinero, según el caso.\n- La empresa debe responder su reclamo en 15 días hábiles como máximo.\n\n**Vea también:** [Partes del extintor y cómo leer la aguja](/blog/partes-del-extintor-y-como-leer-la-aguja/) y [Cada cuánto recargar un extintor](/blog/cada-cuanto-recargar-un-extintor/).\n\n## Fuentes\n\n- [Código de Protección y Defensa del Consumidor](https://spijlibre.minjus.gob.pe/content/publicaciones_oficiales/img/CODIGO-CONSUMIDOR.pdf), artículos 23 y 97.\n- [El Peruano: plazo para atender reclamos](https://elperuano.pe/noticia/156853-reclamos-y-quejas-deberan-atenderse-en-15-dias-habiles).",
+  "preguntas": [
+    {
+      "pregunta": "¿Cuánto dura la garantía de Capelo?",
+      "respuesta": "Un año, tanto para la recarga como para el mantenimiento."
+    },
+    {
+      "pregunta": "La aguja bajó sin usarlo. ¿Me cobran?",
+      "respuesta": "No, si el precinto está entero y el extintor no tiene golpes. Buscamos la fuga y lo volvemos a presurizar."
+    },
+    {
+      "pregunta": "Alguien rompió el precinto. ¿Pierdo la garantía?",
+      "respuesta": "Ese caso no está cubierto. Se revisan el peso y la presión, y se pone un precinto nuevo, con costo."
+    },
+    {
+      "pregunta": "¿Qué envío para pedirla?",
+      "respuesta": "Una foto de la aguja, otra del precinto y el número de serie, por WhatsApp."
+    }
+  ],
+  "cotizar_texto": "¿Le toca servicio? Le cotizamos",
   "cierre_titulo": "¿La aguja de su extintor cambió?",
   "cierre_texto": "Envíenos una foto de la aguja y del precinto. Le decimos si es garantía.",
   "cierre_boton": "Ir a contacto",

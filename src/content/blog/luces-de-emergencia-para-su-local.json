@@ -29,6 +29,25 @@
     "lampara-emergencia-schubert",
     "senales-evacuacion"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿La luz debe estar siempre enchufada?",
+      "respuesta": "Sí. Así la batería se mantiene cargada y la luz se enciende sola cuando se va la electricidad."
+    },
+    {
+      "pregunta": "¿Por qué se apaga a los pocos minutos?",
+      "respuesta": "Casi siempre porque la batería está gastada. Cámbiela o reemplace el equipo."
+    },
+    {
+      "pregunta": "¿Cada cuánto se prueban?",
+      "respuesta": "Una vez al mes: desconéctela, vea que siga encendida y vuelva a conectarla."
+    },
+    {
+      "pregunta": "¿Hacia dónde apunto los faros?",
+      "respuesta": "Hacia el piso y el camino de salida, no hacia los ojos de la gente."
+    }
+  ],
+  "cotizar_texto": "¿Cuántas luces necesita? Le cotizamos",
   "cierre_titulo": "¿Cuántas luces necesita?",
   "cierre_texto": "Díganos cuántos ambientes y salidas tiene su local y le cotizamos.",
   "cierre_boton": "Pedir cotización",

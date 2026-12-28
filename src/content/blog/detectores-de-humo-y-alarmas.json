@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/detector-humo.jpg",
+  "imagen_alt": "Detector de humo blanco instalado en un techo",
+  "imagen_referencia": true,
+  "titulo": "Detectores de humo y alarmas: quién los necesita",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "En qué locales es obligatorio el sistema de detección y alarma, dónde se pone un detector en casa y cómo probarlo.",
+  "puntos": [
+    "Tiendas: desde 250 m²",
+    "Restaurantes: desde 300 m²",
+    "En casa, pruébelo cada mes"
+  ],
+  "cuerpo": "El extintor apaga; el detector avisa. De noche o en un ambiente cerrado, esos minutos permiten salir a tiempo.\n\n## ¿Mi local está obligado?\n\nLa Norma A.130 pide un sistema de detección y alarma en estos casos, entre otros:\n\n| Local | ¿Es obligatorio? |\n|---|---|\n| Tienda | Sí, desde 250 m² techados |\n| Restaurante, cafetería o bar | Sí, desde 300 m² construidos |\n| Galería comercial | Sí |\n| Mercado minorista con techo común | Sí |\n| Mercado de puestos independientes | Solo pulsadores y alarma |\n| Oficina de hasta 4 pisos, con menos de 280 m² por piso | Solo alarma |\n| Oficina más grande o más alta | Sí |\n| Centro de salud | Sí, si tiene dos pisos o más |\n| Edificio de vivienda de más de 5 pisos | Sí |\n\n> **Consejo:** si está cerca del límite, pregunte en su municipalidad. Además del área, puede importar el riesgo de lo que guarda.\n\nLos hoteles y hostales también lo necesitan: vea [seguridad en hospedajes](/blog/seguridad-en-hoteles-y-hospedajes/).\n\n## Qué partes tiene el sistema\n\n- **Detectores:** sienten el humo o el calor.\n- **Pulsadores:** cajas para dar la alarma a mano. Van entre 1.10 m y 1.40 m del piso.\n- **Sirenas:** se deben oír en todo el local.\n- **Panel o central:** recibe la señal y muestra dónde es.\n\nDebe tener dos fuentes de energía, para que funcione aunque se vaya la luz. El diseño y la instalación los hace una empresa especializada.\n\n## ¿Sirve uno a pilas?\n\nSolo en viviendas. En un negocio obligado a tener el sistema, los detectores sueltos a pilas no cumplen la norma.\n\n[[cotizar]]\n\n## Dónde ponerlo en casa\n\nLa NFPA, la entidad internacional de protección contra incendios, recomienda:\n\n- Uno dentro de cada dormitorio, otro fuera de ellos y uno en cada piso.\n- En el techo, o en la pared a 30 cm del techo como máximo.\n- A 3 metros o más de la cocina, para evitar falsas alarmas.\n- Lejos de ventanas, puertas y ventiladores.\n- Sin pintarlo ni taparlo.\n\n## Cómo mantenerlo\n\n1. Apriete el botón de prueba una vez al mes.\n2. Cambie la pila al menos una vez al año, o apenas empiece a sonar bajito.\n3. Si es de pila sellada de 10 años y avisa, cambie todo el aparato.\n4. Reemplácelo cuando cumpla 10 años.\n\n## Revise su local\n\n[[lista]]\n\n> **Peligro:** si suena la alarma, salga primero y averigüe después. Llame al **116** desde afuera.\n\n**Vea también:** [Plan de evacuación para su local](/blog/plan-de-evacuacion-para-su-local/) y [Extintores en edificios y condominios](/blog/extintores-en-edificios-y-condominios/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 52 a 63, 66, 81, 89 y 99.\n- [NFPA: instalar y mantener alarmas de humo](https://www.nfpa.org/es/education-and-research/home-fire-safety/smoke-alarms/installing-and-maintaining-smoke-alarms).\n- [NFPA: más sobre alarmas de humo](https://www.nfpa.org/es/education-and-research/home-fire-safety/smoke-alarms).",
+  "lista_titulo": "Detección y alarma",
+  "lista": [
+    "Ningún detector tapado, pintado o suelto",
+    "Pulsadores a la vista y sin nada delante",
+    "La sirena se oye en baños y almacén",
+    "El panel no muestra fallas",
+    "La batería de respaldo funciona",
+    "Constancia de mantenimiento vigente",
+    "El personal sabe qué hacer cuando suena",
+    "Extintores cerca y con la aguja en verde"
+  ],
+  "productos_titulo": "Complete su seguridad",
+  "productos": [
+    "pqs-abc",
+    "luces-de-emergencia",
+    "senales-evacuacion",
+    "senales-contra-incendio"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿El detector apaga el fuego?",
+      "respuesta": "No. Solo avisa. Para apagar necesita un extintor o un sistema de extinción."
+    },
+    {
+      "pregunta": "¿Por qué suena si no hay fuego?",
+      "respuesta": "Puede ser por vapor, polvo, insectos o pila baja. Límpielo como indica el fabricante y aléjelo de la cocina. No lo desconecte."
+    },
+    {
+      "pregunta": "¿Basta con el detector si no tengo extintor?",
+      "respuesta": "No. El extintor es obligatorio en todo local. El detector lo complementa."
+    },
+    {
+      "pregunta": "¿Qué revisan en la ITSE?",
+      "respuesta": "Que el sistema funcione y, en riesgo alto o muy alto, que tenga su constancia o protocolo de mantenimiento."
+    }
+  ],
+  "cotizar_texto": "¿Faltan extintores o señales? Cotice",
+  "cierre_titulo": "Complete su seguridad",
+  "cierre_texto": "Le cotizamos los extintores, las luces de emergencia y las señales de su local.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

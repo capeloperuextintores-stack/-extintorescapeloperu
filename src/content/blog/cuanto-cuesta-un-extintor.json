@@ -20,6 +20,25 @@
     "co2-bc-5-kg",
     "acetato-de-potasio-k"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Por qué uno de CO2 cuesta más que uno de polvo?",
+      "respuesta": "Son equipos distintos: el agente y la construcción cambian. En las tiendas que vimos, uno de CO2 costaba más del doble que uno de polvo de tamaño parecido."
+    },
+    {
+      "pregunta": "¿Sirve el más barato?",
+      "respuesta": "Puede servir, si tiene marca, número de serie, año de fabricación, precinto entero y comprobante. Pregunte también si se puede recargar."
+    },
+    {
+      "pregunta": "¿Cuánto cuesta uno para auto?",
+      "respuesta": "En tiendas, el de polvo de 2 kg se vio entre S/ 47 y S/ 92 el 28 de diciembre de 2026. No son precios de Capelo."
+    },
+    {
+      "pregunta": "¿El precio incluye la instalación?",
+      "respuesta": "No siempre. El soporte, la señal y el gabinete pueden cobrarse aparte. Pregúntelo antes de comparar."
+    }
+  ],
+  "cotizar_texto": "¿Quiere el precio de Capelo?",
   "cierre_titulo": "¿Quiere el precio de Capelo?",
   "cierre_texto": "Díganos el tipo, el tamaño y la cantidad, y le enviamos la cotización.",
   "cierre_boton": "Pedir cotización",

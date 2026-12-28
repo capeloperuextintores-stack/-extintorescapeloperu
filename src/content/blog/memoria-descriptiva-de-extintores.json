@@ -13,6 +13,25 @@
     "Hay un modelo en Word"
   ],
   "cuerpo": "La memoria descriptiva es el documento que explica qué extintores tiene su local, dónde están y en qué estado se encuentran. Se presenta en la municipalidad para la ITSE, la inspección técnica de seguridad.\n\n## ¿Mi local la necesita?\n\nDepende del nivel de riesgo que le asigne la municipalidad.\n\n| Riesgo de su local | Qué se presenta |\n|---|---|\n| Bajo o medio | Una declaración jurada. El inspector revisa después la tarjeta y la constancia de cada extintor |\n| Alto o muy alto | La memoria o los protocolos de operatividad y mantenimiento de los equipos contra incendio |\n\n> **Consejo:** pregunte primero en su municipalidad qué nivel de riesgo tiene su local. Así no paga por un documento que quizá no le piden.\n\n## Qué debe llevar\n\n- **Datos del local:** razón social, dirección, actividad, área y pisos.\n- **Riesgos de cada ambiente:** qué materiales hay y qué clase de fuego pueden causar.\n- **Cuadro de extintores:** ubicación, agente, capacidad, número de serie y fechas de recarga y prueba hidrostática.\n- **Trabajos realizados:** qué se revisó o se recargó.\n- **Resultado:** si cada extintor quedó operativo.\n- **Anexos:** [constancia de operatividad](/blog/certificado-de-operatividad-de-extintores/), certificados, plano o croquis y fotos.\n\n## Descargue un modelo\n\nPreparamos un [modelo de memoria descriptiva en Word](/documentos/modelo-memoria-descriptiva-extintores.docx). Los datos que trae son de ejemplo: cámbielos por los de su local.\n\n> **Atención:** el modelo no certifica ningún extintor. Escriba que un equipo está operativo solo si una empresa lo revisó y le dio la constancia.\n\n## ¿Quién la firma?\n\nEn Lima, la municipalidad pide que la elabore y firme un **profesional colegiado y habilitado** o una **empresa calificada**. Entre los profesionales nombra a ingenieros de seguridad contra incendios, industriales, mecánicos, electricistas y de higiene y seguridad industrial.\n\n> **Consejo:** antes de encargarla, pregunte en su municipalidad qué firma acepta. Otro distrito puede pedir algo distinto.\n\n## Errores que hacen que la observen\n\n- El número de serie del documento no coincide con el del extintor.\n- Las fechas de la tarjeta y las del certificado son distintas.\n- Hay más o menos extintores de los que dice el cuadro.\n- El plano muestra una ubicación que ya cambió.\n\n## ¿Capelo la prepara?\n\nSí, cuando la necesita. Se cotiza aparte del servicio de recarga. Para el resto de la inspección, vea [qué revisan de sus extintores en la ITSE](/blog/que-revisan-de-los-extintores-en-la-itse/).\n\n## Fuentes\n\n- [Municipalidad de Lima: requisitos para la ITSE](https://www.munlima.gob.pe/images/Recomendaciones_generales_-_ITSE_-_Requisitos_para_Inspecciones_T%C3%A9cnicas.pdf).\n- D.S. 002-2018-PCM, reglamento de la ITSE.\n- Manual de ITSE del CENEPRED, R.J. 016-2018-CENEPRED/J.",
+  "preguntas": [
+    {
+      "pregunta": "¿Es lo mismo que el certificado de operatividad?",
+      "respuesta": "No. La memoria explica qué extintores hay y dónde están. El certificado declara que cada uno quedó operativo."
+    },
+    {
+      "pregunta": "¿Una tienda pequeña la necesita?",
+      "respuesta": "Normalmente no: en riesgo bajo o medio se presenta una declaración jurada. Confirme su nivel de riesgo en la municipalidad."
+    },
+    {
+      "pregunta": "¿Puedo llenar yo mismo el modelo?",
+      "respuesta": "Puede adelantar los datos. La firma debe ser de quien acepte su municipalidad: en Lima, un profesional colegiado y habilitado o una empresa calificada."
+    },
+    {
+      "pregunta": "Cambié un extintor. ¿Debo actualizarla?",
+      "respuesta": "Sí. El número de serie, la cantidad y la ubicación deben coincidir con lo que hay en el local."
+    }
+  ],
+  "cotizar_texto": "¿Le pidieron la memoria? Le cotizamos",
   "cierre_titulo": "¿Le pidieron la memoria descriptiva?",
   "cierre_texto": "Díganos qué extintores tiene y en qué distrito está su local.",
   "cierre_boton": "Pedir cotización",

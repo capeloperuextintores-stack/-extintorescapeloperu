@@ -20,6 +20,25 @@
     "camilla-rigida",
     "luces-de-emergencia"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cuántas personas debe tener la brigada?",
+      "respuesta": "No hay un número que sirva para todos. Lo importante es que cada tarea tenga un responsable y un reemplazo en todos los turnos. Con cinco personas ya se puede empezar."
+    },
+    {
+      "pregunta": "¿Los brigadistas deben apagar cualquier incendio?",
+      "respuesta": "No. Solo un fuego que recién empieza y con una salida a su espalda. Si crece o hay mucho humo, deben irse."
+    },
+    {
+      "pregunta": "¿Qué necesita cada brigadista?",
+      "respuesta": "Una tarea por escrito, práctica real y un chaleco o distintivo para que los demás lo reconozcan."
+    },
+    {
+      "pregunta": "¿A quién se llama primero?",
+      "respuesta": "Al 116 si hay fuego y al 106 si hay heridos. Decida antes quién hará esa llamada."
+    }
+  ],
+  "cotizar_texto": "¿Capacitamos a su brigada?",
   "cierre_titulo": "Capacite a su brigada",
   "cierre_texto": "Teoría y práctica con fuego, a cargo de personal del Cuerpo de Bomberos.",
   "cierre_boton": "Ver la capacitación",

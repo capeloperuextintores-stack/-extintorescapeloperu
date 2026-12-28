@@ -20,6 +20,25 @@
     "senales-advertencia",
     "senales-prohibicion"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿De qué color es la señal del extintor?",
+      "respuesta": "Roja con el dibujo en blanco, cuadrada o rectangular."
+    },
+    {
+      "pregunta": "¿De qué tamaño la compro?",
+      "respuesta": "Mida desde el punto más lejano donde se debe ver. Hasta 10 m, una de 20 cm de lado; hasta 15 m, una de 30 cm."
+    },
+    {
+      "pregunta": "¿Puedo imprimirlas en papel?",
+      "respuesta": "La señal debe tener los colores, la forma y el tamaño de la norma, y mantenerse legible. Una hoja común se decolora y se rompe pronto."
+    },
+    {
+      "pregunta": "¿Deben brillar en la oscuridad?",
+      "respuesta": "Conviene en las salidas y en los equipos contra incendio, por si se va la luz. Se llaman fotoluminiscentes."
+    }
+  ],
+  "cotizar_texto": "¿Qué señales le faltan? Le cotizamos",
   "cierre_titulo": "¿No sabe qué señales le faltan?",
   "cierre_texto": "Le indicamos cuáles necesita y dónde van. También las instalamos.",
   "cierre_boton": "Ver el servicio de señales",

@@ -20,6 +20,25 @@
     "botiquin-maletin-horizontal",
     "camilla-rigida"
   ],
+  "preguntas": [
+    {
+      "pregunta": "¿Mi bodega necesita botiquín?",
+      "respuesta": "Sí. La Ley 30200 lo pide para todo local abierto al público."
+    },
+    {
+      "pregunta": "¿Puedo tener pastillas en el botiquín?",
+      "respuesta": "No regale pastillas a los clientes, ni siquiera para el dolor. Pueden tener alergias o tomar otro medicamento."
+    },
+    {
+      "pregunta": "¿Puedo guardarlo con llave?",
+      "respuesta": "No conviene. Debe estar a la vista, al alcance de la mano y sin candado."
+    },
+    {
+      "pregunta": "¿Caja de pared o maletín?",
+      "respuesta": "La caja de pared va bien en un local pequeño. El maletín conviene si se mueve entre varios lugares."
+    }
+  ],
+  "cotizar_texto": "¿Le cotizamos su botiquín?",
   "cierre_titulo": "¿Su personal sabe qué hacer?",
   "cierre_texto": "Damos cursos de primeros auxilios con práctica para empresas.",
   "cierre_boton": "Ver el curso",

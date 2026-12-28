@@ -101,7 +101,10 @@ export function rucValido(ruc: string): boolean {
 export function erroresCliente(c: Cliente, publico: Publico, hayItems: boolean): Partial<Record<keyof Cliente, string>> {
   const e: Partial<Record<keyof Cliente, string>> = {};
   if (!c.nombre.trim()) e.nombre = 'Escriba su nombre para que sepamos a quién responder.';
-  if (publico !== 'distribuidor') return e;
+  if (publico !== 'distribuidor') {
+    if (!hayItems && !c.comentario.trim()) e.comentario = 'Elija lo que necesita en la lista o escríbalo aquí.';
+    return e;
+  }
   if (!c.ruc.trim()) e.ruc = 'Escriba el RUC de su empresa o negocio.';
   else if (!rucValido(c.ruc)) e.ruc = 'Ese RUC no es válido. Revise los 11 dígitos.';
   if (!c.empresa.trim()) e.empresa = 'Escriba la razón social, como figura en SUNAT.';

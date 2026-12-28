@@ -664,6 +664,25 @@ collections:
           - { name: imagen, label: Imagen, widget: image, required: false }
           - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - name: cotizacion
+        label: Página de cotización
+        file: src/content/paginas/cotizacion.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: string, required: false }
+          - name: productos
+            label: Productos que se agregan con un toque
+            label_singular: Producto
+            widget: list
+            max: 8
+            required: false
+            collapsed: true
+            summary: '{{nombre}}'
+            hint: "Los servicios salen solos. Elija productos principales: el cliente escoge la capacidad en su lista."
+            fields:
+              - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
       - name: blog
         label: Página del blog
         file: src/content/paginas/blog.json
@@ -738,6 +757,19 @@ collections:
       - { name: con_video, label: Mostrar también el primer video de ese servicio, widget: boolean, required: false, default: false }
       - { name: lista_titulo, label: Título de la lista de revisión, widget: string, required: false, hint: "Si se deja vacío: Lista de revisión" }
       - { name: lista, label: Lista de revisión (se marca e imprime), label_singular: Punto, widget: list, required: false, max: 12, hint: "Escriba [[lista]] en una línea sola del cuerpo para elegir dónde va. Sin esa marca, va al final.", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,90}$', 'Máximo 90 caracteres'] } }
+      - name: preguntas
+        label: Preguntas frecuentes
+        label_singular: Pregunta
+        widget: list
+        required: false
+        max: 6
+        collapsed: true
+        summary: '{{pregunta}}'
+        hint: "Salen antes de las fuentes. Escriba [[preguntas]] en una línea sola del cuerpo para ponerlas en otro lugar."
+        fields:
+          - { name: pregunta, label: Pregunta, widget: string, pattern: ['^.{1,90}$', 'Máximo 90 caracteres'] }
+          - { name: respuesta, label: Respuesta, widget: text, pattern: ['^[\s\S]{1,400}$', 'Máximo 400 caracteres'] }
+      - { name: cotizar_texto, label: Frase del botón Cotizar por WhatsApp, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 caracteres'], hint: "Si se deja vacía: ¿Le preparamos una cotización? Sale a la mitad de la guía; escriba [[cotizar]] en una línea sola para elegir dónde." }
       - { name: productos_titulo, label: Título de los productos, widget: string, required: false, hint: "Si se deja vacío: Productos para esta guía" }
       - { name: productos, label: Productos para cotizar, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "Salen debajo del artículo, con botón Cotizar. Lo mejor son 4. Un producto principal con modelos muestra «Ver modelos» en vez de Cotizar. Cada comprador ve solo los suyos (cliente final o distribuidor)." }
       - { name: cierre_titulo, label: Título del bloque final, widget: string, required: false, hint: "Si se deja vacío: ¿Necesita extintores o una recarga?" }

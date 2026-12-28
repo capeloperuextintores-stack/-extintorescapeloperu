@@ -8,11 +8,13 @@ import Foto from '../../components/Foto.astro';
 import Icono from '../../components/Icono.astro';
 import VideoPasos from '../../components/VideoPasos.astro';
 import TarjetaGuia from '../../components/TarjetaGuia.astro';
-import { indexar, minutosLectura, partirCuerpo, publicado, recientes, relacionadas, rutaTema, tituloPagina } from '../../lib/blog';
+import { conMarcas, indexar, minutosLectura, partirCuerpo, publicado, recientes, relacionadas, rutaTema, tituloPagina } from '../../lib/blog';
 import IndiceGuia from '../../components/IndiceGuia.astro';
 import LeSirvio from '../../components/LeSirvio.astro';
 import ListaRevision from '../../components/ListaRevision.astro';
 import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import PreguntasGuia from '../../components/PreguntasGuia.astro';
+import CotizarGuia from '../../components/CotizarGuia.astro';
 import Compartir from '../../components/Compartir.astro';
 import { aHtml } from '../../lib/markdown';
 import { fechaLarga } from '../../lib/fecha';
@@ -35,10 +37,10 @@ interface Props {
 const { post, otros } = Astro.props;
 const d = post.data;
 const sitio = await obtenerSitio();
-const usados = new Set<string>();
+const usados = new Set<string>(['preguntas-frecuentes']);
 const partes = [];
-for (const p of partirCuerpo(d.cuerpo, [...(d.pasos_servicio ? ['pasos' as const] : []), ...(d.lista.length ? ['lista' as const] : [])])) {
-  partes.push('texto' in p ? { ...indexar(await aHtml(p.texto), usados), bloque: undefined } : { ...p, html: undefined, indice: [] });
+for (const p of partirCuerpo(conMarcas(d.cuerpo), ['cotizar', ...(d.preguntas.length ? ['preguntas' as const] : []), ...(d.pasos_servicio ? ['pasos' as const] : []), ...(d.lista.length ? ['lista' as const] : [])])) {
+  partes.push('texto' in p ? { ...indexar(await aHtml(p.texto), usados), bloque: undefined } : { ...p, html: undefined, indice: p.bloque === 'preguntas' ? [{ id: 'preguntas-frecuentes', texto: 'Preguntas frecuentes' }] : [] });
 }
 const indice = partes.flatMap((p) => p.indice);
 // Un producto borrado del catálogo no rompe el artículo.
@@ -65,6 +67,7 @@ const organizacion = {
   logo: { '@type': 'ImageObject', url: new URL('/logo-capelo.png', Astro.site).href },
 };
 const wa = enlaceWhatsApp(sitio.whatsapp, `Hola, leí "${d.titulo}" y quiero cotizar.`);
+const cotizar = { texto: d.cotizar_texto ?? '¿Le preparamos una cotización?', href: wa };
 const articulo = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -143,6 +146,9 @@ const articulo = {
         <>
           {p.html && <div class="prosa prosa-guia medida mt-8" set:html={p.html} />}
           {p.bloque === 'lista' && <div class="medida mt-6"><ListaRevision id={post.id} titulo={d.lista_titulo ?? 'Lista de revisión'} puntos={d.lista} /></div>}
+          {p.bloque === 'preguntas' && <PreguntasGuia preguntas={d.preguntas} />}
+          {/* Con el índice al costado, el botón ya está siempre a la vista. */}
+          {p.bloque === 'cotizar' && <CotizarGuia {...cotizar} class:list={['medida mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between', indice.length > 2 && 'lg:hidden']} />}
           {p.bloque === 'pasos' && (
             <>
               {pasos.length > 0 && <div class="mt-6"><PasosFoto pasos={pasos} /></div>}
@@ -181,10 +187,14 @@ const articulo = {
     {
       indice.length > 2 && (
         <aside class="hidden lg:block print:hidden">
-          <nav aria-labelledby="titulo-indice" class="sticky top-28 max-h-[calc(100svh-8rem)] overflow-y-auto rounded-lg border border-linea bg-superficie p-5">
-            <h2 id="titulo-indice" class="tipo-tarjeta text-tinta">En esta guía</h2>
-            <div class="mt-2 -mx-2.5"><IndiceGuia {indice} /></div>
-          </nav>
+          {/* Termina antes del botón flotante de WhatsApp. */}
+          <div class="sticky top-28 flex max-h-[calc(100svh-12.5rem)] flex-col gap-4">
+            <nav aria-labelledby="titulo-indice" class="relative min-h-0 overflow-y-auto rounded-lg border border-linea bg-superficie p-5">
+              <h2 id="titulo-indice" class="tipo-tarjeta text-tinta">En esta guía</h2>
+              <div class="mt-2 -mx-2.5"><IndiceGuia {indice} /></div>
+            </nav>
+            <CotizarGuia {...cotizar} class="grid shrink-0 gap-3 [@media(height<40rem)]:hidden" />
+          </div>
         </aside>
       )
     }

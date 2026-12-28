@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/prod-manguera-lona.jpg",
+  "imagen_alt": "Manguera contra incendio de lona blanca enrollada, con unión de bronce",
+  "imagen_referencia": true,
+  "titulo": "Gabinete con manguera contra incendio",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "En qué edificios se pide el gabinete con manguera, qué debe tener adentro, a qué altura va y quién puede usarlo.",
+  "puntos": [
+    "Manguera de 1½ pulgadas y 30 metros",
+    "Puerta sin llave",
+    "Solo para personal entrenado"
+  ],
+  "cuerpo": "El gabinete con manguera permite atacar el fuego con agua desde dentro del edificio. No es un adorno rojo en la pared: sin agua, presión y personas entrenadas, no sirve.\n\n## Quién lo necesita\n\nLa Norma A.130 pide la red de agua contra incendios en estos casos, entre otros:\n\n| Edificio | Desde cuándo |\n|---|---|\n| Vivienda | Más de 5 pisos |\n| Oficinas | Más de 5 pisos |\n| Hoteles de 4 y 5 estrellas | Siempre |\n| Otros hoteles y hostales | Más de 5 pisos |\n| Centros de salud | 3 pisos o más |\n| Mercado minorista con techo común | Siempre |\n\nUn ingeniero define cuántos gabinetes van y dónde. No basta con comprar uno y colgarlo.\n\n## Qué debe tener adentro\n\n- **Válvula**, para abrir el agua.\n- **Manguera** de 1½ pulgadas y 30 metros. De 15 metros solo cuando no hay espacio.\n- **Pitón** que dé chorro y niebla. El de solo chorro no se permite dentro del gabinete.\n\nNada más. La norma no pide poner extintor, hacha ni linterna en el mismo gabinete.\n\n## Cómo debe estar\n\n- La válvula, entre **0.90 m y 1.50 m** del piso.\n- **La puerta no puede estar con llave** ni tener algo que impida abrirla.\n- Con el aviso de que solo lo use personal entrenado.\n- Con su señal, si la puerta es sólida o el gabinete no se ve.\n- Sin muebles ni cajas delante.\n\n> **Atención:** si su gabinete trae cerradura con llave, déjela siempre abierta o cámbiela por un cierre que se abra de un jalón.\n\n[[cotizar]]\n\n## Cómo se usa\n\nDeben hacerlo al menos **dos personas** entrenadas.\n\n1. Dé la alarma y llame al **116**.\n2. Corte la electricidad de la zona.\n3. Saque toda la manguera, sin nudos ni dobleces.\n4. Una persona sujeta el pitón y la otra abre la válvula **despacio**.\n5. Empiece con niebla y apunte a la base del fuego.\n6. Si hay mucho humo o el fuego crece, salga.\n\n> **Peligro:** no use agua en tableros con corriente, aceite, gasolina ni solventes.\n\n## Mantenimiento\n\nEn la ITSE pueden pedirle que el sistema funcione y la constancia de su mantenimiento. Guarde los informes de prueba de la bomba, la red y las mangueras. La prueba la hace una empresa especializada.\n\n## Revise sus gabinetes\n\n[[lista]]\n\n**Vea también:** [Extintores en edificios y condominios](/blog/extintores-en-edificios-y-condominios/) y [Brigada de emergencia: cómo formarla](/blog/brigada-de-emergencia-en-su-empresa/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 110 a 126.\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).",
+  "lista_titulo": "Gabinete en orden",
+  "lista": [
+    "Puerta sin llave y que abre completa",
+    "Manguera seca, sin huecos ni moho",
+    "Manguera conectada a la válvula",
+    "Pitón puesto y sin golpes",
+    "Válvula sin fugas y a la altura correcta",
+    "Aviso y señal legibles",
+    "Nada delante del gabinete",
+    "Constancia de mantenimiento vigente"
+  ],
+  "productos_titulo": "Gabinete, manguera y pitón",
+  "productos": [
+    "gabinete-manguera-contra-incendio",
+    "manguera-contra-incendio",
+    "pitones",
+    "senales-contra-incendio"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿El gabinete reemplaza a los extintores?",
+      "respuesta": "No. Son equipos distintos. El extintor es obligatorio aunque el edificio tenga gabinetes en cada piso."
+    },
+    {
+      "pregunta": "¿Puedo guardar el extintor dentro?",
+      "respuesta": "La norma no lo pide. Si lo hace, no debe estorbar la manguera y debe tener su propia señal."
+    },
+    {
+      "pregunta": "¿Puede usarlo cualquier vecino?",
+      "respuesta": "No. La manguera con presión empuja con fuerza y puede golpear. Es para personas entrenadas y para los Bomberos."
+    },
+    {
+      "pregunta": "¿De 1½ o de 2½ pulgadas?",
+      "respuesta": "Dentro del gabinete va la de 1½. La de 2½ necesita más personas y es para los Bomberos o brigadas industriales."
+    }
+  ],
+  "cotizar_texto": "¿Falta manguera o pitón? Le cotizamos",
+  "cierre_titulo": "Complete su gabinete",
+  "cierre_texto": "Le cotizamos gabinete, manguera y pitón. Díganos la medida de su válvula.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/?tipo=producto&slug=gabinete-manguera-contra-incendio&cantidad=1",
+  "destacado": false,
+  "borrador": false
+}

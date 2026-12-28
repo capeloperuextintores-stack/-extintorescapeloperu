@@ -13,6 +13,25 @@
     "Hay un modelo en Word"
   ],
   "cuerpo": "Es el documento donde la empresa que revisó o recargó sus extintores declara que quedaron en condiciones de uso. También lo llaman **constancia de operatividad y mantenimiento**.\n\n## ¿Cuándo se lo piden?\n\n- **En la ITSE, la inspección de la municipalidad.** En riesgo bajo o medio, usted declara que tiene la constancia y el inspector puede pedirla. En riesgo alto o muy alto, se presentan la memoria o los protocolos.\n- **En eventos y espectáculos públicos.**\n- **En contratos,** cuando un cliente o el dueño del local lo exige.\n\n## Qué debe decir\n\nNo encontramos un formato único obligatorio. Estos datos permiten comprobar que corresponde a sus extintores:\n\n| Parte | Qué lleva |\n|---|---|\n| Empresa | Razón social, RUC, dirección, firma y sello |\n| Cliente | Nombre, RUC y dirección del local |\n| Servicio | Fecha y tipo: mantenimiento, recarga o prueba hidrostática |\n| Cada extintor | Serie, marca, agente, capacidad, año y ubicación |\n| Fechas | Próximo mantenimiento y próxima prueba hidrostática |\n| Resultado | Que quedó operativo en la fecha del servicio |\n\n## Descargue un modelo\n\nUse este [modelo de certificado en Word](/documentos/modelo-certificado-operatividad-extintores.docx) para comparar con el que le entregaron.\n\n> **Atención:** el modelo no certifica nada. El certificado que vale es el que firma la empresa que revisó sus extintores. Llenarlo usted mismo sería declarar algo falso.\n\n## Cómo comprobar que el suyo es correcto\n\n1. Compare el **número de serie** con el que está grabado en cada extintor.\n2. Compare las fechas con la etiqueta del extintor.\n3. Cuente los extintores: deben ser los mismos.\n4. Busque el RUC de la empresa en la página de la SUNAT.\n5. Revise que tenga nombre y firma.\n\n## ¿Cuánto tiempo sirve?\n\nEl mantenimiento se hace como máximo cada año. Por eso conviene renovar el certificado con cada servicio. Si usó el extintor o la aguja salió del verde, ya no está operativo, aunque el papel diga otra cosa.\n\n## No lo confunda\n\n- **Certificado ITSE:** lo da la municipalidad para todo el local.\n- **Memoria descriptiva:** explica qué extintores hay y dónde están. Vea [qué lleva](/blog/memoria-descriptiva-de-extintores/).\n- **Tarjeta de control:** cuelga de cada extintor.\n\n## El certificado de Capelo\n\nIncluye el número de serie, el año de fabricación y los vencimientos de cada extintor. Lo recibe con el servicio, que tiene un año de garantía.\n\n**Vea también:** [Qué revisan de sus extintores en la ITSE](/blog/que-revisan-de-los-extintores-en-la-itse/) y [Taller de extintores: cómo elegir uno confiable](/blog/como-elegir-un-taller-de-recarga/).\n\n## Fuentes\n\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).\n- [CENEPRED: acta de diligencia de ITSE, Anexo 9](https://www.cenepred.gob.pe/web/wp-content/uploads/Itse/Anexo%202018/Anexo-9-Acta-de-Diligencia-de-ITSE.pdf).\n- NTP 350.043-1, numerales 9.3.1.1, 9.3.3 y 10.3.1.",
+  "preguntas": [
+    {
+      "pregunta": "¿Puedo hacer yo mismo el certificado?",
+      "respuesta": "No. Lo firma la empresa que revisó o recargó sus extintores. Llenarlo usted sería declarar algo falso."
+    },
+    {
+      "pregunta": "¿Un solo certificado sirve para todos mis extintores?",
+      "respuesta": "Sí, si cada extintor aparece con su número de serie, agente, capacidad y ubicación."
+    },
+    {
+      "pregunta": "¿Sirve si el número de serie no coincide?",
+      "respuesta": "No prueba que se trate de su extintor. Pida a la empresa que lo corrija antes de presentarlo."
+    },
+    {
+      "pregunta": "¿Es lo mismo que el certificado ITSE?",
+      "respuesta": "No. El de operatividad lo da la empresa de extintores y es de cada equipo. El ITSE lo da la municipalidad y es de todo el local."
+    }
+  ],
+  "cotizar_texto": "¿Necesita el certificado? Le cotizamos",
   "cierre_titulo": "¿Necesita el certificado de sus extintores?",
   "cierre_texto": "Díganos cuántos tiene y de qué tipo. Se entrega con el mantenimiento o la recarga.",
   "cierre_boton": "Ver el servicio de recarga",

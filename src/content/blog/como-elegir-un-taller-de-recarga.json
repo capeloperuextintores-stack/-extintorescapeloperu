@@ -13,6 +13,25 @@
     "Desconfíe si solo cambian la etiqueta"
   ],
   "cuerpo": "Un extintor mal recargado parece igual que uno bueno. La diferencia se nota el día del incendio. Por eso conviene revisar al taller antes de contratar.\n\n## ¿Qué significa «taller certificado»?\n\nMuchas empresas usan esa frase. Pregunte siempre tres cosas: quién la certificó, en qué y hasta cuándo vale.\n\nLa Sociedad Nacional de Industrias advirtió en 2023 que falta un reglamento completo y más fiscalización para las empresas de mantenimiento de extintores. También propuso crear un directorio nacional de empresas autorizadas. Por eso no basta con la palabra «certificado»: pida las pruebas.\n\n## Qué debe tener un buen taller\n\nHay normas peruanas para este trabajo: la NTP 833.026-1, sobre el equipamiento del taller, y la NTP 833.030, sobre el servicio. Cuando el Estado contrata, pide:\n\n- Personal capacitado en pruebas de presión.\n- Equipo para hacer la prueba hidrostática.\n- Dispositivos de seguridad y protección.\n- Manuales de servicio.\n- Extintores para prestar mientras dura el trabajo.\n\n## Preguntas para hacer antes de contratar\n\n1. ¿Abren el extintor o solo revisan la aguja?\n2. ¿Qué agente usan? ¿Tienen su certificado?\n3. ¿Hacen la prueba hidrostática? ¿Dónde?\n4. ¿Qué documento me entregan? ¿Lleva el número de serie?\n5. ¿Cuánto dura la garantía y qué cubre?\n6. ¿Me dejan extintores en préstamo?\n\n## Señales de un mal servicio\n\n- Se lo devuelven en cinco minutos, sin abrirlo.\n- Solo cambian la etiqueta y el precinto.\n- No le dan factura ni certificado.\n- El precio es mucho menor que los demás y no le explican por qué.\n- El extintor pesa menos que antes.\n\n> **Consejo:** anote el número de serie y pese el extintor antes de entregarlo. Compare cuando se lo devuelvan.\n\n## Cómo trabajamos en Capelo\n\n- Atendemos desde 2007, en Independencia, Lima.\n- Le dejamos extintores en préstamo.\n- Entregamos factura, certificado y garantía con el número de serie de cada equipo.\n- El servicio tiene un año de garantía.\n\nConozca también [qué incluye la recarga, paso a paso](/blog/que-incluye-la-recarga-de-un-extintor/).\n\n**Vea también:** [Garantía de la recarga: qué cubre y qué no](/blog/garantia-de-la-recarga-que-cubre/).\n\n## Fuentes\n\n- [Sociedad Nacional de Industrias: mantenimiento de extintores, 2023](https://sni.org.pe/comite-de-seguridad-contra-incendios-de-la-sni-autoridades-deben-regular-y-fiscalizar-empresas-de-mantenimiento-de-extintores/).\n- [Electro Puno: bases del servicio de recarga y mantenimiento](https://cdn.www.gob.pe/uploads/document/file/9474760/7757148-1-servicio-de-recarga-y-mantenimiento-de-extintores-de-electro-puno-s-a-a-v3-r.pdf).\n- [CENARES: términos de referencia del servicio de recarga, 2025](https://cdn.www.gob.pe/uploads/document/file/8096314/6788267-terminos-de-referencia-para-la-contratacion-de-servicios-de-recarga-de-extintores-en-general-nueva-ley-2025-mayo-sg.pdf).",
+  "preguntas": [
+    {
+      "pregunta": "¿Me pueden recargar el extintor en la puerta de mi local?",
+      "respuesta": "Desconfíe si se lo devuelven en cinco minutos y sin abrirlo. Una recarga completa toma entre 30 minutos y una hora por equipo."
+    },
+    {
+      "pregunta": "¿Cómo sé que me devolvieron mi extintor?",
+      "respuesta": "Anote el número de serie antes de entregarlo y compárelo al recibirlo. Debe ser el mismo que figura en el certificado."
+    },
+    {
+      "pregunta": "¿Me quedo sin extintor mientras lo recargan?",
+      "respuesta": "No debería. Pida equipos en préstamo. En Capelo se los dejamos mientras dura el servicio."
+    },
+    {
+      "pregunta": "¿Una etiqueta nueva prueba que lo recargaron?",
+      "respuesta": "No. Pida también el certificado con el número de serie, la garantía y la factura."
+    }
+  ],
+  "cotizar_texto": "¿Le cotizamos la recarga?",
   "cierre_titulo": "¿Quiere conocer nuestro servicio?",
   "cierre_texto": "Pregúntenos lo que necesite saber antes de dejarnos sus extintores.",
   "cierre_boton": "Ver el servicio de recarga",

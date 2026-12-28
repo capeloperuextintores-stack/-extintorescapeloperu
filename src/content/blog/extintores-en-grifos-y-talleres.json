@@ -1,0 +1,58 @@
+{
+  "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+  "imagen_alt": "Práctica de descarga con un extintor rodante",
+  "titulo": "Extintores en grifos y talleres mecánicos",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Cuántos extintores pide la norma a un grifo o gasocentro, qué capacidad deben tener y qué cuidar en un taller mecánico.",
+  "puntos": [
+    "Grifo: dos portátiles como mínimo",
+    "Gasocentro: dos portátiles y un rodante",
+    "Mire la capacidad, no solo los kilos"
+  ],
+  "cuerpo": "Donde hay combustible, el fuego crece en segundos. Los grifos tienen una norma propia, que supervisa Osinergmin. Los talleres siguen las reglas generales, con más cuidado.\n\n## Qué pide la norma\n\n| Local | Mínimo |\n|---|---|\n| Grifo o estación de servicio | 2 portátiles de polvo ABC, de capacidad 20A:80BC |\n| Gasocentro de GLP | 2 portátiles de polvo ABC (20A:80BC) y 1 rodante de 50 kg (40A:240BC) |\n| Taller mecánico | Según el área, el riesgo y el recorrido |\n\nEn el gasocentro, los portátiles van en la isla de dispensadores y en la zona de tanques; [el rodante](/blog/extintor-rodante-cuando-conviene/), en el patio de maniobras. Ningún extintor puede quedar a más de **15 metros**.\n\n## Mire la capacidad, no solo los kilos\n\nDos extintores de 12 kg pueden apagar fuegos de distinto tamaño. Lo que cuenta es la capacidad certificada, escrita en la etiqueta con números y letras, como 20A:80BC.\n\nOsinergmin aclaró en diciembre de 2025 que al supervisar exige esa capacidad y no un peso mínimo. También acepta equivalencias: desde 2011, muchos equipos que decían 20A pasaron a decir 10A o 6A.\n\n> **Atención:** antes de comprar para un grifo, pida ver la etiqueta y el certificado del equipo. Un extintor común puede no cumplir.\n\n## Qué revisa Osinergmin\n\n- Capacidad, tipo de polvo y certificación.\n- Tarjeta de inspección y mantenimiento al día.\n- Aguja en zona de trabajo y precinto intacto.\n- Sin óxido, golpes ni manguera rota.\n- A la vista y de fácil acceso.\n\n[[cotizar]]\n\n## Otras reglas del grifo\n\n- Todo el personal debe saber usar un extintor.\n- No fumar ni hacer fuego. Debe haber avisos a la vista.\n- No despachar con el motor encendido.\n- Baldes o cilindros con arena para los derrames.\n- Los trapos con gasolina van en un recipiente de metal con tapa.\n\n## En su taller mecánico\n\n- **Polvo ABC** cerca de la zona de trabajo y de la salida, no al fondo.\n- **CO2** junto al tablero y a los equipos eléctricos.\n- Suelde lejos de tanques, solventes y trapos, y con un extintor al lado.\n- No lave piezas con gasolina.\n- Desconecte la batería antes de tocar la parte eléctrica o el combustible.\n- Limpie los derrames de aceite apenas ocurren.\n\n## Revise su local\n\n[[lista]]\n\n**Vea también:** [Clases de fuego: qué extintor elegir](/blog/clases-de-fuego-que-extintor-elegir/) y [Extintor para auto, taxi y carga](/blog/extintor-para-auto-taxi-y-carga/).\n\n## Fuentes\n\n- [Osinergmin: informe sobre extintores en grifos y gasocentros, diciembre de 2025](https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/Documentos/Comercializacion/Documentos-Tecnicos/21-Informe-GSE-DSR-3720-2025.pdf).\n- [Reglamento de seguridad para venta de combustibles, D.S. 054-93-EM](https://limacap.org/normatividad-2019/comercio/D.S.054-93-EM_ReglamSegEstablecimientosVentaalPublicoCombustibles%20Hidrocarburos_29.09.2015.pdf), artículos 36, 50, 54, 56, 58 y 59.\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículo 163.",
+  "lista_titulo": "Grifo o taller",
+  "lista": [
+    "Extintores a la vista y sin nada delante",
+    "Capacidad en la etiqueta según la norma",
+    "Tarjeta al día, precinto puesto y aguja en verde",
+    "Avisos de no fumar y apagar el motor",
+    "Arena lista para derrames",
+    "Trapos sucios en recipiente de metal con tapa",
+    "Solventes cerrados y lejos de la soldadura",
+    "Personal que ya practicó con un extintor"
+  ],
+  "productos_titulo": "Para combustibles y talleres",
+  "productos": [
+    "pqs-abc",
+    "rodante-presurizado",
+    "co2-bc",
+    "senales-advertencia"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Me sirve cualquier extintor de 12 kg?",
+      "respuesta": "No necesariamente. Para un grifo debe tener la capacidad y la certificación que pide el reglamento. Revise la etiqueta antes de comprar."
+    },
+    {
+      "pregunta": "¿Puedo apagar gasolina con agua?",
+      "respuesta": "No. La gasolina flota y el agua la esparce. Use polvo ABC y, si el fuego crece, aléjese y llame al 116."
+    },
+    {
+      "pregunta": "¿Un grifo rural tiene otra regla?",
+      "respuesta": "Sí. Pide al menos un extintor ABC de capacidad 4A:80BC desde un cilindro de 55 galones, a menos de 15 metros del almacenamiento."
+    },
+    {
+      "pregunta": "¿Un taller necesita rodante?",
+      "respuesta": "No siempre. Conviene si es grande, guarda muchos líquidos inflamables o atiende camiones. Un técnico lo define al ver el local."
+    }
+  ],
+  "cotizar_texto": "¿Grifo o taller? Consulte qué necesita",
+  "cierre_titulo": "Equipe su grifo o taller",
+  "cierre_texto": "Díganos qué capacidad le piden y revisamos con usted la opción que cumple.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}
