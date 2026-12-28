@@ -11,8 +11,18 @@
   "orden": 8,
   "familia": "valvulas-para-extintor",
   "titulo_tarjeta": "Válvula para rodante de 25 kg",
-  "imagen": "/images/uploads/valvula-rodante-25-kg.jpg",
-  "imagen_alt": "Válvula de extintor rodante de 25 kg con manija roja, cuerpo de bronce cromado, pasador y precinto rojo",
+  "imagen": "/images/uploads/valvula-rodante-25-kg-frente.jpg",
+  "imagen_alt": "Válvula para rodante de 25 kg de frente, con la palanca roja extendida, el pasador, el precinto y la tuerca del cilindro",
+  "galeria": [
+    {
+      "imagen": "/images/uploads/valvula-rodante-25-kg-lateral.jpg",
+      "alt": "Válvula para rodante de 25 kg vista del otro lado, con la salida de la manguera y una entrada roscada más pequeña"
+    },
+    {
+      "imagen": "/images/uploads/valvula-rodante-25-kg.jpg",
+      "alt": "Válvula de extintor rodante de 25 kg con manija roja, cuerpo de bronce cromado, pasador y precinto rojo"
+    }
+  ],
   "imagen_referencia": false,
   "especificaciones": [
     {
