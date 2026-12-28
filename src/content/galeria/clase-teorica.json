@@ -1,0 +1,23 @@
+{
+  "titulo": "Clase teórica y explicación",
+  "titulo_corto": "Clase teórica",
+  "fecha": "2026-12-27",
+  "descripcion": "Antes de la práctica, el instructor explica las partes del equipo y cómo usarlo.",
+  "fotos": [
+    {
+      "imagen": "/images/uploads/capacitacion-teoria.jpg",
+      "alt": "Un instructor con casco verde da una charla a trabajadores sentados en un almacén",
+      "pie": "Clase teórica"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
+      "alt": "Un instructor con casco sostiene un extintor portátil y explica su uso a los participantes",
+      "pie": "Explicación del extintor portátil"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+      "alt": "Instructores y participantes reunidos junto a extintores rodantes en un patio",
+      "pie": "Explicación del extintor rodante"
+    }
+  ]
+}

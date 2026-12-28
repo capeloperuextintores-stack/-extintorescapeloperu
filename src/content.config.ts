@@ -130,6 +130,8 @@ const videoPropio = z
     texto: z.string(),
     pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).default([]),
     transcripcion: opc(z.string()),
+    // De publicación: Google la pide para mostrar el video.
+    fecha: opc(z.coerce.date()),
   })
   .refine((v) => !v.movil || v.portada_movil, { path: ['portada_movil'], message: 'portada_movil es obligatoria si hay video vertical' });
 
@@ -425,6 +427,24 @@ const paginaCotizacion = defineCollection({
   }),
 });
 
+const paginaGaleria = defineCollection({
+  loader: paginaUnica('galeria.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    seo_imagen: opc(z.string()),
+    titulo: z.string(),
+    entradilla: z.string(),
+    videos_titulo: z.string(),
+    fotos_titulo: z.string(),
+    youtube_titulo: z.string(),
+    cierre_titulo: opc(z.string()),
+    cierre_texto: opc(z.string()),
+    cierre_boton: z.string().default('Cotizar'),
+    cierre_servicio: opc(reference('servicios')),
+  }),
+});
+
 const paginaBlog = defineCollection({
   loader: paginaUnica('blog.json'),
   schema: z.object({
@@ -509,6 +529,8 @@ const galeria = defineCollection({
   schema: z
     .object({
       titulo: z.string(),
+      // Texto del botón que filtra las fotos.
+      titulo_corto: opc(z.string().max(24)),
       fecha: z.coerce.date(),
       descripcion: opc(z.string()),
       fotos: z
@@ -516,7 +538,7 @@ const galeria = defineCollection({
         .default([]),
       videos_propios: z.array(videoPropio).default([]),
       // De YouTube.
-      videos: z.array(z.object({ titulo: z.string(), url: z.string(), miniatura: opc(z.string()) })).default([]),
+      videos: z.array(z.object({ titulo: z.string(), url: z.string(), miniatura: opc(z.string()), fecha: opc(z.coerce.date()) })).default([]),
     })
     .superRefine((d, ctx) => {
       if (d.fotos.length + d.videos.length + d.videos_propios.length === 0) {
@@ -530,4 +552,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, blog, galeria, cotizacion: paginaCotizacion };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion };

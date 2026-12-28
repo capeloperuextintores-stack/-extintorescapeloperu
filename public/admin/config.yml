@@ -206,6 +206,7 @@ collections:
               - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
               - { name: titulo, label: Título, widget: string }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
+          - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: opciones
         label: Opciones (se eligen al cotizar)
         widget: list
@@ -683,6 +684,23 @@ collections:
             fields:
               - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
               - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+      - name: galeria
+        label: Página de la galería
+        file: src/content/paginas/galeria.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: entradilla, label: Texto de presentación, widget: string }
+          - { name: videos_titulo, label: Título de los videos, widget: string }
+          - { name: fotos_titulo, label: Título de las fotos, widget: string }
+          - { name: youtube_titulo, label: Título de YouTube, widget: string }
+          - { name: cierre_titulo, label: Título de la invitación final, widget: string, required: false, hint: "Vacío: no sale la invitación" }
+          - { name: cierre_texto, label: Texto de la invitación final, widget: string, required: false }
+          - { name: cierre_boton, label: Texto del botón final, widget: string }
+          - { name: cierre_servicio, label: Servicio que se agrega a la cotización, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
+          - { name: seo_titulo, label: Título SEO, widget: string }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text }
+          - { name: seo_imagen, label: Imagen al compartir el enlace, widget: image, required: false, hint: "Horizontal, 1200×630 px o más" }
       - name: blog
         label: Página del blog
         file: src/content/paginas/blog.json
@@ -791,6 +809,7 @@ collections:
     sortable_fields: [fecha, titulo]
     fields:
       - { name: titulo, label: Título, widget: string }
+      - { name: titulo_corto, label: Título corto, widget: string, required: false, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'], hint: "Texto del botón que filtra las fotos. Ejemplo: Extintor portátil" }
       - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
       - { name: descripcion, label: Descripción, widget: text, required: false }
       - name: fotos
@@ -828,6 +847,7 @@ collections:
               - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
               - { name: titulo, label: Título, widget: string }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
+          - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: videos
         label: Videos de YouTube
         label_singular: Video de YouTube
@@ -842,3 +862,4 @@ collections:
             hint: Pegue el enlace del video de YouTube
             pattern: ['^https://(www\.|m\.)?(youtube\.com|youtu\.be)/', 'Enlace de YouTube']
           - { name: miniatura, label: Miniatura, widget: image, required: false, hint: "Si no sube miniatura, se muestra una tarjeta con el título" }
+          - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }

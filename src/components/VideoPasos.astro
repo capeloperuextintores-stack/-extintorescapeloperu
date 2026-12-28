@@ -107,6 +107,8 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 </style>
 
 <script>
+  import '../scripts/un-sonido';
+
   document.querySelectorAll<HTMLElement>('[data-video-pasos]').forEach((caja) => {
     const video = caja.querySelector('video')!;
     const pasos = [...caja.querySelectorAll<HTMLButtonElement>('[data-segundo]')];

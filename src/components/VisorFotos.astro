@@ -1,7 +1,8 @@
 ---
 import Icono from './Icono.astro';
 
-/** Visor a pantalla completa para los [data-album]: flechas, teclado, deslizar, miniaturas y acercar. */
+/** Visor a pantalla completa para los [data-album]: flechas, teclado, deslizar, miniaturas y acercar (toque, lupa o dos dedos).
+ * Cada foto tiene su enlace (#foto-…) y «atrás» cierra el visor. */
 const boton =
   'grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-noche text-white transition-colors duration-200 hover:bg-accion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-llama';
 ---
@@ -12,11 +13,16 @@ const boton =
       <strong data-pie></strong>
       <span class="cifras block text-base text-white/80" data-cuenta></span>
     </p>
+    <a href="https://wa.me/" data-compartir target="_blank" rel="noopener" aria-label="Compartir esta foto por WhatsApp (abre otra pestaña)" class={boton}><Icono name="whatsapp" class="size-6" /></a>
     <button type="button" data-acercar aria-pressed="false" aria-label="Acercar la foto" class={boton}><Icono name="zoom" class="size-6" /></button>
     <button type="button" data-cerrar aria-label="Cerrar" class={boton}><Icono name="x" class="size-6" /></button>
   </div>
   <div class="relative min-h-0 grow touch-none overflow-hidden select-none" data-escena>
     <img alt="" draggable="false" class="size-full object-contain" />
+    <div data-fallo hidden class="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
+      <p role="alert" class="text-lg"></p>
+      <button type="button" data-reintentar class="min-h-11 cursor-pointer rounded-md bg-white px-5 font-semibold text-noche hover:bg-papel focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-llama">Intentar otra vez</button>
+    </div>
     <button type="button" data-paso="-1" aria-label="Foto anterior" class={`${boton} absolute bottom-2 left-3 sm:top-1/2 sm:bottom-auto sm:left-5 sm:-translate-y-1/2`}><Icono name="chevron-left" class="size-7" /></button>
     <button type="button" data-paso="1" aria-label="Foto siguiente" class={`${boton} absolute right-3 bottom-2 sm:top-1/2 sm:right-5 sm:bottom-auto sm:-translate-y-1/2`}><Icono name="chevron-right" class="size-7" /></button>
   </div>
@@ -73,12 +79,18 @@ const boton =
 </style>
 
 <script>
+  import { callar } from '../scripts/un-sonido';
+
   const visor = document.querySelector<HTMLDialogElement>('[data-visor]')!;
   const escena = visor.querySelector<HTMLElement>('[data-escena]')!;
   const img = escena.querySelector('img')!;
   const tira = visor.querySelector<HTMLElement>('[data-tira]')!;
   const lupa = visor.querySelector<HTMLButtonElement>('[data-acercar]')!;
+  const compartir = visor.querySelector<HTMLAnchorElement>('[data-compartir]')!;
+  const fallo = visor.querySelector<HTMLElement>('[data-fallo]')!;
+  const pagina = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href;
   const CERCA = 2.5;
+  const MAXIMO = 4;
   let fotos: HTMLAnchorElement[] = [];
   let actual = 0;
   let zoom = 1;
@@ -108,13 +120,19 @@ const boton =
     if (si && img.srcset) img.sizes = '250vw';
     mover();
   };
+  /** La copia chica: en un álbum plegado todavía no se descargó. */
+  const vistaChica = (a: HTMLAnchorElement) =>
+    a.querySelector('img')!.currentSrc || a.querySelector<HTMLSourceElement>('source[type="image/webp"]')?.srcset.split(' ')[0] || a.href;
   const ver = (n: number) => {
     actual = (n + fotos.length) % fotos.length;
     const a = fotos[actual];
     acercar(false);
+    fallo.hidden = true;
+    fallo.querySelector('p')!.textContent = '';
+    img.hidden = false;
     const chica = a.querySelector('img')!;
     // La vista chica ya está descargada: se ve mientras llega la grande.
-    escena.style.background = `center / contain no-repeat url("${chica.currentSrc}")`;
+    escena.style.background = `center / contain no-repeat url("${vistaChica(a)}")`;
     const webp = a.querySelector<HTMLSourceElement>('source[type="image/webp"]');
     img.removeAttribute('srcset');
     if (webp) {
@@ -128,14 +146,28 @@ const boton =
     [...tira.children].forEach((b, i) => (i === actual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     const b = tira.children[actual] as HTMLElement;
     tira.scrollTo({ left: b.offsetLeft - (tira.clientWidth - b.clientWidth) / 2 });
+    const lugar = `#foto-${a.dataset.foto}`;
+    compartir.href = `https://wa.me/?text=${encodeURIComponent(`${a.dataset.pie ?? 'Foto'}\n${pagina}${lugar}`)}`;
+    try {
+      history.replaceState({ visor: true }, '', lugar);
+    } catch {
+      // Safari limita los cambios de dirección seguidos: la foto cambia igual.
+    }
   };
-  const abrir = (enlaces: HTMLAnchorElement[], n: number) => {
+  /** `nueva`: agrega un paso al historial, para que «atrás» cierre el visor. */
+  const abrir = (enlaces: HTMLAnchorElement[], n: number, nueva = true) => {
+    callar();
+    if (nueva) {
+      // Al cerrar, la página se queda en la foto vista y no donde estaba al abrir.
+      history.scrollRestoration = 'manual';
+      history.pushState({ visor: true }, '');
+    }
     fotos = enlaces;
     tira.replaceChildren(
       ...fotos.map((a, i) => {
         const b = document.createElement('button');
         const mini = new Image();
-        mini.src = a.querySelector('img')!.currentSrc || a.href;
+        mini.src = vistaChica(a);
         mini.alt = '';
         b.type = 'button';
         b.setAttribute('aria-label', `Ver foto ${i + 1}${a.dataset.pie ? `: ${a.dataset.pie}` : ''}`);
@@ -162,8 +194,19 @@ const boton =
     t.finished.finally(() => (img.style.viewTransitionName = ''));
   };
 
-  document.querySelectorAll('[data-album]').forEach((album) => {
-    const enlaces = [...album.querySelectorAll('a')];
+  const albumes = [...document.querySelectorAll('[data-album]')].map((album) => [...album.querySelectorAll('a')]);
+  /** Abre la foto que pide la dirección. */
+  const abrirPedida = (nueva: boolean) => {
+    for (const enlaces of albumes) {
+      const n = enlaces.findIndex((a) => `#foto-${a.dataset.foto}` === decodeURI(location.hash));
+      if (n < 0) continue;
+      // Enlace compartido: la página queda detrás del visor.
+      if (nueva) history.replaceState(null, '', location.pathname + location.search);
+      enlaces[n].scrollIntoView({ block: 'center' });
+      return abrir(enlaces, n, nueva);
+    }
+  };
+  albumes.forEach((enlaces) => {
     enlaces.forEach((a, i) =>
       a.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -185,18 +228,88 @@ const boton =
     else return;
     e.preventDefault();
   });
+  visor.querySelector('[data-reintentar]')!.addEventListener('click', () => ver(actual));
+  img.addEventListener('error', () => {
+    // Si falla la copia ligera, se prueba con la original.
+    if (img.srcset) return img.removeAttribute('srcset');
+    img.hidden = true;
+    escena.style.background = '';
+    fallo.hidden = false;
+    fallo.querySelector('p')!.textContent = 'No se pudo cargar esta foto. Revise su conexión.';
+  });
   // Al volver al mosaico, el foco queda en la última foto vista.
-  visor.addEventListener('close', () => fotos[actual]?.focus());
+  visor.addEventListener('close', () => {
+    if (history.state?.visor) history.back();
+    const a = fotos[actual];
+    if (!a) return;
+    a.closest('[data-plegado]')?.removeAttribute('data-plegado');
+    a.focus();
+  });
+  addEventListener('popstate', () => {
+    if (!history.state?.visor) {
+      visor.close();
+      history.scrollRestoration = 'auto';
+      return;
+    }
+    if (!visor.open) abrirPedida(false);
+  });
+  // Un enlace a otra foto, escrito a mano en la misma página.
+  addEventListener('hashchange', () => {
+    if (!visor.open && !history.state?.visor) abrirPedida(true);
+  });
 
   // Deslizar cambia de foto; con la foto cerca, la mueve. Un toque sin mover acerca o aleja.
   let inicio: { x: number; y: number; ox: number; oy: number } | null = null;
+  // Dos dedos: acercan hacia el punto entre ambos.
+  const dedos = new Map<number, { x: number; y: number }>();
+  let pinza: { distancia: number; zoom: number; px: number; py: number } | null = null;
+  const entreDedos = () => {
+    const [a, b] = [...dedos.values()];
+    const r = escena.getBoundingClientRect();
+    return { distancia: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2 - r.left - r.width / 2, y: (a.y + b.y) / 2 - r.top - r.height / 2 };
+  };
+  const levantar = (e: PointerEvent) => {
+    dedos.delete(e.pointerId);
+    if (!pinza || dedos.size > 1) return;
+    if (dedos.size === 0) pinza = null;
+    visor.classList.remove('arrastra');
+    if (zoom < 1.15) acercar(false);
+  };
   escena.addEventListener('pointerdown', (e) => {
-    if (e.target !== img || !e.isPrimary || e.button !== 0) return;
+    if (e.target !== img || e.button !== 0) return;
+    if (e.isPrimary) {
+      dedos.clear();
+      pinza = null;
+    }
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2) {
+      inicio = null;
+      img.setPointerCapture(e.pointerId);
+      const m = entreDedos();
+      if (zoom === 1) x = y = 0;
+      pinza = { distancia: m.distancia || 1, zoom, px: (m.x - x) / zoom, py: (m.y - y) / zoom };
+      if (img.srcset) img.sizes = '250vw';
+      visor.classList.add('arrastra');
+      return;
+    }
+    if (!e.isPrimary) return;
     inicio = { x: e.clientX, y: e.clientY, ox: x, oy: y };
     img.setPointerCapture(e.pointerId);
     visor.classList.add('arrastra');
   });
   escena.addEventListener('pointermove', (e) => {
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinza) {
+      if (dedos.size < 2) return;
+      const m = entreDedos();
+      zoom = Math.max(1, Math.min(MAXIMO, (pinza.zoom * m.distancia) / pinza.distancia));
+      x = zoom === 1 ? 0 : m.x - pinza.px * zoom;
+      y = zoom === 1 ? 0 : m.y - pinza.py * zoom;
+      visor.classList.toggle('cerca', zoom > 1);
+      lupa.setAttribute('aria-pressed', String(zoom > 1));
+      escena.style.background = '';
+      return mover();
+    }
     if (!inicio || !e.isPrimary) return;
     x = inicio.ox + e.clientX - inicio.x;
     y = zoom > 1 ? inicio.oy + e.clientY - inicio.y : 0;
@@ -204,6 +317,7 @@ const boton =
     mover();
   });
   const soltar = (e: PointerEvent) => {
+    levantar(e);
     if (!inicio || !e.isPrimary) return;
     const dx = e.clientX - inicio.x;
     const quieto = Math.hypot(dx, e.clientY - inicio.y) < 8;
@@ -223,4 +337,5 @@ const boton =
   escena.addEventListener('pointerup', soltar);
   escena.addEventListener('pointercancel', soltar);
   img.addEventListener('load', () => (escena.style.background = ''));
+  if (location.hash.startsWith('#foto-')) abrirPedida(true);
 </script>

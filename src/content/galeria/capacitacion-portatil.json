@@ -1,22 +1,13 @@
 {
-  "titulo": "Extintor portátil",
+  "titulo": "Práctica con extintor portátil",
+  "titulo_corto": "Extintor portátil",
   "fecha": "2026-12-27",
-  "descripcion": "Explicación, práctica guiada y descarga de polvo sobre fuego real.",
+  "descripcion": "Preparación del equipo, práctica guiada y descarga de polvo sobre fuego real.",
   "fotos": [
     {
       "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
       "alt": "Un instructor descarga un extintor portátil hacia una fogata de madera encendida",
-      "pie": "Fuego real"
-    },
-    {
-      "imagen": "/images/uploads/capacitacion-portatil-barrido.jpg",
-      "alt": "Un instructor de espaldas cubre de polvo una fogata con un extintor portátil",
-      "pie": "Control del fuego"
-    },
-    {
-      "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
-      "alt": "Un instructor con casco sostiene un extintor portátil y explica su uso a los participantes",
-      "pie": "Explicación al grupo"
+      "pie": "Descarga sobre la fogata"
     },
     {
       "imagen": "/images/uploads/capacitacion-portatil-seguro.jpg",
@@ -32,6 +23,11 @@
       "imagen": "/images/uploads/capacitacion-portatil-avance.jpg",
       "alt": "Un instructor avanza mientras descarga polvo con un extintor portátil",
       "pie": "Demostración del instructor"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-portatil-barrido.jpg",
+      "alt": "Un instructor de espaldas cubre de polvo una fogata con un extintor portátil",
+      "pie": "Control del fuego"
     },
     {
       "imagen": "/images/uploads/capacitacion-portatil-llama.jpg",

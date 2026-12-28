@@ -7,6 +7,7 @@
     {
       "titulo": "Extintor portátil",
       "video": "/images/uploads/capacitacion-extintor-portatil.mp4",
+      "fecha": "2026-12-27",
       "portada": "/images/uploads/capacitacion-extintor-portatil.jpg",
       "movil": "/images/uploads/capacitacion-extintor-portatil-movil.mp4",
       "portada_movil": "/images/uploads/capacitacion-extintor-portatil-movil.jpg",
@@ -42,6 +43,7 @@
     {
       "titulo": "Extintor rodante",
       "video": "/images/uploads/capacitacion-extintor-rodante.mp4",
+      "fecha": "2026-12-27",
       "portada": "/images/uploads/capacitacion-extintor-rodante.jpg",
       "movil": "/images/uploads/capacitacion-extintor-rodante-movil.mp4",
       "portada_movil": "/images/uploads/capacitacion-extintor-rodante-movil.jpg",

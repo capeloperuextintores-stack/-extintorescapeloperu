@@ -3,11 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import VideoPasos from './VideoPasos.astro';
+import { ancla } from '../lib/blog';
 import { duracionMp4 } from '../lib/duracion';
 
 /**
  * Videos propios. Con dos o más se elige cuál se ve: con botones o, si `lista`, con miniaturas al lado del reproductor.
- * Sin JavaScript salen todos seguidos.
+ * Sin JavaScript salen todos seguidos. Cada video tiene su enlace: #video-extintor-portatil.
  */
 interface Props {
   videos: (CollectionEntry<'servicios'>['data']['videos'][number] & { enlace?: { texto: string; href: string } })[];
@@ -16,6 +17,8 @@ interface Props {
 const { videos, lista = false } = Astro.props;
 const duraciones = videos.map((v) => duracionMp4(v.video));
 const varios = videos.length > 1;
+const id = (titulo: string) => `video-${ancla(titulo)}`;
+const compartir = (titulo: string) => `https://wa.me/?text=${encodeURIComponent(`Video: ${titulo}\n${new URL(Astro.url.pathname, Astro.site).href}#${id(titulo)}`)}`;
 const foco = 'cursor-pointer rounded-md border font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
 ---
 
@@ -42,7 +45,7 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
             >
               <span class="relative block aspect-video overflow-hidden rounded-sm bg-noche lg:w-32 lg:shrink-0">
                 <Foto src={v.portada} alt="" width="320" height="180" sizes="176px" class="size-full object-cover" />
-                {duraciones[i] && <span class="cifras absolute right-1 bottom-1 rounded-sm bg-noche px-1.5 text-sm leading-6 text-white">{duraciones[i]}</span>}
+                {duraciones[i] && <span class="cifras absolute right-1 bottom-1 rounded-sm bg-noche px-1.5 text-base leading-6 text-white">{duraciones[i]}</span>}
               </span>
               <span class="mt-2 block leading-snug lg:mt-0">{v.titulo}</span>
             </button>
@@ -62,15 +65,23 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
   <div class:list={['min-w-0', lista && varios && 'max-lg:mt-4']}>
     {
       videos.map((v, i) => (
-        <div data-panel class="not-first:mt-10 data-listo:mt-0">
+        <div data-panel id={id(v.titulo)} class="scroll-mt-24 not-first:mt-10 data-listo:mt-0">
           {lista && <h3 class="tipo-tarjeta">{v.titulo}</h3>}
           <VideoPasos titulo={v.titulo} video={v.video} portada={v.portada} movil={v.movil} portadaMovil={v.portada_movil} texto={v.texto} pasos={v.pasos} transcripcion={v.transcripcion} primero={i === 0} />
+          <div class="mt-4 flex flex-wrap gap-3 empty:hidden">
           {v.enlace && (
-            <a href={v.enlace.href} class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-accion px-5 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
+            <a href={v.enlace.href} class="inline-flex min-h-11 items-center gap-2 rounded-md bg-accion px-5 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
               {v.enlace.texto}
               <Icono name="arrow-right" class="size-5" />
             </a>
           )}
+          {lista && (
+            <a href={compartir(v.titulo)} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
+              <Icono name="whatsapp" class="size-5" />
+              Compartir<span class="sr-only"> este video por WhatsApp (abre otra pestaña)</span>
+            </a>
+          )}
+          </div>
         </div>
       ))
     }
@@ -92,8 +103,21 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
           });
         };
         grupo.toggleAttribute('data-listo', true);
-        botones.forEach((b, i) => b.addEventListener('click', () => ver(i)));
-        ver(0);
+        botones.forEach((b, i) =>
+          b.addEventListener('click', () => {
+            ver(i);
+            history.replaceState(history.state, '', `#${paneles[i].id}`);
+          }),
+        );
+        // El enlace compartido abre ese video.
+        const pedido = () => paneles.findIndex((p) => `#${p.id}` === location.hash);
+        ver(Math.max(0, pedido()));
+        addEventListener('hashchange', () => {
+          const n = pedido();
+          if (n < 0) return;
+          ver(n);
+          paneles[n].scrollIntoView();
+        });
       })();
     </script>
   )}

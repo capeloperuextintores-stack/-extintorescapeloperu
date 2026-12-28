@@ -3,11 +3,41 @@
   "fecha": "2026-12-24",
   "descripcion": "Videos de capacitación, presentación y catálogo del canal de YouTube de Extintores Capelo Perú.",
   "videos": [
-    { "titulo": "Manejo del extintor portátil PQS ABC", "url": "https://www.youtube.com/watch?v=xgS4ICx4kBw", "miniatura": "/images/uploads/galeria/xgS4ICx4kBw.jpg" },
-    { "titulo": "Manejo del extintor rodante de polvo químico seco ABC", "url": "https://www.youtube.com/watch?v=Ga2TmyZaiqo", "miniatura": "/images/uploads/galeria/Ga2TmyZaiqo.jpg" },
-    { "titulo": "Extintor portátil PQS ABC multipropósito", "url": "https://www.youtube.com/watch?v=6EulyBTMi-o", "miniatura": "/images/uploads/galeria/6EulyBTMi-o.jpg" },
-    { "titulo": "Presentación de Extintores Capelo Perú G&D E.I.R.L.", "url": "https://www.youtube.com/watch?v=h4i9X8WCNZ8", "miniatura": "/images/uploads/galeria/h4i9X8WCNZ8.jpg" },
-    { "titulo": "Presentación de Extintores Capelo Perú", "url": "https://www.youtube.com/watch?v=AY9mzi13EqU", "miniatura": "/images/uploads/galeria/AY9mzi13EqU.jpg" },
-    { "titulo": "Catálogo de extintores, accesorios y seguridad industrial", "url": "https://www.youtube.com/watch?v=xTYyI1ufiEU", "miniatura": "/images/uploads/galeria/xTYyI1ufiEU.jpg" }
+    {
+      "titulo": "Manejo del extintor portátil PQS ABC",
+      "url": "https://www.youtube.com/watch?v=xgS4ICx4kBw",
+      "miniatura": "/images/uploads/galeria/canal-xgS4ICx4kBw.jpg",
+      "fecha": "2021-12-25"
+    },
+    {
+      "titulo": "Manejo del extintor rodante de polvo químico seco ABC",
+      "url": "https://www.youtube.com/watch?v=Ga2TmyZaiqo",
+      "miniatura": "/images/uploads/galeria/canal-Ga2TmyZaiqo.jpg",
+      "fecha": "2021-12-25"
+    },
+    {
+      "titulo": "Práctica con extintor portátil en un taller",
+      "url": "https://www.youtube.com/watch?v=6EulyBTMi-o",
+      "miniatura": "/images/uploads/galeria/canal-6EulyBTMi-o.jpg",
+      "fecha": "2021-12-24"
+    },
+    {
+      "titulo": "Presentación de la empresa (2021)",
+      "url": "https://www.youtube.com/watch?v=h4i9X8WCNZ8",
+      "miniatura": "/images/uploads/galeria/canal-h4i9X8WCNZ8.jpg",
+      "fecha": "2021-12-24"
+    },
+    {
+      "titulo": "Presentación de la empresa (2017)",
+      "url": "https://www.youtube.com/watch?v=AY9mzi13EqU",
+      "miniatura": "/images/uploads/galeria/canal-AY9mzi13EqU.jpg",
+      "fecha": "2017-03-30"
+    },
+    {
+      "titulo": "Catálogo de extintores, accesorios y seguridad industrial",
+      "url": "https://www.youtube.com/watch?v=xTYyI1ufiEU",
+      "miniatura": "/images/uploads/galeria/canal-xTYyI1ufiEU.jpg",
+      "fecha": "2021-12-29"
+    }
   ]
 }

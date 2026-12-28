@@ -4,13 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { duracionMp4 } from './duracion.ts';
-import { mosaico } from './mosaico.ts';
+import { anchaEnCelular, mosaico } from './mosaico.ts';
 
 test('el mosaico pone todas las fotos y no deja huecos', () => {
   for (let n = 1; n <= 40; n++) {
     const m = mosaico(n);
     assert.equal(m.length, n);
     let fila = 0;
+    // La grande (4 columnas y dos filas) y las dos de su lado llenan un bloque completo.
+    if (m[0] === 4) assert.deepEqual(m.splice(0, 3), [4, 2, 2]);
     for (const c of m) {
       fila += c;
       assert.ok(fila <= 6, `${n} fotos: una fila se pasa`);
@@ -19,6 +21,13 @@ test('el mosaico pone todas las fotos y no deja huecos', () => {
     assert.equal(fila, 0, `${n} fotos: la última fila queda incompleta`);
   }
   assert.deepEqual(mosaico(0), []);
+});
+
+test('en celular, de dos en dos, tampoco quedan huecos', () => {
+  for (let n = 1; n <= 40; n++) {
+    const celdas = Array.from({ length: n }, (_, i) => (anchaEnCelular(i, n) ? 2 : 1)).reduce((a, b) => a + b, 0);
+    assert.equal(celdas % 2, 0, `${n} fotos`);
+  }
 });
 
 test('la duración se lee de la cabecera del MP4', () => {
