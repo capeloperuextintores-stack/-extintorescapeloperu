@@ -106,6 +106,10 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
         botones.forEach((b, i) =>
           b.addEventListener('click', () => {
             ver(i);
+            const v = paneles[i].querySelector('video');
+            v.play().catch(() => {});
+            // En el celular el video queda debajo de los botones: se baja si no se ve entero.
+            if (v.getBoundingClientRect().bottom > innerHeight) v.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             history.replaceState(history.state, '', `#${paneles[i].id}`);
           }),
         );

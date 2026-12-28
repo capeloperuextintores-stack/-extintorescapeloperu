@@ -1,5 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
+import Icono from './Icono.astro';
 
 /**
  * Video propio con sus pasos: tocar un paso lleva el video a ese momento, y el paso que suena queda marcado.
@@ -33,6 +34,7 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
   {/* preload="none": el video solo se descarga al darle a reproducir. */}
   {primero && poster && <link rel="preload" as="image" href={poster} media={movil && '(width >= 40rem)'} fetchpriority="high" />}
   {primero && movil && posterMovil && <link rel="preload" as="image" href={posterMovil} media="(width < 40rem)" fetchpriority="high" />}
+  <div class="relative">
   <video
     src={video}
     poster={movil ? undefined : poster}
@@ -62,6 +64,26 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       })();
     </script>
   )}
+  {/* La portada entera reproduce el video con un toque. Al empezar se quita y quedan los controles del reproductor. */}
+  <button
+    type="button"
+    data-reproducir
+    aria-label={`Reproducir video: ${titulo}`}
+    class:list={['group/play absolute inset-0 grid cursor-pointer place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca print:hidden', movil && 'max-sm:items-start max-sm:pt-[38%]']}
+  >
+    <span class="grid size-16 place-items-center rounded-full bg-accion text-white shadow-lg transition-colors duration-200 group-hover/play:bg-accion-hover sm:size-20">
+      <Icono name="play" class="size-7 fill-current sm:size-9" />
+    </span>
+  </button>
+  {/* Antes de pintar: con la portada puesta, los controles de abajo no se podrían tocar. */}
+  <script is:inline>
+    {
+      const v = document.currentScript.parentElement.querySelector('video');
+      v.controls = false;
+      v.addEventListener('play', () => (v.controls = true), { once: true });
+    }
+  </script>
+  </div>
   <figcaption>
     {texto && <p class="mt-2 text-tinta-suave">{texto}</p>}
     {
@@ -98,6 +120,11 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 </figure>
 
 <style>
+  @media (scripting: none) {
+    [data-reproducir] {
+      display: none;
+    }
+  }
   .paso[aria-current] {
     border-color: var(--color-accion);
     & .numero {
@@ -118,6 +145,12 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       pasos.forEach((b) => (b === actual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     };
     video.addEventListener('timeupdate', marcar);
+    const portada = caja.querySelector<HTMLButtonElement>('[data-reproducir]')!;
+    portada.addEventListener('click', () => {
+      video.play().catch(() => {});
+      video.focus({ preventScroll: true });
+    });
+    video.addEventListener('play', () => (portada.hidden = true), { once: true });
     pasos.forEach((b) =>
       b.addEventListener('click', () => {
         const ir = () => {
