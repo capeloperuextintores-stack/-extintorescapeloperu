@@ -12,6 +12,9 @@ import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 const d = (await getEntry('nosotros', 'nosotros'))!.data;
 const sitio = await obtenerSitio();
+const inicio = (await getEntry('inicio', 'inicio'))!.data;
+// Al distribuidor no se le venden extintores americanos ni lámparas.
+const soloFinal = (m: (typeof inicio.marcas)[number]) => m.pais === 'Estados Unidos' || /lámpara/i.test(m.rubro ?? '');
 const presentacion = await aHtml(d.presentacion);
 const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
 
@@ -74,27 +77,23 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
       </div>
     </section>
 
-    {d.respaldo.length > 0 && (
-      <section aria-labelledby="respaldo" class="bg-superficie py-12 lg:py-16">
+    {d.trabajo.length > 0 && (
+      <section aria-labelledby="trabajo" class="bg-superficie py-12 lg:py-16">
         <div class={contenedor}>
-          <TituloFuego id="respaldo" titulo={d.respaldo_titulo} />
-          <ul role="list" class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-            {d.respaldo.map((r) => (
-              <li class="flex gap-4 lg:flex-col">
-                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-noche text-white"><Icono name={r.icono} class="size-6" /></span>
+          <TituloFuego id="trabajo" titulo={d.trabajo_titulo} />
+          <div class="mt-7 grid items-center gap-7 lg:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:gap-y-9">
+              {d.trabajo.map((t) => (
                 <div>
-                  <h3 class="text-lg leading-snug font-bold text-balance text-noche">{r.titulo}</h3>
-                  <p class="mt-1 text-pretty text-tinta-suave">{r.texto}</p>
+                  <dt class="flex items-start gap-2.5 text-lg leading-snug font-bold text-noche"><Icono name={t.icono} class="size-6 shrink-0 text-accion" />{t.titulo}</dt>
+                  <dd class="mt-1 pl-8.5 text-pretty text-tinta-suave">{t.texto}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
-          {d.normas && (
-            <p class="mt-8 flex items-start gap-3 rounded-lg bg-bruma px-5 py-4 text-pretty text-noche lg:mt-10 lg:justify-center">
-              <Icono name="shield-check" class="size-6 shrink-0 text-marca" />
-              {d.normas}
-            </p>
-          )}
+              ))}
+            </dl>
+            {d.trabajo_imagen && (
+              <Foto src={d.trabajo_imagen} alt={d.trabajo_imagen_alt ?? ''} width="1280" height="720" sizes="(width >= 64rem) 520px, 100vw" loading="lazy" class="aspect-video w-full rounded-lg object-cover max-lg:order-first" />
+            )}
+          </div>
         </div>
       </section>
     )}
@@ -118,6 +117,79 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
             </li>
           ))}
         </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="atendemos" class="bg-superficie py-12 lg:py-16">
+      <div class={contenedor}>
+        <TituloFuego id="atendemos" titulo={d.atendemos_titulo} />
+        <ul role="list" class="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 lg:mt-10 lg:grid-cols-4 lg:gap-x-8">
+          {inicio.perfiles.map((p) => (
+            <li class="text-center">
+              <Icono name={p.icono} class="mx-auto size-10 text-marca" />
+              <h3 class="mt-2 text-lg leading-snug font-bold text-noche">{p.titulo}</h3>
+              <p class="mx-auto mt-1 max-w-64 text-pretty text-tinta-suave">{p.texto}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-center lg:mt-8" data-para="final">
+          ¿Compra para revender?{' '}
+          <a href="/distribuidores/" class="inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">Vea la venta a distribuidores</a>
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="marcas" class:list={[contenedor, 'py-12 lg:py-16']}>
+      <TituloFuego id="marcas" titulo={d.marcas_titulo} />
+      <ul role="list" class="mt-7 flex flex-wrap justify-center gap-3 lg:mt-10 lg:gap-4">
+        {inicio.marcas.map((m) => (
+          <li data-para={soloFinal(m) ? 'final' : undefined} class="w-[calc(50%-0.375rem)] sm:w-44">
+            <a href={m.enlace ?? '/productos/'} class="grid h-22 place-items-center rounded-lg border border-linea bg-superficie px-4 py-3 transition-colors duration-200 hover:border-noche">
+              {m.logo ? (
+                <Foto src={m.logo} alt={m.nombre} sizes="144px" loading="lazy" class="h-12 w-full max-w-36 object-contain mix-blend-multiply" />
+              ) : (
+                <span class="text-2xl leading-none font-extrabold text-noche uppercase [font-stretch:62%]">{m.nombre}</span>
+              )}
+              <span class="sr-only">: ver {(m.rubro ?? 'productos').toLowerCase()}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {d.clientes.length > 0 && (
+      <section aria-labelledby="clientes" class:list={[contenedor, 'pb-12 lg:pb-16']}>
+        <TituloFuego id="clientes" titulo={d.clientes_titulo} />
+        <ul role="list" class="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:mt-10 lg:gap-x-12">
+          {d.clientes.map((c) => (
+            <li><Foto src={c.logo} alt={c.nombre} sizes="144px" loading="lazy" class="h-14 w-32 object-contain mix-blend-multiply" /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {d.respaldo.length > 0 && (
+      <section aria-labelledby="respaldo" class="bg-superficie py-12 lg:py-16">
+        <div class={contenedor}>
+          <TituloFuego id="respaldo" titulo={d.respaldo_titulo} />
+          <ul role="list" class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+            {d.respaldo.map((r) => (
+              <li class="flex gap-4 lg:flex-col">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-noche text-white"><Icono name={r.icono} class="size-6" /></span>
+                <div>
+                  <h3 class="text-lg leading-snug font-bold text-balance text-noche">{r.titulo}</h3>
+                  <p class="mt-1 text-pretty text-tinta-suave">{r.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {d.normas && (
+            <p class="mt-8 flex items-start gap-3 rounded-lg bg-bruma px-5 py-4 text-pretty text-noche lg:mt-10 lg:justify-center">
+              <Icono name="shield-check" class="size-6 shrink-0 text-marca" />
+              {d.normas}
+            </p>
+          )}
+        </div>
       </section>
     )}
 

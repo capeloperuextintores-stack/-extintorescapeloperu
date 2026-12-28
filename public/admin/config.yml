@@ -662,6 +662,19 @@ collections:
           - { name: presentacion_imagen, label: "Quiénes somos: foto", widget: image, required: false }
           - { name: presentacion_imagen_alt, label: "Quiénes somos: texto alternativo de la foto", widget: string, required: false }
           - { name: presentacion_imagen_referencia, label: "Quiénes somos: imagen de referencia", widget: boolean, required: false }
+          - { name: trabajo_titulo, label: "Cómo trabajamos: título", widget: string }
+          - name: trabajo
+            label: Cómo trabajamos
+            label_singular: Punto
+            widget: list
+            required: false
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: string }
+          - { name: trabajo_imagen, label: "Cómo trabajamos: foto", widget: image, required: false }
+          - { name: trabajo_imagen_alt, label: "Cómo trabajamos: texto alternativo de la foto", widget: string, required: false }
+          - { name: trabajo_imagen_referencia, label: "Cómo trabajamos: imagen de referencia", widget: boolean, required: false }
           - { name: respaldo_titulo, label: "Respaldo: título", widget: string }
           - name: respaldo
             label: Registros y afiliaciones
@@ -688,6 +701,18 @@ collections:
               - { name: imagen, label: Foto, widget: image }
               - { name: imagen_alt, label: Texto alternativo, widget: string }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: atendemos_titulo, label: "A quién atendemos: título", widget: string, hint: "La lista es la misma del inicio" }
+          - { name: marcas_titulo, label: "Marcas: título", widget: string, hint: "Los logos son los mismos del inicio" }
+          - { name: clientes_titulo, label: "Clientes: título", widget: string }
+          - name: clientes
+            label: Clientes
+            label_singular: Cliente
+            widget: list
+            required: false
+            hint: "La sección aparece al agregar el primero. Publique solo a quien le dio permiso"
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: logo, label: Logo, widget: image }
           - { name: principios_titulo, label: "Misión, visión y valores: título", widget: string }
           - { name: mision, label: Misión, widget: text }
           - { name: vision, label: Visión, widget: text }

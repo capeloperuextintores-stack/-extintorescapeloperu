@@ -6,9 +6,35 @@
   "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
   "imagen_alt": "Instructor de Capelo Perú apaga un fuego de práctica con un extintor portátil",
   "presentacion_titulo": "Quiénes somos",
-  "presentacion": "Desde 2007 nos dedicamos a prevenir y controlar incendios. Vendemos, recargamos y damos mantenimiento a extintores.\n\nImportamos extintores y accesorios, y los vendemos cargados y vacíos. Trabajamos con productos que cumplen las normas vigentes y atendemos a cada cliente de forma personalizada.",
+  "presentacion": "Desde 2007 nos dedicamos a prevenir y controlar incendios. Vendemos, recargamos y damos mantenimiento a extintores, instalamos señales de seguridad y capacitamos a su personal.\n\nImportamos extintores y accesorios, entre ellos los de nuestra marca Capelo Perú. Atendemos hogares, negocios y empresas, y también a distribuidores que compran por mayor.\n\nLe explicamos qué necesita su local y por qué, para que decida con tranquilidad.",
   "presentacion_imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
   "presentacion_imagen_alt": "Instructores de Capelo Perú explican el uso de extintores rodantes a un grupo de trabajadores",
+  "trabajo_titulo": "Cómo trabajamos",
+  "trabajo": [
+    {
+      "icono": "map-pin",
+      "titulo": "Vamos a su local",
+      "texto": "Un técnico revisa y le dice qué hace falta. La visita no tiene costo."
+    },
+    {
+      "icono": "clock",
+      "titulo": "Listo en 1 o 2 días hábiles",
+      "texto": "Es lo que tardan la recarga o el mantenimiento en el taller."
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Todo con documentos",
+      "texto": "Factura, certificado, protocolo de garantía y tarjeta en cada extintor."
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "Garantía de 1 año",
+      "texto": "Respalda el servicio que hacemos a su extintor."
+    }
+  ],
+  "trabajo_imagen": "/images/uploads/taller-revision.jpg",
+  "trabajo_imagen_alt": "Técnico anota la revisión de un extintor en la mesa del taller",
+  "trabajo_imagen_referencia": true,
   "respaldo_titulo": "Empresa formal",
   "respaldo": [
     {
@@ -77,6 +103,10 @@
       "imagen_alt": "Un trabajador apaga una fogata de práctica con un extintor rodante"
     }
   ],
+  "atendemos_titulo": "A quién atendemos",
+  "marcas_titulo": "Marcas que vendemos",
+  "clientes_titulo": "Confían en nosotros",
+  "clientes": [],
   "principios_titulo": "Qué nos guía",
   "mision": "Proteger vidas y propiedades con soluciones contra incendios confiables y un servicio cercano. También le enseñamos a prevenir incendios y a usar bien un extintor.",
   "vision": "Aspiramos a ser una empresa de referencia en seguridad contra incendios en el país. Queremos cuidar la vida, los bienes y el medio ambiente, y que la comunidad esté mejor preparada ante un incendio.",
