@@ -1,0 +1,55 @@
+{
+  "titulo": "Extintor de acero inoxidable de 6 L para agua o espuma",
+  "titulo_corto": "Inoxidable 6 L agua o espuma",
+  "titulo_distribuidor": "Extintor de acero inoxidable de 6 L vacío, para agua o espuma",
+  "categoria": "extintores-portatiles",
+  "familia": "acero-inoxidable-portatil",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Vacío, con sus accesorios y manguera en punta: se carga con agua presurizada o espuma química. Con certificación ISO.",
+  "imagen": "/images/uploads/inoxidable-6-l-agua-espuma.jpg",
+  "imagen_alt": "Extintor de acero inoxidable de 6 litros con manómetro y manguera negra terminada en punta",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "6 L (1.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Agua presurizada o espuma química"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manguera",
+      "valor": "En punta"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Válvula, manómetro, manguera, soporte de pared y base"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": false,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/inoxidable-6-l-agua-espuma-posterior.jpg",
+      "alt": "Parte de atrás del extintor de acero inoxidable de 6 litros con manguera en punta y soporte de pared rojo"
+    }
+  ]
+}
