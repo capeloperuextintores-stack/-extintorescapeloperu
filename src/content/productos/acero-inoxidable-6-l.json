@@ -1,15 +1,15 @@
 {
   "titulo": "Extintor de acero inoxidable de 6 L (1.5 gal)",
   "titulo_corto": "Inoxidable 6 L",
-  "titulo_distribuidor": "Extintor de acero inoxidable de 6 L (1.5 gal) vacío, incluye accesorios",
+  "titulo_distribuidor": "Extintor de acero inoxidable de 6 L (1.5 gal) vacío para acetato de potasio, incluye accesorios",
   "categoria": "extintores-portatiles",
   "familia": "acero-inoxidable-portatil",
   "publico": [
     "Distribuidor"
   ],
-  "resumen": "Extintor portátil de acero inoxidable de 6 L (1.5 galones), vacío, para agentes líquidos. Con certificación ISO.",
-  "imagen": "/images/uploads/pareja-inox-portatil.jpg",
-  "imagen_alt": "Extintor portátil de acero inoxidable con manguera",
+  "resumen": "Vacío, con sus accesorios y manguera tipo lluvia: se carga solo con acetato de potasio. Con certificación ISO.",
+  "imagen": "/images/uploads/inoxidable-6-l.jpg",
+  "imagen_alt": "Extintor de acero inoxidable de 6 litros con manómetro, manguera negra y base negra",
   "tipo": "Portátil",
   "certificacion": "ISO",
   "origen": "Asiático",
@@ -30,10 +30,29 @@
     {
       "grupo": "",
       "nombre": "Se carga con",
-      "valor": "Acetato de potasio, agua desmineralizada, agua presurizada (A), agua desionizada (AC) o espuma AFFF al 3 %"
+      "valor": "Solo acetato de potasio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manguera",
+      "valor": "Tipo lluvia"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Válvula, manómetro, manguera, soporte de pared y base"
     }
   ],
   "orden": 1,
-  "imagen_referencia": true,
-  "en_menu": false
+  "imagen_referencia": false,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/inoxidable-6-l-posterior.jpg",
+      "alt": "Parte de atrás del extintor de acero inoxidable de 6 litros, con su soporte de pared rojo"
+    }
+  ],
+  "clases_fuego": [
+    "K"
+  ]
 }

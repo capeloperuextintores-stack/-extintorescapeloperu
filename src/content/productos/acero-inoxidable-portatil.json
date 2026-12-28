@@ -8,8 +8,8 @@
     "Distribuidor"
   ],
   "resumen": "Extintor asiático de acero inoxidable, vacío, para agua, acetato de potasio o espuma. Con certificación ISO.",
-  "imagen": "/images/uploads/pareja-inox-portatil.jpg",
-  "imagen_alt": "Extintor portátil de acero inoxidable con manguera",
+  "imagen": "/images/uploads/inoxidable-6-l.jpg",
+  "imagen_alt": "Extintor de acero inoxidable de 6 litros con manómetro, manguera negra y base negra",
   "tipo": "Portátil",
   "certificacion": "ISO",
   "origen": "Asiático",
@@ -28,11 +28,16 @@
     },
     {
       "grupo": "",
-      "nombre": "Se carga con",
+      "nombre": "El de 6 L se carga con",
+      "valor": "Solo acetato de potasio (manguera tipo lluvia)"
+    },
+    {
+      "grupo": "",
+      "nombre": "El de 9 L se carga con",
       "valor": "Acetato de potasio, agua desmineralizada, agua presurizada (A), agua desionizada (AC) o espuma AFFF al 3 %"
     }
   ],
   "en_menu": true,
   "orden": 9,
-  "imagen_referencia": true
+  "imagen_referencia": false
 }
