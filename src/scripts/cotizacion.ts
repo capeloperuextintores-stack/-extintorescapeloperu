@@ -168,17 +168,25 @@ function pintarHoja(items: Item[]) {
   const firma = JSON.stringify(filas);
   if (firma === hojaPintada) return;
   hojaPintada = firma;
-  $('[data-hoja-lista]').replaceChildren(
-    ...filas.map((i) => {
-      const tr = document.createElement('tr');
-      const foto = document.createElement('td');
-      if (datos.indice[`${i.tipo}:${i.slug}`]?.foto) foto.append(Object.assign(new Image(160, 160), { alt: '', src: `/mini/${i.tipo}-${i.slug}.webp` }));
-      const nombre = celda('td', i.titulo);
-      nombre.className = 'font-semibold';
-      tr.append(foto, nombre, celda('td', i.opcion || '—'), celda('td', String(i.cantidad)));
-      return tr;
-    }),
-  );
+  const portada = document.querySelector<HTMLImageElement>('[data-hoja-foto]');
+  if (portada && filas.length && !portada.src) portada.src = portada.dataset.src!;
+  const fila = (i: Item) => {
+    const tr = document.createElement('tr');
+    const foto = document.createElement('td');
+    if (datos.indice[`${i.tipo}:${i.slug}`]?.foto) foto.append(Object.assign(new Image(160, 160), { alt: '', src: `/mini/${i.tipo}-${i.slug}.webp` }));
+    const nombre = celda('td', i.titulo);
+    nombre.className = 'font-semibold';
+    tr.append(foto, nombre, celda('td', i.opcion.replace(/^por/, 'Por')), celda('td', String(i.cantidad)));
+    return tr;
+  };
+  const grupo = (titulo: string, tipo: Tipo) => {
+    const suyas = filas.filter((i) => i.tipo === tipo);
+    if (!suyas.length) return [];
+    const tr = document.createElement('tr');
+    tr.append(Object.assign(celda('td', titulo), { colSpan: 4, className: 'grupo' }));
+    return [tr, ...suyas.map(fila)];
+  };
+  $('[data-hoja-lista]').replaceChildren(...grupo('Servicios', 'servicio'), ...grupo('Productos', 'producto'));
 }
 
 function render() {
@@ -400,7 +408,7 @@ function prepararHoja() {
   ];
   $('[data-hoja-cliente]').replaceChildren(...filasCliente.filter(([, v]) => v.trim()).map(([k, v]) => {
     const dato = document.createElement('div');
-    if (k === 'Dirección' || k === 'Comentario') dato.className = 'col-span-2';
+    if (k === 'Comentario') dato.className = 'col-span-3';
     const nombre = celda('dt', k);
     nombre.className = 'text-tinta-suave';
     const valor = celda('dd', v.trim());

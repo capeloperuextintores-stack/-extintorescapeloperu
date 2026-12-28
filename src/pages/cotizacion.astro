@@ -7,6 +7,8 @@ import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { GRUPOS_SERVICIO, indiceCotizacion, ordenar } from '../lib/catalogo';
 import { PLAZOS, RUBROS } from '../lib/carrito';
 import { horasTexto } from '../lib/horario';
+import { srcsetWebp } from '../lib/fotos';
+import { LADO_QR, trazoQr } from '../lib/qr';
 import { DISTRITOS } from '../lib/distritos';
 import type { Publico } from '../lib/publico';
 
@@ -29,6 +31,8 @@ const sugeridos: { titulo: string; para: Publico; lista: Toque[] }[] = [
   { titulo: 'Productos', para: 'final' as const, lista: await deUnToque(pagina.productos, 'final') },
   { titulo: 'Por mayor', para: 'distribuidor' as const, lista: await deUnToque(pagina.productos_distribuidor, 'distribuidor') },
 ].filter((g) => g.lista.length);
+// La foto más grande de la portada, para la hoja que se imprime.
+const fotoHoja = pagina.imagen && (srcsetWebp(pagina.imagen)?.split(', ').at(-1)!.split(' ')[0] ?? pagina.imagen);
 const A_LA_VISTA = 6;
 const mini = (clave: string) => `/mini/${clave.replace(':', '-')}.webp`;
 const distribuidores = await getEntry('distribuidores', 'distribuidores');
@@ -328,44 +332,58 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
 
   {/* Solo al imprimir o guardar en PDF. */}
   {/* Lo que se imprime o se guarda en PDF. El logo va sin loading="lazy": oculto, no cargaría hasta que ya se está imprimiendo. */}
-  <section data-hoja aria-hidden="true" class="hidden text-base leading-snug text-tinta print:block">
-    <div class="flex items-stretch justify-between gap-6">
-      <div class="flex items-center gap-5">
-        <img src="/logo-capelo-320.webp" alt="" width="320" height="225" class="h-auto w-40 shrink-0" />
-        <div>
-          <p class="text-lg leading-tight font-bold text-noche">{sitio.razon_social}</p>
-          <p class="mt-1">RUC {sitio.ruc}</p>
-          <p class="mt-1 font-semibold text-accion">{sitio.lema}</p>
-        </div>
-      </div>
-      <div class="flex min-w-60 shrink-0 flex-col justify-center rounded-md bg-noche px-5 py-4 text-white">
-        <p class="text-xl leading-tight font-extrabold [font-stretch:75%]">Solicitud de cotización</p>
-        <p data-hoja-numero class="cifras mt-2 text-lg font-bold"></p>
-        <p data-hoja-fecha></p>
+  <section data-hoja aria-hidden="true" class="hidden text-base leading-snug text-tinta print:flex print:flex-col">
+    <div class="flex items-center justify-between gap-6">
+      <img src="/logo-capelo-320.webp" alt="" width="320" height="225" class="h-auto w-36 shrink-0" />
+      <div class="text-right">
+        <p class="text-lg leading-tight font-bold text-noche">{sitio.razon_social}</p>
+        <p class="mt-1">RUC {sitio.ruc}</p>
+        <p class="mt-1 font-semibold text-accion">{sitio.lema}</p>
       </div>
     </div>
-    <div class="mt-5 h-1 bg-accion"></div>
 
-    <div data-hoja-datos class="mt-5 rounded-md bg-bruma px-5 py-4">
+    <div class="relative mt-4 overflow-hidden rounded-md bg-noche text-white">
+      {fotoHoja && <img data-hoja-foto data-src={fotoHoja} alt="" class="absolute inset-y-0 right-0 h-full w-3/5 object-cover object-[50%_85%]" />}
+      {fotoHoja && <div class="absolute inset-0 bg-linear-to-r from-noche from-41% to-transparent to-75%"></div>}
+      <div class="relative px-6 py-5">
+        <p class="max-w-[12ch] text-[2.5rem] leading-none font-extrabold [font-stretch:75%]">Solicitud de cotización</p>
+        <p class="mt-3 text-lg"><span data-hoja-numero class="cifras font-bold"></span> · <span data-hoja-fecha></span></p>
+      </div>
+    </div>
+
+    <div data-hoja-datos class="mt-4 rounded-md bg-bruma px-6 py-3">
       <h2 class="text-lg font-bold text-marca">Datos del cliente</h2>
-      <dl data-hoja-cliente class="mt-2 grid grid-cols-2 gap-x-8 gap-y-2"></dl>
+      <dl data-hoja-cliente class="mt-2 grid grid-cols-3 gap-x-6 gap-y-2"></dl>
     </div>
 
-    <table class="hoja-tabla mt-5">
-      <thead><tr><th scope="col" colspan="2">Producto o servicio</th><th scope="col">Capacidad u opción</th><th scope="col">Cantidad</th></tr></thead>
+    <table class="hoja-tabla mt-4">
+      <thead><tr><th scope="col" colspan="2">Descripción</th><th scope="col">Capacidad u opción</th><th scope="col">Cantidad</th></tr></thead>
       <tbody data-hoja-lista></tbody>
     </table>
-    <p class="mt-3 text-tinta-suave">Este documento es un pedido de cotización: no incluye precios ni confirma disponibilidad.</p>
 
-    <div class="hoja-pie mt-6 grid grid-cols-[auto_1fr] gap-x-8 rounded-md bg-noche px-5 py-4 text-white">
-      <div>
-        <p class="font-bold">Teléfonos</p>
-        {sitio.telefonos.map((t) => <p class="cifras">{t}</p>)}
+    <div class="hoja-pie mt-auto pt-4">
+      <div class="flex items-center gap-5 rounded-md border border-borde-campo px-4 py-3">
+        <svg viewBox={`0 0 ${LADO_QR} ${LADO_QR}`} class="size-24 shrink-0" shape-rendering="crispEdges"><path d={trazoQr(`https://wa.me/${sitio.whatsapp}`)} /></svg>
+        <div>
+          <p class="text-lg font-bold text-noche">¿Todavía no nos envió su pedido?</p>
+          <p class="mt-1 max-w-[62ch]">Escanee el código con la cámara de su celular y mándenos esta hoja por WhatsApp. Le responderemos con precios y disponibilidad.</p>
+          <p class="mt-1 text-tinta-suave">Este documento es un pedido: no incluye precios ni reserva productos.</p>
+        </div>
       </div>
-      <div>
-        <p class="font-bold">{sitio.correos[0]}</p>
-        <p>{sitio.direcciones[0].direccion}</p>
-        {sitio.horario.map((h) => <p>{h.dias}: {horasTexto(h)}</p>)}
+      <div class="mt-3 grid grid-cols-[auto_1fr_auto] gap-x-8 rounded-md bg-noche px-6 py-3 text-white">
+        <div>
+          <p class="font-bold">Teléfonos</p>
+          {sitio.telefonos.map((t) => <p class="cifras">{t}</p>)}
+        </div>
+        <div>
+          <p class="font-bold">Dirección</p>
+          <p>{sitio.direcciones[0].direccion}</p>
+          <p>{sitio.correos[0]}</p>
+        </div>
+        <div>
+          <p class="font-bold">Horario</p>
+          {sitio.horario.map((h) => <p>{h.dias}: {horasTexto(h)}</p>)}
+        </div>
       </div>
     </div>
   </section>
@@ -430,6 +448,10 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
+    /* Con pocos productos, el pie queda abajo de la hoja. El margen evita una segunda hoja en blanco. */
+    [data-hoja] {
+      min-height: 97vh;
+    }
     .hoja-pie,
     [data-hoja-datos] {
       break-inside: avoid;
@@ -447,28 +469,33 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
     font-weight: 700;
   }
   .hoja-tabla td {
-    padding: 0.5rem 0.875rem;
+    padding: 0.25rem 0.875rem;
     border-bottom: 1px solid var(--color-linea);
     vertical-align: middle;
   }
-  .hoja-tabla tbody tr:nth-child(even) {
-    background: var(--color-papel);
+  .hoja-tabla .grupo {
+    padding-block: 0.375rem;
+    background: var(--color-bruma);
+    font-weight: 700;
+    color: var(--color-marca);
+    break-after: avoid;
   }
-  .hoja-tabla td:first-child {
-    width: 4.5rem;
+  .hoja-tabla td:first-child:not(.grupo) {
+    width: 4rem;
     padding-right: 0;
   }
   .hoja-tabla img {
-    width: 3.5rem;
-    height: 3.5rem;
+    display: block;
+    width: 3rem;
+    height: 3rem;
     border-radius: 0.25rem;
     background: #fff;
     object-fit: contain;
   }
-  .hoja-tabla :is(th, td):last-child {
+  .hoja-tabla :is(th, td):last-child:not(.grupo) {
     text-align: center;
   }
-  .hoja-tabla td:last-child {
+  .hoja-tabla td:last-child:not(.grupo) {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-marca);
