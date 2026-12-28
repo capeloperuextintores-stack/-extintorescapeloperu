@@ -2,24 +2,33 @@
 import { getCollection, getEntries, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import Foto from '../components/Foto.astro';
+import PortadaFoto from '../components/PortadaFoto.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { GRUPOS_SERVICIO, indiceCotizacion, ordenar } from '../lib/catalogo';
-import { RUBROS } from '../lib/carrito';
+import { PLAZOS, RUBROS } from '../lib/carrito';
+import { DISTRITOS } from '../lib/distritos';
+import type { Publico } from '../lib/publico';
 
 const sitio = await obtenerSitio();
 const servicios = await getCollection('servicios');
 const indice = indiceCotizacion(await getCollection('productos'), servicios);
 const pagina = (await getEntry('cotizacion', 'cotizacion'))!.data;
-// Un producto borrado del catálogo no rompe la página.
-const productos = (await Promise.all(pagina.productos.map(async (p) => ({ nombre: p.nombre, entrada: (await getEntries([p.producto]))[0] })))).filter((p) => p.entrada);
-const sugeridos = [
+interface Toque { clave: string; nombre: string }
+/** Un producto borrado del catálogo, o que ese público no compra, no aparece. */
+const deUnToque = async (lista: typeof pagina.productos, publico: Publico): Promise<Toque[]> =>
+  (await Promise.all(lista.map(async (p) => ({ clave: `producto:${(await getEntries([p.producto]))[0]?.id}`, nombre: p.nombre })))).filter(
+    ({ clave }) => indice[clave] && (indice[clave].para ?? publico) === publico,
+  );
+const sugeridos: { titulo: string; para: Publico; lista: Toque[] }[] = [
   {
     titulo: 'Servicios',
-    lista: GRUPOS_SERVICIO.flatMap((g) => ordenar(servicios).filter((s) => s.data.grupo === g)).map((s) => ({ clave: `servicio:${s.id}`, nombre: s.data.titulo, imagen: s.data.imagen, entera: false })),
+    para: 'final' as const,
+    lista: GRUPOS_SERVICIO.flatMap((g) => ordenar(servicios).filter((s) => s.data.grupo === g)).map((s) => ({ clave: `servicio:${s.id}`, nombre: s.data.titulo })),
   },
-  { titulo: 'Productos', lista: productos.map(({ nombre, entrada }) => ({ clave: `producto:${entrada.id}`, nombre, imagen: entrada.data.imagen, entera: true })) },
+  { titulo: 'Productos', para: 'final' as const, lista: await deUnToque(pagina.productos, 'final') },
+  { titulo: 'Por mayor', para: 'distribuidor' as const, lista: await deUnToque(pagina.productos_distribuidor, 'distribuidor') },
 ].filter((g) => g.lista.length);
+const mini = (clave: string) => `/mini/${clave.replace(':', '-')}.webp`;
 const distribuidores = await getEntry('distribuidores', 'distribuidores');
 const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
@@ -28,226 +37,297 @@ const datos = JSON.stringify({
   indice,
 }).replace(/</g, '\\u003c');
 
+const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
 const campo =
   'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
 const etiqueta = 'flex flex-col gap-1 text-base font-semibold';
 const boton =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-borde-campo bg-superficie font-semibold text-marca hover:border-marca hover:bg-papel';
-const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-borde-campo bg-superficie font-semibold text-marca transition-colors hover:border-marca hover:bg-papel aria-disabled:cursor-not-allowed aria-disabled:opacity-50';
+const textoBoton = 'inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+const rojo = 'items-center justify-center gap-2 rounded-md bg-accion font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover';
+const opcional = 'font-normal text-tinta-suave';
+const fallo = '-mt-2 text-base font-semibold text-error';
+// Los números dicen el orden del pedido: elegir, revisar y enviar.
+const numero = 'cifras mr-3 inline-grid size-9 shrink-0 place-items-center rounded-full bg-noche align-middle text-lg font-bold text-white';
+const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
 ---
 
-<Base titulo="Lista de cotización | Extintores Capelo Perú">
-  {/* La lista se pinta en el navegador: este alto deja el pie fuera de la pantalla para que no salte. */}
-  <div class="min-h-svh">
-  <h1 tabindex="-1" class="tipo-titulo text-marca focus:outline-none">Lista de cotización</h1>
+<Base titulo={`${pagina.seo_titulo} | Capelo Perú`} descripcion={pagina.seo_descripcion} imagen={pagina.imagen} imagenAlt={pagina.imagen_alt} completo>
+  <div class="print:hidden">
+    <PortadaFoto
+      titulo={pagina.portada_titulo}
+      texto={pagina.portada_texto}
+      imagen={pagina.imagen}
+      imagenAlt={pagina.imagen_alt}
+      migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Cotización', href: '/cotizacion/' }]}
+      {contenedor}
+      encuadre="50% 0%"
+      baja
+    />
 
-  <noscript>
-    <p class="medida mt-4">
-      Para armar la lista necesita JavaScript. También puede pedir su cotización directamente:
-      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>escribir por WhatsApp</a>.
-    </p>
-  </noscript>
-
-  <p role="status" data-cot-estado class="mt-2 min-h-6 text-base text-tinta-suave"></p>
-
-  <div data-cot-deshacer hidden class="mt-4">
-    <p class="medida">
-      Lista vaciada.
-      <button type="button" data-deshacer class={textoBoton}>Deshacer</button>
-    </p>
-  </div>
-
-  <div class="mt-4 grid gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-start">
-    <div class="flex min-w-0 flex-col gap-8 lg:col-span-7 xl:col-span-8">
-      <div data-cot-vacia hidden data-para="distribuidor">
-        <p class="medida">Su lista está vacía.</p>
-        <p class="medida mt-2 text-tinta-suave">
-          Agregue <a href="/distribuidores/" class={enlace}>extintores vacíos y repuestos</a>, o complete sus datos y escriba en el comentario lo que necesita.
+    {/* La lista se pinta en el navegador: este alto deja el pie fuera de la pantalla para que no salte. */}
+    <div class:list={[contenedor, 'min-h-svh pt-8 pb-16 lg:pt-10']}>
+      <noscript>
+        <p class="medida">
+          Para armar la lista necesita JavaScript. También puede pedir su cotización directamente:
+          <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>escribir por WhatsApp</a>.
         </p>
-      </div>
+      </noscript>
 
-      <div data-cot-sugeridos data-para="final">
-        <button type="button" data-cot-abrir hidden class={`${boton} px-4`}>
-          <Icono name="plus" class="size-5" />
-          Agregar algo más
-        </button>
-        <div data-cot-sugeridos-panel hidden>
-          <h2 class="titulo-guia text-noche">{pagina.titulo}</h2>
-          {pagina.texto && <p class="medida mt-2">{pagina.texto}</p>}
-          {
-            sugeridos.map((g) => (
-              <div role="group" aria-label={g.titulo} class="mt-5">
-                <h3 class="tipo-tarjeta text-noche">{g.titulo}</h3>
-                <ul role="list" class="mt-2 grid gap-2 sm:grid-cols-2">
-                  {g.lista.map((x) => (
-                    <li class="grid">
-                      <button
-                        type="button"
-                        data-sugerido={x.clave}
-                        aria-pressed="false"
-                        class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-1.5 pr-3 text-left font-semibold leading-snug text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma"
-                      >
-                        {x.imagen && <Foto src={x.imagen} alt="" width="64" height="64" loading="lazy" sizes="64px" class:list={['size-14 shrink-0 rounded-sm bg-white', x.entera ? 'object-contain' : 'object-cover']} />}
-                        <span class="min-w-0 flex-1">{x.nombre}</span>
-                        <span aria-hidden="true" class="grid size-7 shrink-0 place-items-center rounded-full border border-borde-campo text-marca group-aria-pressed:border-marca group-aria-pressed:bg-marca group-aria-pressed:text-white">
-                          <Icono name="plus" class="size-4 group-aria-pressed:hidden" />
-                          <Icono name="check" class="hidden size-4 group-aria-pressed:block" />
-                        </span>
-                      </button>
-                    </li>
+      <div data-cot hidden>
+        <p role="status" data-cot-estado class="sr-only"></p>
+
+        <div data-cot-compartida hidden class="mb-6 rounded-md border border-marca bg-superficie p-4">
+          <p class="font-semibold" data-compartida-texto></p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button type="button" data-usar-compartida class={`inline-flex min-h-11 px-4 ${rojo}`}>Usar la lista compartida</button>
+            <button type="button" data-dejar-compartida class={`${boton} px-4`}>Quedarme con la mía</button>
+          </div>
+        </div>
+        <p data-cot-memoria hidden class="mb-6 rounded-md border border-linea bg-superficie p-4 text-base">
+          Su navegador no deja guardar la lista. Puede enviarla ahora, pero se perderá si cierra o recarga esta página.
+        </p>
+
+        <div class="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-start">
+          <div class="flex min-w-0 flex-col gap-10 lg:col-span-7">
+            <section aria-labelledby="cot-elija">
+              <h2 id="cot-elija" class={titulo}><span class={numero}>1</span>{pagina.titulo}</h2>
+              <fieldset data-selector-publico class="mt-4">
+                <legend class="mb-2 text-base font-semibold">¿Para quién es la compra?</legend>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  {([['final', 'home', 'Para mi local, empresa u hogar'], ['distribuidor', 'store', 'Soy distribuidor o recargo extintores']] as const).map(([valor, icono, texto]) => (
+                    <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie px-3 py-2 leading-snug font-semibold text-tinta transition-colors hover:border-marca has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
+                      <input type="radio" name="publico" value={valor} checked={valor === 'final'} class="sr-only" />
+                      <Icono name={icono} class="size-5 shrink-0" />
+                      {texto}
+                    </label>
                   ))}
-                </ul>
+                </div>
+              </fieldset>
+
+              <button type="button" data-cot-abrir hidden aria-expanded="false" class={`${boton} mt-4 px-4`}>
+                <Icono name="plus" class="size-5" />
+                Agregar algo más
+              </button>
+              <div data-cot-sugeridos hidden class="mt-5">
+                {pagina.texto && <p class="medida">{pagina.texto}</p>}
+                {
+                  sugeridos.map((g) => (
+                    <div role="group" aria-label={g.titulo} data-para={g.para} class="mt-4">
+                      <h3 class="tipo-tarjeta text-noche">{g.titulo}</h3>
+                      <ul role="list" class="mt-2 grid gap-2 sm:grid-cols-2">
+                        {g.lista.map((x) => (
+                          <li class="grid">
+                            <button
+                              type="button"
+                              data-sugerido={x.clave}
+                              aria-pressed="false"
+                              class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-1.5 pr-3 text-left leading-snug font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma"
+                            >
+                              {indice[x.clave].foto && <img src={mini(x.clave)} alt="" width="160" height="160" loading="lazy" decoding="async" class="size-14 shrink-0 rounded-sm bg-white object-contain" />}
+                              <span class="min-w-0 flex-1">{x.nombre}</span>
+                              <span aria-hidden="true" class="grid size-7 shrink-0 place-items-center rounded-full border border-borde-campo text-marca group-aria-pressed:border-marca group-aria-pressed:bg-marca group-aria-pressed:text-white">
+                                <Icono name="plus" class="size-4 group-aria-pressed:hidden" />
+                                <Icono name="check" class="hidden size-4 group-aria-pressed:block" />
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                }
+                <p class="mt-4">
+                  ¿Busca otra cosa? Vea{' '}
+                  <a href="/productos/" data-para="final" class={enlace}>todos los productos</a>
+                  <a href="/distribuidores/" data-para="distribuidor" class={enlace}>todo lo que vendemos por mayor</a>{' '}
+                  o escríbalo en el comentario.
+                </p>
               </div>
-            ))
-          }
-          <p class="mt-4">
-            ¿Busca otra cosa? Vea <a href="/productos/" class={enlace}>todos los productos</a> o escríbalo en el comentario.
-          </p>
-        </div>
-      </div>
+            </section>
 
-      <div data-cot-lista hidden class="flex flex-col gap-8">
-        <section data-cot-bloque="producto" hidden aria-labelledby="cot-h-productos">
-          <h2 id="cot-h-productos" class="tipo-tarjeta mb-3">Productos en su lista</h2>
-          <ul class="flex flex-col"></ul>
-        </section>
-        <section data-cot-bloque="servicio" hidden aria-labelledby="cot-h-servicios">
-          <h2 id="cot-h-servicios" class="tipo-tarjeta mb-3">Servicios en su lista</h2>
-          <ul class="flex flex-col"></ul>
-        </section>
+            <section aria-labelledby="cot-lista" class="scroll-mt-28" data-cot-seccion>
+              <h2 id="cot-lista" tabindex="-1" class={titulo}><span class={numero}>2</span>Revise su lista</h2>
+              <p data-cot-vacia class="mt-3 text-tinta-suave">Aquí aparecerá lo que elija. También puede escribir su pedido en el comentario.</p>
+
+              <div data-cot-lleno hidden>
+                <div class="mt-4 rounded-md border border-linea bg-superficie px-3 sm:px-5">
+                  {[['producto', 'Productos'], ['servicio', 'Servicios']].map(([tipo, rotulo]) => (
+                    <div data-cot-bloque={tipo} hidden>
+                      <h3 class="border-b border-linea pt-4 pb-2 text-base font-bold text-noche">{rotulo}</h3>
+                      <ul role="list" class="divide-y divide-linea"></ul>
+                    </div>
+                  ))}
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+                  <button type="button" data-imprimir class={textoBoton}><Icono name="printer" class="size-5" />Imprimir o guardar en PDF</button>
+                  <button type="button" data-compartir class={textoBoton}><Icono name="link" class="size-5" />Compartir lista</button>
+                  <button type="button" data-vaciar class={textoBoton}><Icono name="x" class="size-5" />Vaciar lista</button>
+                </div>
+                <div data-compartir-caja hidden class="mt-2">
+                  <label class={etiqueta}>
+                    Copie este enlace
+                    <input type="text" readonly data-compartir-enlace class={`${campo} font-normal`} />
+                  </label>
+                </div>
+                <p data-compartir-aviso class="text-base font-semibold text-marca"></p>
+              </div>
+
+              <div data-cot-deshacer hidden class="mt-3 flex flex-wrap items-center gap-x-4 rounded-md bg-bruma px-4 py-1">
+                <p data-deshacer-texto class="min-w-0"></p>
+                <button type="button" data-deshacer class={textoBoton}>Deshacer</button>
+              </div>
+            </section>
+          </div>
+
+          <section aria-labelledby="cot-envie" class="scroll-mt-28 lg:col-span-5" data-cot-form>
+            <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-6">
+              <h2 id="cot-envie" class={titulo}><span class={numero}>3</span>Envíe su pedido</h2>
+              <p data-para="distribuidor" class="rounded-md bg-papel p-3 text-base">
+                Para cotizar por mayor le pedimos los datos de su empresa. Confirmamos el RUC en SUNAT antes de enviarle precios.
+              </p>
+              <label class={etiqueta}>
+                Nombre
+                <input id="cot-nombre" name="nombre" type="text" maxlength="80" autocomplete="name" aria-required="true" aria-describedby="cot-nombre-error" class={`${campo} font-normal`} />
+              </label>
+              <p id="cot-nombre-error" hidden class={fallo}></p>
+              <div data-para="distribuidor" class="flex flex-col gap-4">
+                <label class={etiqueta}>
+                  <span>RUC <span class={opcional}>(11 dígitos)</span></span>
+                  <input id="cot-ruc" name="ruc" type="text" inputmode="numeric" maxlength="20" autocomplete="off" aria-required="true" aria-describedby="cot-ruc-error" class={`${campo} font-normal tabular-nums`} />
+                </label>
+                <p id="cot-ruc-error" hidden class={fallo}></p>
+              </div>
+              <label class={etiqueta}>
+                <span data-para="final">Empresa o RUC <span class={opcional}>(opcional)</span></span>
+                <span data-para="distribuidor">Razón social</span>
+                <input id="cot-empresa" name="empresa" type="text" maxlength="120" autocomplete="organization" aria-describedby="cot-empresa-error" class={`${campo} font-normal`} />
+              </label>
+              <p id="cot-empresa-error" hidden class={fallo}></p>
+              <div data-para="distribuidor" class="flex flex-col gap-4">
+                <label class={etiqueta}>
+                  Rubro
+                  <select id="cot-rubro" name="rubro" aria-required="true" aria-describedby="cot-rubro-error" class={`${campo} font-normal`}>
+                    <option value="">Elija una opción</option>
+                    {RUBROS.map((r) => <option value={r}>{r}</option>)}
+                  </select>
+                </label>
+                <p id="cot-rubro-error" hidden class={fallo}></p>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class={etiqueta}>
+                  <span data-para="final">Distrito <span class={opcional}>(opcional)</span></span>
+                  <span data-para="distribuidor">Ciudad o distrito</span>
+                  <input id="cot-distrito" name="distrito" type="text" maxlength="60" list="cot-distritos" autocomplete="off" aria-describedby="cot-distrito-error" class={`${campo} font-normal`} />
+                </label>
+                <label class={etiqueta}>
+                  <span>¿Para cuándo? <span class={opcional}>(opcional)</span></span>
+                  <select id="cot-plazo" name="plazo" class={`${campo} font-normal`}>
+                    <option value="">Elija una opción</option>
+                    {PLAZOS.map((p) => <option value={p}>{p}</option>)}
+                  </select>
+                </label>
+              </div>
+              <datalist id="cot-distritos">{DISTRITOS.map((d) => <option value={d} />)}</datalist>
+              <p id="cot-distrito-error" hidden class={fallo}></p>
+              <label class={etiqueta}>
+                <span>Comentario <span data-comentario-opcional class={opcional}>(opcional)</span></span>
+                <textarea id="cot-comentario" name="comentario" rows="3" maxlength="500" aria-describedby="cot-comentario-ayuda cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
+              </label>
+              <p id="cot-comentario-ayuda" data-para="final" class="-mt-3 text-base text-tinta-suave">Por ejemplo: 3 de polvo de 6 kg, vencidos.</p>
+              <p id="cot-comentario-error" hidden class={fallo}></p>
+
+              <details class="group">
+                <summary class={`${textoBoton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                  Ver cómo llegará su mensaje
+                  <Icono name="chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <p data-vista tabindex="0" role="group" aria-label="Su mensaje" class="mt-2 max-h-80 overflow-y-auto rounded-md bg-[#d9fdd3] px-3 py-2 text-base leading-snug whitespace-pre-wrap text-tinta [overflow-wrap:anywhere]"></p>
+              </details>
+
+              <button type="submit" class={`inline-flex min-h-12 w-full px-2 text-lg sm:px-4 ${rojo}`}>
+                <Icono name="whatsapp" class="size-5 shrink-0 sm:size-6" />
+                <span>Enviar por WhatsApp</span>
+              </button>
+
+              <div role="status" data-cot-aviso class="empty:hidden text-base font-semibold"></div>
+              <p data-cot-enviado hidden class="-mt-2 text-base">
+                <a href="/cotizacion/" data-enlace-wa target="_blank" rel="noopener" class={`${enlace} inline-flex min-h-11 items-center`}>Abrir WhatsApp con mi pedido</a>
+              </p>
+              <div data-cot-largo hidden class="flex flex-col gap-3 rounded-md bg-papel p-3 text-base">
+                <p>Su lista es muy larga para enviarla de una vez. Copie el mensaje y péguelo en el chat.</p>
+                <textarea readonly rows="5" aria-label="Mensaje completo" class={`${campo} py-2`}></textarea>
+                <button type="button" data-copiar class={`inline-flex min-h-11 px-4 ${rojo}`}>Copiar y abrir WhatsApp</button>
+              </div>
+
+              <div class="border-t border-linea pt-3 text-base text-tinta-suave">
+                <p>Sus datos se guardan solo en este navegador, hasta 30 días después del último cambio. Nos llegan cuando usted los envía por WhatsApp.</p>
+                <button type="button" data-borrar-datos class={textoBoton}>Borrar mis datos</button>
+              </div>
+            </form>
+          </section>
+        </div>
       </div>
     </div>
 
-    <div data-cot-form hidden class="lg:sticky lg:top-28 lg:col-span-5 lg:in-data-[publico=distribuidor]:static xl:col-span-4">
-      <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-5">
-        <h2 class="tipo-tarjeta">Sus datos</h2>
-        <fieldset data-selector-publico class="flex flex-col gap-1">
-          <legend class="mb-1 text-base font-semibold">¿Para quién es la compra?</legend>
-          {[['final', 'Para mi local, empresa u hogar'], ['distribuidor', 'Soy distribuidor o recargo extintores']].map(([valor, texto]) => (
-            <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base">
-              <input type="radio" name="publico" value={valor} checked={valor === 'final'} class="size-5 shrink-0 accent-marca" />
-              {texto}
-            </label>
-          ))}
-        </fieldset>
-        <p data-para="distribuidor" class="rounded-md bg-papel p-3 text-base">
-          Para cotizar por mayor le pedimos los datos de su empresa. Confirmamos el RUC en SUNAT antes de enviarle precios.
-        </p>
-        <label class={etiqueta}>
-          Nombre
-          <input
-            id="cot-nombre"
-            name="nombre"
-            type="text"
-            maxlength="80"
-            autocomplete="name"
-            aria-describedby="cot-nombre-error"
-            class={`${campo} font-normal`}
-          />
-        </label>
-        <p id="cot-nombre-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-        <div data-para="distribuidor" class="flex flex-col gap-4">
-          <label class={etiqueta}>
-            <span>RUC <span class="font-normal text-tinta-suave">(11 dígitos)</span></span>
-            <input id="cot-ruc" name="ruc" type="text" inputmode="numeric" maxlength="20" autocomplete="off" aria-describedby="cot-ruc-error" class={`${campo} font-normal tabular-nums`} />
-          </label>
-          <p id="cot-ruc-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-        </div>
-        <label class={etiqueta}>
-          <span data-para="final">Empresa o RUC <span class="font-normal text-tinta-suave">(opcional)</span></span>
-          <span data-para="distribuidor">Razón social</span>
-          <input id="cot-empresa" name="empresa" type="text" maxlength="120" autocomplete="organization" aria-describedby="cot-empresa-error" class={`${campo} font-normal`} />
-        </label>
-        <p id="cot-empresa-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-        <div data-para="distribuidor" class="flex flex-col gap-4">
-          <label class={etiqueta}>
-            Rubro
-            <select id="cot-rubro" name="rubro" aria-describedby="cot-rubro-error" class={`${campo} font-normal`}>
-              <option value="">Elija una opción</option>
-              {RUBROS.map((r) => <option value={r}>{r}</option>)}
-            </select>
-          </label>
-          <p id="cot-rubro-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-        </div>
-        <label class={etiqueta}>
-          <span data-para="final">Distrito <span class="font-normal text-tinta-suave">(opcional)</span></span>
-          <span data-para="distribuidor">Ciudad o distrito</span>
-          <input id="cot-distrito" name="distrito" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="cot-distrito-error" class={`${campo} font-normal`} />
-        </label>
-        <p id="cot-distrito-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-        <label class={etiqueta}>
-          <span>Comentario <span data-comentario-opcional class="font-normal text-tinta-suave">(opcional)</span></span>
-          <textarea id="cot-comentario" name="comentario" rows="4" maxlength="500" aria-describedby="cot-comentario-ayuda cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
-        </label>
-        <p id="cot-comentario-ayuda" data-para="final" class="-mt-3 text-base text-tinta-suave">Por ejemplo: 3 de polvo de 6 kg, vencidos.</p>
-        <p id="cot-comentario-error" hidden class="-mt-2 text-base font-semibold text-error"></p>
-
-        <div data-cot-largo hidden class="flex flex-col gap-2 rounded-md bg-papel p-3 text-base">
-          <p>
-            La lista es muy larga para enviarla en un solo enlace. Copie el mensaje y péguelo en el chat de WhatsApp que se abrirá.
-          </p>
-          <textarea readonly rows="6" aria-label="Mensaje completo" class={`${campo} py-2`}></textarea>
-          <button type="button" data-copiar class={boton}>Copiar mensaje</button>
-        </div>
-
-        <button
-          type="submit"
-          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-accion px-2 text-lg font-semibold sm:px-4 text-white transition-colors hover:bg-accion-hover active:bg-accion-hover"
-        >
-          <Icono name="whatsapp" class="size-5 shrink-0 sm:size-6" />
-          <span>Enviar <span class="max-sm:sr-only">cotización</span> por WhatsApp</span>
-        </button>
-        <p class="text-base text-tinta-suave">
-          Su lista y sus datos se guardan solo en este navegador. No se envían a ningún servidor; salen de aquí únicamente cuando usted pulsa Enviar.
-        </p>
-
-        <div data-cot-enviado hidden class="flex flex-col gap-2 border-t border-linea pt-4 text-base">
-          <p>
-            Si WhatsApp no se abrió,{' '}
-            <a href="/cotizacion/" data-enlace-wa target="_blank" rel="noopener" class={enlace}>use este enlace</a>.
-          </p>
-          <p>
-            ¿Ya la envió?
-            <button type="button" data-vaciar class={textoBoton}>Vaciar lista</button>
-          </p>
-        </div>
-      </form>
+    {/* En celular y tablet: lo elegido, siempre a la vista. */}
+    <div data-cot-barra hidden class="sobre-marca fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-noche text-white lg:hidden">
+      <div class:list={[contenedor, 'flex items-center gap-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]']}>
+        <p class="cifras flex-1 leading-tight font-semibold" data-barra-texto></p>
+        <a href="#cot-lista" data-barra-ir class={`inline-flex min-h-11 px-4 ${rojo}`}>Revisar y enviar</a>
+      </div>
     </div>
   </div>
-  </div>
+
+  {/* Solo al imprimir o guardar en PDF. */}
+  <section data-hoja aria-hidden="true" class="hidden text-base leading-snug text-black print:block">
+    <div class="flex items-center justify-between gap-6 border-b-2 border-black pb-4">
+      <div class="flex items-center gap-4">
+        <img src="/logo-capelo.png" alt="" width="96" height="96" loading="lazy" class="size-20 object-contain" />
+        <div>
+          <p class="text-lg font-bold">{sitio.razon_social}</p>
+          <p>RUC {sitio.ruc}</p>
+          <p>{sitio.telefonos.join(' · ')}</p>
+          <p>{sitio.correos[0]}</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <p class="text-lg font-bold">Solicitud de cotización</p>
+        <p data-hoja-numero></p>
+        <p data-hoja-fecha></p>
+      </div>
+    </div>
+    <dl data-hoja-cliente class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1"></dl>
+    <table class="tabla-control mt-5">
+      <thead><tr><th scope="col">Cantidad</th><th scope="col">Producto o servicio</th><th scope="col">Capacidad u opción</th></tr></thead>
+      <tbody data-hoja-lista></tbody>
+    </table>
+    <p class="mt-4">Este documento es un pedido de cotización: no incluye precios ni confirma disponibilidad.</p>
+  </section>
 
   <template data-cot-fila>
-    <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-linea py-4 first:border-t sm:grid-cols-[1fr_auto_auto]">
-      <div class="col-span-2 flex flex-col gap-1 sm:col-span-1">
-        <a data-titulo href="/" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro"></a>
-        <span data-opcion-texto class="cifras text-base text-tinta-suave"></span>
-        <label data-opcion-etiqueta class="flex flex-col gap-1 text-base font-semibold">
-          Capacidad u opción
-          <select data-opcion-select class={`${campo} max-w-xs font-normal tabular-nums`}></select>
+    <li class="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-3 py-4 sm:gap-x-4">
+      <span class="size-16 overflow-hidden rounded-md border border-linea bg-white"><img data-foto alt="" width="160" height="160" decoding="async" class="size-full object-contain" /></span>
+      <div class="flex min-w-0 items-start justify-between gap-2">
+        <a data-titulo href="/" class="inline-flex min-h-11 items-center leading-snug font-semibold text-tinta decoration-2 underline-offset-4 hover:text-marca hover:underline"></a>
+        <button type="button" data-quitar class="-mr-2 grid size-11 shrink-0 place-items-center rounded-md text-tinta-suave hover:bg-papel hover:text-error">
+          <Icono name="x" class="size-5" />
+        </button>
+      </div>
+      <p data-fuera hidden class="col-span-2 rounded-md bg-papel p-3 text-base sm:col-span-1 sm:col-start-2"></p>
+      <div data-controles class="col-span-2 flex flex-wrap items-end justify-between gap-3 sm:col-span-1 sm:col-start-2">
+        <label data-opcion-etiqueta class="flex min-w-40 flex-1 flex-col gap-1 text-base sm:max-w-64">
+          <span class="text-tinta-suave">Capacidad u opción</span>
+          <select data-opcion-select class={`${campo} font-semibold tabular-nums`}></select>
         </label>
+        <span data-opcion-texto class="cifras flex min-h-11 items-center text-tinta-suave"></span>
+        <div class="flex items-center gap-1 sm:ml-auto">
+          <button type="button" data-menos class={boton}><Icono name="minus" class="size-5" /></button>
+          <input data-cantidad type="number" min="1" max="999" inputmode="numeric" class={`${campo} w-16 text-center font-semibold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`} />
+          <button type="button" data-mas class={boton}><Icono name="plus" class="size-5" /></button>
+        </div>
       </div>
-      <div class="flex items-center gap-1">
-        <button type="button" data-menos class={boton}>
-          <span aria-hidden="true" class="text-xl leading-none">−</span>
-        </button>
-        <input
-          data-cantidad
-          type="number"
-          min="1"
-          max="999"
-          inputmode="numeric"
-          aria-label="Cantidad"
-          class={`${campo} w-16 text-center font-normal tabular-nums`}
-        />
-        <button type="button" data-mas class={boton}>
-          <span aria-hidden="true" class="text-xl leading-none">+</span>
-        </button>
-      </div>
-      <button type="button" data-quitar class={`${textoBoton} justify-self-end`}>
-        <Icono name="x" class="size-4" />
-        Quitar
-      </button>
     </li>
   </template>
 
@@ -256,3 +336,28 @@ const textoBoton = 'inline-flex min-h-11 items-center gap-2 px-2 font-semibold t
     import '../scripts/cotizacion.ts';
   </script>
 </Base>
+
+<style is:global>
+  /* La barra ya lleva a enviar: el botón flotante de WhatsApp le quitaría sitio. */
+  @media (width < 64rem) {
+    body:has([data-cot-barra]:not([hidden])) [data-flotante] {
+      display: none;
+    }
+  }
+  /* Entre tablet y escritorio taparía el formulario, que ya envía por WhatsApp. */
+  @media (64rem <= width < 85rem) {
+    [data-flotante] {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-cot-barra]:not([hidden]) {
+      animation: cot-sube 0.35s var(--ease-salida);
+    }
+  }
+  @keyframes cot-sube {
+    from {
+      translate: 0 100%;
+    }
+  }
+</style>

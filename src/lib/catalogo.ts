@@ -1,5 +1,5 @@
 import type { Columna, MegaMenu } from './navegacion.ts';
-import { NOMBRE_PUBLICO, opcionesDePublico, primerosPorPublico, publicosDe } from './publico.ts';
+import { NOMBRE_PUBLICO, opcionesDePublico, paraDe, primerosPorPublico, publicosDe, type Publico } from './publico.ts';
 
 // Tipos estructurales: así este módulo no depende de astro:content.
 interface Entrada {
@@ -129,7 +129,8 @@ export function relacionados<T extends Entrada & { data: { grupo?: string; categ
   return otros.sort((a, b) => peso(a) - peso(b)).slice(0, n);
 }
 
-export interface EntradaCotizacion { titulo: string; href: string; opciones: string[] }
+/** `para`: el único público que lo compra; sin él, los dos. `foto`: tiene miniatura en /mini/. */
+export interface EntradaCotizacion { titulo: string; href: string; opciones: string[]; para?: Publico; foto?: true }
 
 /** Cruza capacidades y presentaciones ("4 kg · Vacío"); si falta una lista, queda la otra. */
 export function opcionesProducto(capacidades: string[] = [], presentaciones: string[] = []): string[] {
@@ -146,19 +147,23 @@ export function opcionesVendidas(d: { capacidades?: string[]; presentaciones?: s
 
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
 export function indiceCotizacion(
-  productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[] } })[],
-  servicios: (Servicio & { data: { opciones?: string[] } })[],
+  productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[]; imagen?: string } })[],
+  servicios: (Servicio & { data: { opciones?: string[]; imagen?: string } })[],
 ): Record<string, EntradaCotizacion> {
   const indice: Record<string, EntradaCotizacion> = {};
+  const foto = (d: { imagen?: string }) => (d.imagen ? { foto: true as const } : {});
   for (const p of productos) {
+    const para = paraDe(publicosDe(p.data));
     indice[`producto:${p.id}`] = {
       titulo: p.data.titulo,
       href: `/productos/${p.data.categoria.id}/${p.id}/`,
       opciones: opcionesVendidas(p.data),
+      ...(para && { para }),
+      ...foto(p.data),
     };
   }
   for (const s of servicios) {
-    indice[`servicio:${s.id}`] = { titulo: s.data.titulo, href: `/servicios/${s.id}/`, opciones: s.data.opciones ?? [] };
+    indice[`servicio:${s.id}`] = { titulo: s.data.titulo, href: `/servicios/${s.id}/`, opciones: s.data.opciones ?? [], ...foto(s.data) };
   }
   return indice;
 }

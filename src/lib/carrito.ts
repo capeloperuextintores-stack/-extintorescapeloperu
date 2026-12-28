@@ -3,8 +3,9 @@ import type { Publico } from './publico.ts';
 export type Tipo = 'producto' | 'servicio';
 export interface Item { id: string; tipo: Tipo; slug: string; titulo: string; opcion: string; cantidad: number }
 /** `ruc` y `rubro` solo se piden al distribuidor; para él, `empresa` es la razón social. */
-export interface Cliente { nombre: string; ruc: string; empresa: string; rubro: string; distrito: string; comentario: string }
-export interface Estado { items: Item[]; cliente: Cliente }
+export interface Cliente { nombre: string; ruc: string; empresa: string; rubro: string; distrito: string; plazo: string; comentario: string }
+/** `numero`: el del pedido, desde que se envía o imprime hasta que se vacía la lista. */
+export interface Estado { items: Item[]; cliente: Cliente; numero?: string }
 
 export const CLAVE = 'capelo-cotizacion-v1';
 export const EVENTO = 'cotizacion:cambio';
@@ -13,7 +14,9 @@ export const MAX = 999;
 export const LIMITE_URL = 4000;
 export const SALUDO_CORTO = 'Hola, Extintores Capelo. Les envío mi lista de cotización.';
 
-const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, ruc: 20, empresa: 120, rubro: 60, distrito: 60, comentario: 500 };
+const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, ruc: 20, empresa: 120, rubro: 60, distrito: 60, plazo: 40, comentario: 500 };
+/** Los datos de la persona se olvidan 30 días después del último cambio; la lista se queda. */
+const DIAS_DATOS = 30;
 
 export const crearId = (tipo: Tipo, slug: string, opcion: string) => `${tipo}:${slug}:${opcion}`;
 
@@ -26,7 +29,9 @@ export function agregar(items: Item[], nuevo: Omit<Item, 'id'>): Item[] {
   const id = crearId(nuevo.tipo, nuevo.slug, nuevo.opcion);
   const cantidad = limitar(nuevo.cantidad);
   if (!items.some((i) => i.id === id)) return [...items, { ...nuevo, id, cantidad }];
-  return items.map((i) => (i.id === id ? { ...i, cantidad: limitar(i.cantidad + cantidad) } : i));
+  // Un servicio pedido dos veces es el mismo servicio, no el doble.
+  const total = (antes: number) => (nuevo.tipo === 'servicio' ? Math.max(antes, cantidad) : limitar(antes + cantidad));
+  return items.map((i) => (i.id === id ? { ...i, cantidad: total(i.cantidad) } : i));
 }
 
 export const quitar = (items: Item[], id: string): Item[] => items.filter((i) => i.id !== id);
@@ -48,7 +53,7 @@ export function cambiarOpcion(items: Item[], id: string, opcion: string): Item[]
   return items.map((i) => (i.id === id ? { ...i, id: nuevoId, opcion } : i));
 }
 
-export const vacio = (): Estado => ({ items: [], cliente: { nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', comentario: '' } });
+export const vacio = (): Estado => ({ items: [], cliente: { nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', plazo: '', comentario: '' } });
 const texto = (v: unknown) => (typeof v === 'string' ? v : '');
 
 function itemValido(x: unknown): Item | null {
@@ -63,7 +68,7 @@ function itemValido(x: unknown): Item | null {
   return { id: crearId(tipo, slug, op), tipo, slug, titulo, opcion: op, cantidad: limitar(o.cantidad) };
 }
 
-export function leer(textoJson: string | null): Estado {
+export function leer(textoJson: string | null, ahora = Date.now()): Estado {
   try {
     const o = JSON.parse(textoJson ?? '');
     if (!o || typeof o !== 'object' || Array.isArray(o)) return vacio();
@@ -74,18 +79,21 @@ export function leer(textoJson: string | null): Estado {
     }
     const c = (o.cliente && typeof o.cliente === 'object' ? o.cliente : {}) as Record<string, unknown>;
     const cliente = vacio().cliente;
-    for (const k of Object.keys(cliente) as (keyof Cliente)[]) cliente[k] = texto(c[k]).slice(0, MAX_CLIENTE[k]);
-    return { items, cliente };
+    const vencido = typeof o.guardado === 'number' && ahora - o.guardado > DIAS_DATOS * 864e5;
+    if (!vencido) for (const k of Object.keys(cliente) as (keyof Cliente)[]) cliente[k] = texto(c[k]).slice(0, MAX_CLIENTE[k]);
+    const numero = /^CP-\d{4}-[2-9A-Z]{3}$/.test(texto(o.numero)) ? { numero: o.numero as string } : {};
+    return { items, cliente, ...numero };
   } catch {
     return vacio();
   }
 }
 
-export const serializar = (e: Estado): string => JSON.stringify({ items: e.items, cliente: e.cliente });
+export const serializar = (e: Estado): string => JSON.stringify({ items: e.items, cliente: e.cliente, numero: e.numero });
 
 const linea = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 export const RUBROS = ['Venta o recarga de extintores', 'Seguridad industrial', 'Ferretería', 'Otro'];
+export const PLAZOS = ['Esta semana', 'Este mes', 'Solo consulto precios'];
 
 const soloDigitos = (s: string) => s.replace(/[\s.-]/g, '');
 
@@ -119,7 +127,7 @@ export function erroresCliente(c: Cliente, publico: Publico, hayItems: boolean):
 
 const SALUDO = 'Hola, Extintores Capelo. Quisiera una cotización:';
 
-export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo = SALUDO): string {
+export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo = SALUDO, numero = ''): string {
   const mayorista = publico === 'distribuidor';
   const bloque = (titulo: string, tipo: Tipo) => {
     const filas = items
@@ -128,12 +136,14 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
     return filas.length ? [`${titulo}\n${filas.join('\n')}`] : [];
   };
   const campos = [
+    ['Pedido', numero],
     ['Compra como', publico ? { final: 'Cliente final', distribuidor: 'Distribuidor' }[publico] : ''],
     ['Nombre', linea(cliente.nombre)],
     [mayorista ? 'Razón social' : 'Empresa/RUC', linea(cliente.empresa)],
     ['RUC', mayorista ? soloDigitos(cliente.ruc) : ''],
     ['Rubro', mayorista ? linea(cliente.rubro) : ''],
     [mayorista ? 'Ciudad' : 'Distrito', linea(cliente.distrito)],
+    ['Lo necesita', linea(cliente.plazo)],
     ['Comentario', cliente.comentario.trim()],
   ]
     .filter(([, v]) => v)
@@ -147,9 +157,9 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
   ].join('\n\n');
 }
 
-export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo?: string) {
+export function enlaceCotizacion(numero: string, items: Item[], cliente: Cliente, urlWeb: string, publico?: Publico, saludo?: string, pedido?: string) {
   const base = `https://wa.me/${numero}?text=`;
-  const mensaje = construirMensaje(items, cliente, urlWeb, publico, saludo);
+  const mensaje = construirMensaje(items, cliente, urlWeb, publico, saludo, pedido);
   const completa = base + encodeURIComponent(mensaje);
   const excede = completa.length > LIMITE_URL;
   // Si excede, la URL lleva solo el saludo corto; el mensaje completo se copia aparte.
@@ -168,7 +178,7 @@ export function cargar(): Estado {
 export function guardar(e: Estado): boolean {
   let guardado = true;
   try {
-    localStorage.setItem(CLAVE, serializar(e));
+    localStorage.setItem(CLAVE, JSON.stringify({ ...e, guardado: Date.now() }));
   } catch {
     guardado = false; // la lista sigue en pantalla pero no persiste
   }

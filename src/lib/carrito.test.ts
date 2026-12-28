@@ -22,7 +22,7 @@ const URL_WEB = 'https://www.extintorescapeloperu.com.pe/cotizacion/';
 const it = (tipo: Item['tipo'], slug: string, titulo: string, opcion: string, cantidad: number) =>
   ({ tipo, slug, titulo, opcion, cantidad }) as Omit<Item, 'id'>;
 const lista = (...xs: Omit<Item, 'id'>[]) => xs.reduce<Item[]>((a, x) => agregar(a, x), []);
-const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', comentario: '', ...extra });
+const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', plazo: '', comentario: '', ...extra });
 
 const EJEMPLO = lista(
   it('producto', 'pqs-abc', 'Extintor PQS-ABC', '6 kg', 4),
@@ -213,4 +213,23 @@ test('construirMensaje: el distribuidor manda RUC y rubro; el cliente final no',
     'Hola, soy distribuidor:\n\nCompra como: Distribuidor\nNombre: Ana\nRazón social: Taller SAC\nRUC: 20131312955\nRubro: Ferretería\nCiudad: Ica\nComentario: 50 de 6 kg\n\nEnviado desde la web: https://x.pe/',
   );
   assert.ok(!/\nRUC|Rubro|Razón/.test(construirMensaje(EJEMPLO, c, URL_WEB, 'final')));
+});
+
+test('agregar: pedir dos veces el mismo servicio no lo duplica', () => {
+  const l = lista(it('servicio', 'recarga', 'Recarga', '', 1), it('servicio', 'recarga', 'Recarga', '', 1));
+  assert.deepEqual(l.map((i) => i.cantidad), [1]);
+  assert.equal(agregar(l, it('servicio', 'recarga', 'Recarga', '', 5))[0].cantidad, 5);
+});
+
+test('leer: los datos de la persona se olvidan a los 30 días; la lista no', () => {
+  const t = JSON.stringify({ items: EJEMPLO, cliente: cli({ nombre: 'Ana' }), numero: 'CP-2812-7KX', guardado: 0 });
+  assert.equal(leer(t, 29 * 864e5).cliente.nombre, 'Ana');
+  const r = leer(t, 31 * 864e5);
+  assert.deepEqual([r.cliente.nombre, r.items.length, r.numero], ['', 3, 'CP-2812-7KX']);
+  assert.equal(leer('{"items":[],"numero":"<b>"}').numero, undefined);
+});
+
+test('construirMensaje: número de pedido y plazo', () => {
+  const m = construirMensaje([], cli({ nombre: 'Ana', plazo: 'Este mes' }), URL_WEB, 'final', undefined, 'CP-2812-7KX');
+  assert.ok(m.includes('Pedido: CP-2812-7KX\nCompra como: Cliente final\nNombre: Ana\nLo necesita: Este mes\n'));
 });

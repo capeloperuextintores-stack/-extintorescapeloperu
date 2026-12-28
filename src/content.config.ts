@@ -417,13 +417,24 @@ const distribuidores = defineCollection({
 });
 
 // Lo que se ofrece con un toque en /cotizacion/. Los servicios salen solos, todos.
+const deUnToque = z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(10).default([]);
 const paginaCotizacion = defineCollection({
   loader: paginaUnica('cotizacion.json'),
-  schema: z.object({
-    titulo: z.string(),
-    texto: opc(z.string()),
-    productos: z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(8).default([]),
-  }),
+  schema: z
+    .object({
+      seo_titulo: z.string(),
+      seo_descripcion: z.string(),
+      portada_titulo: z.string(),
+      portada_texto: z.string(),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
+      titulo: z.string(),
+      texto: opc(z.string()),
+      productos: deUnToque,
+      productos_distribuidor: deUnToque,
+    })
+    .superRefine(conAlt),
 });
 
 const preguntaPedido = z.object({

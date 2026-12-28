@@ -1,4 +1,11 @@
 {
+  "seo_titulo": "Cotizar extintores y recargas en Lima",
+  "seo_descripcion": "Arme su lista de extintores, recargas, señales y capacitaciones y pida su cotización por WhatsApp a Extintores Capelo Perú.",
+  "portada_titulo": "Pida su cotización",
+  "portada_texto": "Elija lo que necesita, revise su lista y envíela por WhatsApp.",
+  "imagen": "/images/uploads/equipo-almacen.jpg",
+  "imagen_alt": "Equipo de Capelo Perú en el almacén, detrás de una fila de extintores de CO2",
+  "imagen_referencia": true,
   "titulo": "¿Qué necesita cotizar?",
   "texto": "Toque todo lo que necesita. Después puede cambiar las cantidades.",
   "productos": [
@@ -8,5 +15,17 @@
     { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" },
     { "nombre": "Luces de emergencia", "producto": "luces-de-emergencia" },
     { "nombre": "Botiquín", "producto": "botiquin" }
+  ],
+  "productos_distribuidor": [
+    { "nombre": "Extintores PQS vacíos", "producto": "pqs-vacio" },
+    { "nombre": "Extintor de CO2", "producto": "co2-bc" },
+    { "nombre": "Rodante presurizado", "producto": "rodante-presurizado" },
+    { "nombre": "Válvulas", "producto": "valvulas-para-extintor" },
+    { "nombre": "Manómetros", "producto": "manometros" },
+    { "nombre": "Mangueras para PQS", "producto": "manguera-para-extintor" },
+    { "nombre": "Polvo químico seco", "producto": "polvo-quimico-seco" },
+    { "nombre": "Gabinetes", "producto": "gabinetes" },
+    { "nombre": "Pedestales", "producto": "pedestales" },
+    { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" }
   ]
 }

@@ -670,13 +670,18 @@ collections:
         file: src/content/paginas/cotizacion.json
         format: json
         fields:
-          - { name: titulo, label: Título, widget: string }
+          - { name: portada_titulo, label: Título de la portada, widget: string }
+          - { name: portada_texto, label: Texto de la portada, widget: string }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha: el texto tapa la izquierda en computadora" }
+          - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: titulo, label: Título del paso 1, widget: string }
           - { name: texto, label: Texto, widget: string, required: false }
           - name: productos
-            label: Productos que se agregan con un toque
+            label: Productos de un toque para el cliente final
             label_singular: Producto
             widget: list
-            max: 8
+            max: 10
             required: false
             collapsed: true
             summary: '{{nombre}}'
@@ -684,6 +689,20 @@ collections:
             fields:
               - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
               - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+          - name: productos_distribuidor
+            label: Productos de un toque para distribuidores
+            label_singular: Producto
+            widget: list
+            max: 10
+            required: false
+            collapsed: true
+            summary: '{{nombre}}'
+            hint: "Vacíos, CO2, repuestos y accesorios. Lo que solo se vende al cliente final no aparece."
+            fields:
+              - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+          - { name: seo_titulo, label: Título para Google, widget: string }
+          - { name: seo_descripcion, label: Descripción para Google, widget: text }
       - name: contacto
         label: Página de contacto
         file: src/content/paginas/contacto.json
