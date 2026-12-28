@@ -676,16 +676,19 @@ collections:
           - { name: trabajo_imagen_alt, label: "Cómo trabajamos: texto alternativo de la foto", widget: string, required: false }
           - { name: trabajo_imagen_referencia, label: "Cómo trabajamos: imagen de referencia", widget: boolean, required: false }
           - { name: respaldo_titulo, label: "Respaldo: título", widget: string }
+          - { name: respaldo_texto, label: "Respaldo: texto", widget: string, required: false }
           - name: respaldo
-            label: Registros y afiliaciones
-            label_singular: Registro
+            label: Certificaciones, registros y afiliaciones
+            label_singular: Certificación
             widget: list
             required: false
-            hint: "Solo los que estén al día y pueda demostrar"
+            hint: "Solo las que estén a nombre de Capelo, al día, y pueda demostrar"
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
-              - { name: titulo, label: Nombre, widget: string }
+              - { name: sigla, label: Sigla, widget: string, hint: "Por ejemplo PRODUCE. Se ve si no hay logo" }
+              - { name: logo, label: Logo, widget: image, required: false, hint: "Con permiso de la entidad, sobre fondo blanco o transparente" }
+              - { name: titulo, label: Nombre completo, widget: string }
               - { name: texto, label: Qué significa, widget: string }
+              - { name: documento, label: Constancia (PDF), widget: file, required: false, hint: "Si la sube, aparece «Ver constancia». Cualquiera podrá verla" }
           - { name: normas, label: Normas que siguen, widget: string, required: false }
           - { name: hacemos_titulo, label: "Qué hacemos: título", widget: string }
           - name: hacemos

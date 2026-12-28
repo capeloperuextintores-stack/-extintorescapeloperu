@@ -171,14 +171,25 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
     {d.respaldo.length > 0 && (
       <section aria-labelledby="respaldo" class="bg-superficie py-12 lg:py-16">
         <div class={contenedor}>
-          <TituloFuego id="respaldo" titulo={d.respaldo_titulo} />
-          <ul role="list" class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+          <TituloFuego id="respaldo" titulo={d.respaldo_titulo} subtitulo={d.respaldo_texto} />
+          <ul role="list" class="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
             {d.respaldo.map((r) => (
-              <li class="flex gap-4 lg:flex-col">
-                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-noche text-white"><Icono name={r.icono} class="size-6" /></span>
+              <li class="grid grid-cols-[7.5rem_1fr] items-center gap-x-4 gap-y-3 sm:flex sm:flex-col sm:items-stretch sm:text-center">
+                <span class="grid h-22 place-items-center rounded-lg border border-linea bg-superficie px-3 sm:h-28" aria-hidden="true">
+                  {r.logo ? (
+                    <Foto src={r.logo} alt="" sizes="200px" loading="lazy" class="h-18 w-full max-w-48 object-contain mix-blend-multiply sm:h-22" />
+                  ) : (
+                    <span class="text-2xl leading-none font-extrabold text-marca [font-stretch:70%] sm:text-4xl">{r.sigla}</span>
+                  )}
+                </span>
                 <div>
                   <h3 class="text-lg leading-snug font-bold text-balance text-noche">{r.titulo}</h3>
                   <p class="mt-1 text-pretty text-tinta-suave">{r.texto}</p>
+                  {r.documento && (
+                    <a href={r.documento} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">
+                      Ver constancia<span class="sr-only"> de {r.titulo} (PDF, abre otra pestaña)</span>
+                    </a>
+                  )}
                 </div>
               </li>
             ))}

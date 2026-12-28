@@ -394,7 +394,11 @@ const nosotros = defineCollection({
       trabajo_imagen_alt: opc(z.string()),
       trabajo_imagen_referencia: z.boolean().optional(),
       respaldo_titulo: z.string(),
-      respaldo: z.array(z.object(tarjeta)).default([]),
+      respaldo_texto: opc(z.string()),
+      // Con logo se muestra el logo; sin él, la sigla rotulada.
+      respaldo: z
+        .array(z.object({ sigla: z.string(), logo: opc(z.string()), titulo: z.string(), texto: z.string(), documento: opc(z.string()) }))
+        .default([]),
       normas: opc(z.string()),
       hacemos_titulo: z.string(),
       hacemos: z

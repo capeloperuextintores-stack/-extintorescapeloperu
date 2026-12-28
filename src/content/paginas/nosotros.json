@@ -35,27 +35,32 @@
   "trabajo_imagen": "/images/uploads/taller-revision.jpg",
   "trabajo_imagen_alt": "Técnico anota la revisión de un extintor en la mesa del taller",
   "trabajo_imagen_referencia": true,
-  "respaldo_titulo": "Empresa formal",
+  "respaldo_titulo": "Certificaciones y registros",
+  "respaldo_texto": "Somos una empresa formal, inscrita en registros del Estado y afiliada a gremios.",
   "respaldo": [
     {
-      "icono": "file-text",
+      "sigla": "PRODUCE",
+      "logo": "/images/uploads/registros/produce.png",
+      "titulo": "Ministerio de la Producción",
+      "texto": "Somos una empresa inscrita en el ministerio."
+    },
+    {
+      "sigla": "ASNEEX",
+      "logo": "/images/uploads/registros/asneex.png",
+      "titulo": "Asociación de Empresas de Extintores",
+      "texto": "Somos socios del gremio nacional de empresas de extintores."
+    },
+    {
+      "sigla": "RNP",
+      "logo": "/images/uploads/registros/rnp.png",
       "titulo": "Registro Nacional de Proveedores",
       "texto": "Tenemos constancia RNP, el requisito para ser proveedor del Estado."
     },
     {
-      "icono": "building",
+      "sigla": "CCL",
+      "logo": "/images/uploads/registros/camara-comercio-lima.png",
       "titulo": "Cámara de Comercio de Lima",
       "texto": "Somos una empresa afiliada."
-    },
-    {
-      "icono": "users",
-      "titulo": "ASNEEX",
-      "texto": "Somos socios de la Asociación Nacional de Empresas de Extintores del Perú."
-    },
-    {
-      "icono": "badge-check",
-      "titulo": "Ministerio de la Producción",
-      "texto": "Somos una empresa inscrita en el ministerio."
     }
   ],
   "normas": "En la recarga y el mantenimiento seguimos la norma técnica peruana NTP 350.043-1 y la NFPA 10.",
