@@ -4,38 +4,22 @@ import { test } from 'node:test';
 import { fechaLarga } from './fecha.ts';
 import { coincide, faqPage, horarioSchema, jsonLd, localBusiness, type SitioSeo } from './seo.ts';
 
-test('horarioSchema: lunes a viernes y sábado', () => {
-  const r = horarioSchema([
-    { dias: 'Lunes a viernes', horas: '8:30 am – 6:00 pm' },
-    { dias: 'Sábado', horas: '8:30 am – 4:00 pm' },
+test('horarioSchema: días y horas de cada tramo', () => {
+  assert.deepEqual(horarioSchema([{ dias_semana: [1, 2, 3, 4, 5], desde: '08:30', hasta: '18:00' }, { dias_semana: [6, 7], desde: '08:30', hasta: '16:00' }]), [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '08:30', closes: '16:00' },
   ]);
-  assert.deepEqual(r[0].dayOfWeek, ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
-  assert.equal(r[0].opens, '08:30');
-  assert.equal(r[0].closes, '18:00');
-  assert.deepEqual(r[1].dayOfWeek, ['Saturday']);
-  assert.equal(r[1].closes, '16:00');
-});
-
-test('horarioSchema: 12 pm y 12 am', () => {
-  const [r] = horarioSchema([{ dias: 'Domingo', horas: '12:00 am a 12:00 pm' }]);
-  assert.equal(r.opens, '00:00');
-  assert.equal(r.closes, '12:00');
-});
-
-test('horarioSchema: entrada ilegible se omite sin lanzar', () => {
-  const r = horarioSchema([
-    { dias: 'Feriados', horas: 'cerrado' },
-    { dias: 'Lunes a sábado', horas: '9:00 am - 1:00 pm' },
-  ]);
-  assert.equal(r.length, 1);
-  assert.equal(r[0].dayOfWeek.length, 6);
 });
 
 test('localBusiness con el sitio.json real', () => {
   const sitio = JSON.parse(readFileSync('src/content/ajustes/sitio.json', 'utf8')) as SitioSeo;
   const lb = localBusiness(sitio, 'https://www.extintorescapeloperu.com.pe/contacto/') as any;
   assert.equal(lb.telephone, '+51954150054');
+  assert.equal(lb.contactPoint.length, sitio.telefonos.length);
   assert.equal(lb.address.addressCountry, 'PE');
+  assert.equal(lb.address.postalCode, '15311');
+  assert.doesNotMatch(lb.address.streetAddress, /Independencia|15311/);
+  assert.match(lb.hasMap, /^https:/);
   assert.equal(lb.sameAs.length, 4);
   assert.equal(lb.openingHoursSpecification.length, 2);
   assert.ok(!JSON.stringify(lb).includes('price'));

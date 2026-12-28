@@ -42,7 +42,7 @@
   "cierre_titulo": "¿No sabe cuántos necesita?",
   "cierre_texto": "Le hacemos una visita técnica sin costo y le decimos cuántos y dónde van.",
   "cierre_boton": "Agendar una visita",
-  "cierre_enlace": "/contacto/",
+  "cierre_enlace": "/contacto/?pedido=visita",
   "destacado": false,
   "borrador": false
 }

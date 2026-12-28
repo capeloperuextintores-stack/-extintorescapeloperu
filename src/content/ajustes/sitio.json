@@ -28,7 +28,6 @@
   "horario": [
     {
       "dias": "Lunes a viernes",
-      "horas": "8:30 am – 6:00 pm",
       "dias_semana": [
         1,
         2,
@@ -41,7 +40,6 @@
     },
     {
       "dias": "Sábado",
-      "horas": "8:30 am – 4:00 pm",
       "dias_semana": [
         6
       ],

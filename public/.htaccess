@@ -1,4 +1,5 @@
 ErrorDocument 404 /404.html
+AddType text/vcard .vcf
 DirectoryIndex index.html
 
 

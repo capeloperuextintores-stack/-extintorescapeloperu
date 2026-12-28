@@ -3,6 +3,7 @@
  * El servicio paso a paso: se elige un paso en la línea o se avanza con los botones, y cambia la foto y el detalle.
  * Sin JavaScript se leen todos los pasos, uno debajo de otro.
  */
+import { horasTexto } from '../../lib/horario';
 import type { CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Foto from '../Foto.astro';
@@ -15,7 +16,7 @@ interface Props {
   whatsappTitulo: string;
   whatsappTexto: string;
   whatsapp: string;
-  horario: { dias: string; horas: string }[];
+  horario: { dias: string; desde: string; hasta: string }[];
 }
 const { titulo, subtitulo, pasos, whatsappTitulo, whatsappTexto, whatsapp, horario } = Astro.props;
 const total = pasos.length;
@@ -97,7 +98,7 @@ const total = pasos.length;
           horario.map((h) => (
             <div>
               <dt class="font-bold">{h.dias}</dt>
-              <dd class="cifras text-white/80">{h.horas}</dd>
+              <dd class="cifras text-white/80">{horasTexto(h)}</dd>
             </div>
           ))
         }

@@ -13,20 +13,22 @@ interface Props {
   contenedor: string;
   /** Parte de la foto que se conserva al recortar. */
   encuadre?: string;
+  /** La foto tiene algo importante también a la izquierda: se funde menos. */
+  fundidoCorto?: boolean;
 }
-const { titulo, texto, imagen, imagenAlt = '', migas, contenedor, encuadre } = Astro.props;
+const { titulo, texto, imagen, imagenAlt = '', migas, contenedor, encuadre, fundidoCorto = false } = Astro.props;
 ---
 
 <section class="sobre-marca relative overflow-hidden bg-noche text-white">
   {
     imagen && (
-      <div class="aspect-video overflow-hidden sm:aspect-[5/2] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]">
+      <div class:list={['aspect-video overflow-hidden sm:aspect-[5/2] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto', fundidoCorto ? 'lg:w-[60%]' : 'lg:w-[66%]']}>
         <Foto src={imagen} alt={imagenAlt} width="1280" height="720" sizes="(width >= 64rem) 66vw, 100vw" loading="eager" fetchpriority="high" class="size-full object-cover" style={encuadre && `object-position:${encuadre}`} />
       </div>
     )
   }
   {/* Funde la foto con el azul para que el texto se lea. */}
-  {imagen && <div class="absolute inset-0 hidden bg-linear-to-r from-noche from-36% via-noche/75 via-50% to-transparent to-76% lg:block" />}
+  {imagen && <div class:list={['absolute inset-0 hidden bg-linear-to-r from-noche to-transparent lg:block', fundidoCorto ? 'from-41% to-54%' : 'from-36% via-noche/75 via-50% to-76%']} />}
   <div class:list={[contenedor, 'relative pt-3 pb-9 lg:min-h-[27rem] lg:pt-6 lg:pb-14']}>
     <MigasDePan claro items={migas} />
     <h1 class="tipo-seccion mt-2 max-w-[17ch] text-white lg:mt-5 lg:text-[3.5rem]">{titulo}</h1>

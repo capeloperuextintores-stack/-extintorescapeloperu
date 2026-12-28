@@ -267,7 +267,6 @@ collections:
             widget: list
             fields:
               - { name: dias, label: Días, widget: string }
-              - { name: horas, label: Horas, widget: string }
               - name: dias_semana
                 label: Días de atención (para "Abierto ahora")
                 widget: select
@@ -684,6 +683,20 @@ collections:
             fields:
               - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
               - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+      - name: contacto
+        label: Página de contacto
+        file: src/content/paginas/contacto.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string, hint: "Los teléfonos, correos, direcciones, horario y feriados se cambian en Ajustes" }
+          - { name: entradilla, label: Texto de presentación, widget: string }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha: el texto tapa la izquierda en computadora" }
+          - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+          - { name: formulario_titulo, label: Título del formulario, widget: string }
+          - { name: formulario_texto, label: Texto del formulario, widget: string, required: false, hint: "Los motivos de la visita se cambian en «Inicio»" }
+          - { name: datos_titulo, label: Título de los datos, widget: string }
+          - { name: seo_titulo, label: Título SEO, widget: string }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text }
       - name: galeria
         label: Página de la galería
         file: src/content/paginas/galeria.json

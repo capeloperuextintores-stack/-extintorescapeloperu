@@ -1,7 +1,7 @@
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+import type { Tramo } from './horario.ts';
+
+// Posición 0 = domingo, como getUTCDay; en los datos el domingo es 7.
 const DIAS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-// Orden semana lunes a domingo, para que "Lunes a sábado" y "Sábado a domingo" sean rangos.
-const SEMANA = [1, 2, 3, 4, 5, 6, 0];
 
 const quitarTildes = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 /** Para buscar sin tildes ni mayúsculas. */
@@ -13,66 +13,54 @@ export const coincide = (texto: string, consulta: string) => {
   return normalizar(consulta).split(/\s+/).every((palabra) => t.includes(palabra));
 };
 
-const indiceDia = (s: string) => DIAS.map(quitarTildes).indexOf(quitarTildes(s.trim().toLowerCase()));
-
-function hora(h: string, m: string, ampm: string): string {
-  const n = (Number(h) % 12) + (ampm.toLowerCase() === 'pm' ? 12 : 0);
-  return `${String(n).padStart(2, '0')}:${m}`;
-}
-
 export interface Horario { '@type': 'OpeningHoursSpecification'; dayOfWeek: string[]; opens: string; closes: string }
 
-// Omite sin lanzar las entradas que no entiende.
-export function horarioSchema(h: { dias: string; horas: string }[]): Horario[] {
-  const salida: Horario[] = [];
-  for (const { dias, horas } of h) {
-    const partes = dias.split(/\s+a\s+/i);
-    const ini = indiceDia(partes[0] ?? '');
-    const fin = partes.length === 1 ? ini : partes.length === 2 ? indiceDia(partes[1]) : -1;
-    const t = horas.match(/(\d{1,2}):(\d{2})\s*(am|pm)\s*(?:–|—|-|a)\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
-    if (ini < 0 || fin < 0 || !t) continue;
-    const i = SEMANA.indexOf(ini);
-    const f = SEMANA.indexOf(fin);
-    if (f < i) continue;
-    salida.push({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: SEMANA.slice(i, f + 1).map((d) => DIAS_EN[d]),
-      opens: hora(t[1], t[2], t[3]),
-      closes: hora(t[4], t[5], t[6]),
-    });
-  }
-  return salida;
-}
+export const horarioSchema = (h: Tramo[]): Horario[] =>
+  h.map((t) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: t.dias_semana.map((d) => DIAS_EN[d % 7]),
+    opens: t.desde,
+    closes: t.hasta,
+  }));
 
 export interface SitioSeo {
   nombre_comercial: string;
   razon_social: string;
   telefonos: string[];
   correos: string[];
-  direcciones: { direccion: string }[];
-  horario: { dias: string; horas: string }[];
+  direcciones: { direccion: string; maps_url?: string }[];
+  horario: Tramo[];
   redes: Record<string, string | undefined>;
 }
 
-export function localBusiness(sitio: SitioSeo, url: string): Record<string, unknown> {
+export function localBusiness(sitio: SitioSeo, url: string, imagen = '/logo-capelo.png'): Record<string, unknown> {
   const origen = new URL(url).origin;
+  const local = sitio.direcciones[0];
+  const codigoPostal = local?.direccion.match(/\bLima (\d{5})\b/)?.[1];
+  const telefonos = sitio.telefonos.map((t) => '+51' + t.replace(/\s/g, ''));
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
+    '@id': `${origen}/#negocio`,
     name: sitio.nombre_comercial,
     legalName: sitio.razon_social,
     url: origen + '/',
     logo: `${origen}/logo-capelo.png`,
-    telephone: '+51' + (sitio.telefonos[0] ?? '').replace(/\s/g, ''),
+    image: `${origen}${imagen}`,
+    telephone: telefonos[0],
+    contactPoint: telefonos.map((telephone) => ({ '@type': 'ContactPoint', telephone, contactType: 'sales', areaServed: 'PE', availableLanguage: 'es' })),
     email: sitio.correos[0],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: sitio.direcciones[0]?.direccion,
+      // Distrito, ciudad y código van en sus propios campos.
+      streetAddress: local?.direccion.split(', Independencia')[0],
       // shortcut: localidad fija; pasarla a ajustes si cambia de distrito
       addressLocality: 'Independencia',
       addressRegion: 'Lima',
+      ...(codigoPostal && { postalCode: codigoPostal }),
       addressCountry: 'PE',
     },
+    ...(local?.maps_url && { hasMap: local.maps_url }),
     openingHoursSpecification: horarioSchema(sitio.horario),
     sameAs: Object.values(sitio.redes).filter(Boolean),
   };

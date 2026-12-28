@@ -1,4 +1,5 @@
 ---
+import { horasTexto } from '../lib/horario';
 import LogoAnimado from './LogoAnimado.astro';
 import { getCollection } from 'astro:content';
 import Icono from './Icono.astro';
@@ -108,7 +109,7 @@ const icono = 'size-4 shrink-0 text-llama';
         </ul>
         <ul class="mt-3 space-y-1">
           {sitio.horario.map((h) => (
-            <li class="flex gap-2.5"><Icono name="clock" class={`${icono} mt-0.5`} /><span class="min-w-0">{h.dias}: {h.horas}</span></li>
+            <li class="flex gap-2.5"><Icono name="clock" class={`${icono} mt-0.5`} /><span class="min-w-0">{h.dias}: {horasTexto(h)}</span></li>
           ))}
         </ul>
       </div>

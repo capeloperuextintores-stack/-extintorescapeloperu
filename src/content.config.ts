@@ -27,7 +27,6 @@ const ajustes = defineCollection({
     horario: z.array(
       z.object({
         dias: z.string(),
-        horas: z.string(),
         // 1 = lunes … 7 = domingo; horas en formato 24 h, hora de Lima.
         dias_semana: z.array(z.number().int().min(1).max(7)).min(1),
         desde: horaHM,
@@ -427,6 +426,22 @@ const paginaCotizacion = defineCollection({
   }),
 });
 
+// Los teléfonos, correos, direcciones y horarios salen de Ajustes.
+const paginaContacto = defineCollection({
+  loader: paginaUnica('contacto.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    titulo: z.string(),
+    entradilla: z.string(),
+    imagen: opc(z.string()),
+    imagen_alt: opc(z.string()),
+    formulario_titulo: z.string(),
+    formulario_texto: opc(z.string()),
+    datos_titulo: z.string(),
+  }),
+});
+
 const paginaGaleria = defineCollection({
   loader: paginaUnica('galeria.json'),
   schema: z.object({
@@ -557,4 +572,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto };

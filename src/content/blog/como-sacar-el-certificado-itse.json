@@ -42,7 +42,7 @@
   "cierre_titulo": "¿Tiene inspección pronto?",
   "cierre_texto": "Revisamos sus extintores, señales y luces, y le entregamos los documentos del servicio.",
   "cierre_boton": "Agendar una visita",
-  "cierre_enlace": "/contacto/",
+  "cierre_enlace": "/contacto/?pedido=visita",
   "destacado": false,
   "borrador": false
 }

@@ -59,3 +59,30 @@ export function horaCorta(hhmm: string): string {
   const [h, m] = hhmm.split(':');
   return `${Number(h) % 12 || 12}${m === '00' ? '' : `:${m}`}\u00a0${Number(h) < 12 ? 'a.' : 'p.'}\u00a0m.`;
 }
+
+/** "08:30"–"18:00" → "8:30 a. m. a 6 p. m.". */
+export const horasTexto = (t: { desde: string; hasta: string }): string => `${horaCorta(t.desde)} a ${horaCorta(t.hasta)}`;
+
+const formatoDia = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', ...o });
+
+/** Si se atiende ahora y, si no, cuándo se vuelve a abrir. */
+export function estadoAtencion(horario: Tramo[], ahora: Date, feriados: string[] = []): { abierto: boolean; texto: string; abre?: string } {
+  if (estaAbierto(horario, ahora, feriados)) return { abierto: true, texto: 'Estamos atendiendo' };
+  const p = proximaApertura(horario, ahora, feriados);
+  if (!p) return { abierto: false, texto: 'Cerrado' };
+  const cuando = fechaLima(p.fecha) === fechaLima(ahora) ? 'hoy' : `el ${formatoDia({ weekday: 'long' }).format(p.fecha)}`;
+  const abre = `${cuando} a las ${horaCorta(p.desde)}`;
+  return { abierto: false, texto: `Cerrado. Abrimos ${abre}`, abre };
+}
+
+/** Aviso del próximo feriado que cae en día de atención, dentro de `dias` días (hoy incluido). */
+export function avisoFeriado(horario: Tramo[], feriados: { fecha: string; nombre: string }[], ahora: Date, dias = 7): string | undefined {
+  const hoy = fechaLima(ahora);
+  const limite = fechaLima(new Date(ahora.getTime() + dias * UN_DIA));
+  const f = [...feriados]
+    .sort((a, b) => a.fecha.localeCompare(b.fecha))
+    .find((x) => x.fecha >= hoy && x.fecha <= limite && horario.some((t) => t.dias_semana.includes(new Date(x.fecha).getUTCDay() || 7)));
+  if (!f) return;
+  const dia = formatoDia({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${f.fecha}T12:00:00-05:00`)).replace(',', '');
+  return `${f.fecha === hoy ? 'Hoy' : `El ${dia}`} no atendemos por feriado: ${f.nombre}.`;
+}

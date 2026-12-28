@@ -1,5 +1,5 @@
 ---
-// Dos pedidos (cotizar y agendar visita): las preguntas cambian según lo elegido y se arma el mensaje de WhatsApp a la vista. Una sola vez por página: los ids llevan "inicio-".
+// Lo usan el inicio y la página de contacto. Dos pedidos (cotizar y agendar visita): las preguntas cambian según lo elegido y se arma el mensaje de WhatsApp a la vista. Una sola vez por página: los ids llevan "inicio-".
 import type { CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Preguntas, { type Pregunta } from './PreguntasPedido.astro';
@@ -7,6 +7,8 @@ import TituloFuego from './TituloFuego.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 import { GRUPOS_SERVICIO, ordenar } from '../../lib/catalogo';
 import { DISTRITOS } from '../../lib/distritos';
+import { horasTexto } from '../../lib/horario';
+import type { Publico } from '../../lib/publico';
 
 interface Props {
   titulo: string;
@@ -15,8 +17,10 @@ interface Props {
   servicios: CollectionEntry<'servicios'>[];
   visitaTexto?: string;
   motivos: CollectionEntry<'inicio'>['data']['contacto_visita_motivos'];
+  /** En /contacto/: el horario y la dirección van aparte, con más detalle. */
+  enPagina?: boolean;
 }
-const { titulo, subtitulo, visitaTexto, motivos } = Astro.props;
+const { titulo, subtitulo, visitaTexto, motivos, enPagina = false } = Astro.props;
 // Por grupo: primero mantenimiento (la recarga).
 const servicios = GRUPOS_SERVICIO.flatMap((g) => ordenar(Astro.props.servicios).filter((s) => s.data.grupo === g));
 
@@ -25,7 +29,7 @@ const direccion = sitio.direcciones[0];
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
-  urlWeb: new URL('/', Astro.site).href.replace(/\/$/, ''),
+  urlWeb: new URL(enPagina ? '/contacto/' : '/', Astro.site).href.replace(/\/$/, ''),
   horario: sitio.horario,
   feriados: sitio.feriados.map((f) => f.fecha),
 }).replace(/</g, '\\u003c');
@@ -43,6 +47,8 @@ const porGrupo: Record<CollectionEntry<'servicios'>['data']['grupo'], Pregunta[]
 };
 interface Pedido {
   clave: string;
+  /** Si existe, solo lo ve ese público. */
+  para?: Publico;
   titulo: string;
   ayuda?: string;
   enlace?: { texto: string; href: string };
@@ -51,13 +57,24 @@ interface Pedido {
 const pedidos: Pedido[] = [
   {
     clave: 'comprar',
+    para: 'final',
     titulo: 'Comprar extintores',
     ayuda: '¿No sabe cuál le conviene?',
-    enlace: { texto: 'Arme su plan', href: '#plan' },
+    enlace: { texto: 'Arme su plan', href: enPagina ? '/#plan' : '#plan' },
     lista: [
       { nombre: 'tipo', texto: '¿Qué extintor busca?', etiqueta: 'Extintor', tipo: 'varias', opciones: ['Polvo ABC', 'CO2', 'Clase K (cocinas)', 'Agua o espuma', 'No sé cuál'] },
       { nombre: 'cantidad', texto: '¿Cuántos necesita?', etiqueta: 'Cantidad', tipo: 'cantidad', inicial: 1 },
       { nombre: 'lugar', texto: '¿Para dónde es?', etiqueta: 'Para', tipo: 'una', opciones: ['Local o empresa', 'Casa', 'Vehículo', 'Para revender'] },
+    ],
+  },
+  {
+    clave: 'mayorista',
+    para: 'distribuidor',
+    titulo: 'Comprar para mi negocio',
+    ayuda: 'Extintores vacíos, repuestos y señales para quien recarga o revende.',
+    lista: [
+      { nombre: 'tipo', texto: '¿Qué necesita?', etiqueta: 'Productos', tipo: 'varias', opciones: ['Extintores vacíos', 'Extintores de CO2', 'Repuestos y accesorios', 'Señales', 'Gabinetes o botiquines'] },
+      { nombre: 'cantidad', texto: '¿Cuántas unidades, más o menos?', etiqueta: 'Cantidad aproximada', tipo: 'cantidad', inicial: 10, salto: 10 },
     ],
   },
   ...servicios.map(({ id, data: s }) => ({
@@ -143,8 +160,8 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                 <fieldset data-etiqueta="Servicio" aria-describedby="inicio-servicio-error">
                   <legend class={rotulo}>¿Qué quiere cotizar?</legend>
                   <div class="flex flex-wrap gap-2">
-                    {[...pedidos, { clave: 'otra', titulo: 'Otra consulta' }].map((p) => (
-                      <label class="ficha-pedido">
+                    {[...pedidos, { clave: 'otra', titulo: 'Otra consulta', para: undefined }].map((p) => (
+                      <label class="ficha-pedido" data-para={p.para}>
                         <input type="radio" name="servicio" value={p.clave} data-texto={p.titulo} class="sr-only" />
                         {p.titulo}
                       </label>
@@ -153,7 +170,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                   <p id="inicio-servicio-error" data-error hidden class={fallo}>Elija qué quiere cotizar.</p>
                 </fieldset>
                 {pedidos.map((p) => (
-                  <div data-para={p.clave} hidden class="aparece rounded-md bg-papel p-3 sm:p-4">
+                  <div data-preguntas={p.clave} hidden class="aparece rounded-md bg-papel p-3 sm:p-4">
                     <p class="text-base text-tinta-suave">
                       {p.ayuda}{p.enlace && ' '}{p.enlace && <a href={p.enlace.href} class="font-semibold text-marca underline underline-offset-4">{p.enlace.texto}</a>}
                     </p>
@@ -179,7 +196,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                 </>
               )}
               <div data-etiqueta="Distrito" class:list={[f.clave === 'cotizar' && 'sm:col-span-2']}>
-                <label for={`inicio-${f.clave}-distrito`} class={rotulo}>Distrito</label>
+                <label for={`inicio-${f.clave}-distrito`} class={rotulo}>Distrito{f.clave === 'cotizar' && <span data-opcional-distrito hidden class={opcional}> (opcional)</span>}</label>
                 <select id={`inicio-${f.clave}-distrito`} required aria-describedby={`inicio-${f.clave}-distrito-error`} class={campo}>
                   <option value="">Elija su distrito</option>
                   {DISTRITOS.map((d) => <option>{d}</option>)}
@@ -221,8 +238,9 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
               <Icono name="whatsapp" class="size-6" />
               Enviar por WhatsApp
             </button>
+            <p data-cerrado hidden class="text-base text-tinta-suave"></p>
             <p data-enviado role="status" hidden class="text-base">
-              Su mensaje se abrió en WhatsApp: solo falta que presione enviar. Si no se abrió, <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>use este enlace</a>.
+              <span data-enviado-texto></span> <a href={wa} target="_blank" rel="noopener" class={`${enlace} text-marca`}>Abrir WhatsApp con mi mensaje</a>
             </p>
           </form>
         </div>
@@ -240,17 +258,17 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
         <Icono name="whatsapp" class="size-8 shrink-0" />
         <span class="flex-1 leading-snug">
           <span class="block text-base font-semibold">Escríbanos por WhatsApp</span>
-          <span class="tipo-tarjeta cifras block">{sitio.telefonos[0]}</span>
+          <span class="tipo-tarjeta cifras block">{sitio.telefonos[0]}</span><span class="sr-only"> (abre otra pestaña)</span>
         </span>
         <Icono name="arrow-right" />
       </a>
 
-      <div class="grid gap-4 text-base sm:max-lg:grid-cols-2">
+      {!enPagina && <div class="grid gap-4 text-base sm:max-lg:grid-cols-2">
         <div class="flex gap-3">
           <Icono name="clock" class="size-5 shrink-0 text-llama" />
           <div>
             <strong class="tipo-etiqueta block">Horario de atención</strong>
-            {sitio.horario.map((h) => <span class="cifras block text-white/80">{h.dias}: {h.horas}</span>)}
+            {sitio.horario.map((h) => <span class="cifras block text-white/80">{h.dias}: {horasTexto(h)}</span>)}
             <p data-estado class="mt-1 flex items-center gap-2 font-semibold" hidden>
               <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full bg-llama in-data-abierto:bg-whatsapp"></span>
               <span data-estado-texto></span>
@@ -262,10 +280,10 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
           <p>
             <strong class="tipo-etiqueta block">Dónde estamos</strong>
             <span class="block text-white/80">{direccion.direccion}</span>
-            {direccion.maps_url && <a href={direccion.maps_url} target="_blank" rel="noopener" class={`${enlace} inline-flex min-h-11 items-center`}>Ver en el mapa</a>}
+            {direccion.maps_url && <a href={direccion.maps_url} target="_blank" rel="noopener" class={`${enlace} inline-flex min-h-11 items-center`}>Ver en el mapa<span class="sr-only"> (abre otra pestaña)</span></a>}
           </p>
         </div>
-      </div>
+      </div>}
     </div>
   </div>
   <script type="application/json" data-datos set:html={datos} />

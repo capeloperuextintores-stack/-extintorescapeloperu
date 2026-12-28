@@ -35,6 +35,6 @@
   "cierre_titulo": "¿La aguja de su extintor cambió?",
   "cierre_texto": "Envíenos una foto de la aguja y del precinto. Le decimos si es garantía.",
   "cierre_boton": "Ir a contacto",
-  "cierre_enlace": "/contacto/",
+  "cierre_enlace": "/contacto/?pedido=otra",
   "borrador": false
 }

@@ -1,7 +1,8 @@
 import { mensajeFormulario, telefonoValido } from '../lib/contacto.ts';
 import { franjasDe } from '../lib/franjas.ts';
 import { iniciarPestanas } from '../lib/pestanas.ts';
-import { estaAbierto, fechaLima, horaCorta, proximaApertura, proximosDias, type Tramo } from '../lib/horario.ts';
+import { estadoAtencion, fechaLima, proximosDias, type Tramo } from '../lib/horario.ts';
+import { EVENTO_PUBLICO, publicoActual } from '../lib/publico.ts';
 
 const raiz = document.querySelector<HTMLElement>('[data-contacto-inicio]')!;
 const $ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = raiz) => en.querySelector<T>(s)!;
@@ -22,9 +23,13 @@ const valor = (b: HTMLElement) => {
   return c instanceof HTMLSelectElement ? (c.value ? c.selectedOptions[0].text : '') : c.value;
 };
 /** Sin las preguntas de los servicios que no se eligieron. */
-const bloques = (form: HTMLElement) => $$('[data-etiqueta]', form).filter((b) => !b.closest('[data-para][hidden]'));
+const bloques = (form: HTMLElement) => $$('[data-etiqueta]', form).filter((b) => !b.closest('[data-preguntas][hidden]'));
 const mensaje = (form: HTMLFormElement) =>
-  mensajeFormulario(form.dataset.saludo!, bloques(form).map((b): [string, string] => [b.dataset.etiqueta!, valor(b)]), datos.urlWeb);
+  mensajeFormulario(
+    form.dataset.saludo!,
+    [['Cliente', publicoActual() === 'distribuidor' ? 'Distribuidor' : ''], ...bloques(form).map((b): [string, string] => [b.dataset.etiqueta!, valor(b)])],
+    datos.urlWeb,
+  );
 const pintarMensaje = () => (vista.textContent = mensaje(forms.find((f) => !f.closest('[hidden]'))!));
 
 iniciarPestanas(raiz);
@@ -102,10 +107,12 @@ const marcar = (b: HTMLElement, si: boolean) => {
 };
 
 function elegirServicio(clave: string) {
-  $$('[data-para]').forEach((d) => (d.hidden = d.dataset.para !== clave));
+  $$('[data-preguntas]').forEach((d) => (d.hidden = d.dataset.preguntas !== clave));
   const otra = clave === 'otra';
   detalle.required = otra;
   $('[data-opcional]').hidden = otra;
+  $<HTMLSelectElement>('#inicio-cotizar-distrito').required = !otra;
+  $('[data-opcional-distrito]').hidden = !otra;
   $('[data-rotulo-detalle]').textContent = otra ? '¿En qué le ayudamos?' : '¿Algo más que debamos saber?';
 }
 
@@ -149,26 +156,56 @@ for (const form of forms) {
       return primero.querySelector<HTMLElement>('input, select, textarea')?.focus();
     }
     const url = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje(form))}`;
-    window.open(url, '_blank', 'noopener');
-    $<HTMLAnchorElement>('a', enviado).href = url;
+    // Sin «noopener» para saber si el navegador bloqueó la ventana; el vínculo se corta después.
+    const ventana = window.open(url, '_blank');
+    if (ventana) ventana.opener = null;
+    const enlace = $<HTMLAnchorElement>('a', enviado);
+    enlace.href = url;
+    $('[data-enviado-texto]', enviado).textContent = ventana
+      ? 'Su mensaje se abrió en WhatsApp: solo falta que presione enviar. ¿No se abrió?'
+      : 'Su navegador no dejó abrir WhatsApp. Toque el enlace para continuar:';
     enviado.hidden = false;
+    if (!ventana) enlace.focus();
   });
 }
 
-const estado = $('[data-estado]');
 const pintarEstado = () => {
-  const ahora = new Date();
-  const abierto = estaAbierto(datos.horario, ahora, datos.feriados);
-  const abre = proximaApertura(datos.horario, ahora, datos.feriados);
-  estado.toggleAttribute('data-abierto', abierto);
-  const cuando = abre && (fechaLima(abre.fecha) === fechaLima(ahora) ? 'hoy' : `el ${formatoDia({ weekday: 'long' }).format(abre.fecha)}`);
-  $('[data-estado-texto]', estado).textContent = abierto ? 'Estamos atendiendo' : abre ? `Cerrado. Abrimos ${cuando} a las ${horaCorta(abre.desde)}` : 'Cerrado';
-  estado.hidden = false;
+  const { abierto, texto, abre } = estadoAtencion(datos.horario, new Date(), datos.feriados);
+  // En /contacto/ el estado va con el horario, fuera de este bloque.
+  const estado = raiz.querySelector<HTMLElement>('[data-estado]');
+  if (estado) {
+    estado.toggleAttribute('data-abierto', abierto);
+    $('[data-estado-texto]', estado).textContent = texto;
+    estado.hidden = false;
+  }
+  for (const c of $$('[data-cerrado]')) {
+    c.hidden = !abre;
+    c.textContent = abre ? // La hora ya termina en punto.
+      `Puede enviar su mensaje ahora. Abrimos ${abre}` : '';
+  }
 };
 pintarEstado();
 setInterval(pintarEstado, 60_000);
 
+// Al cambiar de público, lo elegido puede dejar de estar en la lista.
+addEventListener(EVENTO_PUBLICO, () => {
+  const r = $$<HTMLInputElement>('[name=servicio]').find((x) => x.checked);
+  if (r?.closest<HTMLElement>('[data-para]')?.dataset.para === (publicoActual() === 'final' ? 'distribuidor' : 'final')) {
+    r.checked = false;
+    elegirServicio('');
+  }
+  pintarMensaje();
+});
+
 pintarDias();
+// Un enlace puede traer el pedido elegido: /contacto/?pedido=recarga-de-extintores o ?pedido=visita.
+const pedido = new URLSearchParams(location.search).get('pedido');
+if (pedido === 'visita') $('[data-panel="inicio-agendar"]').click();
+else if (pedido) {
+  const r = $$<HTMLInputElement>('[name=servicio]').find((x) => x.value === pedido);
+  if (r) r.checked = true;
+}
+if (pedido) raiz.scrollIntoView({ behavior: 'instant' });
 // Al volver atrás, el navegador puede conservar lo elegido.
 elegirServicio($$<HTMLInputElement>('[name=servicio]').find((r) => r.checked)?.value ?? '');
 pintarMensaje();
