@@ -1,0 +1,139 @@
+---
+import type { PiezaGaleria } from '../lib/galeria';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+
+/**
+ * Fotos y videos juntos, con filtros. Las fotos abren en VisorFotos y los videos en VisorVideos.
+ * «Todo» muestra las primeras y un botón, el resto. Sin JavaScript se ve todo y cada pieza es un enlace normal.
+ */
+interface Props {
+  piezas: PiezaGaleria[];
+  filtros: { id: string; texto: string }[];
+  canal?: string;
+}
+const { piezas, filtros, canal } = Astro.props;
+const VISIBLES = 12;
+const plegable = piezas.length > VISIBLES + 2;
+const opciones = [{ id: '', texto: 'Todo', n: piezas.length }, ...filtros.map((f) => ({ ...f, n: piezas.filter((p) => p.grupo === f.id).length }))].filter((f) => f.n > 0);
+const rotulo = Object.fromEntries(filtros.map((f) => [f.id, f.texto]));
+/** Nombre de la foto en la dirección: #foto-capacitacion-teoria */
+const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$/, '');
+const atributos = (p: PiezaGaleria) => {
+  if (p.tipo === 'foto') return { href: p.imagen, 'data-foto': nombre(p.imagen!), 'data-pie': p.titulo };
+  const comun = { 'data-nombre': p.titulo };
+  return p.tipo === 'video'
+    ? { ...comun, id: p.ancla, href: p.video, 'data-ver-video': p.ancla }
+    : { ...comun, href: `https://www.youtube.com/watch?v=${p.youtube}`, 'data-ver-youtube': p.youtube };
+};
+const redondo =
+  'min-h-12 cursor-pointer items-center gap-2 rounded-full border border-noche px-6 font-semibold text-noche transition-colors duration-200 hover:bg-noche hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca';
+---
+
+<div data-galeria>
+  {
+    opciones.length > 2 && (
+      <div role="group" aria-label="Filtrar la galería" data-filtrar class="-mx-4 hidden gap-2 overflow-x-auto px-4 py-1 data-listo:flex sm:mx-0 sm:flex-wrap sm:px-0">
+        {opciones.map((f) => (
+          <button
+            type="button"
+            data-grupo={f.id}
+            aria-pressed={f.id ? 'false' : 'true'}
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white"
+          >
+            {f.texto}
+            <span class="cifras font-medium">{f.n}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <p role="status" class="sr-only" data-aviso></p>
+  <ul role="list" class="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 md:grid-cols-3 lg:grid-cols-4" data-album>
+    {
+      piezas.map((p, i) => (
+        <li data-grupo={p.grupo} data-resto={(plegable && i >= VISIBLES) || undefined}>
+          <a
+            {...atributos(p)}
+            class="group relative block aspect-video scroll-mt-28 overflow-hidden rounded-md bg-noche focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+          >
+            {p.imagen ? (
+              <Foto
+                src={p.imagen}
+                alt={p.alt}
+                width="1280"
+                height="720"
+                loading="lazy"
+                sizes="(width >= 80rem) 300px, (width >= 64rem) 24vw, (width >= 48rem) 32vw, 48vw"
+                class="size-full object-cover duration-500 ease-salida motion-safe:transition-transform motion-safe:group-hover:scale-[1.04]"
+              />
+            ) : (
+              <span class="line-clamp-3 p-4 font-bold text-white">{p.titulo}</span>
+            )}
+            {p.tipo !== 'foto' && (
+              <span class="absolute inset-0 m-auto grid size-11 place-items-center rounded-full bg-accion text-white transition-colors duration-200 group-hover:bg-accion-hover sm:size-14">
+                <Icono name="play" class="size-5 fill-current sm:size-6" />
+              </span>
+            )}
+            {p.tipo !== 'foto' && <span class="sr-only">Reproducir video{p.imagen && `: ${p.titulo}`}</span>}
+            {p.duracion && <span class="cifras absolute right-1.5 bottom-1.5 rounded-sm bg-noche px-1.5 text-base leading-6 text-white">{p.duracion}</span>}
+          </a>
+          {p.titulo && <p class="mt-2 leading-snug font-semibold text-tinta" aria-hidden="true">{p.titulo}</p>}
+          <p class="mt-0.5 text-base leading-snug text-tinta-suave">{p.tipo === 'video' ? rotulo[p.grupo].replace(/^Videos/, 'Video') : rotulo[p.grupo]}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-10 flex flex-wrap justify-center gap-3 empty:hidden">
+    {plegable && <button type="button" data-mas class={`${redondo}`}>Ver las {piezas.length}</button>}
+    {
+      canal && (
+        <a href={canal} rel="noopener" class={`inline-flex ${redondo}`}>
+          <Icono name="youtube" class="size-5" />
+          Ver el canal de YouTube
+        </a>
+      )
+    }
+  </div>
+  {/* Antes de pintar: la página no salta. */}
+  <script is:inline define:vars={{ plegable }}>
+    {
+      const caja = document.currentScript.parentElement;
+      const filtros = caja.querySelector('[data-filtrar]');
+      const piezas = [...caja.querySelectorAll('[data-album] > li')];
+      const mas = caja.querySelector('[data-mas]');
+      if (plegable) {
+        caja.toggleAttribute('data-plegado', true);
+        mas.addEventListener('click', () => {
+          caja.removeAttribute('data-plegado');
+          caja.querySelector('[data-resto] a').focus();
+        });
+      }
+      filtros?.toggleAttribute('data-listo', true);
+      filtros?.addEventListener('click', (e) => {
+        const elegido = e.target.closest('button');
+        if (!elegido) return;
+        for (const b of filtros.children) b.setAttribute('aria-pressed', b === elegido);
+        const grupo = elegido.dataset.grupo;
+        for (const p of piezas) p.hidden = !!grupo && p.dataset.grupo !== grupo;
+        // Al filtrar se ve el grupo entero.
+        caja.removeAttribute('data-plegado');
+        if (plegable && !grupo) caja.toggleAttribute('data-plegado', true);
+        const n = piezas.filter((p) => !p.hidden).length;
+        caja.querySelector('[data-aviso]').textContent = `${elegido.firstChild.textContent.trim()}: ${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+      });
+    }
+  </script>
+</div>
+
+<style>
+  [data-plegado] [data-resto] {
+    display: none;
+  }
+  [data-mas] {
+    display: none;
+  }
+  [data-plegado] [data-mas] {
+    display: inline-flex;
+  }
+</style>

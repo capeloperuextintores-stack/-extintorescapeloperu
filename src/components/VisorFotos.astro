@@ -194,11 +194,16 @@ const boton =
     t.finished.finally(() => (img.style.viewTransitionName = ''));
   };
 
-  const albumes = [...document.querySelectorAll('[data-album]')].map((album) => [...album.querySelectorAll('a')]);
+  const albumes = [...document.querySelectorAll('[data-album]')];
+  const fotosDe = (album: Element) => [...album.querySelectorAll<HTMLAnchorElement>('a[data-foto]')];
+  /** Las que deja ver el filtro. */
+  const visibles = (album: Element) => fotosDe(album).filter((a) => !a.closest('[hidden]'));
   /** Abre la foto que pide la dirección. */
   const abrirPedida = (nueva: boolean) => {
-    for (const enlaces of albumes) {
-      const n = enlaces.findIndex((a) => `#foto-${a.dataset.foto}` === decodeURI(location.hash));
+    const pedida = (a: HTMLAnchorElement) => `#foto-${a.dataset.foto}` === decodeURI(location.hash);
+    for (const album of albumes) {
+      const enlaces = visibles(album).some(pedida) ? visibles(album) : fotosDe(album);
+      const n = enlaces.findIndex(pedida);
       if (n < 0) continue;
       // Enlace compartido: la página queda detrás del visor.
       if (nueva) history.replaceState(null, '', location.pathname + location.search);
@@ -206,12 +211,13 @@ const boton =
       return abrir(enlaces, n, nueva);
     }
   };
-  albumes.forEach((enlaces) => {
-    enlaces.forEach((a, i) =>
+  albumes.forEach((album) => {
+    fotosDe(album).forEach((a) =>
       a.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        abrir(enlaces, i);
+        const enlaces = visibles(album);
+        abrir(enlaces, enlaces.indexOf(a));
       }),
     );
   });

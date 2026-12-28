@@ -147,7 +147,7 @@ Si falla:
   - Tocar una foto y usar **«atrás»** del celular: la foto se cierra y usted sigue en la Galería.
   - Tocar una foto y separar dos dedos: la foto se acerca. Al juntarlos, vuelve a su tamaño.
   - Tocar el botón de WhatsApp de una foto, enviársela a usted mismo y abrir el enlace: sale esa misma foto.
-  - Reproducir un video de la web y luego uno de YouTube: el primero se pausa.
+  - Tocar un video: se abre y se reproduce solo. Con «atrás» se cierra y deja de sonar.
 - [ ] Abrir la web en [securityheaders.com](https://securityheaders.com): debe aparecer `Content-Security-Policy`. Si no aparece, el hosting no está leyendo el archivo `.htaccess`.
 - [ ] Entrar a `/admin/`, hacer un cambio pequeño y verlo publicado a los pocos minutos.
 - [ ] En [Google Search Console](https://search.google.com/search-console) agregar el dominio, verificarlo y en **Sitemaps** enviar `https://www.extintorescapeloperu.com.pe/sitemap-index.xml`.
