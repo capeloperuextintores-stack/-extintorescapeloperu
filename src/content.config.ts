@@ -376,15 +376,45 @@ const nosotros = defineCollection({
   loader: paginaUnica('nosotros.json'),
   schema: z
     .object({
-      seo_descripcion: opc(z.string()),
+      seo_titulo: z.string(),
+      seo_descripcion: z.string(),
       titulo: z.string(),
-      presentacion: z.string(),
-      mision: z.string(),
-      vision: z.string(),
-      valores: z.array(z.string()).min(1),
+      entradilla: z.string(),
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
+      presentacion_titulo: z.string(),
+      presentacion: z.string(),
+      presentacion_imagen: opc(z.string()),
+      presentacion_imagen_alt: opc(z.string()),
+      presentacion_imagen_referencia: z.boolean().optional(),
+      respaldo_titulo: z.string(),
+      respaldo: z.array(z.object(tarjeta)).default([]),
+      normas: opc(z.string()),
+      hacemos_titulo: z.string(),
+      hacemos: z
+        .array(
+          z.object({
+            titulo: z.string(),
+            texto: z.string(),
+            enlace: z.string(),
+            para: opc(z.enum(['final', 'distribuidor'])),
+            imagen: z.string(),
+            imagen_alt: z.string(),
+            imagen_referencia: z.boolean().optional(),
+          }),
+        )
+        .default([]),
+      principios_titulo: z.string(),
+      mision: z.string(),
+      vision: z.string(),
+      valores: z.array(z.object({ titulo: z.string(), texto: opc(z.string()) })).min(1),
+      // Vacías hasta tener datos reales: la sección no se muestra.
+      historia_titulo: z.string(),
+      historia: z.array(z.object({ anio: z.string(), titulo: z.string(), texto: opc(z.string()) })).default([]),
+      equipo_titulo: z.string(),
+      equipo: z.array(z.object({ nombre: z.string(), cargo: z.string(), foto: z.string() })).default([]),
+      local_titulo: z.string(),
     })
     .superRefine(conAlt),
 });

@@ -652,19 +652,78 @@ collections:
         file: src/content/paginas/nosotros.json
         format: json
         fields:
-          - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
-          - { name: titulo, label: Título, widget: string }
-          - { name: presentacion, label: Presentación, widget: richtext }
+          - { name: titulo, label: Título de la portada, widget: string }
+          - { name: entradilla, label: Texto de la portada, widget: string }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha: el texto tapa la izquierda en computadora" }
+          - { name: imagen_alt, label: Texto alternativo de la portada, widget: string, required: false, hint: Obligatorio si hay foto }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: presentacion_titulo, label: "Quiénes somos: título", widget: string }
+          - { name: presentacion, label: "Quiénes somos: texto", widget: richtext }
+          - { name: presentacion_imagen, label: "Quiénes somos: foto", widget: image, required: false }
+          - { name: presentacion_imagen_alt, label: "Quiénes somos: texto alternativo de la foto", widget: string, required: false }
+          - { name: presentacion_imagen_referencia, label: "Quiénes somos: imagen de referencia", widget: boolean, required: false }
+          - { name: respaldo_titulo, label: "Respaldo: título", widget: string }
+          - name: respaldo
+            label: Registros y afiliaciones
+            label_singular: Registro
+            widget: list
+            required: false
+            hint: "Solo los que estén al día y pueda demostrar"
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: titulo, label: Nombre, widget: string }
+              - { name: texto, label: Qué significa, widget: string }
+          - { name: normas, label: Normas que siguen, widget: string, required: false }
+          - { name: hacemos_titulo, label: "Qué hacemos: título", widget: string }
+          - name: hacemos
+            label: Qué hacemos
+            label_singular: Actividad
+            widget: list
+            required: false
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: string }
+              - { name: enlace, label: Enlace, widget: string, hint: "Página de la web, por ejemplo /productos/" }
+              - { name: para, label: Quién la ve, widget: select, required: false, hint: Vacío si la ven todos, options: [{ label: Cliente final, value: final }, { label: Distribuidor, value: distribuidor }] }
+              - { name: imagen, label: Foto, widget: image }
+              - { name: imagen_alt, label: Texto alternativo, widget: string }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: principios_titulo, label: "Misión, visión y valores: título", widget: string }
           - { name: mision, label: Misión, widget: text }
           - { name: vision, label: Visión, widget: text }
           - name: valores
             label: Valores
+            label_singular: Valor
             widget: list
             min: 1
-            field: { name: valor, label: Valor, widget: string }
-          - { name: imagen, label: Imagen, widget: image, required: false }
-          - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
-          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+            fields:
+              - { name: titulo, label: Valor, widget: string }
+              - { name: texto, label: Cómo lo cumplen, widget: string, required: false }
+          - { name: historia_titulo, label: "Historia: título", widget: string }
+          - name: historia
+            label: Historia
+            label_singular: Fecha
+            widget: list
+            required: false
+            hint: "La sección aparece en la web al agregar la primera fecha"
+            fields:
+              - { name: anio, label: Año, widget: string }
+              - { name: titulo, label: Qué pasó, widget: string }
+              - { name: texto, label: Detalle, widget: string, required: false }
+          - { name: equipo_titulo, label: "Equipo: título", widget: string }
+          - name: equipo
+            label: Equipo
+            label_singular: Persona
+            widget: list
+            required: false
+            hint: "La sección aparece al agregar la primera persona. Publique solo a quien le dio permiso"
+            fields:
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: cargo, label: Cargo, widget: string }
+              - { name: foto, label: Foto, widget: image, hint: "Vertical, con la cara completa" }
+          - { name: local_titulo, label: "Local: título", widget: string }
+          - { name: seo_titulo, label: Título para Google, widget: string }
+          - { name: seo_descripcion, label: Descripción para Google, widget: text }
       - name: cotizacion
         label: Página de cotización
         file: src/content/paginas/cotizacion.json

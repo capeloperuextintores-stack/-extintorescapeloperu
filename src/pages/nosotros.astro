@@ -1,91 +1,241 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import MigasDePan from '../components/MigasDePan.astro';
 import Foto from '../components/Foto.astro';
-import FichaDatos from '../components/FichaDatos.astro';
+import Icono from '../components/Icono.astro';
+import PortadaFoto from '../components/PortadaFoto.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
+import { horasTexto } from '../lib/horario';
 import { aHtml } from '../lib/markdown';
-import { obtenerSitio } from '../lib/sitio';
+import { jsonLd, localBusiness } from '../lib/seo';
+import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
-const pagina = await getEntry('nosotros', 'nosotros');
-if (!pagina) throw new Error("Falta src/content/paginas/nosotros.json");
-const d = pagina.data;
+const d = (await getEntry('nosotros', 'nosotros'))!.data;
 const sitio = await obtenerSitio();
-const [presentacion, mision, vision] = await Promise.all(
-  [d.presentacion, d.mision, d.vision].map((t) => aHtml(t)),
-);
-const plano = d.presentacion.replace(/[*_#>`[\]]|\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-const descripcion = d.seo_descripcion ?? plano.slice(0, 155);
-const filas = [
-  { etiqueta: 'Desde', valor: String(sitio.fundacion) },
-  ...sitio.credenciales.map((c) => ({ etiqueta: 'Credencial', valor: c })),
-  { etiqueta: 'Razón social', valor: sitio.razon_social },
-  ...(sitio.ruc ? [{ etiqueta: 'RUC', valor: sitio.ruc }] : []),
-];
+const presentacion = await aHtml(d.presentacion);
+const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
+
+const local = sitio.direcciones[0];
+const cid = local.maps_url?.match(/[?&]cid=(\d+)/)?.[1];
+const mapa = local.coordenadas && `https://www.google.com/maps?${cid ? `cid=${cid}` : `q=${encodeURIComponent(local.coordenadas)}&z=17`}&hl=es&output=embed`;
+
+const { '@context': contexto, ...negocio } = localBusiness(sitio, Astro.site!.href, d.imagen);
+const ld = jsonLd({ '@context': contexto, '@type': 'AboutPage', name: d.seo_titulo, url: new URL('/nosotros/', Astro.site).href, inLanguage: 'es-PE', mainEntity: negocio });
+
+const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
+const botonClaro = `${boton} border border-borde-campo text-noche hover:border-noche hover:bg-noche hover:text-white`;
 ---
 
-<Base titulo={`Nosotros | ${sitio.nombre_comercial}`} descripcion={descripcion}>
-  <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Nosotros', href: '/nosotros/' }]} />
-  <div class="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-16">
-    <div class="lg:col-span-7">
-      <h1 class="tipo-titulo text-marca">{d.titulo}</h1>
-      <div class="prosa mt-6" set:html={presentacion} />
-      {
-        d.imagen && (
-          <Foto
-            sizes="(min-width: 1024px) 700px, 100vw"
-            src={d.imagen}
-            alt={d.imagen_alt ?? ''}
-            width="800"
-            height="600"
-            loading="lazy"
-            class="mt-8 aspect-[4/3] w-full rounded-md object-cover"
-          />
-        )
-      }
-    </div>
-    <aside class="lg:col-span-5">
-      <FichaDatos titulo="Credenciales" filas={filas} />
-    </aside>
-  </div>
-
-  <section class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-16">
-    <div class="lg:col-span-7">
-      <h2 class="tipo-seccion text-noche">Misión</h2>
-      <div class="prosa mt-4" set:html={mision} />
-    </div>
-    <div class="lg:col-span-4 lg:col-start-9">
-      <h2 class="tipo-seccion text-noche">Visión</h2>
-      <div class="prosa mt-3" set:html={vision} />
-    </div>
-  </section>
-
-  <section class="mt-16 border-t border-linea pt-8 lg:mt-24" aria-labelledby="valores">
-    <h2 id="valores" class="tipo-seccion text-noche">Valores</h2>
-    <ul class="mt-3 tipo-tarjeta flex flex-wrap">
-      {
-        d.valores.map((v, i) => (
-          <li class="flex items-center">
-            {i > 0 && <span aria-hidden="true" class="px-3 text-llama">·</span>}
-            {v}
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="mt-16 flex flex-wrap items-center gap-4 lg:mt-24">
-    <a
-      href="/cotizacion/"
-      class="sobre-marca inline-flex min-h-12 items-center rounded-md bg-accion px-6 font-semibold text-white hover:bg-accion-hover"
-    >
+<Base titulo={`${d.seo_titulo} | Capelo Perú`} descripcion={d.seo_descripcion} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+  <PortadaFoto titulo={d.titulo} texto={d.entradilla} imagen={d.imagen} imagenAlt={d.imagen_alt} migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Nosotros', href: '/nosotros/' }]} {contenedor} fundidoCorto>
+    <a href="/cotizacion/" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="cart" class="size-5" />
       Pedir cotización
     </a>
-    <a
-      href="/contacto/"
-      class="inline-flex min-h-12 items-center rounded-md border-2 border-marca px-6 font-semibold text-marca hover:bg-marca hover:text-white"
-    >
-      Contacto
+    <a href="#local" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+      <Icono name="map-pin" class="size-5" />
+      Ver el local
     </a>
-  </section>
+  </PortadaFoto>
+
+  <div data-nosotros-pagina>
+    <section aria-labelledby="quienes-somos" class:list={[contenedor, 'py-12 lg:py-16']}>
+      <TituloFuego id="quienes-somos" titulo={d.presentacion_titulo} />
+      <div class="mt-7 grid items-center gap-7 lg:mt-10 lg:grid-cols-2 lg:gap-12">
+        {d.presentacion_imagen && (
+          <Foto src={d.presentacion_imagen} alt={d.presentacion_imagen_alt ?? ''} width="1280" height="720" sizes="(width >= 64rem) 600px, 100vw" loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
+        )}
+        <div>
+          <div class="prosa" set:html={presentacion} />
+          <dl class="mt-6 grid gap-4 border-t border-linea pt-5 sm:grid-cols-2">
+            <div>
+              <dt class="text-tinta-suave">Razón social</dt>
+              <dd class="font-semibold text-noche">{sitio.razon_social}</dd>
+            </div>
+            {sitio.ruc && (
+              <div>
+                <dt class="text-tinta-suave">RUC</dt>
+                <dd class="cifras flex min-h-6 items-center gap-1 font-semibold text-noche">
+                  {sitio.ruc}
+                  <button type="button" hidden data-copiar={sitio.ruc} aria-label="Copiar el RUC" class="-my-3 grid size-11 cursor-pointer place-items-center rounded-full text-tinta-suave transition-colors duration-200 hover:bg-bruma hover:text-marca">
+                    <Icono name="copy" class="size-5" />
+                  </button>
+                </dd>
+              </div>
+            )}
+          </dl>
+          {sitio.ruc && (
+            <a href="https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp" target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">
+              Consultar el RUC en SUNAT<span class="sr-only"> (abre otra pestaña)</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {d.respaldo.length > 0 && (
+      <section aria-labelledby="respaldo" class="bg-superficie py-12 lg:py-16">
+        <div class={contenedor}>
+          <TituloFuego id="respaldo" titulo={d.respaldo_titulo} />
+          <ul role="list" class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+            {d.respaldo.map((r) => (
+              <li class="flex gap-4 lg:flex-col">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-noche text-white"><Icono name={r.icono} class="size-6" /></span>
+                <div>
+                  <h3 class="text-lg leading-snug font-bold text-balance text-noche">{r.titulo}</h3>
+                  <p class="mt-1 text-pretty text-tinta-suave">{r.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {d.normas && (
+            <p class="mt-8 flex items-start gap-3 rounded-lg bg-bruma px-5 py-4 text-pretty text-noche lg:mt-10 lg:justify-center">
+              <Icono name="shield-check" class="size-6 shrink-0 text-marca" />
+              {d.normas}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
+    {d.hacemos.length > 0 && (
+      <section aria-labelledby="que-hacemos" class:list={[contenedor, 'py-12 lg:py-16']}>
+        <TituloFuego id="que-hacemos" titulo={d.hacemos_titulo} />
+        <ul role="list" class="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 lg:mt-10 lg:grid-cols-4 lg:gap-x-6">
+          {d.hacemos.map((h) => (
+            <li data-para={h.para}>
+              <a href={h.enlace} class="group block rounded-lg">
+                <span class="block overflow-hidden rounded-lg bg-bruma">
+                  <Foto src={h.imagen} alt="" width="640" height="480" sizes="(width >= 64rem) 290px, 50vw" loading="lazy" class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-salida motion-safe:group-hover:scale-104" />
+                </span>
+                <span class="mt-3 flex items-start justify-between gap-2 text-lg leading-snug font-bold text-noche group-hover:text-marca group-hover:underline group-hover:underline-offset-4">
+                  {h.titulo}
+                  <Icono name="arrow-right" class="mt-0.5 hidden size-5 shrink-0 text-accion sm:block" />
+                </span>
+                <span class="mt-1 block text-pretty text-tinta-suave">{h.texto}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="principios" class="sobre-marca bg-noche py-12 text-white lg:py-16">
+      <div class={contenedor}>
+        <TituloFuego id="principios" titulo={d.principios_titulo} oscuro />
+        <div class="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-2 lg:gap-12">
+          {([['Misión', d.mision], ['Visión', d.vision]] as const).map(([nombre, texto]) => (
+            <div>
+              <h3 class="tipo-tarjeta text-white">{nombre}</h3>
+              <p class="mt-2 max-w-[60ch] text-lg leading-relaxed text-pretty text-white/85">{texto}</p>
+            </div>
+          ))}
+        </div>
+        <h3 class="sr-only">Valores</h3>
+        <dl class="mt-8 grid gap-x-8 gap-y-5 border-t border-white/20 pt-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+          {d.valores.map((v) => (
+            <div>
+              <dt class="text-lg font-bold text-llama">{v.titulo}</dt>
+              {v.texto && <dd class="mt-1 text-pretty text-white/85">{v.texto}</dd>}
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    {d.historia.length > 0 && (
+      <section aria-labelledby="historia" class:list={[contenedor, 'py-12 lg:py-16']}>
+        <TituloFuego id="historia" titulo={d.historia_titulo} />
+        <ol role="list" class="mx-auto mt-7 max-w-3xl divide-y divide-linea lg:mt-10">
+          {d.historia.map((h) => (
+            <li class="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[7rem_1fr]">
+              <p class="cifras text-3xl leading-none font-extrabold text-accion [font-stretch:78%]">{h.anio}</p>
+              <div>
+                <h3 class="text-lg font-bold text-noche">{h.titulo}</h3>
+                {h.texto && <p class="mt-1 text-pretty text-tinta-suave">{h.texto}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {d.equipo.length > 0 && (
+      <section aria-labelledby="equipo" class="bg-superficie py-12 lg:py-16">
+        <div class={contenedor}>
+          <TituloFuego id="equipo" titulo={d.equipo_titulo} />
+          <ul role="list" class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-8 lg:mt-10">
+            {d.equipo.map((p) => (
+              <li class="w-[calc(50%-0.75rem)] sm:w-52">
+                <Foto src={p.foto} alt="" width="416" height="520" sizes="(width >= 40rem) 208px, 50vw" loading="lazy" class="aspect-4/5 w-full rounded-lg object-cover object-top" />
+                <h3 class="mt-3 text-lg font-bold text-noche">{p.nombre}</h3>
+                <p class="text-tinta-suave">{p.cargo}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section id="local" aria-labelledby="titulo-local" class:list={[contenedor, 'scroll-mt-24 py-12 lg:py-16']}>
+      <TituloFuego id="titulo-local" titulo={d.local_titulo} />
+      <div class="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-10">
+        <div>
+          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="map-pin" class="size-6 text-accion" />Dirección</h3>
+          <p class="mt-2 text-pretty">{local.direccion}</p>
+        </div>
+        <div>
+          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="clock" class="size-6 text-accion" />Horario</h3>
+          <dl class="mt-2">
+            {sitio.horario.map((h) => (
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="text-tinta-suave">{h.dias}:</dt>
+                <dd class="cifras font-semibold">{horasTexto(h)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="phone" class="size-6 text-accion" />Teléfonos</h3>
+          <ul role="list" class="mt-1">
+            {sitio.telefonos.map((t) => (
+              <li><a href={tel(t)} class="cifras inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro"><span class="sr-only">Llamar al </span>{t}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {mapa && (
+        <div data-mapa={mapa} hidden class="mt-7 overflow-hidden rounded-lg bg-bruma">
+          <div class="flex flex-col items-center gap-4 px-5 py-6 text-center sm:flex-row sm:px-7 sm:text-left">
+            <Icono name="map-pin" class="size-9 shrink-0 text-accion" />
+            <p class="grow text-pretty">El mapa es de Google y se carga cuando usted lo abre.</p>
+            <button type="button" class={`${boton} shrink-0 cursor-pointer bg-noche text-white hover:bg-marca`}>Ver el mapa</button>
+          </div>
+        </div>
+      )}
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-noche hover:bg-noche hover:text-white`}>
+          <Icono name="whatsapp" class="size-5" />
+          WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+        </a>
+        {local.maps_url && (
+          <a href={local.maps_url} target="_blank" rel="noopener" class={botonClaro}>
+            <Icono name="navigation" class="size-5" />
+            Cómo llegar<span class="sr-only"> en Google Maps (abre otra pestaña)</span>
+          </a>
+        )}
+        <a href="/contacto/" class={botonClaro}>Contacto</a>
+        <a href="/galeria/" class={botonClaro}>Ver la galería</a>
+      </div>
+    </section>
+    <p data-copiado role="status" class="pointer-events-none fixed inset-x-4 bottom-20 z-40 mx-auto w-fit rounded-full bg-noche px-5 py-3 font-semibold text-white shadow-elevada empty:hidden"></p>
+  </div>
+
+  <script type="application/ld+json" is:inline set:html={ld} />
 </Base>
+
+<script>
+  import { prepararLocal } from '../scripts/local.ts';
+  prepararLocal(document.querySelector<HTMLElement>('[data-nosotros-pagina]')!);
+</script>

@@ -27,6 +27,7 @@ export interface SitioSeo {
   nombre_comercial: string;
   razon_social: string;
   ruc?: string;
+  fundacion?: number;
   telefonos: string[];
   correos: string[];
   direcciones: { direccion: string; maps_url?: string }[];
@@ -46,6 +47,7 @@ export function localBusiness(sitio: SitioSeo, url: string, imagen = '/logo-cape
     name: sitio.nombre_comercial,
     legalName: sitio.razon_social,
     ...(sitio.ruc && { taxID: sitio.ruc }),
+    ...(sitio.fundacion && { foundingDate: String(sitio.fundacion) }),
     url: origen + '/',
     logo: `${origen}/logo-capelo.png`,
     image: `${origen}${imagen}`,

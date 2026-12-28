@@ -1,16 +1,106 @@
 {
-  "imagen": "/images/uploads/nosotros-practica.jpg",
-  "imagen_alt": "Trabajador con casco y guantes apaga un fuego de práctica con un extintor en una planta industrial",
-  "imagen_referencia": true,
-  "seo_descripcion": "Extintores Capelo Perú: venta, recarga y mantenimiento de extintores en Independencia, Lima, desde 2007.",
-  "titulo": "Extintores desde 2007, en Independencia",
-  "presentacion": "Desde 2007 nos dedicamos a la prevención y el control de incendios: vendemos, recargamos y damos mantenimiento a extintores. Somos importadores de todo tipo de extintores y accesorios, y vendemos extintores cargados y vacíos. Trabajamos con productos que cumplen las normas vigentes y atendemos a cada cliente de forma personalizada.",
+  "seo_titulo": "Empresa de extintores en Lima desde 2007",
+  "seo_descripcion": "Conozca Extintores Capelo Perú: venta, recarga, señales y capacitación en Independencia, Lima, desde 2007. RUC 20515589873, con constancia RNP.",
+  "titulo": "Extintores desde 2007",
+  "entradilla": "Vendemos, recargamos y enseñamos a usar extintores desde Independencia, Lima.",
+  "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
+  "imagen_alt": "Instructor de Capelo Perú apaga un fuego de práctica con un extintor portátil",
+  "presentacion_titulo": "Quiénes somos",
+  "presentacion": "Desde 2007 nos dedicamos a prevenir y controlar incendios. Vendemos, recargamos y damos mantenimiento a extintores.\n\nImportamos extintores y accesorios, y los vendemos cargados y vacíos. Trabajamos con productos que cumplen las normas vigentes y atendemos a cada cliente de forma personalizada.",
+  "presentacion_imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+  "presentacion_imagen_alt": "Instructores de Capelo Perú explican el uso de extintores rodantes a un grupo de trabajadores",
+  "respaldo_titulo": "Empresa formal",
+  "respaldo": [
+    {
+      "icono": "file-text",
+      "titulo": "Registro Nacional de Proveedores",
+      "texto": "Tenemos constancia RNP, el requisito para ser proveedor del Estado."
+    },
+    {
+      "icono": "building",
+      "titulo": "Cámara de Comercio de Lima",
+      "texto": "Somos una empresa afiliada."
+    },
+    {
+      "icono": "users",
+      "titulo": "ASNEEX",
+      "texto": "Somos socios de la Asociación Nacional de Empresas de Extintores del Perú."
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Ministerio de la Producción",
+      "texto": "Somos una empresa inscrita en el ministerio."
+    }
+  ],
+  "normas": "En la recarga y el mantenimiento seguimos la norma técnica peruana NTP 350.043-1 y la NFPA 10.",
+  "hacemos_titulo": "Qué hacemos",
+  "hacemos": [
+    {
+      "titulo": "Venta de extintores",
+      "texto": "Extintores, accesorios y equipos de seguridad.",
+      "enlace": "/productos/",
+      "para": "final",
+      "imagen": "/images/uploads/nosotros-productos.jpg",
+      "imagen_alt": "Extintores de varios tipos en una mesa, junto a un trabajador que los revisa",
+      "imagen_referencia": true
+    },
+    {
+      "titulo": "Venta por mayor",
+      "texto": "Extintores vacíos, repuestos y accesorios.",
+      "enlace": "/distribuidores/",
+      "para": "distribuidor",
+      "imagen": "/images/uploads/nosotros-repuestos.jpg",
+      "imagen_alt": "Mangueras, pitones, válvulas, soportes y gabinetes para extintores",
+      "imagen_referencia": true
+    },
+    {
+      "titulo": "Recarga y mantenimiento",
+      "texto": "Revisión, limpieza, llenado y prueba de presión.",
+      "enlace": "/servicios/recarga-de-extintores/",
+      "imagen": "/images/uploads/proceso-servicio.jpg",
+      "imagen_alt": "Técnico de Capelo Perú carga un extintor en el taller",
+      "imagen_referencia": true
+    },
+    {
+      "titulo": "Señales de seguridad",
+      "texto": "Las suministramos y las instalamos en su local.",
+      "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+      "imagen": "/images/uploads/letreros-seguridad.jpg",
+      "imagen_alt": "Señales de salida, riesgo eléctrico, extintor, aforo y botiquín",
+      "imagen_referencia": true
+    },
+    {
+      "titulo": "Capacitación",
+      "texto": "Teoría y práctica con fuego real.",
+      "enlace": "/servicios/uso-y-manejo-de-extintores/",
+      "imagen": "/images/uploads/capacitacion-rodante-fuego.jpg",
+      "imagen_alt": "Un trabajador apaga una fogata de práctica con un extintor rodante"
+    }
+  ],
+  "principios_titulo": "Qué nos guía",
   "mision": "Proteger vidas y propiedades con soluciones contra incendios confiables y un servicio cercano. También le enseñamos a prevenir incendios y a usar bien un extintor.",
   "vision": "Aspiramos a ser una empresa de referencia en seguridad contra incendios en el país. Queremos cuidar la vida, los bienes y el medio ambiente, y que la comunidad esté mejor preparada ante un incendio.",
   "valores": [
-    "Profesionalismo",
-    "Puntualidad",
-    "Seguridad",
-    "Confianza"
-  ]
+    {
+      "titulo": "Profesionalismo",
+      "texto": "Revisamos cada extintor antes de recargarlo."
+    },
+    {
+      "titulo": "Puntualidad",
+      "texto": "Coordinamos con usted el recojo y la entrega."
+    },
+    {
+      "titulo": "Seguridad",
+      "texto": "Le prestamos extintores mientras recargamos los suyos."
+    },
+    {
+      "titulo": "Confianza",
+      "texto": "Cada equipo vuelve con su etiqueta de servicio."
+    }
+  ],
+  "historia_titulo": "Nuestra historia",
+  "historia": [],
+  "equipo_titulo": "Nuestro equipo",
+  "equipo": [],
+  "local_titulo": "Visite nuestro local"
 }
