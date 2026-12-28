@@ -141,6 +141,7 @@ if (raiz) {
   una('form').addEventListener('submit', (e) => {
     e.preventDefault();
     buscar.blur(); // cierra el teclado del celular y deja ver los resultados
+    raiz.scrollIntoView();
   });
   raiz.querySelector('[data-ver-todas]')?.addEventListener('click', () => {
     buscar.value = '';
@@ -156,6 +157,7 @@ if (raiz) {
       buscar.value = a.dataset.busqueda;
       cargarIndice();
       cambiar();
+      raiz.scrollIntoView();
       return;
     }
     guardar();
@@ -178,6 +180,9 @@ if (raiz) {
   // Al volver a la página el navegador repone los campos: manda la dirección.
   addEventListener('pageshow', deLaUrl);
   deLaUrl();
+  // Un enlace con búsqueda o página lleva a los resultados, no a la portada. Al volver atrás manda el navegador.
+  const entrada = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (/[?&](q|pagina)=/.test(location.search) && entrada?.type === 'navigate') raiz.scrollIntoView({ behavior: 'instant' });
   // En celular, el tema elegido puede quedar fuera de la fila.
   const actual = una('[data-tema][aria-current]');
   const fila = actual?.closest('ul');

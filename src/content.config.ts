@@ -454,6 +454,9 @@ const paginaBlog = defineCollection({
     seo_descripcion: z.string(),
     titulo: z.string(),
     entradilla: z.string(),
+    // De la portada: sale también en la página de cada tema.
+    imagen: opc(z.string()),
+    imagen_alt: opc(z.string()),
     // Las tres del comienzo, en orden.
     portada: z.array(reference('blog')).max(3).default([]),
     busquedas: z.array(z.string().max(24)).max(6).default([]),

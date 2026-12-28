@@ -1,4 +1,4 @@
-// Crea las copias WebP (640 y 1280 px; también 960 para las del blog y la portada de la galería, y 960 y 1920 para las heroe-) de las fotos subidas. `npm run build` lo ejecuta solo.
+// Crea las copias WebP (640 y 1280 px; también 960 para las del blog y las portadas del blog y de la galería, y 960 y 1920 para las heroe-) de las fotos subidas. `npm run build` lo ejecuta solo.
 import { readFile, readdir, rm, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
@@ -20,10 +20,10 @@ for (const f of archivos.filter(esHeroe)) {
     else await rm(origen.replace(/\.\w+$/, `-${ancho}.webp`), { force: true });
   }
 }
-// Fotos principales del blog y portada de la galería: en el celular la de 640 no alcanza y la de 1280 pesa de más.
+// Fotos principales del blog, y portadas del blog y de la galería: en el celular la de 640 no alcanza y la de 1280 pesa de más.
 const guias = 'src/content/blog';
 const paginas = (await readdir(guias)).filter((n) => n.endsWith('.json')).map((f) => join(guias, f));
-for (const f of [...paginas, 'src/content/paginas/galeria.json']) {
+for (const f of [...paginas, 'src/content/paginas/blog.json', 'src/content/paginas/galeria.json']) {
   const { imagen } = JSON.parse(await readFile(f, 'utf8'));
   if (!/\.(jpe?g|png)$/i.test(imagen ?? '')) continue;
   const origen = join('public', decodeURI(imagen));

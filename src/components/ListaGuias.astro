@@ -18,16 +18,17 @@ const sitio = await obtenerSitio();
 /** Guías por página, además de las tres de la portada: doce llenan filas de dos y de tres. */
 const porPagina = 12;
 const portada = !tema && posts.length >= 3;
+// «#guias»: al cambiar de tema se llega a la lista, sin volver a pasar por la portada.
 const temas = [
-  { texto: 'Todas', href: '/blog/', n: todas.length, actual: !tema },
-  ...TEMAS.map((t) => ({ texto: t as string, href: rutaTema(t), n: todas.filter((p) => p.data.tema === t).length, actual: t === tema })).filter((t) => t.n),
+  { texto: 'Todas', href: '/blog/#guias', n: todas.length, actual: !tema },
+  ...TEMAS.map((t) => ({ texto: t as string, href: `${rutaTema(t)}#guias`, n: todas.filter((p) => p.data.tema === t).length, actual: t === tema })).filter((t) => t.n),
 ];
 const boton =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-borde-campo bg-superficie px-3 font-semibold tabular-nums transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white';
 const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-full bg-marca px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca-oscuro';
 ---
 
-<div data-lista={porPagina} data-en-tema={tema && ''} data-con-portada={portada ? '' : undefined} class="scroll-mt-24">
+<div id="guias" data-lista={porPagina} data-en-tema={tema && ''} data-con-portada={portada ? '' : undefined} class="scroll-mt-24">
   {/* Si la dirección trae una búsqueda o una página, la lista espera al código: así no se ve entera un instante. */}
   <script is:inline>if (/[?&](q|pagina)=/.test(location.search)) document.currentScript.parentElement.dataset.espera = '';</script>
   <div data-filtro class="mt-5 flex flex-col gap-x-6 gap-y-1 sm:gap-y-2 lg:flex-row lg:items-center">
@@ -71,7 +72,7 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
     <p data-vacio-texto class="tipo-tarjeta text-tinta" />
     <p class="mt-1 text-tinta-suave">Pruebe con otra palabra o pregúntenos directamente.</p>
     <div class="mt-4 flex flex-wrap gap-3">
-      {tema ? <a data-todo-el-blog href="/blog/" class={botonVacio}>Buscar en todo el blog</a> : <button type="button" data-ver-todas class={botonVacio}>Ver todas las guías</button>}
+      {tema ? <a data-todo-el-blog href="/blog/#guias" class={botonVacio}>Buscar en todo el blog</a> : <button type="button" data-ver-todas class={botonVacio}>Ver todas las guías</button>}
       <a data-preguntar href={enlaceWhatsApp(sitio.whatsapp, 'Hola')} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo px-6 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
         <Icono name="whatsapp" class="size-5" />
         Preguntar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
@@ -90,7 +91,7 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
           (i === 1 || i === 2) && 'lg:group-data-portada/lista:col-span-5',
         ]}
       >
-        <TarjetaGuia post={p} puesto={!portada ? undefined : i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} primera={i === 0} />
+        <TarjetaGuia post={p} puesto={!portada ? undefined : i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} />
       </li>
     ))}
   </ul>

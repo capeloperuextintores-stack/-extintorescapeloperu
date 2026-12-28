@@ -8,12 +8,10 @@ interface Props {
   post: CollectionEntry<'blog'>;
   /** Puesto en la portada del blog; solo cambia algo mientras la lista tiene `data-portada`. */
   puesto?: 'principal' | 'lado';
-  /** La primera de la página no espera para cargar su foto. */
-  primera?: boolean;
   /** h3 cuando la lista ya va bajo un h2. */
   titulo?: 'h2' | 'h3';
 }
-const { post, puesto, primera = false, titulo: Titulo = 'h2' } = Astro.props;
+const { post, puesto, titulo: Titulo = 'h2' } = Astro.props;
 const d = post.data;
 const principal = puesto === 'principal';
 const lado = puesto === 'lado';
@@ -33,8 +31,7 @@ const lado = puesto === 'lado';
       alt={d.imagen_alt ?? ''}
       width="1280"
       height="720"
-      loading={primera || principal ? 'eager' : 'lazy'}
-      fetchpriority={primera || principal ? 'high' : undefined}
+      loading={principal ? 'eager' : 'lazy'}
       style={estiloFoco(d.imagen_foco)}
       sizes={principal ? '(min-width: 80rem) 710px, (min-width: 64rem) 57vw, calc(100vw - 3rem)' : '(min-width: 80rem) 400px, (min-width: 40rem) 50vw, 8rem'}
       class:list={['foto aspect-video w-full object-cover', principal && 'lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:min-h-80 lg:group-data-portada/lista:flex-1 lg:group-data-portada/lista:basis-80', lado && 'lg:group-data-portada/lista:absolute lg:group-data-portada/lista:inset-y-0 lg:group-data-portada/lista:left-0 lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full lg:group-data-portada/lista:w-2/5']}

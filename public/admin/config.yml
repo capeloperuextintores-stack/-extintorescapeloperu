@@ -710,6 +710,8 @@ collections:
         fields:
           - { name: titulo, label: Título, widget: string }
           - { name: entradilla, label: Texto de presentación, widget: string }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Sale en el blog y en cada tema. Horizontal, 1280×720 px o más, con lo importante a la derecha: el texto tapa la izquierda en computadora" }
+          - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
           - { name: portada, label: Guías del comienzo, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 3, required: false, hint: "Tres, en orden: la primera sale grande" }
           - { name: busquedas, label: Búsquedas frecuentes, label_singular: Búsqueda, widget: list, max: 6, required: false, field: { name: busqueda, label: Palabras, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] } }
           - { name: accesos_titulo, label: Título de los accesos, widget: string, required: false }
