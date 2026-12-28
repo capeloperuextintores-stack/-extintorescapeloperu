@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Buckeye de CO2 de 20 libras, con certificación UL",
+  "titulo_corto": "Buckeye 20 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-bc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye 20CD de CO2 de 20 libras, para fuegos B y C. Con certificación UL.",
+  "imagen": "/images/uploads/co2-ul-buckeye-20-lb.jpg",
+  "imagen_alt": "Extintor Buckeye de CO2 de 20 libras, rojo, con manguera y corneta de descarga negras",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "20CD"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "20 libras (9.07 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono (CO2)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-30 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "20 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "1.2 a 2.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "68.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "33 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "22.2 kg"
+    }
+  ],
+  "orden": 4,
+  "en_menu": false
+}

@@ -1,0 +1,43 @@
+{
+  "titulo": "Triángulo de seguridad con signo de exclamación",
+  "titulo_corto": "Triángulo con exclamación",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Triángulo rojo reflectivo con signo de exclamación al centro y pie de apoyo.",
+  "imagen": "/images/uploads/pareja-triangulo-con-exclamacion.jpg",
+  "imagen_alt": "Triángulo rojo reflectivo con signo de exclamación al centro y pie metálico",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo reflectivo con borde blanco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diseño",
+      "valor": "Signo de exclamación reflectivo al centro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Soporte",
+      "valor": "Pie de apoyo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Advertir de un vehículo detenido o de un peligro en la vía"
+    },
+    {
+      "grupo": "",
+      "nombre": "Medidas",
+      "valor": "Se confirman al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 13
+}

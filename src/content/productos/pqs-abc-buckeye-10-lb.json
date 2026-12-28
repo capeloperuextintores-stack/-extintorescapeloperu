@@ -1,0 +1,100 @@
+{
+  "titulo": "Extintor Buckeye PQS ABC de 10 libras, con certificación UL",
+  "titulo_corto": "Buckeye 10 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye de polvo químico seco de 10 libras, para fuegos A, B y C. Con certificación UL.",
+  "imagen": "/images/uploads/pqs-abc-buckeye-10-lb.jpg",
+  "imagen_alt": "Extintor rojo Buckeye de polvo químico seco ABC de 10 libras, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "11340"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "10 libras (4.5 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 4-A:80-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-54 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "22 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "4.6 a 6.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "53.3 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "19.7 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "8.3 kg con empaque"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}

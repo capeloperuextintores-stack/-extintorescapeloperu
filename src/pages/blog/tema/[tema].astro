@@ -1,0 +1,45 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import MigasDePan from '../../../components/MigasDePan.astro';
+import ListaGuias from '../../../components/ListaGuias.astro';
+import { ancla, publicado, recientes, rutaTema, TEMAS, tituloPagina } from '../../../lib/blog';
+import { jsonLd } from '../../../lib/seo';
+import { obtenerSitio } from '../../../lib/sitio';
+
+export async function getStaticPaths() {
+  const todas = recientes(await getCollection('blog', ({ data }) => publicado(data)));
+  return TEMAS.map((tema) => ({ params: { tema: ancla(tema) }, props: { tema, todas, posts: todas.filter((p) => p.data.tema === tema) } })).filter((t) => t.props.posts.length);
+}
+interface Props {
+  tema: string;
+  todas: CollectionEntry<'blog'>[];
+  posts: CollectionEntry<'blog'>[];
+}
+const { tema, todas, posts } = Astro.props;
+const sitio = await obtenerSitio();
+const textos = (await getEntry('paginaBlog', 'blog'))?.data.temas.find((t) => t.tema === tema);
+const titulo = textos?.titulo ?? tema;
+const descripcion = textos?.descripcion ?? `Guías de ${sitio.nombre_comercial} sobre ${tema.toLowerCase()}.`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: titulo,
+  description: descripcion,
+  url: new URL(rutaTema(tema), Astro.site).href,
+  inLanguage: 'es-PE',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: posts.map(({ id, data }, i) => ({ '@type': 'ListItem', position: i + 1, name: data.titulo, url: new URL(`/blog/${id}/`, Astro.site).href })),
+  },
+};
+---
+
+<Base titulo={tituloPagina(titulo, sitio.nombre_comercial)} {descripcion} imagen={posts[0].data.imagen} imagenAlt={posts[0].data.imagen_alt}>
+  <div class="-mt-10"><MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }, { texto: tema, href: rutaTema(tema) }]} /></div>
+  <h1 class="titulo-blog mt-1 text-marca sm:mt-2">{titulo}</h1>
+  <p class="tipo-entradilla mt-2">{descripcion}</p>
+  <ListaGuias {posts} {todas} {tema} />
+  <script type="application/ld+json" is:inline set:html={jsonLd(ld)} />
+</Base>

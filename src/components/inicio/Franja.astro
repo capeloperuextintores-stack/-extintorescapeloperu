@@ -1,32 +1,476 @@
 ---
-// Solo valores calculados en el build y las normas con las que trabaja la empresa.
+// La empresa en cifras. Cada cifra es una pestaña que enseña lo que cuenta; todas se calculan en el build.
+// Avanza sola mientras está a la vista, con botón de pausa.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
+import Icono from '../Icono.astro';
+import ImagenTarjeta from '../ImagenTarjeta.astro';
+import { modelosPorFamilia, ordenar, productosPortada, sinModelos } from '../../lib/catalogo';
+import { primerosPorPublico, type Publico } from '../../lib/publico';
+
 interface Props {
   fundacion: number;
-  productos: number;
-  servicios: number;
-  categorias: number;
+  marcas: CollectionEntry<'inicio'>['data']['marcas'];
 }
-const { fundacion, productos, servicios, categorias } = Astro.props;
-const datos = [
-  { valor: new Date().getFullYear() - fundacion, texto: `años desde ${fundacion}` },
-  { valor: productos, texto: 'productos en catálogo' },
-  { valor: categorias, texto: 'categorías de productos' },
-  { valor: servicios, texto: 'servicios' },
+const { fundacion, marcas } = Astro.props;
+const todos = await getCollection('productos');
+// Una familia no es un producto: cuentan sus modelos.
+const familias = modelosPorFamilia(todos);
+const productos = todos.filter((p) => !familias.has(p.id));
+const generales = sinModelos(todos);
+const anios = new Date().getFullYear() - fundacion;
+const servicios = ordenar(await getCollection('servicios'));
+
+interface Ficha { titulo: string; dato?: string; href: string; imagen?: string; contener?: boolean; para?: Publico }
+interface Cifra { id: string; icono: ComponentProps<typeof Icono>['name']; valor: number; texto: string; fichas: Ficha[]; enlace: { texto: string; href: string } }
+const cifras: Cifra[] = [
+  {
+    id: 'productos',
+    icono: 'package',
+    valor: productos.length,
+    texto: 'productos',
+    fichas: primerosPorPublico(productosPortada(generales, generales.length), 6).map(({ item: p, para }) => {
+      const n = familias.get(p.id)?.length ?? 0;
+      return {
+        titulo: p.data.titulo_tarjeta ?? p.data.titulo_corto ?? p.data.titulo,
+        dato: n > 1 ? `${n} modelos` : undefined,
+        href: `/productos/${p.data.categoria.id}/${p.id}/`,
+        imagen: p.data.imagen,
+        contener: true,
+        para,
+      };
+    }),
+    enlace: { texto: 'Ver todo el catálogo', href: '/productos/' },
+  },
+  {
+    id: 'marcas',
+    icono: 'badge-check',
+    valor: marcas.length,
+    texto: 'marcas',
+    fichas: marcas.filter((m) => m.logo).slice(0, 6).map((m) => ({
+      titulo: m.nombre,
+      dato: m.rubro === 'Marca' ? undefined : m.rubro,
+      href: m.enlace ?? '#marcas',
+      imagen: m.logo,
+      contener: true,
+    })),
+    enlace: { texto: `Ver las ${marcas.length} marcas`, href: '#marcas' },
+  },
+  {
+    id: 'servicios',
+    icono: 'wrench',
+    valor: servicios.length,
+    texto: 'servicios',
+    fichas: servicios.map((s) => ({
+      titulo: s.data.titulo_corto ?? s.data.titulo,
+      dato: s.data.grupo,
+      href: `/servicios/${s.id}/`,
+      imagen: s.data.imagen,
+    })),
+    enlace: { texto: 'Ver los servicios', href: '/servicios/' },
+  },
+  {
+    id: 'anios',
+    icono: 'clock',
+    valor: anios,
+    texto: 'años de experiencia',
+    fichas: [],
+    enlace: { texto: 'Conozca la empresa', href: '/nosotros/' },
+  },
+];
+const mando = 'grid size-11 cursor-pointer place-items-center rounded-full border border-white/40 transition-colors hover:border-white hover:bg-white hover:text-noche active:scale-95';
+const normas = [
+  { nombre: 'NTP 350.043-1', texto: 'La norma peruana para inspección, mantenimiento, recarga y prueba hidrostática de extintores portátiles.' },
+  { nombre: 'NFPA 10', texto: 'La norma internacional para extintores portátiles contra incendios.' },
 ];
 ---
 
-<section class="bg-noche py-10 text-white" aria-label="La empresa en datos">
+<section class="sobre-marca bg-noche py-8 text-white lg:py-10" aria-label="La empresa en cifras" data-cifras>
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <ul role="list" class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+    <div role="tablist" aria-label="Elegir una cifra" class="cifras-barra relative grid grid-cols-4 gap-x-(--hueco) border-b border-white/20">
       {
-        datos.map((d) => (
-          <li>
-            <strong class="tipo-display cifras block text-[clamp(3.5rem,6vw,5.375rem)]!">{d.valor}</strong>
-            <span class="mt-2 block text-white/80">{d.texto}</span>
-          </li>
+        cifras.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cifra-${c.id}`}
+            aria-controls={`cifra-${c.id}-panel`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="cifra flex min-w-0 cursor-pointer flex-col pb-4 text-left"
+          >
+            <span class="sr-only">{c.valor} {c.texto}</span>
+            <span aria-hidden="true" class="cifra-numero cifras">
+              {[...String(c.valor)].map((d, k) => (
+                <span class="cifra-hueco">
+                  <span class="cifra-rueda" style={`--d:${d};--k:${k}`}>{[...'0123456789'].map((n) => <span>{n}</span>)}</span>
+                </span>
+              ))}
+            </span>
+            <span aria-hidden="true" class="cifra-texto">
+              <Icono name={c.icono} class="cifra-icono size-5 shrink-0 max-sm:hidden" />
+              {c.texto}
+            </span>
+          </button>
         ))
       }
-    </ul>
-    <p class="mt-8 border-t border-white/20 pt-4 font-semibold">Trabajamos con la NTP 350.043 y la NFPA 10</p>
+      <span aria-hidden="true" class="cifra-marca"><span data-avance></span></span>
+    </div>
+
+    <div class="mt-6 grid">
+      <div class="relative z-10 col-start-1 row-start-1 mr-14 flex gap-2 self-end justify-self-end 2xl:mr-0">
+        <button type="button" data-cifras-paso="-1" aria-label="Cifra anterior" class={`${mando} max-sm:hidden`}>
+          <Icono name="chevron-left" class="size-5" />
+        </button>
+        <button type="button" data-cifras-pausa aria-pressed="false" aria-label="Pausar el avance de las cifras" class={`${mando} group/pausa motion-reduce:hidden`}>
+          <Icono name="pause" class="size-5 group-aria-pressed/pausa:hidden" />
+          <Icono name="play" class="hidden size-5 group-aria-pressed/pausa:block" />
+        </button>
+        <button type="button" data-cifras-paso="1" aria-label="Cifra siguiente" class={`${mando} max-sm:hidden`}>
+          <Icono name="chevron-right" class="size-5" />
+        </button>
+      </div>
+      {
+        cifras.map((c, i) => (
+          <div role="tabpanel" id={`cifra-${c.id}-panel`} aria-labelledby={`cifra-${c.id}`} data-activo={i === 0 ? '' : undefined} class="cifra-panel col-start-1 row-start-1 flex min-w-0 flex-col">
+            {c.fichas.length > 0 ? (
+              <ul role="list" class="cifra-fila mb-3">
+                {c.fichas.map((f, k) => (
+                  <li data-para={f.para} class="cifra-pieza group relative" style={`--k:${k}`}>
+                    <span aria-hidden="true" class="cifra-ir"><Icono name="arrow-right" class="size-5" /></span>
+                    <ImagenTarjeta imagen={f.imagen} titulo={f.titulo} proporcion="4/3" ajuste={f.contener ? 'contain' : 'cover'} sizes="(min-width: 1024px) 300px, 60vw" class:list={['cifra-foto h-36 w-full rounded-md lg:h-40', f.contener && '[&_img]:p-3!']} />
+                    <a href={f.href} class="enlace-estirado mt-3 block leading-snug font-semibold underline-offset-4 group-hover:underline">{f.titulo}</a>
+                    {f.dato && <span class="cifras block text-base text-white/75">{f.dato}</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="mb-3 grid grow gap-x-10 gap-y-5 md:grid-cols-[5fr_6fr] md:items-center">
+                <div class="cifra-pieza" style="--k:0">
+                  <p class="cifra-frase">{anios} años de experiencia en protección contra incendios</p>
+                  <p class="mt-3 text-white/80 max-sm:mt-1">Desde {fundacion}, en Independencia, Lima.</p>
+                </div>
+                <ul role="list" class="grid gap-5">
+                  {normas.map((n, k) => (
+                    <li class="cifra-pieza flex gap-4" style={`--k:${k + 1}`}>
+                      <Icono name="shield-check" class="mt-0.5 size-7 shrink-0 text-llama" />
+                      <p>
+                        <strong class="block text-lg leading-snug">Trabajamos con la {n.nombre}</strong>
+                        <span class="text-white/80 max-sm:hidden">{n.texto}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <a href={c.enlace.href} class="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-semibold underline underline-offset-4 hover:decoration-2">
+              {c.enlace.texto}
+              <Icono name="arrow-right" class="size-5" />
+            </a>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>
+
+<style>
+  [data-cifras] {
+    --hueco: 0.5rem;
+  }
+  .cifra {
+    color: rgb(255 255 255 / 0.7);
+    transition: color 200ms;
+  }
+  .cifra-numero {
+    transform-origin: left bottom;
+    scale: 0.6;
+    transition: scale 450ms var(--ease-salida);
+  }
+  .cifra:hover .cifra-numero {
+    scale: 0.68;
+  }
+  .cifra[aria-selected='true'] .cifra-numero {
+    scale: 1;
+  }
+  /* La barra se agarra: al arrastrar, la línea sigue al dedo o al ratón. */
+  .cifras-barra {
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .cifras-barra[data-arrastra],
+  .cifras-barra[data-arrastra] .cifra {
+    cursor: grabbing;
+  }
+  .cifras-barra[data-arrastra] .cifra-marca {
+    transition: none;
+  }
+  .cifra :global(.cifra-icono) {
+    transition: color 200ms;
+  }
+  .cifra[aria-selected='true'] :global(.cifra-icono) {
+    color: var(--color-llama);
+  }
+  .cifra:hover,
+  .cifra[aria-selected='true'] {
+    color: #fff;
+  }
+  .cifra-numero {
+    display: flex;
+    font-size: clamp(3.1rem, 2.4rem + 3.2vw, 6rem);
+    font-stretch: 72%;
+    font-weight: 850;
+    line-height: 1;
+  }
+  .cifra-hueco {
+    display: block;
+    height: 1em;
+    overflow: clip;
+  }
+  .cifra-rueda {
+    display: block;
+    translate: 0 calc(var(--d) * -1em);
+    transition: translate 800ms var(--ease-salida) calc(var(--k) * 60ms);
+  }
+  .cifra-rueda > span {
+    display: block;
+    height: 1em;
+  }
+  /* A cero y sin animar: al quitarla, las ruedas giran hasta su cifra. */
+  .cifra-a-cero .cifra-rueda {
+    translate: 0 0;
+    transition: none;
+  }
+  .cifra-texto {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-stretch: 75%;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .cifra-marca {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: calc((100% - 3 * var(--hueco)) / 4);
+    height: 3px;
+    background: rgb(255 255 255 / 0.35);
+    translate: calc(var(--i, 0) * (100% + var(--hueco))) 0;
+    transition: translate 350ms var(--ease-salida);
+  }
+
+  /* Se llena mientras corre el tiempo de cada cifra. */
+  .cifra-marca > span {
+    display: block;
+    height: 100%;
+    background: var(--color-accion);
+    transform-origin: left;
+  }
+
+  .cifra-panel:not([data-activo]) {
+    visibility: hidden;
+  }
+  .cifra-pieza {
+    transition:
+      opacity 450ms var(--ease-salida) calc(var(--k) * 45ms),
+      translate 600ms var(--ease-salida) calc(var(--k) * 45ms);
+  }
+  .cifra-panel:not([data-activo]) .cifra-pieza {
+    opacity: 0;
+    translate: 1.25rem 0;
+    transition: none;
+  }
+  .cifra-ir {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-accion);
+    opacity: 0;
+    translate: -0.5rem 0;
+    transition:
+      opacity 200ms,
+      translate 350ms var(--ease-salida);
+  }
+  .cifra-pieza :global(.cifra-foto) {
+    transition: translate 350ms var(--ease-salida);
+  }
+  .cifra-pieza:is(:hover, :focus-within) .cifra-ir {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .cifra-pieza:is(:hover, :focus-within) :is(:global(.cifra-foto), .cifra-ir) {
+    translate: 0 -0.25rem;
+  }
+  .cifra-frase {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  /* En celular y tablet las fichas se deslizan con el dedo; en computadora caben todas. */
+  .cifra-fila {
+    display: grid;
+    grid-auto-columns: 11.5rem;
+    grid-auto-flow: column;
+    gap: 0.875rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .cifra-fila > li {
+    scroll-snap-align: start;
+  }
+  @media (width >= 40rem) {
+    [data-cifras] {
+      --hueco: 0.75rem;
+    }
+    .cifra-texto {
+      font-stretch: 87.5%;
+    }
+    .cifra-fila {
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      scroll-padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .cifra-fila {
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cifra-rueda,
+    .cifra-marca,
+    .cifra-numero,
+    .cifra-ir,
+    .cifra-pieza,
+    .cifra-pieza :global(.cifra-foto) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { pestanasApiladas } from '../../lib/pestanas';
+
+  const raiz = document.querySelector<HTMLElement>('[data-cifras]');
+  if (raiz) {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lista = raiz.querySelector<HTMLElement>('[role="tablist"]')!;
+    const cifras = [...raiz.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-cifras-pausa]')!;
+    // La línea roja es el reloj: al llenarse, pasa a la cifra siguiente.
+    const reloj = quieto ? undefined : raiz.querySelector('[data-avance]')!.animate({ transform: ['scaleX(0)', 'none'] }, 3500);
+    reloj?.pause();
+
+    let visible = false;
+    let leyendo = false;
+    const pausada = () => pausa.getAttribute('aria-pressed') === 'true';
+    const revisar = () => {
+      if (!reloj) return;
+      if (visible && !leyendo && !pausada() && !raiz.querySelector(':focus-visible')) reloj.play();
+      else if (reloj.playState === 'running') reloj.pause();
+    };
+    const pausar = (si: boolean) => {
+      pausa.setAttribute('aria-pressed', String(si));
+      revisar();
+    };
+
+    const { ir } = pestanasApiladas(raiz, (i) => {
+      lista.style.setProperty('--i', String(i));
+      const c = cifras[i];
+      c.classList.add('cifra-a-cero');
+      void c.offsetWidth; // aplica el cero antes de girar
+      c.classList.remove('cifra-a-cero');
+      if (reloj) reloj.currentTime = 0;
+      revisar();
+    });
+    // De la última pasa a la primera, y al revés.
+    const mover = (paso: number) => ir((cifras.findIndex((c) => c.ariaSelected === 'true') + paso + cifras.length) % cifras.length);
+    reloj?.addEventListener('finish', () => mover(1));
+
+    pausa.addEventListener('click', () => pausar(!pausada()));
+    raiz.querySelectorAll<HTMLElement>('[data-cifras-paso]').forEach((b) => b.addEventListener('click', () => mover(Number(b.dataset.cifrasPaso))));
+    // Con el ratón basta pasar por una cifra; la espera evita saltos al cruzar la barra.
+    let cruce = 0;
+    cifras.forEach((c, i) => {
+      c.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && c.ariaSelected !== 'true') cruce = window.setTimeout(ir, 120, i);
+      });
+      c.addEventListener('pointerleave', () => clearTimeout(cruce));
+      c.addEventListener('click', () => clearTimeout(cruce));
+    });
+    // Se detiene mientras se mira una ficha con el ratón; en el celular, hasta 4 s después de tocar o deslizar las fotos.
+    let espera = 0;
+    // Agarrar la barra y arrastrar: se elige la cifra por la que se pasa.
+    let agarre: number | null = null;
+    lista.addEventListener('pointerdown', (e) => e.button === 0 && (agarre = e.clientX));
+    lista.addEventListener('pointermove', (e) => {
+      if (agarre === null) return;
+      if (!lista.hasPointerCapture(e.pointerId)) {
+        if (Math.abs(e.clientX - agarre) < 8) return;
+        lista.setPointerCapture(e.pointerId);
+        lista.toggleAttribute('data-arrastra', true);
+        leyendo = true;
+        revisar();
+      }
+      const caja = lista.getBoundingClientRect();
+      const lugar = Math.min(Math.max(((e.clientX - caja.left) / caja.width) * cifras.length, 0), cifras.length - 0.01);
+      if (cifras[Math.floor(lugar)].ariaSelected !== 'true') ir(Math.floor(lugar));
+      lista.style.setProperty('--i', String(Math.min(Math.max(lugar - 0.5, 0), cifras.length - 1)));
+    });
+    const soltar = () => {
+      agarre = null;
+      if (!lista.hasAttribute('data-arrastra')) return;
+      lista.removeAttribute('data-arrastra');
+      lista.style.setProperty('--i', String(cifras.findIndex((c) => c.ariaSelected === 'true')));
+      leyendo = false;
+      revisar();
+    };
+    addEventListener('pointerup', soltar);
+    addEventListener('pointercancel', soltar);
+    const tocar = () => {
+      clearTimeout(espera);
+      leyendo = true;
+      espera = window.setTimeout(() => ((leyendo = false), revisar()), 4000);
+      revisar();
+    };
+    raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((panel) => {
+      panel.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ((leyendo = true), revisar()));
+      panel.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ((leyendo = false), revisar()));
+      panel.addEventListener('pointerdown', (e) => e.pointerType !== 'mouse' && tocar());
+      panel.querySelector('ul')?.addEventListener('scroll', () => leyendo && tocar(), { passive: true });
+    });
+    raiz.addEventListener('focusin', revisar);
+    raiz.addEventListener('focusout', () => setTimeout(revisar));
+
+    // La primera vez, las cifras giran cuando la barra entra en pantalla.
+    if (!quieto) cifras.forEach((c) => c.classList.add('cifra-a-cero'));
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible) cifras.forEach((c, i) => setTimeout(() => c.classList.remove('cifra-a-cero'), i * 120));
+        revisar();
+      },
+      { threshold: 0.4 },
+    ).observe(raiz);
+  }
+</script>

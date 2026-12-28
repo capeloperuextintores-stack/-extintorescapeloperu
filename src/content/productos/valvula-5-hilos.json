@@ -1,0 +1,49 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Válvula ergonómica para extintor PQS ABC, manija roja, 5 hilos, M30-M16",
+  "titulo_corto": "Válvula 5 hilos M30-M16",
+  "familia": "valvulas-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Válvula ergonómica de 5 hilos: rosca M30 al cilindro y M16 a la manguera. Para extintores PQS de 2 kg.",
+  "imagen": "/images/uploads/valvula-5-hilos-m30.jpg",
+  "imagen_alt": "Válvula ergonómica de 5 hilos con manija roja, cuerpo cromado, pasador y precinto rojo",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Rosca al cilindro",
+      "valor": "M30"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca de la manguera",
+      "valor": "M16"
+    },
+    {
+      "grupo": "",
+      "nombre": "Hilos",
+      "valor": "5"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja, ergonómica"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "PQS ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores compatibles",
+      "valor": "2 kg"
+    }
+  ],
+  "orden": 1,
+  "imagen_referencia": false,
+  "en_menu": false,
+  "titulo_tarjeta": "Válvula ergonómica M30-M16, 5 hilos"
+}

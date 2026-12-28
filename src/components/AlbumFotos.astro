@@ -1,0 +1,43 @@
+---
+import Foto from './Foto.astro';
+import { mosaico } from '../lib/mosaico';
+
+/** Mosaico de fotos; cada una se amplía en VisorFotos. Sin JavaScript, el enlace abre la imagen. */
+interface Props {
+  fotos: { imagen: string; alt: string; pie?: string }[];
+}
+const { fotos } = Astro.props;
+const columnas = mosaico(fotos.length);
+const ancho: Record<number, string> = { 2: 'lg:col-span-2', 3: 'lg:col-span-3', 6: 'lg:col-span-6' };
+---
+
+<ul class="mt-6 grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-3 lg:grid-cols-6" data-album>
+  {
+    fotos.map((f, i) => (
+      <li class:list={[ancho[columnas[i]], i === 0 && fotos.length % 2 === 1 && 'max-lg:col-span-2']}>
+        <a
+          href={f.imagen}
+          data-pie={f.pie}
+          class="group relative block aspect-video overflow-hidden rounded-md bg-noche focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+        >
+          <Foto
+            sizes={`(width >= 64rem) ${columnas[i] === 2 ? 400 : columnas[i] === 3 ? 600 : 1200}px, 50vw`}
+            src={f.imagen}
+            alt={f.alt}
+            width="1280"
+            height="720"
+            loading="lazy"
+            class="size-full object-cover duration-500 ease-salida motion-safe:transition-transform motion-safe:group-hover:scale-[1.04]"
+          />
+          {f.pie && (
+            <span class="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-noche to-transparent px-4 pt-8 pb-2 leading-snug font-semibold text-white sm:block" aria-hidden="true">
+              {f.pie}
+            </span>
+          )}
+        </a>
+        {/* En celular la foto es chica: el rótulo va debajo para no taparla. */}
+        {f.pie && <p class="mt-1 leading-snug font-medium sm:hidden" aria-hidden="true">{f.pie}</p>}
+      </li>
+    ))
+  }
+</ul>

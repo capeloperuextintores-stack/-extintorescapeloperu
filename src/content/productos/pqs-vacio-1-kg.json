@@ -1,0 +1,80 @@
+{
+  "titulo": "Extintor PQS vacío de 1 kg, con soporte de pared",
+  "titulo_corto": "PQS vacío 1 kg",
+  "titulo_distribuidor": "Extintor PQS vacío de 1 kg, incluye accesorios",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-vacio",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Extintor PQS de 1 kg, vacío y sin manguera, para recargar y vender. Incluye boquilla, manómetro y soporte de pared.",
+  "imagen": "/images/uploads/pqs-vacio-1-kg.jpg",
+  "imagen_alt": "Extintor rojo vacío de 1 kg con boquilla blanca, manómetro y soporte amarillo",
+  "imagen_referencia": false,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "1 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Válvula, manómetro, boquilla y soporte de pared"
+    },
+    {
+      "grupo": "",
+      "nombre": "Se carga con",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Propulsor para la recarga",
+      "valor": "Nitrógeno seco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de trabajo",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de ensayo",
+      "valor": "600 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero carbono #45 de 1.6 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-20 ºC a +60 ºC"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/pqs-vacio-1-kg-lado.jpg",
+      "alt": "Vista lateral del extintor de 1 kg, con el soporte amarillo que lo sujeta"
+    },
+    {
+      "imagen": "/images/uploads/pqs-vacio-1-kg-soporte.jpg",
+      "alt": "Vista trasera del extintor de 1 kg, con los tres agujeros del soporte para fijarlo a la pared"
+    }
+  ]
+}

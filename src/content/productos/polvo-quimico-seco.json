@@ -1,0 +1,28 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Polvo químico seco para recarga",
+  "titulo_corto": "Polvo químico",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Polvo químico seco Chempro y Pyro-Chem, para recargar extintores.",
+  "agente": "PQS",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marcas",
+      "valor": "Chempro y Pyro-Chem"
+    },
+    {
+      "grupo": "",
+      "nombre": "Procedencia",
+      "valor": "Asiática y mexicana"
+    }
+  ],
+  "en_menu": true,
+  "orden": 3,
+  "imagen": "/images/uploads/pareja-polvo.jpg",
+  "imagen_alt": "Saco blanco abierto con polvo químico amarillo",
+  "imagen_referencia": true
+}

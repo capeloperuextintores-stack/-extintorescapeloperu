@@ -1,0 +1,48 @@
+{
+  "titulo": "Soporte metálico portacono de 45 cm",
+  "titulo_corto": "Portacono 45 cm",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "conos-de-seguridad",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Soporte metálico para llevar el cono de 45 cm en el vehículo, sujeto con pasador y cadena.",
+  "imagen": "/images/uploads/pareja-portacono-45-cm.jpg",
+  "imagen_alt": "Soporte metálico negro con cadena que sujeta un cono de una cinta",
+  "imagen_referencia": false,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Metal, color negro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Para vehículos"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para cono",
+      "valor": "45 cm, de una cinta reflectiva"
+    },
+    {
+      "grupo": "",
+      "nombre": "Fijación",
+      "valor": "Con pernos"
+    },
+    {
+      "grupo": "",
+      "nombre": "Seguro",
+      "valor": "Pasador y cadena"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cono incluido",
+      "valor": "Se confirma al cotizar"
+    }
+  ],
+  "en_menu": false,
+  "orden": 8
+}

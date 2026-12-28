@@ -1,0 +1,98 @@
+{
+  "titulo": "Extintor Buckeye de agua presurizada de 9 litros, con certificación UL",
+  "titulo_corto": "Buckeye 9 litros",
+  "categoria": "extintores-portatiles",
+  "familia": "agua-presurizada",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye 500 de agua presurizada de 9 litros, para fuegos A. Con certificación UL.",
+  "imagen": "/images/uploads/agua-presurizada-buckeye.jpg",
+  "imagen_alt": "Extintor Buckeye de agua presurizada de acero inoxidable, con base negra, manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A"
+  ],
+  "agente": "Agua",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "500"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros nominales (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Agua"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "+4 ºC a +49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "50 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "13.7 a 16.8 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "62 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "17.8 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío",
+      "valor": "3.7 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Soporte",
+      "valor": "Gancho de pared"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}

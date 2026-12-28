@@ -1,0 +1,40 @@
+{
+  "imagen": "/images/uploads/capacitacion-empresa.jpg",
+  "imagen_alt": "Dos trabajadores con casco apagan un fuego de práctica con un extintor",
+  "imagen_referencia": true,
+  "titulo": "Capacitación en extintores para empresas",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Qué exige la ley de seguridad en el trabajo, qué debe enseñar un buen curso de extintores y cómo organizarlo en su empresa.",
+  "puntos": [
+    "La ley pide 4 capacitaciones al año",
+    "El curso debe tener práctica",
+    "Guarde la lista de asistencia"
+  ],
+  "cuerpo": "Tener extintores no sirve de mucho si nadie sabe usarlos. Además, la ley pide a las empresas preparar a su personal para una emergencia.\n\n## Qué dice la ley\n\nLa Ley 29783, de seguridad y salud en el trabajo, y su reglamento piden al empleador:\n\n- Dar como mínimo cuatro capacitaciones al año en seguridad y salud en el trabajo.\n- Ofrecer primeros auxilios, extinción de incendios y evacuación a quienes estén en el lugar de trabajo.\n- Formar a todo el personal, con ejercicios periódicos de emergencia.\n\n> **Atención:** las cuatro capacitaciones son sobre seguridad en general. La ley no dice que todas deban ser de extintores. Elija los temas según los riesgos de su empresa.\n\n## Qué debe enseñar un buen curso\n\n- Cómo empieza un fuego y qué clases hay.\n- Qué extintor sirve para cada uno, y cuál es peligroso usar.\n- Cómo usarlo, paso a paso.\n- Cuándo no intentar apagarlo y salir.\n- Cómo revisar un extintor cada mes.\n- Práctica con fuego real y controlado.\n\n> **Consejo:** pida que cada persona descargue un extintor. Quien solo mira no aprende a sentir el peso ni la fuerza del equipo.\n\n## Cómo organizarlo en su empresa\n\n1. Cuente cuántas personas van y en qué turnos.\n2. Elija un espacio al aire libre, lejos de materiales que ardan.\n3. Avise a los vecinos si habrá humo.\n4. Pida ropa de algodón y zapatos cerrados.\n5. Guarde la lista de asistencia firmada, la fecha, el tema y fotos.\n\n## Quiénes deben ir primero\n\n- La brigada de emergencia, si ya la tiene.\n- Vigilancia y recepción.\n- Cocina, soldadura, almacén y tableros eléctricos.\n- Los trabajadores nuevos.\n\n## Cómo es nuestro curso\n\nLo dicta personal del Cuerpo General de Bomberos del Perú. Tiene teoría, práctica y evaluación. También damos el curso de [primeros auxilios](/servicios/primeros-auxilios/).\n\nMientras tanto, su equipo puede repasar [cómo usar un extintor](/blog/como-usar-un-extintor-metodo-pass/) y [qué hacer en una evacuación](/blog/plan-de-evacuacion-para-su-local/).\n\n## Fuentes\n\n- [Ley 29783 y su reglamento, El Peruano](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=38): artículo 35 de la ley y artículo 83 del reglamento.",
+  "preguntas": [
+    {
+      "pregunta": "¿El curso cuenta para las cuatro capacitaciones del año?",
+      "respuesta": "Es una capacitación en seguridad y salud en el trabajo. La ley pide cuatro al año como mínimo, con temas según los riesgos de su empresa."
+    },
+    {
+      "pregunta": "¿Dónde se hace la práctica?",
+      "respuesta": "En un espacio al aire libre, lejos de materiales que ardan. Avise a los vecinos si habrá humo."
+    },
+    {
+      "pregunta": "¿Qué ropa deben llevar?",
+      "respuesta": "Ropa de algodón y zapatos cerrados."
+    },
+    {
+      "pregunta": "¿Quién dicta el curso de Capelo?",
+      "respuesta": "Personal del Cuerpo General de Bomberos del Perú. Tiene teoría, práctica y evaluación."
+    }
+  ],
+  "cotizar_texto": "¿Le cotizamos el curso?",
+  "cierre_titulo": "¿Quiere capacitar a su personal?",
+  "cierre_texto": "Díganos cuántas personas son y en qué distrito están.",
+  "cierre_boton": "Ver el curso",
+  "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/",
+  "borrador": false
+}

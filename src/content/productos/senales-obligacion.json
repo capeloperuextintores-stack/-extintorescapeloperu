@@ -1,0 +1,46 @@
+{
+  "titulo": "Señales de obligación",
+  "titulo_corto": "Obligación",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "senales-de-seguridad",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Azules. Indican el equipo de protección que se debe usar en la zona.",
+  "imagen": "/images/uploads/pareja-senal-obligacion.jpg",
+  "imagen_alt": "Señal azul de uso obligatorio de casco",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Uso obligatorio de casco",
+    "Uso obligatorio de lentes",
+    "Uso obligatorio de guantes",
+    "Uso obligatorio de botas"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Azul"
+    },
+    {
+      "grupo": "",
+      "nombre": "Significado",
+      "valor": "Obligación"
+    },
+    {
+      "grupo": "",
+      "nombre": "Referencia de color",
+      "valor": "NTP 399.010-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Vinil adhesivo, PVC o celtex, fotoluminiscente o acrílico"
+    }
+  ],
+  "descripcion": "Díganos el material y la medida al cotizar. ¿Necesita otra señal? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "en_menu": false,
+  "orden": 5
+}

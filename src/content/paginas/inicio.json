@@ -1,25 +1,57 @@
 {
-  "intervalo_segundos": 6,
+  "intervalo_segundos": 5,
   "diapositivas": [
     {
-      "titulo": "Mantenimiento y recarga de extintores",
-      "titulo_acento": "nacionales e importados",
-      "texto": "Recargamos y damos mantenimiento según la NTP 350.043 y la NFPA 10, y le entregamos su extintor con tarjeta de control.",
+      "titulo": "Extintor recargado,",
+      "titulo_acento": "listo para actuar",
+      "texto": "Recargamos y damos mantenimiento según la NTP 350.043-1 y la NFPA 10. Se lo entregamos con su tarjeta de control.",
       "imagen_alt": "Técnico realizando el mantenimiento de un extintor",
       "imagen_referencia": true,
-      "boton_texto": "Ver servicios",
-      "boton_enlace": "/servicios/",
-      "boton2_texto": "Programar recarga",
-      "boton2_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
+      "boton_texto": "Programar recarga",
+      "boton_enlace": "/cotizacion/?tipo=servicio&slug=recarga-de-extintores",
       "icono": "wrench",
       "etiqueta": "Recarga",
-      "fondo": "/images/uploads/ref/fondo-industrial.jpg",
-      "fondo_alt": "Varios extintores rojos apilados en una nave industrial en penumbra"
+      "fondo": "/images/uploads/heroe-recarga.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-recarga.jpg",
+      "fondo_alt": "Técnico con gafas y guantes revisa en el taller un extintor rojo de 12 kg con la etiqueta de Extintores Capelo Perú y su tarjeta de control",
+      "pregunta": "¿Cómo está su extintor?",
+      "opciones": [
+        {
+          "texto": "Ya venció",
+          "respuesta": "Le toca recarga y revisión. Díganos cuántos tiene y de qué tipo, y le cotizamos.",
+          "punto": {
+            "x": 72.4,
+            "y": 42,
+            "movil_x": 46.9,
+            "movil_y": 66.9
+          }
+        },
+        {
+          "texto": "Ya lo usé",
+          "respuesta": "Recárguelo aunque haya sido un solo disparo: después de usarlo puede perder presión.",
+          "punto": {
+            "x": 63.6,
+            "y": 68,
+            "movil_x": 30,
+            "movil_y": 89.6
+          }
+        },
+        {
+          "texto": "La aguja no está en verde",
+          "respuesta": "La presión no es la correcta y podría fallar. Hay que revisarlo cuanto antes.",
+          "punto": {
+            "x": 68.6,
+            "y": 32.9,
+            "movil_x": 39.7,
+            "movil_y": 59
+          }
+        }
+      ]
     },
     {
-      "titulo": "Capacitación en uso y manejo",
-      "titulo_acento": "de extintores",
-      "texto": "Preparamos a su personal para reconocer el tipo de fuego y usar el extintor correcto ante un amago de incendio.",
+      "titulo": "Su personal,",
+      "titulo_acento": "preparado ante el fuego",
+      "texto": "Enseñamos a reconocer el tipo de fuego y a usar el extintor correcto, con práctica.",
       "imagen_alt": "Personal practicando el uso de un extintor",
       "imagen_referencia": true,
       "boton_texto": "Ver capacitaciones",
@@ -28,62 +60,479 @@
       "boton2_enlace": "whatsapp",
       "icono": "graduation-cap",
       "etiqueta": "Capacitación",
-      "fondo": "/images/uploads/ref/heroe-capacitacion.jpg",
-      "fondo_alt": "Personas practicando con un extintor sobre fuego real al aire libre"
+      "fondo": "/images/uploads/heroe-capacitacion-polvo.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-capacitacion-polvo.jpg",
+      "video": "/images/uploads/capacitacion-polvo.mp4",
+      "video_movil": "/images/uploads/capacitacion-polvo-movil.mp4",
+      "fondo_alt": "Un instructor de casco rojo guía a una persona que descarga un extintor de polvo químico en una práctica al aire libre",
+      "pregunta": "¿Sabe qué extintor usar si arde…?",
+      "opciones": [
+        {
+          "texto": "Papel o madera",
+          "respuesta": "Es fuego clase A: agua, espuma o polvo químico ABC."
+        },
+        {
+          "texto": "Gasolina",
+          "respuesta": "Es fuego clase B: espuma, CO2 o polvo químico ABC. Nunca agua."
+        },
+        {
+          "texto": "Un tablero eléctrico",
+          "respuesta": "Es fuego clase C: CO2 o polvo químico ABC. Nunca agua."
+        },
+        {
+          "texto": "Aceite de cocina",
+          "respuesta": "Es fuego clase K: acetato de potasio. Nunca agua."
+        }
+      ]
     },
     {
-      "titulo": "Venta de extintores nacionales e importados",
-      "titulo_acento": "con certificación UL e ISO",
-      "texto": "Portátiles y rodantes, cargados o vacíos (para distribuidores). Elija agente y capacidad y arme su pedido de cotización.",
-      "imagen": "/images/uploads/pqs-abc.png",
-      "imagen_alt": "Extintor de polvo químico seco sobre pedestal con señal de extintor",
+      "titulo": "El extintor correcto",
+      "titulo_acento": "para cada riesgo",
+      "texto": "Extintores portátiles y rodantes con certificación UL, y asiáticos con certificación ISO. Cargados con polvo químico seco ABC, agua desmineralizada, acetato de potasio, halotrón, espuma química y todo tipo de extintores.",
       "boton_texto": "Ver extintores portátiles",
       "boton_enlace": "/productos/extintores-portatiles/",
-      "boton2_texto": "Ver extintores rodantes",
-      "boton2_enlace": "/productos/extintores-rodantes/",
       "icono": "shield-check",
-      "etiqueta": "Venta UL e ISO"
+      "etiqueta": "Venta",
+      "fondo": "/images/uploads/heroe-venta.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-venta.jpg",
+      "fondo_alt": "Técnico con casco y tablilla junto a la línea de extintores: rodante PQS de 50 kg, bola AFO, acetato de potasio, CO2 y portátiles, con letreros de las clases de fuego A, B, C y K",
+      "pregunta": "¿Qué necesita proteger?",
+      "opciones": [
+        {
+          "texto": "Casa u oficina",
+          "respuesta": "Un PQS ABC portátil cubre los riesgos más comunes.",
+          "enlace_texto": "Ver portátiles",
+          "enlace": "/productos/extintores-portatiles/",
+          "imagen": "/images/uploads/riesgo-pqs.jpg",
+          "imagen_alt": "Extintor rojo de polvo químico seco con etiqueta de Extintores Capelo Perú",
+          "nombre": "Polvo químico (PQS)",
+          "clases": [
+            "A",
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 71.8,
+            "y": 67.6,
+            "movil_x": 64.8,
+            "movil_y": 74.6
+          }
+        },
+        {
+          "texto": "Equipos eléctricos",
+          "respuesta": "El CO2 no deja residuos en sus equipos.",
+          "enlace_texto": "Ver extintor de CO2",
+          "enlace": "/productos/extintores-portatiles/co2-bc/",
+          "imagen": "/images/uploads/riesgo-co2.jpg",
+          "imagen_alt": "Extintor rojo de CO2 con corneta negra",
+          "nombre": "Gas carbónico (CO2)",
+          "clases": [
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 79.7,
+            "y": 60.3,
+            "movil_x": 81.4,
+            "movil_y": 68.8
+          }
+        },
+        {
+          "texto": "Cocina de restaurante",
+          "respuesta": "Para aceites y grasas, acetato de potasio clase K.",
+          "enlace_texto": "Ver extintor clase K",
+          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/",
+          "imagen": "/images/uploads/riesgo-acetato.jpg",
+          "imagen_alt": "Extintor de acero inoxidable de acetato de potasio",
+          "nombre": "Acetato de potasio",
+          "clases": [
+            "K",
+            "A"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 67.6,
+            "y": 55.4,
+            "movil_x": 56.1,
+            "movil_y": 65
+          }
+        },
+        {
+          "texto": "Almacén o industria",
+          "respuesta": "Los rodantes llevan más carga para áreas grandes.",
+          "enlace_texto": "Ver rodantes",
+          "enlace": "/productos/extintores-rodantes/",
+          "imagen": "/images/uploads/riesgo-rodante.jpg",
+          "imagen_alt": "Extintor rodante rojo de 50 kg sobre ruedas",
+          "nombre": "Rodante PQS",
+          "clases": [
+            "A",
+            "B",
+            "C"
+          ],
+          "imagen_referencia": false,
+          "punto": {
+            "x": 45.5,
+            "y": 74.2,
+            "movil_x": 9.8,
+            "movil_y": 79.7
+          }
+        }
+      ]
     },
     {
-      "titulo": "Instalación de",
-      "titulo_acento": "señales de seguridad",
-      "texto": "Instalamos todo tipo de señalización para que las rutas de evacuación, los extintores y las zonas de riesgo se identifiquen a la vista.",
-      "imagen": "/images/uploads/conos-de-seguridad.png",
-      "imagen_alt": "Conos de seguridad",
+      "titulo": "Que todos sepan",
+      "titulo_acento": "por dónde salir",
+      "texto": "Instalamos señales de evacuación, de extintores y de zonas de riesgo, visibles desde lejos.",
       "boton_texto": "Ver señalización",
       "boton_enlace": "/productos/senalizacion-y-emergencia/",
       "boton2_texto": "Cotizar por WhatsApp",
       "boton2_enlace": "whatsapp",
       "icono": "signpost",
       "etiqueta": "Señales",
-      "fondo": "/images/uploads/ref/heroe-senales.jpg",
-      "fondo_alt": "Señal verde de salida (EXIT) iluminada en una pared",
-      "imagen_referencia": true
+      "fondo": "/images/uploads/heroe-senales.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-senales.jpg",
+      "fondo_alt": "Diez letreros de seguridad sobre una mesa: salida, riesgo eléctrico, extintor, baño, zona segura, aforo, paso restringido, pozo a tierra, entrada y botiquín",
+      "pregunta": "¿Qué quiere señalizar?",
+      "opciones": [
+        {
+          "texto": "Rutas de evacuación",
+          "respuesta": "Salidas y flechas que guían hasta la zona segura.",
+          "imagen": "/images/uploads/ref/senal-evacuacion.jpg",
+          "imagen_alt": "Señal verde de escaleras de emergencia",
+          "nombre": "Evacuación",
+          "imagen_referencia": true,
+          "punto": {
+            "x": 49.5,
+            "y": 23.3,
+            "movil_x": 13.3,
+            "movil_y": 48.7
+          }
+        },
+        {
+          "texto": "Extintores",
+          "respuesta": "Una señal sobre cada equipo para encontrarlo al instante.",
+          "imagen": "/images/uploads/senal-extintor.jpg",
+          "imagen_alt": "Señal roja de extintor colocada sobre un extintor en la pared de una oficina",
+          "nombre": "Equipos contra incendio",
+          "imagen_referencia": true,
+          "punto": {
+            "x": 68.2,
+            "y": 20.9,
+            "movil_x": 48.1,
+            "movil_y": 46.8
+          }
+        },
+        {
+          "texto": "Zonas de riesgo",
+          "respuesta": "Advertencias a la vista antes de entrar al área.",
+          "imagen": "/images/uploads/ref/senal-riesgo.jpg",
+          "imagen_alt": "Señal amarilla triangular de riesgo eléctrico",
+          "nombre": "Advertencia",
+          "imagen_referencia": true,
+          "punto": {
+            "x": 58.6,
+            "y": 24.2,
+            "movil_x": 30.2,
+            "movil_y": 49.4
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "El repuesto que",
+      "titulo_acento": "su extintor necesita",
+      "texto": "Vendemos válvulas, manómetros, mangueras, gabinetes y pedestales para extintores.",
+      "imagen_alt": "Accesorios para extintores: pedestales, gabinetes, válvula y manómetro",
+      "imagen_referencia": true,
+      "boton_texto": "Ver accesorios",
+      "boton_enlace": "/productos/accesorios/",
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp",
+      "icono": "package",
+      "etiqueta": "Repuestos",
+      "fondo": "/images/uploads/heroe-repuestos.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-repuestos.jpg",
+      "fondo_alt": "Pedestales con extintores, gabinetes rojos y, sobre una mesa de acero, manguera contra incendio, boquillas, soporte, válvula y manómetro",
+      "pregunta": "¿Qué accesorio busca?",
+      "opciones": [
+        {
+          "texto": "Válvula",
+          "respuesta": "Tenemos para extintores PQS, de CO2 y rodantes presurizados.",
+          "enlace_texto": "Ver válvulas",
+          "enlace": "/productos/accesorios/valvulas-para-extintor/",
+          "punto": {
+            "x": 76.7,
+            "y": 64.1,
+            "movil_x": 56.3,
+            "movil_y": 83.1
+          }
+        },
+        {
+          "texto": "Manómetro",
+          "respuesta": "Muestra si el extintor tiene la presión correcta.",
+          "enlace_texto": "Ver manómetros",
+          "enlace": "/productos/accesorios/manometros/",
+          "punto": {
+            "x": 84.5,
+            "y": 70.6,
+            "movil_x": 71.7,
+            "movil_y": 88.1
+          }
+        },
+        {
+          "texto": "Gabinete",
+          "respuesta": "Metálicos o de policarbonato, para proteger el extintor.",
+          "enlace_texto": "Ver gabinetes",
+          "enlace": "/productos/accesorios/gabinetes/",
+          "punto": {
+            "x": 92.7,
+            "y": 36.7,
+            "movil_x": 88,
+            "movil_y": 62.3
+          }
+        },
+        {
+          "texto": "Pedestal",
+          "respuesta": "Metálicos, para extintores PQS y CO2. No necesitan instalación.",
+          "enlace_texto": "Ver pedestales",
+          "enlace": "/productos/accesorios/pedestales/",
+          "punto": {
+            "x": 67,
+            "y": 38.5,
+            "movil_x": 37,
+            "movil_y": 63.6
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "Saber actuar",
+      "titulo_acento": "salva vidas",
+      "texto": "Curso intensivo de primeros auxilios básicos y soporte básico de vida para su personal.",
+      "imagen_alt": "Curso de RCP y primeros auxilios con maniquí",
+      "imagen_referencia": true,
+      "boton_texto": "Ver el curso",
+      "boton_enlace": "/servicios/primeros-auxilios/",
+      "boton2_texto": "Cotizar por WhatsApp",
+      "boton2_enlace": "whatsapp",
+      "icono": "heart-pulse",
+      "etiqueta": "Primeros auxilios",
+      "fondo": "/images/uploads/heroe-auxilios.jpg",
+      "fondo_movil": "/images/uploads/heroe-movil-auxilios.jpg",
+      "fondo_alt": "Manos con guantes azules hacen compresiones de RCP sobre un maniquí en una colchoneta azul, con un botiquín rojo al lado",
+      "pregunta": "¿Qué quiere aprender?",
+      "opciones": [
+        {
+          "texto": "RCP",
+          "respuesta": "El curso incluye RCP y soporte básico de vida."
+        },
+        {
+          "texto": "Atragantamiento",
+          "respuesta": "Enseñamos la maniobra de Heimlich para casos de asfixia."
+        },
+        {
+          "texto": "Heridas",
+          "respuesta": "Incluye heridas, contusiones y control de hemorragias."
+        },
+        {
+          "texto": "Quemaduras",
+          "respuesta": "Incluye el tratamiento de quemaduras."
+        }
+      ]
     }
   ],
   "servicios_titulo": "Nuestros servicios",
-  "servicios_subtitulo": "Venta, recarga y mantenimiento de extintores, instalación de señales de seguridad y capacitación.",
+  "servicios_subtitulo": "Recargamos sus extintores, señalizamos su local y capacitamos a su personal. Elija un servicio para ver qué incluye y cotizarlo.",
   "productos_titulo": "Nuestros productos",
   "productos_subtitulo": "Extintores portátiles y rodantes, accesorios y señalización.",
   "marcas_titulo": "Marcas que trabajamos",
+  "marcas_subtitulo": "Toque un logo para ver su producto. Extintores y accesorios con certificación ISO.",
   "marcas": [
     {
-      "nombre": "Amerex"
+      "nombre": "Capelo Perú",
+      "logo": "/images/uploads/marcas/capelo-peru.png",
+      "rubro": "Marca",
+      "pais": "Origen asiático, con certificación ISO",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-capelo-peru.jpg",
+      "imagen_alt": "Extintor de polvo químico de 12 kg y extintor de CO2 de 5 kg de la marca Capelo Perú",
+      "puntos": [
+        "Fabricada en China por encargo",
+        "La importamos y distribuimos",
+        "Normas técnicas peruanas",
+        "Por lo general, sin costura"
+      ]
     },
     {
-      "nombre": "Buckeye"
+      "nombre": "Ansul",
+      "logo": "/images/uploads/marcas/ansul.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-ansul.jpg",
+      "imagen_alt": "Extintor Ansul Sentry de polvo químico",
+      "imagen_referencia": true
     },
     {
-      "nombre": "Badger"
+      "nombre": "Amerex",
+      "logo": "/images/uploads/marcas/amerex.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-amerex.jpg",
+      "imagen_alt": "Extintor Amerex B456 de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Buckeye",
+      "logo": "/images/uploads/marcas/buckeye.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-buckeye.jpg",
+      "imagen_alt": "Extintor Buckeye de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Gloria",
+      "logo": "/images/uploads/marcas/gloria.png",
+      "rubro": "Extintores",
+      "pais": "Alemania",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-gloria.jpg",
+      "imagen_alt": "Extintor Gloria de polvo de 6 kg",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Kidde",
+      "logo": "/images/uploads/marcas/kidde.png",
+      "rubro": "Extintores",
+      "pais": "Estados Unidos",
+      "enlace": "/productos/extintores-portatiles/",
+      "enlace_texto": "Ver extintores",
+      "icono": "flame",
+      "imagen": "/images/uploads/marcas/producto-kidde.jpg",
+      "imagen_alt": "Extintor Kidde de polvo ABC",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Pyro-Chem",
+      "logo": "/images/uploads/marcas/pyro-chem.png",
+      "rubro": "Polvo químico",
+      "pais": "México",
+      "enlace": "/productos/accesorios/polvo-quimico-seco/",
+      "enlace_texto": "Ver polvo químico",
+      "icono": "flask-flame",
+      "imagen": "/images/uploads/marcas/producto-pyro-chem.jpg",
+      "imagen_alt": "Dos bolsas de 25 kg de polvo químico seco Pyro-Chem ABC: una al 75 % y otra al 90 %",
+      "imagen_referencia": true,
+      "texto": "ABC al 75 y 90 %, bolsa de 25 kg."
+    },
+    {
+      "nombre": "Chempro",
+      "rubro": "Polvo químico",
+      "texto": "Certificación ISO. Al 40, 75 y 90 %.",
+      "enlace": "/productos/accesorios/polvo-quimico-seco/",
+      "enlace_texto": "Ver polvo químico",
+      "icono": "flask-flame",
+      "imagen": "/images/uploads/marcas/producto-polvo.jpg",
+      "imagen_alt": "Saco abierto de polvo químico seco",
+      "imagen_referencia": true,
+      "pais": "Origen asiático"
+    },
+    {
+      "nombre": "5ELEM",
+      "logo": "/images/uploads/marcas/5elem.png",
+      "rubro": "Mangueras",
+      "pais": "China",
+      "enlace": "/productos/accesorios/manguera-contra-incendio/",
+      "enlace_texto": "Ver mangueras",
+      "icono": "droplets",
+      "imagen": "/images/uploads/marcas/producto-5elem.jpg",
+      "imagen_alt": "Manguera contra incendio 5ELEM enrollada",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Pewhuen",
+      "rubro": "Manómetros",
+      "texto": "De 13.7 kg/cm² (195 PSI), rosca M10 o M8.",
+      "enlace": "/productos/accesorios/manometros/",
+      "enlace_texto": "Ver manómetros",
+      "icono": "gauge",
+      "imagen": "/images/uploads/marcas/producto-manometro.jpg",
+      "imagen_alt": "Manómetro Pewhuen para extintor, visto por delante y por detrás"
+    },
+    {
+      "nombre": "Opalux",
+      "logo": "/images/uploads/marcas/opalux.png",
+      "rubro": "Lámparas de emergencia",
+      "texto": "LED de dos faros, hasta 9 horas de luz.",
+      "enlace": "/productos/senalizacion-y-emergencia/lampara-emergencia-opalux/",
+      "enlace_texto": "Ver lámpara",
+      "icono": "package",
+      "imagen": "/images/uploads/marcas/producto-opalux.jpg",
+      "imagen_alt": "Lámpara de emergencia Opalux con dos faros LED",
+      "imagen_referencia": true
+    },
+    {
+      "nombre": "Schubert",
+      "logo": "/images/uploads/marcas/schubert.png",
+      "rubro": "Lámparas de emergencia",
+      "texto": "LED de dos faros, hasta 9 horas de luz.",
+      "enlace": "/productos/senalizacion-y-emergencia/lampara-emergencia-schubert/",
+      "enlace_texto": "Ver lámpara",
+      "icono": "package",
+      "imagen": "/images/uploads/marcas/producto-schubert.jpg",
+      "imagen_alt": "Lámpara de emergencia Schubert con dos faros LED",
+      "imagen_referencia": true
     }
   ],
   "nosotros_titulo": "Extintores Capelo Perú",
+  "nosotros_subtitulo": "Protección contra incendios desde 2007, en Independencia, Lima.",
+  "guias_titulo": "Guías para su seguridad",
+  "guias_subtitulo": "Lo más importante de nuestro blog. Elija una guía y vea lo esencial.",
   "contacto_titulo": "Cotice o agende su visita",
   "contacto_subtitulo": "Complete sus datos, revise el mensaje y envíelo por WhatsApp. Le respondemos ahí.",
+  "contacto_visita_texto": "Visita sin costo: un técnico va a su local, revisa y le dice qué hace falta.",
+  "contacto_visita_motivos": [
+    {
+      "titulo": "Revisar el estado de mis extintores",
+      "texto": "Aguja, válvula, manguera y precinto"
+    },
+    {
+      "titulo": "Saber si les toca recarga o mantenimiento",
+      "texto": "Si se usaron, están vencidos o por vencer"
+    },
+    {
+      "titulo": "Ver una falla o un defecto",
+      "texto": "Fuga, golpe, óxido o aguja fuera del verde"
+    },
+    {
+      "titulo": "Saber qué extintores necesito",
+      "texto": "Tipo, cantidad y ubicación según su local"
+    },
+    {
+      "titulo": "Saber qué señales colocar",
+      "texto": "Cuáles le corresponden y dónde van"
+    }
+  ],
   "beneficios": [
     {
       "icono": "clipboard-check",
-      "titulo": "Normas NTP 350.043 y NFPA 10",
+      "titulo": "Normas NTP 350.043-1 y NFPA 10",
       "texto": "Recargamos y damos mantenimiento según estas normas."
     },
     {
@@ -94,7 +543,7 @@
     {
       "icono": "shield-check",
       "titulo": "Nacionales e importados UL e ISO",
-      "texto": "Somos importadores: vendemos extintores cargados y vacíos, y accesorios."
+      "texto": "Somos importadores de extintores y accesorios."
     },
     {
       "icono": "message-circle",
@@ -103,6 +552,7 @@
     }
   ],
   "perfiles_titulo": "¿Dónde necesita protección?",
+  "perfiles_subtitulo": "Elija su lugar y le mostramos qué extintores le convienen.",
   "perfiles": [
     {
       "icono": "home",
@@ -131,165 +581,1102 @@
   ],
   "plan_banda_titulo": "Arme su plan de protección en 3 pasos",
   "plan_banda_texto": "Indique su lugar y sus riesgos, y vea qué tipos de extintor le convienen.",
-  "plan_banda_imagen": "/images/uploads/ref/categoria-accesorios.jpg",
-  "plan_banda_imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "plan_banda_imagen": "/images/uploads/valvula-y-manguera.jpg",
+  "plan_banda_imagen_alt": "Válvula de extintor con manómetro y manguera sobre una mesa de trabajo",
   "plan_banda_imagen_referencia": true,
   "plan_titulo": "¿Qué extintor le conviene?",
-  "plan_subtitulo": "Tres pasos para una sugerencia orientativa.",
+  "plan_subtitulo": "Toque en la foto lo que hay en su lugar y vea qué extintor va en cada zona, con su peso.",
   "plan_lugares": [
     {
       "id": "hogar",
       "nombre": "Hogar",
-      "icono": "home"
+      "icono": "home",
+      "imagen": "/images/uploads/ref/lugar-hogar.jpg",
+      "imagen_alt": "Cocina de una casa con hornilla a gas",
+      "imagen_referencia": true,
+      "area": 80,
+      "puntos": [
+        {
+          "riesgo": "combustibles",
+          "nombre": "Cocina a gas",
+          "x": 22,
+          "y": 50
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Electrodomésticos",
+          "x": 52,
+          "y": 30
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Muebles de madera",
+          "x": 66,
+          "y": 80
+        }
+      ],
+      "zona": "Para la casa"
     },
     {
       "id": "oficina",
       "nombre": "Oficina",
-      "icono": "building"
+      "icono": "building",
+      "imagen": "/images/uploads/ref/lugar-oficina.jpg",
+      "imagen_alt": "Oficina con escritorios, computadoras y archivadores",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "electricos",
+          "nombre": "Computadoras",
+          "x": 76,
+          "y": 34
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Archivos y papeles",
+          "x": 38,
+          "y": 10
+        }
+      ],
+      "zona": "Para la oficina"
     },
     {
       "id": "tienda",
-      "nombre": "Tienda o restaurante",
-      "icono": "store"
+      "nombre": "Tienda",
+      "icono": "store",
+      "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+      "imagen_alt": "Tienda con estantes, caja y vitrina refrigerada",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "papel",
+          "nombre": "Ropa y cajas",
+          "x": 16,
+          "y": 58
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Vitrina y caja",
+          "x": 80,
+          "y": 34
+        }
+      ],
+      "zona": "Para la tienda"
+    },
+    {
+      "id": "restaurante",
+      "nombre": "Restaurante",
+      "icono": "cooking-pot",
+      "imagen": "/images/uploads/ref/lugar-restaurante.jpg",
+      "imagen_alt": "Restaurante con mesas y cocina a la vista",
+      "imagen_referencia": true,
+      "area": 100,
+      "puntos": [
+        {
+          "riesgo": "cocina",
+          "nombre": "Cocina industrial",
+          "x": 56,
+          "y": 26
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Equipos eléctricos",
+          "x": 14,
+          "y": 48
+        },
+        {
+          "riesgo": "papel",
+          "nombre": "Mesas y sillas",
+          "x": 52,
+          "y": 72
+        }
+      ],
+      "zona": "Para los comensales"
+    },
+    {
+      "id": "taller",
+      "nombre": "Taller o fábrica",
+      "icono": "wrench",
+      "imagen": "/images/uploads/ref/lugar-taller.jpg",
+      "imagen_alt": "Mesa de taller con tornillo de banco, herramientas y tablero eléctrico",
+      "imagen_referencia": true,
+      "area": 200,
+      "puntos": [
+        {
+          "riesgo": "electricos",
+          "nombre": "Tablero eléctrico",
+          "x": 38,
+          "y": 24
+        },
+        {
+          "riesgo": "metales",
+          "nombre": "Viruta de metal",
+          "x": 22,
+          "y": 60
+        }
+      ],
+      "zona": "Para el área de trabajo"
     },
     {
       "id": "industria",
-      "nombre": "Almacén o industria",
-      "icono": "package"
+      "nombre": "Almacén",
+      "icono": "package",
+      "imagen": "/images/uploads/ref/lugar-industria.jpg",
+      "imagen_alt": "Pasillo de almacén con cajas en estantes altos",
+      "imagen_referencia": true,
+      "area": 400,
+      "puntos": [
+        {
+          "riesgo": "papel",
+          "nombre": "Cajas y madera",
+          "x": 20,
+          "y": 56
+        },
+        {
+          "riesgo": "electricos",
+          "nombre": "Tableros y luces",
+          "x": 50,
+          "y": 12
+        }
+      ],
+      "zona": "Para el almacén"
     },
     {
       "id": "vehiculo",
       "nombre": "Vehículo",
-      "icono": "truck"
+      "icono": "truck",
+      "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
+      "imagen_alt": "Furgoneta blanca estacionada en la calle",
+      "imagen_referencia": true,
+      "area": 0,
+      "puntos": [],
+      "zona": "Para el vehículo"
     }
   ],
   "plan_riesgos": [
     {
       "id": "cocina",
-      "nombre": "Cocina con aceites",
+      "nombre": "Cocina industrial",
       "clase": "K",
-      "productos": [
-        "acetato-de-potasio-k"
-      ]
+      "icono": "cooking-pot",
+      "evitar": "Con aceite encendido no eche agua: salpica y propaga el fuego."
     },
     {
       "id": "electricos",
-      "nombre": "Tableros eléctricos o servidores",
+      "nombre": "Equipos eléctricos",
       "clase": "C",
-      "productos": [
-        "co2-bc",
-        "co2-bc-ul"
-      ]
+      "icono": "zap",
+      "evitar": "Con equipos conectados no eche agua: puede conducir la corriente."
     },
     {
       "id": "combustibles",
       "nombre": "Combustibles",
       "clase": "B",
-      "productos": [
-        "pqs-abc",
-        "pqs-abc-ul"
-      ]
+      "icono": "fuel",
+      "evitar": "Con líquidos encendidos no eche agua a chorro: puede extender el fuego."
     },
     {
       "id": "papel",
-      "nombre": "Papel y madera",
+      "nombre": "Papel, madera y tela",
       "clase": "A",
-      "productos": [
-        "agua-presurizada",
-        "pqs-abc"
-      ]
+      "icono": "file-text",
+      "evitar": "Revise que no queden brasas: el papel y la madera pueden volver a encenderse."
+    },
+    {
+      "id": "metales",
+      "nombre": "Metales combustibles",
+      "icono": "bolt",
+      "evitar": "Los metales encendidos piden un agente específico, no un extintor común.",
+      "clase": "D"
     }
   ],
-  "plan_tamanos": [
-    "Hasta 50 m²",
-    "De 50 a 150 m²",
-    "De 150 a 500 m²",
-    "Más de 500 m²"
+  "plan_productos": {
+    "general": "pqs-abc",
+    "electrico": "co2-bc",
+    "cocina": "acetato-de-potasio-k"
+  },
+  "plan_kilos": [
+    {
+      "lugar": "hogar",
+      "desde": 0,
+      "general": "4 kg"
+    },
+    {
+      "lugar": "hogar",
+      "desde": 200,
+      "general": "6 kg"
+    },
+    {
+      "lugar": "oficina",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "oficina",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "tienda",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "tienda",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "restaurante",
+      "desde": 0,
+      "general": "6 kg",
+      "electrico": "2 kg"
+    },
+    {
+      "lugar": "restaurante",
+      "desde": 300,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "taller",
+      "desde": 0,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "taller",
+      "desde": 500,
+      "general": "12 kg",
+      "electrico": "6 kg"
+    },
+    {
+      "lugar": "industria",
+      "desde": 0,
+      "general": "9 kg",
+      "electrico": "5 kg"
+    },
+    {
+      "lugar": "industria",
+      "desde": 500,
+      "general": "12 kg",
+      "electrico": "6 kg"
+    }
   ],
-  "plan_aviso": "Sugerencia orientativa: la cantidad se define en la visita técnica.",
+  "plan_cocinas": [
+    {
+      "nombre": "Pequeña",
+      "peso": "6 L"
+    },
+    {
+      "nombre": "Grande o pollería",
+      "peso": "9 L"
+    }
+  ],
+  "plan_vehiculos": [
+    {
+      "nombre": "Auto",
+      "kilos": "2 kg"
+    },
+    {
+      "nombre": "Combi",
+      "kilos": "4 kg"
+    },
+    {
+      "nombre": "Camioneta",
+      "kilos": "6 kg"
+    },
+    {
+      "nombre": "Bus",
+      "kilos": "6 kg"
+    },
+    {
+      "nombre": "Camión",
+      "kilos": "9 kg"
+    }
+  ],
+  "plan_aviso": "Peso orientativo de cada extintor. La cantidad y la ubicación se definen en la visita técnica.",
   "proceso_titulo": "Cómo trabajamos",
-  "proceso_imagen": "/images/uploads/ref/fondo-industrial.jpg",
-  "proceso_imagen_alt": "Varios extintores rojos apilados en una nave industrial en penumbra",
-  "proceso_imagen_referencia": true,
+  "proceso_subtitulo": "Desde su primera consulta hasta la próxima recarga.",
   "proceso_pasos": [
     {
+      "corto": "Contacto",
       "titulo": "Cuéntenos qué necesita",
-      "texto": "Escríbanos por WhatsApp o envíe su lista de cotización."
+      "texto": "Escríbanos por WhatsApp o envíe su lista de cotización, sea para recarga, mantenimiento o compra.",
+      "puntos": [
+        "Cuántos extintores tiene",
+        "De qué tipo y capacidad son",
+        "Cuándo vencen, si lo sabe"
+      ],
+      "imagen": "/images/uploads/proceso-contacto.jpg",
+      "imagen_alt": "Dueña de una bodega toma foto a su extintor para pedir el servicio",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Revisamos su caso",
-      "texto": "Si hace falta, hacemos una visita técnica."
+      "corto": "Inspección",
+      "titulo": "Revisamos sus equipos",
+      "texto": "Si hace falta, hacemos una inspección técnica antes de cotizar.",
+      "puntos": [
+        "Estado de la válvula, el manómetro y la manguera",
+        "Fechas de vencimiento",
+        "Repuestos que conviene cambiar"
+      ],
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "imagen_alt": "Técnico revisa un extintor colgado en el pasillo de un local",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Le cotizamos",
-      "texto": "Le enviamos una cotización clara."
+      "corto": "Cotización",
+      "titulo": "Le enviamos la cotización",
+      "texto": "Con las cantidades y los tipos claros, usted ve el precio y decide.",
+      "puntos": [
+        "El servicio que necesita cada extintor",
+        "Los repuestos, si hacen falta",
+        "Cuántos extintores le dejamos en préstamo"
+      ],
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "imagen_alt": "Asesora de Capelo Perú explica la cotización a un cliente, con un extintor en la pared",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Entregamos, recargamos o instalamos",
-      "texto": "Cada recarga o mantenimiento lleva su tarjeta de control."
+      "corto": "Recojo",
+      "titulo": "Recogemos y le dejamos préstamo",
+      "texto": "Mientras dura el servicio, su local sigue protegido con extintores nuestros.",
+      "puntos": [
+        "Revisamos cada extintor al recogerlo",
+        "El préstamo se queda hasta que volvemos con los suyos"
+      ],
+      "imagen": "/images/uploads/proceso-recojo.jpg",
+      "imagen_alt": "Técnico sube un extintor a la furgoneta, junto a otros dos bien sujetos",
+      "imagen_referencia": true
     },
     {
-      "titulo": "Seguimiento",
-      "texto": "Le ayudamos con la próxima recarga y con lo que pida su inspección."
+      "corto": "Servicio",
+      "titulo": "Hacemos la recarga o el mantenimiento",
+      "texto": "Inspeccionamos el polvo, y su estado decide qué toca. Tardamos 1 o 2 días hábiles.",
+      "puntos": [
+        "Polvo suelto y sin usar: mantenimiento",
+        "Polvo compactado o extintor usado: recarga",
+        "Prueba de estanqueidad para detectar fugas",
+        "Más de 20 años de fabricación: se da de baja"
+      ],
+      "imagen": "/images/uploads/proceso-servicio.jpg",
+      "imagen_alt": "Técnico presuriza un extintor con un alicate de presión conectado al balón de nitrógeno, en el taller",
+      "imagen_referencia": true
+    },
+    {
+      "corto": "Entrega",
+      "titulo": "Entregamos con sus documentos",
+      "texto": "Le devolvemos sus extintores listos y recogemos los de préstamo.",
+      "puntos": [
+        "Factura",
+        "Certificado y protocolo de garantía del servicio",
+        "Número de serie, año de fabricación y vencimientos de la carga y de la prueba hidrostática",
+        "Memoria descriptiva, si la necesita: se cotiza aparte"
+      ],
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "imagen_alt": "Dueño de un restaurante firma la entrega de dos extintores recargados",
+      "imagen_referencia": true
+    },
+    {
+      "corto": "Seguimiento",
+      "titulo": "Seguimos en contacto",
+      "texto": "Le enseñamos a revisar sus extintores y guardamos sus datos para el seguimiento.",
+      "puntos": [
+        "Cada mes, mire la aguja, el precinto y la manguera",
+        "Anótelo en la tarjeta de inspección",
+        "Garantía de 1 año por el servicio"
+      ],
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "imagen_alt": "Encargado anota la inspección mensual en la tarjeta de su extintor",
+      "imagen_referencia": true
     }
   ],
   "proceso_whatsapp_titulo": "¿Prefiere hablarnos directamente?",
   "proceso_whatsapp_texto": "Escríbanos por WhatsApp en nuestro horario de atención.",
+  "casos_titulo": "¿Recarga, mantenimiento o garantía?",
+  "casos_subtitulo": "Elija qué le pasó a su extintor o marque cómo lo ve. Le decimos qué corresponde según la norma técnica peruana.",
+  "casos": [
+    {
+      "situacion": "Lo usé, aunque fue poco",
+      "respuesta": "Necesita recarga",
+      "texto": "Una vez usado pierde presión, aunque le quede polvo y la fecha siga vigente.",
+      "aguja": "baja",
+      "precinto": "roto",
+      "garantia": "no",
+      "norma": "Se recarga después de cualquier uso (NTP 350.043-1, 9.4.1.1).",
+      "puntos": [
+        "Sacamos el polvo que queda y revisamos la válvula y la manguera",
+        "Ponemos la carga completa y lo presurizamos con nitrógeno",
+        "Sale con precinto, etiqueta y tarjeta nuevos"
+      ]
+    },
+    {
+      "situacion": "Pasó un año y no lo usé",
+      "respuesta": "Le toca mantenimiento",
+      "texto": "Se revisa cada año, aunque la aguja siga en verde.",
+      "aguja": "verde",
+      "precinto": "intacto",
+      "norma": "Mantenimiento como máximo cada año (NTP 350.043-1, 9.3.1.1).",
+      "puntos": [
+        "Polvo suelto: basta el mantenimiento",
+        "Polvo compactado: toca recarga",
+        "El polvo certificado tiene garantía de 3 a 5 años"
+      ]
+    },
+    {
+      "situacion": "La aguja bajó sola",
+      "respuesta": "Le falta presión: es garantía",
+      "texto": "La aguja quedó a la izquierda, en RECARGA. Sin presión suficiente, el polvo no sale con fuerza.",
+      "puntos": [
+        "Suele ser una fuga pequeña en la válvula, el empaque o el manómetro",
+        "Buscamos la fuga, cambiamos la pieza y lo presurizamos otra vez",
+        "Vale con el precinto entero, sin uso ni golpes"
+      ],
+      "aguja": "baja",
+      "precinto": "intacto",
+      "garantia": "si",
+      "norma": "Con la presión fuera de rango va al taller (NTP 350.043-1, 9.2.2 y 9.2.4)."
+    },
+    {
+      "situacion": "La aguja subió sola",
+      "respuesta": "Tiene presión de más: es garantía",
+      "texto": "La aguja quedó a la derecha, en SOBRECARGA. El cilindro y la válvula trabajan con más presión de la debida.",
+      "puntos": [
+        "Humedad alta: el polvo se endurece en la parte de abajo y la aguja sube",
+        "Sol directo o calor: el gas se calienta y sube la presión",
+        "También puede ser exceso de nitrógeno o el manómetro dañado",
+        "Revisamos el polvo y el manómetro; si el polvo está compactado, lo cambiamos",
+        "No lo descargue usted: llévelo a un lugar seco y fresco, y avísenos",
+        "Vale con el precinto entero, sin uso ni golpes"
+      ],
+      "aguja": "alta",
+      "precinto": "intacto",
+      "garantia": "si",
+      "norma": "Con la presión fuera de rango va al taller (NTP 350.043-1, 9.2.2 y 9.2.4)."
+    },
+    {
+      "situacion": "Rompí el precinto o perdí la tarjeta",
+      "respuesta": "Revisión y precinto nuevo",
+      "texto": "Sin precinto no se sabe si alguien lo usó, aunque la aguja siga en verde.",
+      "aguja": "verde",
+      "precinto": "roto",
+      "garantia": "no",
+      "norma": "Sin precinto va al taller (NTP 350.043-1, 9.2.2 y 9.2.4).",
+      "puntos": [
+        "Comprobamos en el taller el peso y la presión",
+        "Si está completo, le ponemos un precinto nuevo; si le falta carga, se recarga",
+        "Si solo perdió la tarjeta de inspección, se repone",
+        "Tiene costo"
+      ]
+    },
+    {
+      "situacion": "Se cayó o se dañó una pieza",
+      "respuesta": "Revisión y cambio de repuesto",
+      "texto": "Un golpe puede dañar la válvula, la manguera o el propio cilindro.",
+      "aguja": "baja",
+      "precinto": "intacto",
+      "garantia": "no",
+      "norma": "El daño físico se examina en el taller (NTP 350.043-1, 9.2.4 y 10.4.1).",
+      "puntos": [
+        "Cambiamos la pieza dañada por un repuesto",
+        "Si perdió presión, lo recargamos",
+        "Si el cilindro tiene golpes u óxido, puede necesitar prueba hidrostática",
+        "Tiene costo"
+      ]
+    },
+    {
+      "situacion": "Es un extintor antiguo",
+      "respuesta": "Revisamos su año de fabricación",
+      "texto": "El año está marcado en el cilindro o en su etiqueta. De él depende si se puede seguir usando.",
+      "aguja": "verde",
+      "precinto": "intacto",
+      "norma": "Plazos de la NTP 350.043-1, 10.3.1, 10.3.6 y Anexo B.",
+      "puntos": [
+        "Más de 20 años: se da de baja y ya no se recarga",
+        "Menos de 20 años: prueba hidrostática cada 5 años como máximo",
+        "Con la prueba vencida, se hace antes de recargar"
+      ]
+    }
+  ],
   "opiniones_titulo": "Lo que dicen nuestros clientes",
   "opiniones": [],
-  "nosotros_imagen": "/images/uploads/ref/heroe-capacitacion.jpg",
-  "nosotros_imagen_alt": "Personas practicando con un extintor sobre fuego real al aire libre",
-  "nosotros_imagen_referencia": true,
-  "nosotros_pestanas": [
+  "nosotros_temas": [
     {
-      "titulo": "Qué hacemos",
-      "texto": "Vendemos, recargamos y damos mantenimiento a extintores, instalamos señales de seguridad y capacitamos en uso y manejo de extintores y en primeros auxilios."
+      "titulo": "La empresa",
+      "icono": "users",
+      "encabezado": "Extintores desde 2007",
+      "texto": "Somos EXTINTORES CAPELO PERU G&D E.I.R.L. Desde 2007 nos dedicamos a prevenir y controlar incendios desde Independencia, Lima.",
+      "puntos": [
+        "Importamos extintores y accesorios",
+        "Atendemos a empresas, tiendas, hogares y conductores",
+        "Local en la zona industrial de Naranjal"
+      ],
+      "enlace": "/nosotros/",
+      "enlace_texto": "Conozca la empresa",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/equipo-almacen.jpg",
+          "alt": "Cinco trabajadores de pie detrás de decenas de extintores de CO2 en un almacén",
+          "pie": "CO2 en almacén",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/galeria/AY9mzi13EqU.jpg",
+          "alt": "Estantes con extintores de Extintores Capelo Perú",
+          "pie": "Video de presentación",
+          "video": "https://www.youtube.com/watch?v=AY9mzi13EqU"
+        },
+        {
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Una asesora de Extintores Capelo Perú explica una cotización a un cliente",
+          "pie": "Asesoría y cotización",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "titulo": "Nuestro compromiso",
-      "texto": "Trabajamos con profesionalismo, puntualidad, seguridad y confianza, según la NTP 350.043 y la NFPA 10."
+      "titulo": "El taller",
+      "icono": "wrench",
+      "encabezado": "Recarga y mantenimiento",
+      "texto": "Revisamos cada extintor antes de recargarlo y lo devolvemos con su etiqueta de servicio.",
+      "puntos": [
+        "Inspección, limpieza y llenado",
+        "Pruebas de presión y revisión final",
+        "Según la NTP 350.043-1 y la NFPA 10"
+      ],
+      "enlace": "/servicios/recarga-de-extintores/",
+      "enlace_texto": "Ver la recarga",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/proceso-servicio.jpg",
+          "alt": "Un técnico trabaja en un extintor de Extintores Capelo Perú con una llave amarilla",
+          "pie": "Mantenimiento en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+          "alt": "Un técnico con uniforme de Extintores Capelo Perú revisa extintores en el taller",
+          "pie": "Área de revisión",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+          "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba",
+          "pie": "Prueba de presión",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "titulo": "A quién atendemos",
-      "texto": "Empresas e industrias, tiendas, restaurantes, oficinas, almacenes, hogares y conductores."
+      "titulo": "Productos",
+      "icono": "package",
+      "encabezado": "Extintores y accesorios",
+      "texto": "Vendemos extintores cargados y vacíos, repuestos y equipos de seguridad, por unidad y al por mayor.",
+      "puntos": [
+        "PQS, CO2, agua, espuma y acetato de potasio",
+        "Válvulas, mangueras, manómetros y gabinetes",
+        "Señales, botiquines, conos y luces de emergencia"
+      ],
+      "enlace": "/productos/",
+      "enlace_texto": "Ver el catálogo",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/nosotros-productos.jpg",
+          "alt": "Extintores de distintos tipos sobre una mesa, junto a un técnico con casco",
+          "pie": "Tipos de extintores",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/galeria/h4i9X8WCNZ8.jpg",
+          "alt": "Fila de extintores portátiles, un automático y uno rodante",
+          "pie": "Video de productos",
+          "video": "https://www.youtube.com/watch?v=h4i9X8WCNZ8"
+        },
+        {
+          "imagen": "/images/uploads/nosotros-repuestos.jpg",
+          "alt": "Manguera, pitones, válvulas y gabinetes rojos sobre una mesa",
+          "pie": "Repuestos y gabinetes",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Señales",
+      "icono": "signpost",
+      "encabezado": "Señales para su local",
+      "texto": "Suministramos e instalamos las señales de seguridad que necesita su local.",
+      "puntos": [
+        "Extintor y equipos contra incendios",
+        "Evacuación y salida",
+        "Advertencia, prohibición y obligación"
+      ],
+      "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+      "enlace_texto": "Ver la instalación",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+          "alt": "Un técnico con uniforme de Extintores Capelo Perú instala una señal de extintor",
+          "pie": "Instalación de señales",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Señales de salida, extintor, aforo, botiquín y pozo a tierra",
+          "pie": "Señales de seguridad",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal en la pared de un pasillo de oficinas",
+          "pie": "Extintor señalizado",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Capacitación",
+      "icono": "graduation-cap",
+      "encabezado": "Aprender con fuego real",
+      "texto": "Enseñamos a su personal a prevenir incendios y a usar bien un extintor, con teoría y práctica.",
+      "puntos": [
+        "Uso de extintores portátiles y rodantes",
+        "Dictada por personal del Cuerpo General de Bomberos del Perú",
+        "También primeros auxilios"
+      ],
+      "enlace": "/servicios/uso-y-manejo-de-extintores/",
+      "enlace_texto": "Ver la capacitación",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-fuego.jpg",
+          "alt": "Un trabajador descarga un extintor rodante sobre una fogata de madera mientras dos instructores observan",
+          "pie": "Fuego real"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+          "alt": "Un trabajador descarga polvo con la manguera de un extintor rodante mientras otro sujeta el equipo",
+          "pie": "Descarga de polvo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+          "alt": "Instructores y participantes reunidos junto a extintores rodantes en un patio",
+          "pie": "Explicación al grupo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-traslado.jpg",
+          "alt": "Dos trabajadores con casco trasladan un extintor rodante entre sus compañeros",
+          "pie": "Traslado del equipo"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-manejo.jpg",
+          "alt": "Un instructor muestra la manguera de un extintor rodante a un grupo de trabajadores",
+          "pie": "Manejo de la manguera"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-preparacion.jpg",
+          "alt": "Un trabajador sostiene la manguera y otro sujeta el extintor rodante, listos para la práctica",
+          "pie": "Práctica en pareja"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-rodante-control.jpg",
+          "alt": "Un trabajador apunta la descarga a la base de una fogata cubierta de humo",
+          "pie": "Control del fuego"
+        },
+        {
+          "imagen": "/images/uploads/capacitacion-teoria.jpg",
+          "alt": "Un instructor con casco verde da una charla a trabajadores sentados en un almacén",
+          "pie": "Clase teórica"
+        },
+        {
+          "imagen": "/images/uploads/galeria/Ga2TmyZaiqo.jpg",
+          "alt": "Trabajadores con casco practican con extintores rodantes en un patio",
+          "pie": "Video con extintores rodantes",
+          "video": "https://www.youtube.com/watch?v=Ga2TmyZaiqo"
+        },
+        {
+          "imagen": "/images/uploads/heroe-auxilios.jpg",
+          "alt": "Una instructora practica compresiones en un maniquí",
+          "pie": "Primeros auxilios",
+          "imagen_referencia": true
+        }
+      ]
+    },
+    {
+      "titulo": "Compromiso",
+      "icono": "shield-check",
+      "encabezado": "Velando por su seguridad",
+      "texto": "Trabajamos con profesionalismo, puntualidad, seguridad y confianza, y atendemos a cada cliente de forma personalizada.",
+      "puntos": [
+        "Recogemos y entregamos sus extintores",
+        "Dejamos cada equipo con su etiqueta",
+        "Atendemos por WhatsApp, teléfono y en el local"
+      ],
+      "enlace": "/contacto/",
+      "enlace_texto": "Contáctenos",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/proceso-entrega.jpg",
+          "alt": "Un técnico entrega extintores en un restaurante mientras firman la conformidad",
+          "pie": "Entrega al cliente",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "alt": "Un técnico sube extintores a una furgoneta",
+          "pie": "Recojo de extintores",
+          "imagen_referencia": true
+        },
+        {
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "alt": "Una persona revisa la etiqueta de un extintor de Extintores Capelo Perú",
+          "pie": "Etiqueta de servicio",
+          "imagen_referencia": true
+        }
+      ]
     }
   ],
   "faq_titulo": "Resuelva sus dudas",
-  "faq": [
+  "faq_subtitulo": "Lo que más se pregunta en el Perú sobre extintores, ITSE y señales, según las normas.",
+  "faq_buscadas": [
+    "Memoria descriptiva",
+    "ITSE",
+    "Prueba hidrostática",
+    "Vencido",
+    "Altura",
+    "Cocina"
+  ],
+  "faq_temas": [
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Cada cuánto se recarga un extintor?",
-      "respuesta": "Se recomienda mantenimiento al menos una vez al año, y recarga después de cada uso, aunque sea parcial, o si el manómetro sale del verde. La NTP 350.043-1 y la NFPA 10 piden además revisiones mensuales y pruebas periódicas según el tipo."
+      "tema": "Recarga y vencimiento",
+      "icono": "gauge",
+      "preguntas": [
+        {
+          "pregunta": "¿Cada cuánto se recarga un extintor?",
+          "respuesta": "Después de cada uso, aunque haya sido corto, o cuando la revisión lo indique. Si no se usó, le toca mantenimiento como máximo cada año: ahí se ve si el polvo sigue suelto o si hay que cambiarlo.",
+          "dato": "1 año",
+          "dato_texto": "plazo máximo entre mantenimientos",
+          "norma": "NTP 350.043-1, 9.3.1.1 y 9.4.1.1",
+          "enlace": "/servicios/recarga-de-extintores/",
+          "enlace_texto": "Ver el servicio de recarga",
+          "imagen": "/images/uploads/proceso-servicio.jpg",
+          "imagen_alt": "Técnico presuriza un extintor con nitrógeno en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué es la prueba hidrostática?",
+          "respuesta": "Es una prueba de presión del cilindro, que confirma que resiste sin deformarse ni tener fugas. Un extintor con la prueba vencida no se puede recargar: primero se prueba el cilindro.",
+          "dato": "5 años",
+          "dato_texto": "plazo máximo entre pruebas",
+          "norma": "NTP 350.043-1, 10.3.1 y 10.3.6",
+          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+          "imagen_alt": "Extintor dentro de una cabina de prueba mientras un técnico anota los datos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "La aguja está en verde, ¿puede estar vencido?",
+          "respuesta": "Sí. La aguja solo indica la presión. El vencimiento se lee en la etiqueta y la tarjeta: fecha del último mantenimiento y de la última prueba hidrostática.",
+          "dato": "2 fechas",
+          "dato_texto": "mantenimiento y prueba hidrostática",
+          "norma": "NTP 350.043-1, 9.3.1.1 y 10.3.1",
+          "enlace": "/blog/cada-cuanto-recargar-un-extintor/",
+          "enlace_texto": "Leer los plazos completos",
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "imagen_alt": "Encargado revisa la tarjeta de un extintor colgado en la pared",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cuántos años dura un extintor?",
+          "respuesta": "Hasta 20 años desde su fabricación, si pasa sus mantenimientos y sus pruebas. Después se da de baja, aunque se vea bien. El año está marcado en el cilindro o en la etiqueta.",
+          "dato": "20 años",
+          "dato_texto": "desde el año de fabricación",
+          "norma": "NTP 350.043-1, Anexo B",
+          "imagen": "/images/uploads/equipo-almacen.jpg",
+          "imagen_alt": "Extintores en fila en un almacén, con el personal detrás"
+        },
+        {
+          "pregunta": "¿Qué debo revisar yo cada mes?",
+          "respuesta": "Que el extintor esté en su lugar, visible y sin nada delante; la aguja en verde; el precinto entero, y la manguera sin grietas. Anote la fecha en la tarjeta.",
+          "dato": "1 vez al mes",
+          "dato_texto": "la hace usted, en su local",
+          "norma": "NTP 350.043-1, inspección mensual",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "imagen_alt": "Persona revisa un extintor colgado en un pasillo",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Qué es la prueba hidrostática?",
-      "respuesta": "Un ensayo de presión del cilindro que comprueba que sigue siendo seguro. Su frecuencia depende del tipo: según la NFPA 10, en general cada 5 años para CO2 y agua y cada 12 para polvo químico."
+      "tema": "ITSE y memoria",
+      "icono": "clipboard-check",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué es la memoria descriptiva de extintores?",
+          "respuesta": "Es el documento que sustenta cuántos extintores tiene su local, de qué tipo son y dónde están. Incluye los protocolos de operatividad o mantenimiento de esos equipos. Si la necesita, se la cotizamos aparte.",
+          "dato": "3 datos",
+          "dato_texto": "cantidad, ubicación y tipo",
+          "norma": "Manual de ITSE del CENEPRED (R.J. 016-2018-CENEPRED/J)",
+          "enlace": "/documentos/modelo-memoria-descriptiva-extintores.docx",
+          "enlace_texto": "Descargar un modelo en Word",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "imagen_alt": "Asesora explica un documento a un cliente, con un extintor en la pared",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Todos los locales deben presentarla?",
+          "respuesta": "Depende del riesgo de su local. En riesgo alto o muy alto se presenta la memoria o los protocolos. En riesgo bajo o medio se firma una declaración jurada, y el inspector comprueba en la visita la tarjeta y la constancia de cada extintor. Confirme la lista en su municipalidad.",
+          "dato": "4 niveles",
+          "dato_texto": "bajo, medio, alto y muy alto",
+          "norma": "D.S. 002-2018-PCM y Manual de ITSE del CENEPRED",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "imagen_alt": "Dueña de una bodega mira el extintor de su local",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué es la ITSE y quién da el certificado?",
+          "respuesta": "Es la Inspección Técnica de Seguridad en Edificaciones, que antes se conocía como la inspección de Defensa Civil. La hace y la certifica la municipalidad, no el INDECI ni la empresa de extintores.",
+          "dato": "2 años",
+          "dato_texto": "vigencia del certificado ITSE",
+          "norma": "D.S. 002-2018-PCM",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+          "imagen_alt": "Interior de una tienda",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué documentos entregan con el servicio?",
+          "respuesta": "El certificado y el protocolo de garantía, con el número de serie, el año de fabricación y los vencimientos de cada extintor. Además, su factura y la tarjeta en cada equipo. Guárdelos: respaldan lo que declara en la ITSE.",
+          "dato": "1 por equipo",
+          "dato_texto": "la tarjeta va en cada extintor",
+          "imagen": "/images/uploads/proceso-entrega.jpg",
+          "imagen_alt": "Dueño de un restaurante firma la entrega de dos extintores",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Recarga y mantenimiento",
-      "pregunta": "¿Entregan tarjeta de control?",
-      "respuesta": "Sí, con cada recarga o mantenimiento."
+      "tema": "Qué extintor elegir",
+      "icono": "flame",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué extintor necesito para mi local?",
+          "respuesta": "El de polvo ABC sirve para la mayoría de oficinas, tiendas y almacenes. Agregue uno de CO2 para equipos electrónicos y uno de clase K si cocina con aceite. La cantidad y el tamaño dependen del área y del riesgo.",
+          "dato": "ABC",
+          "dato_texto": "sólidos, líquidos y eléctricos",
+          "norma": "NTP 350.043-1, selección según el riesgo",
+          "enlace": "/productos/extintores-portatiles/",
+          "enlace_texto": "Ver los extintores",
+          "imagen": "/images/uploads/categoria-extintores-portatiles.jpg",
+          "imagen_alt": "Extintores portátiles de varios tipos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cuál va en la cocina de un restaurante?",
+          "respuesta": "Uno de clase K, de acetato de potasio, si usa freidora, plancha u otro equipo para freír. El polvo ABC no lo reemplaza: el aceite caliente puede volver a encenderse.",
+          "dato": "Clase K",
+          "dato_texto": "para aceites y grasas",
+          "norma": "RNE, Norma A.130, art. 165",
+          "enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/",
+          "enlace_texto": "Ver extintores clase K",
+          "imagen": "/images/uploads/acetato-portada.jpg",
+          "imagen_alt": "Tres extintores de acetato de potasio clase K",
+          "imagen_completa": true,
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿PQS o CO2 para un tablero eléctrico?",
+          "respuesta": "Los dos sirven para fuego en equipos con corriente. El CO2 no deja residuo, por eso conviene en tableros, servidores y computadoras. El polvo también apaga, pero ensucia y puede dañar los equipos.",
+          "dato": "CO2",
+          "dato_texto": "no deja residuo",
+          "norma": "Clase C: equipos eléctricos energizados",
+          "enlace": "/productos/extintores-portatiles/co2-bc/",
+          "enlace_texto": "Ver extintores de CO2",
+          "imagen": "/images/uploads/galeria-co2-modo-de-uso.jpg",
+          "imagen_alt": "Manos sujetan un extintor de CO2 con su corneta",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué significan las letras A, B, C y K?",
+          "respuesta": "A: sólidos como papel, tela o madera. B: líquidos y gases inflamables. C: equipos eléctricos con corriente. K: aceites y grasas de cocina. El extintor debe tener la letra de lo que se puede quemar.",
+          "dato": "4 letras",
+          "dato_texto": "una por cada clase de fuego",
+          "norma": "NTP 350.043-1",
+          "enlace": "/blog/clases-de-fuego-que-extintor-elegir/",
+          "enlace_texto": "Ver las clases de fuego",
+          "imagen": "/images/uploads/nosotros-productos.jpg",
+          "imagen_alt": "Extintores sobre una mesa, con los carteles de las clases A, B, C y K encima",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Es obligatorio en un vehículo?",
+          "respuesta": "Sí, en el transporte público, interprovincial, de carga y de materiales peligrosos. No llevarlo se multa con 0.05 de la UIT: S/ 275 en 2026. En un auto particular también conviene llevarlo.",
+          "dato": "Sí",
+          "dato_texto": "en transporte público y de carga",
+          "norma": "Reglamento de transporte, infracción S.2.a",
+          "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
+          "imagen_alt": "Furgoneta blanca estacionada en la calle",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué extintor necesito?",
-      "respuesta": "PQS ABC para uso general; CO2 para equipos eléctricos y electrónicos; acetato de potasio (clase K) para cocinas con aceites; agua para fuegos de clase A. Si tiene dudas, le asesoramos."
+      "tema": "Ubicación y señales",
+      "icono": "signpost",
+      "preguntas": [
+        {
+          "pregunta": "¿A qué altura se coloca el extintor?",
+          "respuesta": "Si pesa hasta 18 kg, la parte más alta no debe pasar de 1.50 m del piso. Tiene que verse, estar señalizado y quedar libre: nada de mercadería delante.",
+          "dato": "1.50 m",
+          "dato_texto": "altura máxima, hasta 18 kg",
+          "norma": "NTP 350.043-1 y RNE A.130",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "imagen_alt": "Extintor colgado en un pasillo, con su señal encima",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Cada cuántos metros va un extintor?",
+          "respuesta": "Para fuego de clase A, desde cualquier punto se debe llegar a uno caminando 22.9 m o menos, rodeando muebles y paredes. Con líquidos inflamables la distancia baja a 9 o 15 m, según el riesgo y el extintor.",
+          "dato": "22.9 m",
+          "dato_texto": "recorrido máximo en clase A",
+          "norma": "NTP 350.043-1, tablas 1 y 3",
+          "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+          "enlace_texto": "Ver el servicio de señales",
+          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+          "imagen_alt": "Técnico coloca la señal de extintor en un almacén",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué significan los colores de las señales?",
+          "respuesta": "Rojo: prohibición y equipos contra incendios. Verde: salidas y evacuación. Amarillo: advertencia de peligro. Azul: obligación, como usar casco.",
+          "dato": "4 colores",
+          "dato_texto": "rojo, verde, amarillo y azul",
+          "norma": "NTP 399.010-1:2016",
+          "enlace": "/productos/senalizacion-y-emergencia/senales-de-seguridad/",
+          "enlace_texto": "Ver las señales",
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "imagen_alt": "Señales de seguridad de varios colores sobre una mesa",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Todo local debe tener extintor?",
+          "respuesta": "Sí. El Reglamento Nacional de Edificaciones lo pide en toda edificación, salvo la vivienda unifamiliar. En casa no es obligatorio, pero un extintor pequeño ayuda a controlar un fuego que recién empieza.",
+          "dato": "Art. 163",
+          "dato_texto": "extintores según la NTP 350.043-1",
+          "norma": "RNE, Norma A.130, art. 163",
+          "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+          "imagen_alt": "Encargado saca un extintor de su gabinete en un local",
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué significan las letras A, B, C y K?",
-      "respuesta": "A: sólidos como papel o madera. B: líquidos inflamables. C: equipos eléctricos energizados. K: aceites y grasas de cocina."
+      "tema": "Normas y garantía",
+      "icono": "shield-check",
+      "preguntas": [
+        {
+          "pregunta": "¿Quién aprueba las normas técnicas peruanas?",
+          "respuesta": "El INACAL, Instituto Nacional de Calidad. Antes lo hacía el Indecopi, por eso las normas más antiguas llevan su nombre. Para extintores portátiles se usa la NTP 350.043-1, de 2011.",
+          "dato": "INACAL",
+          "dato_texto": "Instituto Nacional de Calidad",
+          "norma": "Ley 30224",
+          "imagen": "/images/uploads/taller-revision.jpg",
+          "imagen_alt": "Técnico anota los datos de un extintor en el taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Es obligatorio cumplir la NTP?",
+          "respuesta": "Una norma técnica es voluntaria por sí sola. Pero la de extintores la exige el Reglamento Nacional de Edificaciones: por eso su local debe seguirla en el tipo, la cantidad, la señalización y el mantenimiento.",
+          "dato": "Sí",
+          "dato_texto": "porque la pide el reglamento",
+          "norma": "RNE, Norma A.130, art. 163",
+          "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+          "imagen_alt": "Técnico trabaja con extintores en un taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué garantía tiene el servicio?",
+          "respuesta": "Un año. Si la aguja se mueve sola, revisamos el extintor sin costo, siempre que tenga el precinto entero y no se haya usado ni golpeado.",
+          "dato": "1 año",
+          "dato_texto": "garantía de nuestro servicio",
+          "enlace": "#casos",
+          "enlace_texto": "Ver qué cubre la garantía",
+          "imagen": "/images/uploads/heroe-recarga.jpg",
+          "imagen_alt": "Técnico revisa un extintor en la mesa del taller",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Y si el producto o el servicio falla?",
+          "respuesta": "La ley le reconoce la reparación o el cambio del producto, que se haga de nuevo el servicio o la devolución de lo pagado, según el caso. Guarde su comprobante.",
+          "dato": "Ley 29571",
+          "dato_texto": "Código del Consumidor",
+          "norma": "Ley 29571, arts. 20 y 97",
+          "imagen": "/images/uploads/blog-recargar-extintor.jpg",
+          "imagen_alt": "Manos con guantes sujetan un extintor",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Qué diferencia hay entre UL e ISO?",
+          "respuesta": "UL indica que ese modelo de extintor fue probado y listado por Underwriters Laboratories. ISO 9001 indica que el fabricante tiene un sistema de calidad certificado.",
+          "dato": "UL · ISO",
+          "dato_texto": "el equipo y el fabricante",
+          "imagen": "/images/uploads/co2-ul-portada.jpg",
+          "imagen_alt": "Tres extintores de CO2 con sello UL",
+          "imagen_completa": true,
+          "imagen_referencia": true
+        }
+      ]
     },
     {
-      "categoria": "Tipos y certificaciones",
-      "pregunta": "¿Qué diferencia hay entre UL e ISO?",
-      "respuesta": "UL indica que ese modelo de extintor fue probado y listado por Underwriters Laboratories. ISO 9001 indica que el fabricante tiene un sistema de calidad certificado."
-    },
-    {
-      "categoria": "Cotización",
-      "pregunta": "¿Por qué no hay precios?",
-      "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp."
+      "tema": "Uso y compra",
+      "icono": "message-circle",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo se usa un extintor?",
+          "respuesta": "Quite el seguro, apunte a la base del fuego, apriete la manija y mueva la boquilla de lado a lado. Hágalo solo si el fuego es pequeño y tiene una salida detrás. Si crece, salga y llame al 116.",
+          "dato": "116",
+          "dato_texto": "Bomberos del Perú",
+          "enlace": "/blog/como-usar-un-extintor-metodo-pass/",
+          "enlace_texto": "Ver los cuatro pasos",
+          "imagen": "/images/uploads/blog-usar-extintor.jpg",
+          "imagen_alt": "Persona apunta un extintor a la base del fuego",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Dan capacitaciones?",
+          "respuesta": "Sí, con teoría y práctica, a cargo de personal del Cuerpo de Bomberos. Su equipo aprende a reconocer el fuego y a usar el extintor.",
+          "dato": "Práctica",
+          "dato_texto": "con extintor y fuego real",
+          "enlace": "/servicios/uso-y-manejo-de-extintores/",
+          "enlace_texto": "Ver la capacitación",
+          "imagen": "/images/uploads/practica-fuego-real.jpg",
+          "imagen_alt": "Práctica de uso del extintor con fuego real",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "Si se llevan mis extintores, ¿me quedo sin protección?",
+          "respuesta": "No. Le dejamos extintores en préstamo mientras hacemos el servicio, y los recogemos cuando le devolvemos los suyos.",
+          "dato": "1 o 2 días",
+          "dato_texto": "hábiles de servicio",
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "imagen_alt": "Técnico sube un extintor a la furgoneta, junto a otros dos",
+          "imagen_referencia": true
+        },
+        {
+          "pregunta": "¿Por qué no hay precios?",
+          "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Arme su lista y le cotizamos por WhatsApp.",
+          "dato": "WhatsApp",
+          "dato_texto": "le respondemos por ahí",
+          "enlace": "/cotizacion/",
+          "enlace_texto": "Armar mi lista",
+          "imagen": "/images/uploads/nosotros-repuestos.jpg",
+          "imagen_alt": "Extintores, gabinetes, mangueras y repuestos en una mesa",
+          "imagen_referencia": true
+        }
+      ]
     }
   ]
 }

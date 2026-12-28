@@ -4,16 +4,18 @@ import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 const sitio = await obtenerSitio();
 ---
 
+<div role="region" aria-label="Contacto por WhatsApp">
 <a
   href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)}
   target="_blank"
   rel="noopener"
-  aria-label="Escríbenos por WhatsApp"
+  aria-label="Escríbanos por WhatsApp (abre otra pestaña)"
   data-flotante
   class="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-whatsapp text-[#062E14] shadow-suave hover:scale-105"
 >
   <Icono name="whatsapp" class="size-7" />
 </a>
+</div>
 
 <style is:global>
   @media (max-width: 1023px) {
@@ -34,7 +36,7 @@ const sitio = await obtenerSitio();
   import { mostrarFlotante } from '../lib/flotante.ts';
 
   const estrecho = matchMedia('(max-width: 1023px)');
-  const controles = 'a[href]:not([tabindex="-1"], [data-flotante]), button, input, select, textarea, summary';
+  const controles = 'a[href]:not([tabindex="-1"], [data-flotante]), button, input, select, textarea, summary, [data-orientacion]';
   let anterior = scrollY;
   let visible = true;
   let espera = 0;

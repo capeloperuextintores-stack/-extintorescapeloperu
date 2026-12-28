@@ -2,10 +2,13 @@
   "titulo": "Manómetros para extintor",
   "titulo_corto": "Manómetros",
   "categoria": "accesorios",
-  "resumen": "Importamos y vendemos manómetros para extintor. Consulte modelos y disponibilidad por WhatsApp.",
-  "imagen": "/images/uploads/34.jpg",
-  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
-  "imagen_referencia": true,
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetros de 100, 195 y 240 PSI, con o sin O-ring. La presión depende del extintor.",
+  "imagen": "/images/uploads/pareja-manometros.jpg",
+  "imagen_alt": "Manómetro de esfera roja para extintor, de frente y por detrás con su rosca de latón",
+  "imagen_referencia": false,
   "galeria": [],
   "clases_fuego": [],
   "agente": "",
@@ -14,8 +17,24 @@
   "origen": "",
   "capacidades": [],
   "presentaciones": [],
-  "especificaciones": [],
-  "descripcion": "",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "100 PSI",
+      "valor": "Agentes húmedos: agua, acetato de potasio y espuma"
+    },
+    {
+      "grupo": "",
+      "nombre": "195 PSI",
+      "valor": "Extintores portátiles, por lo general asiáticos"
+    },
+    {
+      "grupo": "",
+      "nombre": "240 PSI",
+      "valor": "Extintores rodantes UL y algunos UL de 30 lb"
+    }
+  ],
+  "descripcion": "## Cómo elegir la rosca\n\n- M10: 100, 195 y 240 PSI. Los de 100 y 195 PSI vienen con o sin O-ring.\n- M8 sin O-ring: 195 PSI, marca Pewhuen.\n\n## Cómo elegir la esfera\n\n- 30 mm: para el extintor de 2 kg, de 195 PSI.\n- 37 mm: para los demás, de 100, 195 y 240 PSI.",
   "ficha_tecnica": "",
   "en_menu": true,
   "destacado": false,

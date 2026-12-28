@@ -1,0 +1,46 @@
+{
+  "titulo": "Señales de equipos contra incendio",
+  "titulo_corto": "Contra incendio",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "senales-de-seguridad",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Rojas. Indican dónde están el extintor y los demás equipos contra incendio.",
+  "imagen": "/images/uploads/pareja-senal-contra-incendio.jpg",
+  "imagen_alt": "Señal roja de extintor con una flecha hacia abajo",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Extintor PQS",
+    "Extintor CO2",
+    "Manguera contra incendio",
+    "Alarma contra incendio"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Significado",
+      "valor": "Ubicación de equipos contra incendio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Referencia de color",
+      "valor": "NTP 399.010-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Vinil adhesivo, PVC o celtex, fotoluminiscente o acrílico"
+    }
+  ],
+  "descripcion": "Díganos el material y la medida al cotizar. ¿Necesita otra señal? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "en_menu": false,
+  "orden": 2
+}

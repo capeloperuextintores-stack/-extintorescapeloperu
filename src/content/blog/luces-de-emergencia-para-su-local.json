@@ -1,0 +1,57 @@
+{
+  "imagen": "/images/uploads/blog-luces-emergencia.jpg",
+  "imagen_alt": "Dos lámparas de emergencia blancas, cada una con dos faros LED",
+  "imagen_referencia": true,
+  "titulo": "Luces de emergencia: dónde van y cómo probarlas",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué pide la norma peruana sobre las luces de emergencia, dónde instalarlas y cómo probarlas para que enciendan cuando se va la luz.",
+  "puntos": [
+    "Encienden solas al cortarse la luz",
+    "Van en toda la ruta de salida",
+    "Pruébelas cada mes"
+  ],
+  "cuerpo": "Cuando se corta la luz en un incendio o un sismo, la gente se desorienta en segundos. La luz de emergencia muestra por dónde salir.\n\n## Qué pide la norma\n\nLa Norma A.130 pide iluminar la ruta de evacuación aunque falle la electricidad:\n\n| Qué | Cuánto |\n|---|---|\n| Tiempo encendida | 1 hora y media |\n| Luz a nivel del piso | 10 lux como mínimo |\n| Demora máxima en encender | 10 segundos |\n\nEn los locales con público, la norma también menciona equipos a batería de 60 minutos. Antes de comprar, pregunte cuánto dura el modelo y cuál le exigen en su local.\n\n## Dónde colocarlas\n\n- Sobre las puertas de salida.\n- En pasillos, sobre todo donde cambian de dirección.\n- En las escaleras.\n- Donde haya un desnivel o un obstáculo.\n- Cerca del tablero eléctrico y de los extintores.\n\nOriente los faros hacia el piso y el camino, no hacia los ojos de quien sale.\n\n## Cómo probarlas\n\n1. Presione el botón de prueba. Los faros deben encender.\n2. Una vez al mes, desconéctela y vea que siga encendida.\n3. Si se apaga pronto o alumbra poco, la batería está gastada.\n4. Vuelva a conectarla y déjela cargando.\n5. Anote la fecha de la prueba.\n\n> **Atención:** debe quedar siempre enchufada. Si la desconecta para usar el tomacorriente, la batería se descarga y no encenderá cuando haga falta.\n\n## Revise las suyas\n\n[[lista]]\n\n## ¿Se multa no tenerlas?\n\nSí. En la tabla de la Municipalidad de Lima, no tener luces de emergencia o tenerlas inoperativas cuesta 0.25 UIT: S/ 1,375 en 2026. Vea [las demás multas](/blog/multas-municipales-por-extintores/).\n\nEn locales de riesgo alto o muy alto, además, piden el protocolo de pruebas de las luces para [la ITSE](/blog/como-sacar-el-certificado-itse/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 39 a 41.\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf).\n- [Municipalidad de Lima: requisitos para la ITSE](https://www.munlima.gob.pe/images/Recomendaciones_generales_-_ITSE_-_Requisitos_para_Inspecciones_T%C3%A9cnicas.pdf).",
+  "lista_titulo": "Luces de emergencia",
+  "lista": [
+    "Están enchufadas",
+    "El indicador de carga está encendido",
+    "Encienden con el botón de prueba",
+    "Siguen encendidas al desconectarlas",
+    "Los faros apuntan al camino de salida",
+    "Hay una en cada puerta de salida",
+    "Ningún mueble o cartel las tapa"
+  ],
+  "productos_titulo": "Lámparas y señales",
+  "productos": [
+    "lampara-emergencia-opalux",
+    "lampara-emergencia-schubert",
+    "senales-evacuacion"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿La luz debe estar siempre enchufada?",
+      "respuesta": "Sí. Así la batería se mantiene cargada y la luz se enciende sola cuando se va la electricidad."
+    },
+    {
+      "pregunta": "¿Por qué se apaga a los pocos minutos?",
+      "respuesta": "Casi siempre porque la batería está gastada. Cámbiela o reemplace el equipo."
+    },
+    {
+      "pregunta": "¿Cada cuánto se prueban?",
+      "respuesta": "Una vez al mes: desconéctela, vea que siga encendida y vuelva a conectarla."
+    },
+    {
+      "pregunta": "¿Hacia dónde apunto los faros?",
+      "respuesta": "Hacia el piso y el camino de salida, no hacia los ojos de la gente."
+    }
+  ],
+  "cotizar_texto": "¿Cuántas luces necesita? Le cotizamos",
+  "cierre_titulo": "¿Cuántas luces necesita?",
+  "cierre_texto": "Díganos cuántos ambientes y salidas tiene su local y le cotizamos.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

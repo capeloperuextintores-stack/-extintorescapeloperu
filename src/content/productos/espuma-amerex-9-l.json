@@ -1,0 +1,89 @@
+{
+  "titulo": "Extintor Amerex de espuma química de 9 litros, con certificación UL",
+  "titulo_corto": "Amerex 9 L",
+  "categoria": "extintores-portatiles",
+  "familia": "espuma-quimica",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex de espuma química de 9 litros, para fuegos A y B. Con certificación UL.",
+  "imagen": "/images/uploads/espuma-amerex-9-l.jpg",
+  "imagen_alt": "Extintor Amerex de espuma química de 9 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B"
+  ],
+  "agente": "Espuma",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "250"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma AR-AFFF, resistente al alcohol"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 3-A:20-B"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "4.4 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "55 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 3.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "62.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío con empaque",
+      "valor": "5 kg"
+    }
+  ],
+  "orden": 4,
+  "en_menu": false
+}

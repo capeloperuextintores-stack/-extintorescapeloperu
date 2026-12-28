@@ -1,0 +1,95 @@
+{
+  "titulo": "Extintor Amerex PQS ABC de 20 libras, con certificación UL",
+  "titulo_corto": "Amerex 20 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex de polvo químico seco de 20 libras, para fuegos A, B y C. Con certificación UL.",
+  "imagen": "/images/uploads/pqs-abc-amerex-20-lb.jpg",
+  "imagen_alt": "Extintor rojo Amerex de polvo químico seco ABC de 20 libras, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "A411"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "20 libras (9 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-A:120-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-54 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "30 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "4.6 a 6.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "61 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "26 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "17.2 kg con empaque"
+    }
+  ],
+  "orden": 5,
+  "en_menu": false
+}

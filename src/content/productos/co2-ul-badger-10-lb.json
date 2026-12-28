@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Badger de CO2 de 10 libras, con certificación UL",
+  "titulo_corto": "Badger 10 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-bc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger B10V-1 de CO2 de 10 libras, para fuegos B y C. Con certificación UL.",
+  "imagen": "/images/uploads/co2-ul-badger-10-lb.jpg",
+  "imagen_alt": "Extintor Badger de CO2 de 10 libras, rojo, con manguera y corneta de descarga negras",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "B10V-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "10 libras (4.54 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono (CO2)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "850 psi a 21 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "10 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "0.9 a 2.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "49.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "27.6 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "12.5 kg"
+    }
+  ],
+  "orden": 10,
+  "en_menu": false
+}

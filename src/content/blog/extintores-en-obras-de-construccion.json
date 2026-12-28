@@ -1,0 +1,58 @@
+{
+  "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
+  "imagen_alt": "Instructor con casco explica el uso de un extintor a un grupo, al aire libre",
+  "titulo": "Extintores en obras de construcción",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué pide la Norma G.050 sobre extintores en una obra: soldadura, grúas, vehículos, señales y capacitación del personal.",
+  "puntos": [
+    "Un extintor junto a cada soldadura",
+    "Grúas: PQS ABC de 9 kg como mínimo",
+    "El 116 escrito al lado de cada equipo"
+  ],
+  "cuerpo": "Una obra cambia todos los días: hoy hay madera, mañana pintura y pasado soldadura. Los extintores tienen que moverse con ella.\n\n## Qué pide la Norma G.050\n\nEs la norma peruana de seguridad durante la construcción. Sobre incendios indica:\n\n- Prever el tipo y la cantidad de extintores según la obra, sus materiales y su gente.\n- Revisarlos en forma periódica.\n- Tenerlos identificados y con su señal.\n- Poner al lado el teléfono de los bomberos: **116**.\n- Dejar el acceso directo y sin obstáculos.\n- Colocar avisos de no fumar o no hacer fuego donde haya riesgo.\n- Instruir al personal para prevenir y apagar incendios.\n\n## Dónde no puede faltar\n\n| Lugar | Qué lleva |\n|---|---|\n| Soldadura, corte y esmerilado | Extintor de polvo ABC en el área de trabajo |\n| Grúas | Polvo ABC de 9 kg como mínimo, en un lugar de fácil acceso |\n| Vehículos de personal y maquinaria de tierra | Extintor para vehículos |\n\nTambién conviene uno en el almacén de materiales, la oficina de obra, el comedor y junto al tablero eléctrico provisional.\n\n[[cotizar]]\n\n## Antes de soldar o cortar\n\n1. Retire los envases y materiales inflamables.\n2. Ponga pantallas que no se quemen, para contener las chispas.\n3. Deje el extintor a la mano, no en el almacén.\n4. Al terminar, espere y revise que no quede nada caliente.\n\n> **Atención:** una chispa puede caer varios pisos y quedar escondida entre madera o cartón. Mire también abajo.\n\n## Combustible y pinturas\n\n- Apague los equipos a gasolina o petróleo antes de llenarlos.\n- Guarde los líquidos inflamables cerrados, ventilados y lejos del calor.\n- Junte el cartón, las bolsas de cemento y la madera, y retírelos seguido.\n\n## Revise su obra cada semana\n\n[[lista]]\n\n**Vea también:** [Capacitación en extintores para empresas](/blog/capacitacion-en-extintores-para-empresas/).\n\n## Fuentes\n\n- [Norma G.050, seguridad durante la construcción](https://oiss.org/wp-content/uploads/2018/11/6Norma_G-050_SEGURIDAD_DURANTE_LA_CONSTRUCCION.pdf), numerales 7.11 y 24, y secciones de grúas y trabajos en caliente.\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.",
+  "lista_titulo": "Extintores en obra",
+  "lista": [
+    "Extintor en cada punto de soldadura o corte",
+    "Aguja en verde, precinto puesto y fecha vigente",
+    "Señal visible y el 116 escrito al lado",
+    "Nada delante del extintor",
+    "Protegidos del polvo, la lluvia y los golpes",
+    "Avisos de no fumar en el almacén",
+    "Cartón y madera retirados",
+    "El personal nuevo sabe usarlo"
+  ],
+  "productos_titulo": "Para su obra",
+  "productos": [
+    "pqs-abc",
+    "rodante-presurizado",
+    "conos-de-seguridad",
+    "barrera-extensible"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué extintor se usa en soldadura?",
+      "respuesta": "Uno de polvo químico ABC, dentro del área de trabajo. Así lo indica la Norma G.050."
+    },
+    {
+      "pregunta": "¿Cuántos extintores necesita una obra?",
+      "respuesta": "Depende del tamaño, los materiales y los frentes de trabajo. La norma pide preverlo según las características de la obra."
+    },
+    {
+      "pregunta": "¿Sirve un extintor de auto para la obra?",
+      "respuesta": "No reemplaza a los de la obra. Es pequeño y su lugar es el vehículo."
+    },
+    {
+      "pregunta": "¿El extintor puede quedar a la intemperie?",
+      "respuesta": "Sí, si está dentro de un gabinete o con un cobertor que lo proteja del sol, el polvo y la lluvia."
+    }
+  ],
+  "cotizar_texto": "¿Tiene una obra? Le cotizamos",
+  "cierre_titulo": "Equipe su obra",
+  "cierre_texto": "Díganos cuántos frentes de trabajo y vehículos tiene y le cotizamos los extintores y los conos.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

@@ -1,0 +1,76 @@
+{
+  "titulo": "Extintor PQS ABC de 1 kg",
+  "titulo_corto": "PQS 1 kg",
+  "titulo_cliente": "Extintor PQS ABC de 1 kg, cargado",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor portátil asiático de polvo químico seco ABC de 1 kg, con sus accesorios.",
+  "resumen_cliente": "Extintor portátil asiático de 1 kg, cargado con polvo químico seco ABC. Con certificación ISO.",
+  "imagen": "/images/uploads/pqs-vacio-2-kg.jpg",
+  "imagen_alt": "Extintor rojo pequeño sin manguera, con boquilla blanca y manómetro",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "ISO",
+  "origen": "Asiático",
+  "presentaciones": [
+    "Cargado"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "1 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Propulsor",
+      "valor": "Nitrógeno seco"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de trabajo",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de ensayo",
+      "valor": "600 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-20 ºC a +60 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero carbono #45 de 1.6 mm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance",
+      "valor": "3 a 4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Manómetro y boquilla. Va sin manguera"
+    }
+  ],
+  "orden": 1,
+  "en_menu": false
+}

@@ -1,0 +1,57 @@
+{
+  "imagen": "/images/uploads/blog-extintor-automatico.jpg",
+  "imagen_alt": "Extintor automático colgante de color rojo, con la válvula y el manómetro abajo",
+  "titulo": "Extintor automático: cómo funciona y dónde ponerlo",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Qué es un extintor automático colgante y qué es una bola extintora, dónde ayudan, qué no pueden hacer y cómo revisarlos.",
+  "puntos": [
+    "Actúa aunque no haya nadie",
+    "Es un complemento, no un reemplazo",
+    "No para aceite de cocina"
+  ],
+  "cuerpo": "Un extintor automático descarga solo cuando le llega el calor o la llama. Ayuda en lugares cerrados donde nadie vería el inicio del fuego.\n\n## Hay dos tipos\n\n| Colgante | Bola extintora |\n|---|---|\n| Se cuelga del techo | Se fija en su soporte o se lanza |\n| Se activa con el calor | Se activa al tocarla la llama |\n| 6, 9 o 12 kg de polvo ABC | Poco polvo: alrededor de 1 kg |\n| Tiene aguja y se recarga | Un solo uso: se reemplaza |\n\n## Dónde ayuda\n\n- Dentro o encima de tableros eléctricos.\n- Cuartos de máquinas, grupos electrógenos y bombas.\n- Depósitos cerrados donde casi no entra nadie.\n\n## Lo que no hace\n\n- **No reemplaza al extintor portátil.** La inspección le pedirá los que exige la norma.\n- **No reemplaza a los rociadores ni a la alarma** cuando son obligatorios.\n- **No avisa a los Bomberos.** Alguien tiene que llamar al 116.\n- **No distingue.** Descarga una sola vez, aunque el fuego vuelva.\n\n> **Atención:** en 2023, la autoridad de consumo de Estados Unidos pidió dejar de usar varias marcas de bolas extintoras vendidas por internet, porque podían no apagar el fuego. Muchas llevaban la etiqueta «AFO Auto Fire Off». No confíe la seguridad de su local a una bola: pida la certificación del modelo y tenga siempre un extintor portátil.\n\n## Dónde no ponerlo\n\n- Sobre freidoras o sartenes: para aceite se usa un equipo de clase K.\n- Donde duermen o trabajan personas todo el día, sin consultar antes. El polvo quita visibilidad e irrita al respirar.\n- Encima de equipos delicados: el polvo los ensucia.\n- A la lluvia o en lugares muy húmedos.\n\n[[cotizar]]\n\n## Cómo se instala\n\n1. Un técnico ubica el punto donde puede empezar el fuego.\n2. Lo coloca cerca y encima, sin nada que tape la descarga.\n3. Lo fija a un soporte firme que aguante su peso.\n4. Anota la fecha y lo incluye en la revisión mensual.\n\nLa altura y el área que cubre dependen del modelo. Use la ficha del fabricante, no un cálculo a ojo.\n\n## Si se activó\n\n1. Salga y cierre la puerta.\n2. Llame al **116**, aunque ya no vea llamas.\n3. Corte la electricidad si puede hacerlo desde afuera.\n4. Ventile antes de volver a entrar.\n5. Recárguelo o reemplácelo ese mismo día.\n\n## Revise su equipo\n\n[[lista]]\n\n**Vea también:** [Tipos de extintores y para qué sirven](/blog/tipos-de-extintores-y-para-que-sirven/) y [Detectores de humo y alarmas](/blog/detectores-de-humo-y-alarmas/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 163 a 165.\n- [CPSC: advertencia sobre bolas extintoras, 2023, en inglés](https://www.cpsc.gov/Warnings/2023/CPSC-Warns-Consumers-to-Immediately-Stop-Using-Fire-Extinguisher-Balls-Due-to-Failure-to-Extinguish-Fires-and-Risk-of-Serious-Injury-or-Death-Sold-on-Amazon-com).\n- [NFPA: guía de extintores portátiles, en inglés](https://www.nfpa.org/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).",
+  "lista_titulo": "Automático en buen estado",
+  "lista": [
+    "Aguja en verde, si es colgante",
+    "Fecha de vencimiento vigente",
+    "Soporte firme y sin óxido",
+    "Nada que tape la descarga",
+    "Lugar seco",
+    "Sin pintura encima",
+    "Extintor portátil cerca, además del automático",
+    "El personal sabe qué hacer si se activa"
+  ],
+  "productos_titulo": "Lo que debe tener primero",
+  "productos": [
+    "co2-bc",
+    "pqs-abc",
+    "senales-contra-incendio"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Me sirve para pasar la ITSE?",
+      "respuesta": "No como único equipo. El inspector verá si tiene los extintores portátiles que le corresponden, señalizados y con su tarjeta."
+    },
+    {
+      "pregunta": "¿Se puede activar por error?",
+      "respuesta": "Es poco común, pero puede pasar con mucho calor. No lo ponga junto a hornos, focos potentes o techos que se calientan mucho."
+    },
+    {
+      "pregunta": "¿Es confiable una bola extintora?",
+      "respuesta": "Depende del modelo. Muchas no tienen certificación reconocida. Pida la ficha técnica y las pruebas antes de comprar, y úsela solo como apoyo de un extintor portátil."
+    },
+    {
+      "pregunta": "¿Un colgante necesita recarga?",
+      "respuesta": "Sí. Se revisa como los demás: aguja en verde, tarjeta al día y recarga en la fecha indicada o después de usarse."
+    }
+  ],
+  "cotizar_texto": "¿Dónde conviene un automático? Consulte",
+  "cierre_titulo": "Proteja sus equipos eléctricos",
+  "cierre_texto": "Díganos qué quiere proteger y le decimos qué equipo conviene.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

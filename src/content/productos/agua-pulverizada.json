@@ -1,17 +1,64 @@
 {
+  "titulo": "Extintor portátil americano de agua desmineralizada tipo AC con certificación UL",
+  "titulo_tarjeta": "Extintor de agua desmineralizada",
+  "titulo_corto": "Agua desmineralizada",
+  "titulo_cliente": "Extintor portátil americano de agua desmineralizada tipo AC cargado, con certificación UL",
   "categoria": "extintores-portatiles",
-  "presentaciones": ["Cargado", "Vacío"],
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Agua desmineralizada en niebla fina para fuegos A y C. No deja residuos. En 6 y 9 litros, con certificación UL.",
+  "imagen": "/images/uploads/agua-desmineralizada-buckeye.jpg",
+  "imagen_alt": "Extintor blanco Buckeye de agua desmineralizada, con etiqueta azul, manómetro y manguera negra con boquilla de niebla",
+  "imagen_referencia": true,
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "capacidades": [
+    "6 litros",
+    "9 litros"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
-  "titulo": "Extintor portátil americano de agua desionizada (pulverizada) tipo AC con certificación UL",
-  "titulo_corto": "Agua desionizada",
-  "resumen": "Extintor portátil americano de agua desionizada (pulverizada) tipo AC, con certificación UL.",
   "clases_fuego": [
     "A",
     "C"
   ],
   "agente": "Agua pulverizada",
   "tipo": "Portátil",
-  "orden": 7
+  "orden": 7,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Agua desmineralizada (también llamada desionizada)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "Niebla fina, no conduce la electricidad hacia quien lo usa"
+    },
+    {
+      "grupo": "",
+      "nombre": "Residuos",
+      "valor": "No deja polvo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso recomendado",
+      "valor": "Hospitales, bibliotecas, telecomunicaciones y salas limpias"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "UL, capacidad de extinción 2-A:C"
+    }
+  ]
 }

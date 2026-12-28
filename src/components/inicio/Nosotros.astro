@@ -1,71 +1,317 @@
 ---
-import { marked } from 'marked';
+import type { ComponentProps } from 'astro/types';
+import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
-import ImagenTarjeta from '../ImagenTarjeta.astro';
+import VideoYouTube from '../VideoYouTube.astro';
+import TituloFuego from './TituloFuego.astro';
+import { idYouTube } from '../../lib/youtube';
 
 interface Props {
   titulo: string;
-  imagen?: string;
-  imagenAlt?: string;
-  pestanas: { titulo: string; texto: string }[];
+  subtitulo?: string;
+  temas: {
+    titulo: string;
+    icono: ComponentProps<typeof Icono>['name'];
+    encabezado: string;
+    texto: string;
+    puntos: string[];
+    enlace?: string;
+    enlace_texto?: string;
+    fotos: { imagen: string; alt: string; pie: string; video?: string }[];
+  }[];
   credenciales: string[];
 }
-const { titulo, imagen, imagenAlt = '', pestanas, credenciales } = Astro.props;
-const paneles = pestanas.map((p, i) => ({
-  id: `nosotros-panel-${i + 1}`,
-  titulo: p.titulo,
-  html: marked.parse(p.texto, { async: false }) as string,
-}));
+const { titulo, subtitulo, temas, credenciales } = Astro.props;
+const flecha = 'absolute top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-noche text-white hover:bg-accion disabled:invisible';
 ---
 
-<section id="nosotros" class="bg-superficie py-16" aria-labelledby="titulo-nosotros">
-  <div class="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-    <ImagenTarjeta {imagen} alt={imagenAlt} {titulo} proporcion="4/3" icono="users" sinTitulo class="rounded-md [&_svg]:size-16" />
-    <div class="min-w-0" data-nosotros>
-      <h2 id="titulo-nosotros" class="tipo-seccion text-noche">{titulo}</h2>
-
-      <div data-pestanas aria-label="Sobre la empresa" hidden class="mt-6 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-papel p-1">
+<section id="nosotros" class="bg-superficie py-10 lg:py-12" aria-labelledby="titulo-nosotros">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-nosotros" {titulo} {subtitulo} />
+    <div data-nosotros class="mt-6 grid gap-5 lg:mt-8 lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-8">
+      <div role="tablist" aria-label="Sobre la empresa" class="nos-temas">
         {
-          paneles.map((p) => (
-            <button
-              type="button"
-              data-panel={p.id}
-              class="min-h-11 cursor-pointer rounded-sm px-4 font-semibold text-tinta-suave hover:bg-linea aria-selected:bg-noche aria-selected:text-white"
-            >
-              {p.titulo}
+          temas.map((t, i) => (
+            <button type="button" role="tab" id={`nosotros-${i}`} aria-controls={`nosotros-${i}-panel`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="nos-tema">
+              <Icono name={t.icono} class="size-5 shrink-0" />
+              {t.titulo}
             </button>
           ))
         }
       </div>
 
-      {
-        paneles.map((p) => (
-          <div id={p.id} class="mt-5">
-            {/* Con las pestañas activas el título ya se ve en ellas. */}
-            <h3 class="mb-2 tipo-tarjeta text-noche [[data-pestanas]:not([hidden])~div_&]:sr-only">{p.titulo}</h3>
-            <div class="prosa text-tinta-suave" set:html={p.html} />
-          </div>
-        ))
-      }
-
-      <ul role="list" class="mt-8 grid gap-x-6 gap-y-3 border-t border-linea pt-6 sm:grid-cols-2">
+      <div class="grid min-w-0">
         {
-          credenciales.map((c) => (
-            <li class="flex items-start gap-3">
-              <Icono name="badge-check" class="mt-0.5 size-5 shrink-0 text-marca" />
-              <span>{c}</span>
-            </li>
+          temas.map((t, i) => (
+            <div role="tabpanel" id={`nosotros-${i}-panel`} aria-labelledby={`nosotros-${i}`} data-activo={i === 0 ? '' : undefined} class="nos-panel col-start-1 row-start-1 grid min-w-0 content-start gap-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-8">
+              <div class="min-w-0" data-visor>
+                <div class="relative">
+                <ul role="list" tabindex="0" aria-label={`Fotos: ${t.titulo}`} class="nos-fotos">
+                  {t.fotos.map((f) => {
+                    const id = f.video && idYouTube(f.video);
+                    return (
+                      <li>
+                        {id ? (
+                          <VideoYouTube {id} titulo={f.pie} miniatura={f.imagen} />
+                        ) : (
+                          <Foto src={f.imagen} alt={f.alt} width="800" height="600" loading="lazy" sizes="(min-width: 1024px) 580px, (min-width: 768px) 60vw, 100vw" class="size-full object-cover" />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {t.fotos.length > 1 && (
+                  <>
+                    <button type="button" data-paso="-1" disabled aria-label="Foto anterior" class={`${flecha} left-3`}><Icono name="chevron-left" class="size-6" /></button>
+                    <button type="button" data-paso="1" aria-label="Foto siguiente" class={`${flecha} right-3`}><Icono name="chevron-right" class="size-6" /></button>
+                    <p class="cifras pointer-events-none absolute bottom-3 left-3 rounded-full bg-noche px-3 py-1 text-sm font-semibold text-white"><span class="sr-only">Foto </span><span data-numero>1</span> de {t.fotos.length}</p>
+                  </>
+                )}
+                </div>
+                <div class="nos-minis" data-minis>
+                  {t.fotos.map((f, k) => (
+                    <button type="button" data-foto={k} aria-current={k === 0 ? 'true' : undefined} class="nos-mini">
+                      <span class="relative block aspect-[3/2] overflow-hidden rounded-sm">
+                        <Foto src={f.imagen} alt="" width="300" height="200" loading="lazy" sizes="180px" class:list={['size-full object-cover', f.video && 'scale-[1.35]']} />
+                        {f.video && (
+                          <span class="absolute inset-0 grid place-items-center">
+                            <span class="grid size-8 place-items-center rounded-full bg-accion text-white"><Icono name="play" class="size-4 fill-current" /></span>
+                          </span>
+                        )}
+                      </span>
+                      <span class="mt-1.5 block text-sm leading-tight font-medium">{f.pie}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="nos-texto min-w-0">
+                <h3 class="tipo-seccion text-noche">{t.encabezado}</h3>
+                <p class="mt-3 text-tinta-suave">{t.texto}</p>
+                <ul role="list" class="mt-5 grid gap-3">
+                  {t.puntos.map((p) => (
+                    <li class="flex gap-3">
+                      <Icono name="check" class="mt-0.5 size-5 shrink-0 text-accion" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+                {t.enlace && (
+                  <a href={t.enlace} class="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-accion-hover underline-offset-4 hover:underline">
+                    {t.enlace_texto ?? t.titulo}
+                    <Icono name="arrow-right" class="size-5" />
+                  </a>
+                )}
+              </div>
+            </div>
           ))
         }
-      </ul>
-      <a href="/nosotros/" class="mt-4 inline-flex min-h-11 items-center font-semibold text-accion-hover underline-offset-4 hover:underline">
-        Conozca la empresa
-      </a>
+      </div>
     </div>
+
+    <ul role="list" class="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-linea pt-6">
+      {
+        credenciales.map((c) => (
+          <li class="flex items-start gap-2">
+            <Icono name="badge-check" class="mt-0.5 size-5 shrink-0 text-marca" />
+            <span>{c}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
+<style>
+  /* En celular y tablet los temas se deslizan; en computadora son un índice al costado. */
+  .nos-temas {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nos-tema {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+  .nos-tema:hover {
+    background: var(--color-linea);
+  }
+  .nos-tema[aria-selected='true'] {
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .nos-panel:not([data-activo]) {
+    visibility: hidden;
+  }
+  .nos-panel > * {
+    transition:
+      opacity 400ms var(--ease-salida),
+      translate 500ms var(--ease-salida);
+  }
+  .nos-panel > .nos-texto {
+    transition-delay: 80ms;
+  }
+  .nos-panel:not([data-activo]) > * {
+    opacity: 0;
+    translate: 0 1rem;
+    transition: none;
+  }
+
+  .nos-fotos {
+    display: grid;
+    grid-auto-columns: 100%;
+    grid-auto-flow: column;
+    aspect-ratio: 3 / 2;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-md);
+    background: var(--color-noche);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .nos-fotos > li {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  /* El video ocupa el mismo marco que las fotos; su pie ya está en la miniatura. */
+  .nos-fotos :global(:is(figure, figure > a, figure > iframe)) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .nos-fotos :global(figure > a > img) {
+    scale: 1.35;
+  }
+  .nos-fotos :global(figcaption) {
+    display: none;
+  }
+
+  /* Tres a la vista; con más fotos asoma la cuarta para que se note que siguen. */
+  .nos-minis {
+    position: relative;
+    display: grid;
+    grid-auto-columns: calc((100% - 1.25rem) / 3);
+    grid-auto-flow: column;
+    gap: 0.625rem;
+    margin: 0.5rem -0.3125rem 0;
+    padding: 0.3125rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-linea) transparent;
+  }
+  .nos-minis:has(> :nth-child(4)) {
+    grid-auto-columns: calc((100% - 1.875rem) / 3.4);
+    padding-bottom: 0.75rem;
+  }
+  .nos-mini {
+    align-self: start;
+    color: var(--color-tinta-suave);
+    text-align: left;
+    cursor: pointer;
+  }
+  .nos-mini > span:first-child {
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 200ms;
+  }
+  .nos-mini:hover {
+    color: var(--color-noche);
+  }
+  .nos-mini:hover > span:first-child {
+    outline-color: var(--color-linea);
+  }
+  .nos-mini[aria-current] {
+    color: var(--color-noche);
+  }
+  .nos-mini[aria-current] > span:first-child {
+    outline-color: var(--color-accion);
+  }
+  @media (width >= 40rem) {
+    .nos-temas {
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .nos-temas {
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .nos-tema {
+      min-height: 3.25rem;
+      border-radius: var(--radius-md);
+      background: none;
+      font-size: 1.125rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nos-panel > * {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
-  import { iniciarPestanas } from '../../lib/pestanas';
-  document.querySelectorAll<HTMLElement>('[data-nosotros]').forEach(iniciarPestanas);
+  import { pestanasApiladas } from '../../lib/pestanas';
+
+  const raiz = document.querySelector<HTMLElement>('[data-nosotros]');
+  if (raiz) {
+    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const temas = raiz.querySelector<HTMLElement>('[role="tablist"]')!;
+    const portadas = new Map([...raiz.querySelectorAll<HTMLElement>('figure')].map((f) => [f, f.querySelector('a')!]));
+    // Al salir de un video vuelve su portada: así deja de sonar.
+    const pararVideos = () => portadas.forEach((a, f) => f.querySelector('iframe')?.replaceWith(a));
+
+    pestanasApiladas(raiz, (i) => {
+      pararVideos();
+      const t = temas.children[i] as HTMLElement;
+      temas.scrollTo({ left: t.offsetLeft - (temas.clientWidth - t.offsetWidth) / 2, behavior: suave });
+    });
+
+    raiz.querySelectorAll<HTMLElement>('[data-visor]').forEach((visor) => {
+      const fotos = visor.querySelector('ul')!;
+      const tira = visor.querySelector<HTMLElement>('[data-minis]')!;
+      const minis = [...visor.querySelectorAll<HTMLElement>('[data-foto]')];
+      const pasos = [...visor.querySelectorAll<HTMLButtonElement>('[data-paso]')];
+      const numero = visor.querySelector('[data-numero]');
+      const ir = (k: number) => fotos.scrollTo({ left: k * fotos.clientWidth, behavior: suave });
+      let actual = 0;
+      const marcar = (n: number) => {
+        if (n === actual || !minis[n]) return;
+        actual = n;
+        minis.forEach((m, k) => (k === n ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')));
+        pasos.forEach((b) => (b.disabled = !minis[n + Number(b.dataset.paso)]));
+        if (numero) numero.textContent = String(n + 1);
+        tira.scrollTo({ left: minis[n].offsetLeft - (tira.clientWidth - minis[n].offsetWidth) / 2, behavior: suave });
+        pararVideos();
+      };
+      minis.forEach((m, k) => m.addEventListener('click', () => ir(k)));
+      pasos.forEach((b) => b.addEventListener('click', () => ir(actual + Number(b.dataset.paso))));
+      fotos.addEventListener('scroll', () => marcar(Math.round(fotos.scrollLeft / fotos.clientWidth)), { passive: true });
+    });
+  }
 </script>

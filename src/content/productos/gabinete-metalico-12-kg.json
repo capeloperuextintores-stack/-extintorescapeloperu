@@ -1,0 +1,49 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete metálico para extintor PQS-ABC de 12 kilos color rojo",
+  "titulo_corto": "Metálico 12 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete metálico rojo con cerradura, para extintores de 9 y 12 kg.",
+  "imagen": "/images/uploads/gabinete-metalico-12-kg.jpg",
+  "imagen_alt": "Gabinete metálico rojo alto y cerrado para extintor, con cerradura push a la derecha",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plancha LAF 1/32\" (0.8 mm)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "PQS 9 y 12 kg; CO2 10 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cerradura",
+      "valor": "Push con llave"
+    },
+    {
+      "grupo": "",
+      "nombre": "Bisagra",
+      "valor": "De 2\" tropicalizada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "80 x 40 x 23 cm"
+    }
+  ],
+  "orden": 5,
+  "imagen_referencia": false,
+  "en_menu": false
+}

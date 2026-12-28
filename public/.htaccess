@@ -4,7 +4,9 @@ DirectoryIndex index.html
 
 # 301 de las URLs del catálogo anterior. Solo se comprueban en Hostinger (astro preview no lee .htaccess).
 # El orden importa: gana la primera regla que coincide.
-RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/(rodante|rodante-ul)/?$ /productos/extintores-rodantes/$1/
+# "rodante" ya no existe: lo reemplazan los presurizados y los de botella
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul|extintores-rodantes)/rodante/?$ /productos/extintores-rodantes/
+RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/rodante-ul/?$ /productos/extintores-rodantes/rodante-ul/
 RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/([a-z0-9-]+)/?$ /productos/extintores-portatiles/$1/
 RedirectMatch 301 ^/productos/(?:extintores|certificados-ul)/?$ /productos/extintores-portatiles/
 RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-portatiles/
@@ -22,6 +24,12 @@ RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-porta
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Ninguna otra web puede mostrar esta dentro de un marco.
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Content-Security-Policy "frame-ancestors 'self'"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Siempre por https, seis meses. El navegador lo ignora si llega por http.
+  Header set Strict-Transport-Security "max-age=15552000"
 
   # Caché larga solo para /_astro/: sus nombres llevan hash y cambian con el contenido.
   <IfModule mod_setenvif.c>

@@ -1,112 +1,175 @@
-import { mensajeFormulario } from '../lib/contacto.ts';
+import { mensajeFormulario, telefonoValido } from '../lib/contacto.ts';
 import { franjasDe } from '../lib/franjas.ts';
-import { proximosDias, type Tramo } from '../lib/horario.ts';
 import { iniciarPestanas } from '../lib/pestanas.ts';
-
-type Campo = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+import { estaAbierto, fechaLima, horaCorta, proximaApertura, proximosDias, type Tramo } from '../lib/horario.ts';
 
 const raiz = document.querySelector<HTMLElement>('[data-contacto-inicio]')!;
-const datos: { whatsapp: string; urlWeb: string; horario: Tramo[]; feriados: string[] } = JSON.parse(
-  raiz.querySelector('[data-datos]')!.textContent!,
-);
+const $ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = raiz) => en.querySelector<T>(s)!;
+const $$ = <T extends HTMLElement = HTMLElement>(s: string, en: ParentNode = raiz) => [...en.querySelectorAll<T>(s)];
+const datos: { whatsapp: string; urlWeb: string; horario: Tramo[]; feriados: string[] } = JSON.parse($('[data-datos]').textContent!);
+
+const forms = $$<HTMLFormElement>('form');
+const visita = $<HTMLFormElement>('#inicio-agendar form');
+const detalle = $<HTMLTextAreaElement>('#inicio-detalle');
+const vista = $('[data-vista]');
+const formatoDia = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', ...o });
+
+/** Lo respondido en un bloque: lo marcado, lo elegido o lo escrito. */
+const valor = (b: HTMLElement) => {
+  const marcas = $$<HTMLInputElement>('input:is([type=radio], [type=checkbox])', b);
+  if (b.matches('fieldset')) return marcas.filter((m) => m.checked).map((m) => m.dataset.texto ?? m.value).join(', ');
+  const c = b.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')!;
+  return c instanceof HTMLSelectElement ? (c.value ? c.selectedOptions[0].text : '') : c.value;
+};
+/** Sin las preguntas de los servicios que no se eligieron. */
+const bloques = (form: HTMLElement) => $$('[data-etiqueta]', form).filter((b) => !b.closest('[data-para][hidden]'));
+const mensaje = (form: HTMLFormElement) =>
+  mensajeFormulario(form.dataset.saludo!, bloques(form).map((b): [string, string] => [b.dataset.etiqueta!, valor(b)]), datos.urlWeb);
+const pintarMensaje = () => (vista.textContent = mensaje(forms.find((f) => !f.closest('[hidden]'))!));
 
 iniciarPestanas(raiz);
+const pestanas = $('[data-pestanas]');
 // Las pestañas van apiladas: arriba y abajo equivalen a izquierda y derecha.
-const lista = raiz.querySelector<HTMLElement>('[data-pestanas]')!;
-lista.addEventListener('keydown', (e) => {
+pestanas.addEventListener('keydown', (e) => {
   const key = { ArrowUp: 'ArrowLeft', ArrowDown: 'ArrowRight' }[e.key];
   if (!key) return;
   e.preventDefault();
-  e.target!.dispatchEvent(new KeyboardEvent('keydown', { key }));
+  e.target!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
 });
+new MutationObserver(pintarMensaje).observe(pestanas, { subtree: true, attributeFilter: ['aria-selected'] });
 
-const dia = raiz.querySelector<HTMLSelectElement>('select[name="dia"]')!;
-const franja = raiz.querySelector<HTMLSelectElement>('select[name="franja"]')!;
-const formatoDia = new Intl.DateTimeFormat('es-PE', {
-  timeZone: 'America/Lima',
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-});
+const dias = $('[data-dias]');
+const franjas = $('[data-franjas]');
+const elegido = (nombre: string) => visita.querySelector<HTMLInputElement>(`input[name="${nombre}"]:checked`)?.value;
+function opcion(nombre: string, valor: string, contenido: (string | Node)[], marcada: boolean) {
+  const l = document.createElement('label');
+  const i = document.createElement('input');
+  l.className = 'ficha-pedido';
+  Object.assign(i, { type: 'radio', name: nombre, value: valor, checked: marcada, className: 'sr-only' });
+  l.append(i, ...contenido);
+  return l;
+}
 let fechas = new Map<string, Date>();
-
-// Rellena un select conservando lo elegido; si ya no está disponible, queda sin elegir.
-function rellenar(select: HTMLSelectElement, opciones: string[]) {
-  const elegido = select.value;
-  select.length = 1;
-  for (const o of opciones) select.add(new Option(o));
-  select.value = opciones.includes(elegido) ? elegido : '';
+function pintarFranjas() {
+  const antes = elegido('franja');
+  const fecha = fechas.get(elegido('dia') ?? '');
+  const libres = fecha ? franjasDe(datos.horario, fecha, new Date()) : [];
+  franjas.replaceChildren(...libres.map((f) => opcion('franja', f, [f], f === antes)));
+  $('[data-elija-dia]').hidden = !!fecha;
 }
-
-function actualizarDias() {
+function pintarDias() {
   const ahora = new Date();
-  fechas = new Map(
-    proximosDias(datos.horario, ahora, 10, datos.feriados)
-      .filter((f) => franjasDe(datos.horario, f, ahora).length)
-      .map((f) => [formatoDia.format(f), f]),
+  const antes = elegido('dia');
+  const hoy = fechaLima(ahora);
+  const lista = proximosDias(datos.horario, ahora, 8, datos.feriados)
+    .filter((f) => franjasDe(datos.horario, f, ahora).length)
+    .slice(0, 6);
+  fechas = new Map(lista.map((f) => [formatoDia({ weekday: 'long', day: 'numeric', month: 'long' }).format(f), f]));
+  const pieza = (clase: string, t: string) => Object.assign(document.createElement('span'), { className: clase, textContent: t, ariaHidden: 'true' });
+  dias.replaceChildren(
+    ...[...fechas].map(([texto, f]) => {
+      const semana = fechaLima(f) === hoy ? 'Hoy' : formatoDia({ weekday: 'short' }).format(f).replace('.', '');
+      const l = opcion(
+        'dia',
+        texto,
+        [
+          Object.assign(document.createElement('span'), { className: 'sr-only', textContent: texto }),
+          pieza('capitalize', semana),
+          pieza('cifras text-xl leading-none font-bold', formatoDia({ day: 'numeric' }).format(f)),
+          pieza('', formatoDia({ month: 'short' }).format(f).replace('.', '')),
+        ],
+        texto === antes,
+      );
+      l.classList.add('ficha-dia');
+      return l;
+    }),
   );
-  rellenar(dia, [...fechas.keys()]);
-  actualizarFranjas();
+  pintarFranjas();
 }
 
-function actualizarFranjas() {
-  const fecha = fechas.get(dia.value);
-  rellenar(franja, fecha ? franjasDe(datos.horario, fecha, new Date()) : []);
+const errorDe = (b: HTMLElement) => b.querySelector<HTMLElement>('[data-error]');
+const mal = (b: HTMLElement) => {
+  const c = b.querySelector<HTMLInputElement>('input, select, textarea');
+  if (c?.type === 'tel') return !telefonoValido(c.value);
+  const obligatorio = b.matches('fieldset') ? !!errorDe(b) : c?.required;
+  return !!obligatorio && !valor(b).trim();
+};
+const marcar = (b: HTMLElement, si: boolean) => {
+  const e = errorDe(b);
+  if (!e) return;
+  e.hidden = !si;
+  b.querySelector('input:not([type=radio], [type=checkbox]), select, textarea')?.setAttribute('aria-invalid', String(si));
+};
+
+function elegirServicio(clave: string) {
+  $$('[data-para]').forEach((d) => (d.hidden = d.dataset.para !== clave));
+  const otra = clave === 'otra';
+  detalle.required = otra;
+  $('[data-opcional]').hidden = otra;
+  $('[data-rotulo-detalle]').textContent = otra ? '¿En qué le ayudamos?' : '¿Algo más que debamos saber?';
 }
 
-dia.addEventListener('change', actualizarFranjas);
-actualizarDias();
-
-for (const form of raiz.querySelectorAll('form')) {
-  const campos = [...form.querySelectorAll<Campo>('[data-etiqueta]')];
-  const vista = form.querySelector('[data-vista]')!;
-  const resumen = form.querySelector<HTMLElement>('[data-resumen]')!;
-  const enviado = form.querySelector<HTMLElement>('[data-enviado]')!;
-  const boton = form.querySelector('button')!;
-
-  const mensaje = () =>
-    mensajeFormulario(
-      form.dataset.saludo!,
-      campos.map((c): [string, string] => [c.dataset.etiqueta!, c.value]),
-      datos.urlWeb,
-    );
-  const faltan = () => campos.filter((c) => c.required && !c.value.trim());
-  const marcar = (c: Campo, mal: boolean) => {
-    const error = form.querySelector<HTMLElement>(`#${c.id}-error`);
-    if (!error) return;
-    error.hidden = !mal;
-    c.setAttribute('aria-invalid', String(mal));
+$$('[data-contador]').forEach((c) => {
+  const i = $<HTMLInputElement>('input', c);
+  const salto = Number(c.dataset.salto);
+  const poner = (n: number) => {
+    i.value = String(Math.min(9999, Math.max(1, Math.round(n) || 1)));
+    i.dispatchEvent(new Event('input', { bubbles: true }));
   };
-  const resumir = (n: number) => {
-    resumen.hidden = n === 0;
-    resumen.textContent = `${n === 1 ? 'Falta 1 dato' : `Faltan ${n} datos`} para enviar. Revise los campos marcados.`;
-  };
+  // De 5 en 5 cae en múltiplos: 1, 5, 10…
+  $$('[data-suma]', c).forEach((b) =>
+    b.addEventListener('click', () => poner(b.dataset.suma === '1' ? (Math.floor(Number(i.value) / salto) + 1) * salto : (Math.ceil(Number(i.value) / salto) - 1) * salto)),
+  );
+  i.addEventListener('change', () => poner(Number(i.value)));
+});
 
+for (const form of forms) {
+  const enviado = $('[data-enviado]', form);
   const alCambiar = (e: Event) => {
-    const c = e.target as Campo;
-    vista.textContent = mensaje();
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'dia') pintarFranjas();
+    if (t.name === 'servicio') elegirServicio(t.value);
+    const b = t.closest<HTMLElement>('[data-etiqueta]');
+    if (b && !mal(b)) marcar(b, false);
     enviado.hidden = true;
-    if (c.value.trim()) marcar(c, false);
-    if (!resumen.hidden) resumir(faltan().length);
+    pintarMensaje();
   };
   form.addEventListener('input', alCambiar);
   form.addEventListener('change', alCambiar);
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    // La página pudo quedar abierta: se descartan los días y franjas ya pasados.
-    if (form.contains(dia)) actualizarDias();
-    const vacios = faltan();
-    for (const c of campos) marcar(c, vacios.includes(c));
-    vista.textContent = mensaje();
-    resumir(vacios.length);
-    if (vacios.length) return vacios[0].focus();
-    const url = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje())}`;
+    // La página pudo quedar abierta: se descartan los días y horarios ya pasados.
+    if (form === visita) pintarDias();
+    pintarMensaje();
+    const todos = bloques(form);
+    todos.forEach((b) => marcar(b, mal(b)));
+    const primero = todos.find(mal);
+    if (primero) {
+      enviado.hidden = true;
+      return primero.querySelector<HTMLElement>('input, select, textarea')?.focus();
+    }
+    const url = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje(form))}`;
     window.open(url, '_blank', 'noopener');
-    enviado.querySelector('a')!.href = url;
+    $<HTMLAnchorElement>('a', enviado).href = url;
     enviado.hidden = false;
   });
-
-  vista.textContent = mensaje();
-  boton.disabled = false;
 }
+
+const estado = $('[data-estado]');
+const pintarEstado = () => {
+  const ahora = new Date();
+  const abierto = estaAbierto(datos.horario, ahora, datos.feriados);
+  const abre = proximaApertura(datos.horario, ahora, datos.feriados);
+  estado.toggleAttribute('data-abierto', abierto);
+  const cuando = abre && (fechaLima(abre.fecha) === fechaLima(ahora) ? 'hoy' : `el ${formatoDia({ weekday: 'long' }).format(abre.fecha)}`);
+  $('[data-estado-texto]', estado).textContent = abierto ? 'Estamos atendiendo' : abre ? `Cerrado. Abrimos ${cuando} a las ${horaCorta(abre.desde)}` : 'Cerrado';
+  estado.hidden = false;
+};
+pintarEstado();
+setInterval(pintarEstado, 60_000);
+
+pintarDias();
+// Al volver atrás, el navegador puede conservar lo elegido.
+elegirServicio($$<HTMLInputElement>('[name=servicio]').find((r) => r.checked)?.value ?? '');
+pintarMensaje();
+forms.forEach((f) => ($<HTMLButtonElement>('button[type=submit]', f).disabled = false));

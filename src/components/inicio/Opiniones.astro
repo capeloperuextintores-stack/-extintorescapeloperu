@@ -1,6 +1,7 @@
 ---
 // Sin reseñas no se renderiza nada. Sin JavaScript se ven todas, una bajo otra.
 import Icono from '../Icono.astro';
+import TituloFuego from './TituloFuego.astro';
 
 interface Props {
   titulo: string;
@@ -16,16 +17,11 @@ const flecha =
 
 {
   opiniones.length > 0 && (
-    <section id="opiniones" class="bg-superficie py-16" aria-labelledby="titulo-opiniones" data-opiniones>
+    <section id="opiniones" class="bg-superficie py-10 lg:py-12" aria-labelledby="titulo-opiniones" data-opiniones>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="titulo-opiniones" class="tipo-seccion text-noche">
-              {titulo}
-            </h2>
-          </div>
+        <TituloFuego id="titulo-opiniones" {titulo}>
           {opiniones.length > 1 && (
-            <div class="flex items-center gap-3" data-controles hidden>
+            <div class="flex items-center justify-center gap-3" data-controles hidden>
               <p class="cifras text-tinta-suave">
                 <strong class="text-xl text-noche" data-actual>01</strong> / {dos(opiniones.length)}
               </p>
@@ -37,12 +33,12 @@ const flecha =
               </button>
             </div>
           )}
-        </div>
+        </TituloFuego>
 
-        <div class="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+        <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
           <div class="grid min-w-0 gap-4">
             {opiniones.map((o, i) => (
-              <figure id={`opinion-${i}`} class="sobre-marca flex min-h-80 flex-col justify-between gap-8 rounded-md bg-noche p-6 text-white sm:p-10">
+              <figure id={`opinion-${i}`} class="sobre-marca flex min-h-60 flex-col justify-between gap-8 rounded-md bg-noche p-6 text-white sm:p-10">
                 <blockquote class="text-xl leading-snug font-semibold text-pretty sm:text-2xl">“{o.texto}”</blockquote>
                 <figcaption>
                   <strong class="block">{o.nombre}</strong>

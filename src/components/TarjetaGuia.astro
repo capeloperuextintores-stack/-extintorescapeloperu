@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { estiloFoco, minutosLectura } from '../lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** Puesto en la portada del blog; solo cambia algo mientras la lista tiene `data-portada`. */
+  puesto?: 'principal' | 'lado';
+  /** La primera de la página no espera para cargar su foto. */
+  primera?: boolean;
+  /** h3 cuando la lista ya va bajo un h2. */
+  titulo?: 'h2' | 'h3';
+}
+const { post, puesto, primera = false, titulo: Titulo = 'h2' } = Astro.props;
+const d = post.data;
+const principal = puesto === 'principal';
+const lado = puesto === 'lado';
+---
+
+{/* Toda la tarjeta abre el artículo: el enlace del título se estira sobre ella. */}
+<article
+  class:list={[
+    'tarjeta-guia group relative flex h-full flex-col overflow-hidden rounded-lg border border-linea bg-superficie shadow-suave transition-[box-shadow,translate,border-color] duration-300 ease-salida hover:-translate-y-1 hover:border-marca/30 hover:shadow-elevada has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca motion-reduce:hover:translate-y-0',
+    principal && 'principal',
+    lado && 'lg:group-data-portada/lista:grid lg:group-data-portada/lista:grid-cols-[2fr_3fr]',
+  ]}
+>
+  {d.imagen ? (
+    <Foto
+      src={d.imagen}
+      alt={d.imagen_alt ?? ''}
+      width="1280"
+      height="720"
+      loading={primera || principal ? 'eager' : 'lazy'}
+      fetchpriority={primera || principal ? 'high' : undefined}
+      style={estiloFoco(d.imagen_foco)}
+      sizes={principal ? '(min-width: 80rem) 710px, (min-width: 64rem) 57vw, calc(100vw - 3rem)' : '(min-width: 80rem) 400px, (min-width: 40rem) 50vw, 8rem'}
+      class:list={['foto aspect-video w-full object-cover', principal && 'lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:min-h-80 lg:group-data-portada/lista:flex-1 lg:group-data-portada/lista:basis-80', lado && 'lg:group-data-portada/lista:absolute lg:group-data-portada/lista:inset-y-0 lg:group-data-portada/lista:left-0 lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full lg:group-data-portada/lista:w-2/5']}
+    />
+  ) : (
+    <div class:list={['foto grid aspect-video w-full place-items-center bg-noche text-white', lado && 'lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full']}>
+      <Icono name="newspaper" class="size-12" />
+    </div>
+  )}
+  <div class:list={['texto flex flex-1 flex-col gap-3 p-5', principal && 'lg:group-data-portada/lista:flex-none lg:group-data-portada/lista:p-6', lado && 'lg:group-data-portada/lista:col-start-2']}>
+    <Titulo class:list={['tipo-tarjeta', principal && 'lg:group-data-portada/lista:text-[2rem] lg:group-data-portada/lista:leading-[1.15] lg:group-data-portada/lista:font-extrabold lg:group-data-portada/lista:[font-stretch:75%]']}>
+      <a href={`/blog/${post.id}/`} data-estirado data-resaltar class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
+    </Titulo>
+    <p data-resaltar class:list={['resumen text-tinta-suave', lado && 'lg:max-xl:group-data-portada/lista:hidden']}>{d.resumen}</p>
+    <p class="cifras flex flex-wrap gap-x-4 gap-y-1 text-base text-tinta-suave">
+      {d.tema && <span class="font-semibold text-tinta">{d.tema}</span>}
+      <span class="inline-flex items-center gap-1.5"><Icono name="clock" class="size-4" />{minutosLectura(d.cuerpo)} min de lectura</span>
+    </p>
+    <span aria-hidden="true" class="leer mt-auto inline-flex min-h-11 items-center gap-2 self-start font-semibold text-marca group-hover:underline group-hover:underline-offset-4">
+      Leer la guía
+      <Icono name="arrow-right" class="size-5" />
+    </span>
+  </div>
+</article>
+
+<style is:global>
+  /* En celular la tarjeta es una fila: foto a la izquierda y título al lado. La principal del blog sigue grande. */
+  @media (width < 40rem) {
+    .tarjeta-guia:not([data-portada] .principal) {
+      min-height: 7.5rem;
+      padding-left: 7.5rem;
+      justify-content: center;
+
+      .foto {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 7.5rem;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+      .texto {
+        flex: none;
+        gap: 0.5rem;
+        padding: 0.875rem 1rem;
+      }
+      .resumen,
+      .leer {
+        display: none;
+      }
+    }
+  }
+</style>

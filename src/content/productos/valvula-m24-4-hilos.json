@@ -1,0 +1,60 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Válvula para extintor de 2 kg y 1 kg PQS ABC, manija roja, 4 hilos, rosca M24",
+  "titulo_corto": "Válvula M24",
+  "titulo_tarjeta": "Válvula M24, 4 hilos, para 1 y 2 kg",
+  "familia": "valvulas-para-extintor",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Válvula de 4 hilos con rosca M24, para extintores PQS nacionales de 1 y 2 kg y asiáticos de 1 kg.",
+  "imagen": "/images/uploads/valvula-m24-4-hilos.jpg",
+  "imagen_alt": "Válvula M24 de 4 hilos con manija roja, cuerpo metálico y precinto rojo",
+  "imagen_referencia": false,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M24"
+    },
+    {
+      "grupo": "",
+      "nombre": "Hilos",
+      "valor": "4"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Roja"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "PQS ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores nacionales",
+      "valor": "1 kg y 2 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Extintores asiáticos",
+      "valor": "1 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Entrada del manómetro",
+      "valor": "M10"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manómetro compatible",
+      "valor": "Esfera de 30 mm o 37 mm"
+    }
+  ],
+  "descripcion": "Los extintores asiáticos de 2 kg llevan rosca M30: para ellos se usa otra válvula. Si no está seguro, mida la rosca de su extintor o envíenos una foto por WhatsApp.",
+  "orden": 0,
+  "en_menu": false
+}

@@ -1,17 +1,64 @@
 {
+  "titulo": "Extintor portátil americano de espuma química tipo AB con certificación UL",
+  "titulo_tarjeta": "Extintor de espuma química",
+  "titulo_corto": "Espuma química",
+  "titulo_cliente": "Extintor portátil americano de espuma química tipo AB cargado, con certificación UL",
   "categoria": "extintores-portatiles",
-  "presentaciones": ["Cargado", "Vacío"],
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Enfría y cubre los líquidos inflamables para que no vuelvan a encender. De 6 y 9 litros, con certificación UL.",
+  "imagen": "/images/uploads/espuma-portada.jpg",
+  "imagen_alt": "Extintor Badger de espuma química, de acero inoxidable, con manguera negra y manómetro",
+  "imagen_referencia": true,
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "capacidades": [
+    "6 litros",
+    "9 litros"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": false,
-  "titulo": "Extintor portátil americano de espuma química tipo AB con certificación UL",
-  "titulo_corto": "Espuma química",
-  "resumen": "Extintor portátil americano de espuma química tipo AB, con certificación UL.",
   "clases_fuego": [
     "A",
     "B"
   ],
   "agente": "Espuma",
   "tipo": "Portátil",
-  "orden": 8
+  "orden": 8,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma AFFF"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso recomendado",
+      "valor": "Grifos, almacenes de combustible, talleres y plantas industriales"
+    },
+    {
+      "grupo": "",
+      "nombre": "No usar en",
+      "valor": "Equipos eléctricos energizados, aceites de cocina ni metales combustibles"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marcas",
+      "valor": "Buckeye, Amerex y Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "UL"
+    }
+  ]
 }

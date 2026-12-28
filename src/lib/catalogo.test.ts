@@ -3,17 +3,22 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   agruparEspecificaciones,
+  detallesProducto,
   agruparPorCategoria,
   fichaCorta,
   indiceCotizacion,
   megaMenuProductos,
   megaMenuServicios,
+  lineaTarjeta,
+  modelosPorFamilia,
   opcionesProducto,
+  tallas,
   ordenar,
   productosPortada,
   puntosIncluye,
   rotuloIncluye,
   relacionados,
+  sinModelos,
 } from './catalogo.ts';
 
 const cat = (id: string, titulo: string, orden?: number) => ({ id, data: { titulo, orden } });
@@ -103,6 +108,18 @@ test('agruparEspecificaciones: sin grupo primero y luego grupos por aparición',
   ]);
 });
 
+test('detallesProducto: completa con los campos sin repetir lo que ya dicen las especificaciones', () => {
+  const ver = (d: Parameters<typeof detallesProducto>[0]) => detallesProducto(d).map((f) => `${f.nombre}: ${f.valor}`);
+  assert.deepEqual(ver({ tipo: 'Portátil', agente: 'PQS', origen: 'Americano', certificacion: 'UL' }), [
+    'Tipo: Extintor portátil', 'Agente: Polvo químico seco (PQS)', 'Origen: Americano', 'Certificación: UL',
+  ]);
+  assert.deepEqual(
+    ver({ tipo: 'Accesorio', agente: 'No aplica', origen: 'Asiático', certificacion: 'Sin certificación', especificaciones: [{ nombre: 'Procedencia', valor: 'China' }, { grupo: '2 kg', nombre: 'Peso', valor: '1 kg' }] }),
+    ['Procedencia: China'],
+  );
+  assert.deepEqual(ver({ tipo: 'Señalización' }), []);
+});
+
 test('indiceCotizacion: producto con 2 capacidades y servicio sin opciones', () => {
   const idx = indiceCotizacion(
     [prod('pqs', 'extintores', { capacidades: ['6 kg', '10 kg'] }), prod('sin', 'extintores')],
@@ -135,12 +152,36 @@ test('indiceCotizacion: las opciones incluyen la presentación', () => {
 
 const json = (ruta: string) => JSON.parse(readFileSync(new URL(`../content/${ruta}.json`, import.meta.url), 'utf8'));
 
+test('tallas: medidas únicas y ordenadas, con la unidad una sola vez', () => {
+  assert.equal(tallas(['12 kg', '1 kg', '2 kg']), '1 · 2 · 12 kg');
+  assert.equal(tallas(['6 L (1.5 gal)', '9 L (2.5 gal)']), '6 · 9 L');
+  assert.equal(tallas(['Cono de PVC de 45 cm (18")', 'Cono retráctil de 45 cm', 'Cono de PVC de 90 cm (36")', 'Barra, de 1.30 a 2.30 m']), '45 · 90 cm');
+  assert.equal(tallas(['Gabinete para extintor de 9 y 12 kg', 'Gabinete para extintor de 6 kg']), '6 · 9 · 12 kg');
+  assert.equal(tallas(['Botiquín de 20 × 30 cm', 'Botiquín de 18 × 24 cm']), '18 × 24 · 20 × 30 cm');
+  assert.equal(tallas(['Manguera de 2.5" × 30 m', 'Manguera de 1.5" × 30 m']), '1.5" · 2.5"');
+  assert.equal(tallas(['De piso', 'Rosca M10 con O-ring']), '');
+  assert.equal(tallas([]), '');
+});
+
+test('lineaTarjeta: solo lo que el nombre no dice', () => {
+  const pqs = { nombre: 'Extintor PQS ABC asiático', origen: 'Asiático', agente: 'PQS', medidas: '1 · 2 · 4 · 6 · 9 · 12 kg', accesorios: true };
+  assert.equal(lineaTarjeta({ ...pqs, presentacion: 'Cargado' }), 'Cargado · 1 a 12 kg');
+  assert.equal(lineaTarjeta({ ...pqs, presentacion: 'Vacío' }), 'Vacío, con accesorios · 1 a 12 kg');
+  assert.equal(lineaTarjeta({ nombre: 'Extintor clase K', origen: 'Americano', agente: 'Acetato de potasio', presentacion: 'Cargado' }), 'Acetato de potasio · Americano · Cargado');
+  const botella = { nombre: 'Rodante con botella impulsora', origen: 'Asiático', agente: 'PQS', medidas: '25 · 50 kg', accesorios: true };
+  assert.equal(lineaTarjeta({ ...botella, presentacion: 'Cargado' }), 'Asiático · Cargado con PQS ABC · 25 y 50 kg');
+  assert.equal(lineaTarjeta({ ...botella, presentacion: 'Vacío' }), 'Asiático · Vacío, con accesorios · 25 y 50 kg');
+  assert.equal(lineaTarjeta({ nombre: 'Extintor de halotrón', origen: 'Americano', agente: 'Halotron', presentacion: 'Cargado' }), 'Americano · Cargado');
+  assert.equal(lineaTarjeta({ nombre: 'Bola' }), '');
+});
+
 test('fichaCorta: hasta 3 datos reales; lo que falta no sale', () => {
   assert.deepEqual(fichaCorta(json('productos/pqs-abc')), [
-    { nombre: 'Capacidad', valor: '2 kg · 4 kg' },
+    { nombre: 'Capacidad', valor: '1 kg · 2 kg · 4 kg · 6 kg · 9 kg · 12 kg' },
     { nombre: 'Agente', valor: 'PQS' },
-    { nombre: 'Presentación', valor: 'Cargado / Vacío' },
+    { nombre: 'Presentación', valor: 'Cargado' },
   ]);
+  assert.deepEqual(fichaCorta({ presentaciones: ['Cargado', 'Vacío'] }), [{ nombre: 'Presentación', valor: 'Cargado / Vacío' }]);
   assert.deepEqual(fichaCorta(json('productos/manometros')), []);
   assert.deepEqual(fichaCorta({ agente: 'No aplica', origen: 'Nacional', capacidades: [] }), [
     { nombre: 'Origen', valor: 'Nacional' },
@@ -165,4 +206,25 @@ test('rotuloIncluye: el título de la primera lista', () => {
   assert.equal(rotuloIncluye('## Tipos:\r\n\r\n- Uno'), 'Tipos');
   assert.equal(rotuloIncluye('Texto suelto.\n\n- Uno'), 'Incluye');
   assert.equal(rotuloIncluye(undefined), 'Incluye');
+});
+
+test('familias: los modelos salen del catálogo general y la familia la ve quien compra alguno', () => {
+  const lista = [
+    prod('madre', 'x', { publico: ['Cliente final'] }),
+    prod('m1', 'x', { familia: { id: 'madre' }, publico: ['Distribuidor'], orden: 2 }),
+    prod('m2', 'x', { familia: { id: 'madre' }, publico: ['Cliente final'], orden: 1 }),
+    prod('solo', 'x', { publico: ['Distribuidor'] }),
+  ];
+  assert.deepEqual(modelosPorFamilia(lista).get('madre')!.map((p) => p.id), ['m2', 'm1']);
+  const generales = sinModelos(lista);
+  assert.deepEqual(generales.map((p) => p.id), ['madre', 'solo']);
+  assert.deepEqual([...(generales[0].data as { publico?: string[] }).publico!].sort(), ['Cliente final', 'Distribuidor']);
+  assert.deepEqual(relacionados(lista[1], lista, 1).map((p) => p.id), ['m2']);
+});
+
+test('familias: una elección equivocada en el panel no detiene la web', () => {
+  const f = (id: string, familia?: string) => prod(id, 'x', familia ? { familia: { id: familia } } : {});
+  const lista = [f('a'), f('b', 'a'), f('nieto', 'b'), f('huerfano', 'borrado'), f('solo', 'solo'), f('c1', 'c2'), f('c2', 'c1')];
+  assert.deepEqual(modelosPorFamilia(lista).get('a')!.map((p) => p.id), ['b', 'nieto']);
+  assert.deepEqual(sinModelos(lista).map((p) => p.id), ['a', 'huerfano', 'solo', 'c1', 'c2']);
 });

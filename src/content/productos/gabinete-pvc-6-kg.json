@@ -1,0 +1,64 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete de PVC ABS para extintor de 6 kg",
+  "titulo_corto": "PVC ABS 6 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete de PVC ABS rojo y negro, con dos ventanas y correa de sujeción, para extintor PQS ABC de 6 kg.",
+  "imagen": "/images/uploads/gabinete-pvc-abs-6-kg.jpg",
+  "imagen_alt": "Gabinete de PVC ABS para extintor, cerrado y abierto, con detalles de las bisagras, las ventanas, la correa y el cierre",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "PVC ABS"
+    },
+    {
+      "grupo": "",
+      "nombre": "Para extintor",
+      "valor": "PQS ABC de 6 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Puerta roja y base negra"
+    },
+    {
+      "grupo": "",
+      "nombre": "Puerta",
+      "valor": "Con dos ventanas de visualización"
+    },
+    {
+      "grupo": "",
+      "nombre": "Bisagras",
+      "valor": "Tres, reforzadas"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cierre",
+      "valor": "Dos seguros laterales"
+    },
+    {
+      "grupo": "",
+      "nombre": "Sujeción interior",
+      "valor": "Correa"
+    }
+  ],
+  "orden": 3,
+  "imagen_referencia": true,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/gabinete-pvc-abs-6-kg-cerrado.jpg",
+      "alt": "Gabinete rojo de PVC ABS cerrado, con dos ventanas y dos seguros laterales"
+    },
+    {
+      "imagen": "/images/uploads/gabinete-pvc-abs-6-kg-abierto.jpg",
+      "alt": "Gabinete de PVC ABS abierto, con la puerta roja, la base negra y la correa de sujeción"
+    }
+  ]
+}

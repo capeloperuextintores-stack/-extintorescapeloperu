@@ -1,0 +1,89 @@
+{
+  "titulo": "Extintor Badger de acetato de potasio de 9 litros, con certificación UL",
+  "titulo_corto": "Badger 9 L",
+  "categoria": "extintores-portatiles",
+  "familia": "acetato-de-potasio-k",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger clase K de 9 litros, para aceites y grasas de cocina. Con certificación UL.",
+  "imagen": "/images/uploads/acetato-badger-9-l.jpg",
+  "imagen_alt": "Extintor Badger de acetato de potasio de 9 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "K",
+    "A"
+  ],
+  "agente": "Acetato de potasio",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "WC-250-2"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Acetato de potasio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A:K"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Latón cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "75 a 80 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "2.4 a 3.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "62.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.2 cm"
+    }
+  ],
+  "orden": 6,
+  "en_menu": false
+}

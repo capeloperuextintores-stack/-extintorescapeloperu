@@ -1,0 +1,89 @@
+{
+  "titulo": "Extintor Buckeye de espuma química de 9 litros, con certificación UL",
+  "titulo_corto": "Buckeye 9 L",
+  "categoria": "extintores-portatiles",
+  "familia": "espuma-quimica",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye de espuma química de 9 litros, para fuegos A y B. Con certificación UL.",
+  "imagen": "/images/uploads/espuma-buckeye-9-l.jpg",
+  "imagen_alt": "Extintor Buckeye de espuma química de 9 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B"
+  ],
+  "agente": "Espuma",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "FFE-2.5 (52500)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma AFFF al 3 %"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 3-A:20-B"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "1.7 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "70 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 4.5 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "63 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío con empaque",
+      "valor": "5 kg"
+    }
+  ],
+  "orden": 2,
+  "en_menu": false
+}

@@ -1,0 +1,55 @@
+---
+import Icono from './Icono.astro';
+
+interface Props {
+  titulo: string;
+  url: string;
+}
+const { titulo, url } = Astro.props;
+const boton = 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white';
+---
+
+<div data-compartir={url} class="mt-5 flex flex-wrap items-center gap-3 print:hidden">
+  <p class="mr-1 font-semibold text-tinta">Comparta esta guía</p>
+  <a href={`https://wa.me/?text=${encodeURIComponent(`${titulo}\n${url}`)}`} target="_blank" rel="noopener" class={boton}>
+    <Icono name="whatsapp" class="size-5" />
+    WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+  </a>
+  <button type="button" data-copiar class:list={[boton, 'con-js']}>
+    <Icono name="link" class="size-5" />
+    Copiar enlace
+  </button>
+  <button type="button" data-imprimir class:list={[boton, 'con-js']}>
+    <Icono name="printer" class="size-5" />
+    Imprimir
+  </button>
+  <p role="status" data-aviso class="text-tinta-suave"></p>
+</div>
+
+<style>
+  @media (scripting: none) {
+    .con-js {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-compartir]');
+  let espera = 0;
+  caja?.querySelector('[data-imprimir]')!.addEventListener('click', () => print());
+  caja?.querySelector('[data-copiar]')!.addEventListener('click', async () => {
+    const aviso = caja.querySelector<HTMLElement>('[data-aviso]')!;
+    const url = caja.dataset.compartir!;
+    clearTimeout(espera);
+    try {
+      await navigator.clipboard.writeText(url);
+      aviso.textContent = 'Enlace copiado';
+      espera = window.setTimeout(() => (aviso.textContent = ''), 4000);
+    } catch {
+      // Sin permiso para copiar: se muestra para copiarlo a mano.
+      aviso.textContent = url;
+      getSelection()?.selectAllChildren(aviso);
+    }
+  });
+</script>

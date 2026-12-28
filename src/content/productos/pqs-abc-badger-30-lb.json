@@ -1,0 +1,90 @@
+{
+  "titulo": "Extintor Badger Brigade PQS ABC de 30 libras, con certificación UL",
+  "titulo_corto": "Badger 30 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger Brigade, con cartucho externo. Es de la serie de 30 libras y lleva 25 libras de polvo ABC.",
+  "imagen": "/images/uploads/pqs-abc-badger-30-lb.jpg",
+  "imagen_alt": "Extintor rojo Badger Brigade de polvo químico seco ABC, con cartucho externo y manguera a un costado",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "Brigade B-30-A-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "Serie de 30 libras: carga 25 libras (11.3 kg) de ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC, con 90 % de fosfato monoamónico"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-A:80-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Impulsión",
+      "valor": "Cartucho externo de CO₂"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "29 a 35 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "4.6 a 10.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "59.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "31.1 cm"
+    }
+  ],
+  "orden": 10,
+  "en_menu": false
+}

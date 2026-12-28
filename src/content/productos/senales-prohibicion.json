@@ -1,0 +1,45 @@
+{
+  "titulo": "Señales de prohibición",
+  "titulo_corto": "Prohibición",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "senales-de-seguridad",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Rojas con una barra cruzada. Indican lo que no está permitido.",
+  "imagen": "/images/uploads/pareja-senal-prohibicion.jpg",
+  "imagen_alt": "Señal roja de prohibido el ingreso con una persona tachada",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "capacidades": [
+    "Prohibido el ingreso",
+    "Paso restringido, solo personal autorizado",
+    "Prohibido fumar"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Color",
+      "valor": "Rojo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Significado",
+      "valor": "Prohibición"
+    },
+    {
+      "grupo": "",
+      "nombre": "Referencia de color",
+      "valor": "NTP 399.010-1"
+    },
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Vinil adhesivo, PVC o celtex, fotoluminiscente o acrílico"
+    }
+  ],
+  "descripcion": "Díganos el material y la medida al cotizar. ¿Necesita otra señal? Escríbanos por WhatsApp y le cotizamos la que busca.",
+  "en_menu": false,
+  "orden": 4
+}

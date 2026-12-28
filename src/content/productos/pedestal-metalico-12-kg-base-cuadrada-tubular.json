@@ -1,0 +1,43 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Pedestal metálico 12 kg base cuadrada tubular",
+  "titulo_corto": "12 kg, base tubular",
+  "familia": "pedestales",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Pedestal metálico rojo con bandeja porta señal y base tubular, para extintores de PQS de 9 y 12 kg.",
+  "imagen": "/images/uploads/pedestal-metalico-12-kg-base-cuadrada-tubular.jpg",
+  "imagen_alt": "Dos pedestales metálicos rojos de base tubular, uno vacío y otro con extintor de CO2 y letrero",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Capacidad PQS",
+      "valor": "9 y 12 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad CO2",
+      "valor": "4, 5 y 6 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "1.5 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Gancho soldado y letrero de señalización"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática roja brillante"
+    }
+  ],
+  "orden": 2,
+  "imagen_referencia": false,
+  "en_menu": false
+}

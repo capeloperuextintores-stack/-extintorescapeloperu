@@ -1,0 +1,95 @@
+{
+  "titulo": "Extintor Buckeye de Halotron de 11 libras, con certificación UL",
+  "titulo_corto": "Buckeye 11 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "halotron",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Buckeye 71100 de Halotron de 11 libras, para fuegos A, B y C. Con certificación UL.",
+  "imagen": "/images/uploads/halotron-buckeye-11-lb.jpg",
+  "imagen_alt": "Extintor Buckeye de Halotron de 11 libras, rojo, con manómetro y manguera negra",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "Halotron",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Buckeye"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "71100"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "11 libras (4.99 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Halotron I, agente limpio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 1-A:10-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-40 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "9 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "2.7 a 4.5 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "44.5 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "21.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "9.6 kg"
+    }
+  ],
+  "orden": 3,
+  "en_menu": false
+}

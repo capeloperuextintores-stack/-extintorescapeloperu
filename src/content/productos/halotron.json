@@ -1,12 +1,28 @@
 {
+  "titulo": "Extintor portátil americano halotron tipo ABC con certificación UL",
+  "titulo_tarjeta": "Extintor de halotrón",
+  "titulo_corto": "Halotron",
+  "titulo_cliente": "Extintor portátil americano halotron tipo ABC cargado, con certificación UL",
   "categoria": "extintores-portatiles",
-  "presentaciones": ["Cargado", "Vacío"],
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Agente limpio: no deja residuo ni daña equipos electrónicos. De 5 a 15.5 libras, con certificación UL.",
+  "imagen": "/images/uploads/halotron-portada.jpg",
+  "imagen_alt": "Tres extintores Buckeye de Halotron de distinto tamaño, con etiqueta verde y boquilla verde",
+  "imagen_referencia": true,
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "capacidades": [
+    "5 libras",
+    "11 libras",
+    "15.5 libras"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": false,
-  "titulo": "Extintor portátil americano halotron tipo ABC con certificación UL",
-  "titulo_corto": "Halotron",
-  "resumen": "Extintor portátil americano de halotron tipo ABC, con certificación UL.",
   "clases_fuego": [
     "A",
     "B",
@@ -14,5 +30,37 @@
   ],
   "agente": "Halotron",
   "tipo": "Portátil",
-  "orden": 4
+  "orden": 4,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Halotron I, agente limpio que no deja residuo"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso recomendado",
+      "valor": "Centros de cómputo, salas de servidores, telecomunicaciones, laboratorios y salas de control"
+    },
+    {
+      "grupo": "",
+      "nombre": "Fuegos que apaga",
+      "valor": "5 libras: clases B y C. 11 y 15.5 libras: clases A, B y C"
+    },
+    {
+      "grupo": "",
+      "nombre": "No usar en",
+      "valor": "Aceites de cocina, metales combustibles ni ambientes cerrados muy pequeños"
+    },
+    {
+      "grupo": "",
+      "nombre": "Marcas",
+      "valor": "Buckeye, Amerex y Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "UL"
+    }
+  ]
 }

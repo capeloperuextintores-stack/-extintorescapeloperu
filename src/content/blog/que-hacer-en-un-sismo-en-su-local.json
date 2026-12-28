@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/letreros-seguridad.jpg",
+  "imagen_alt": "Letreros de seguridad: salida, extintor, botiquín y zona segura en casos de sismos",
+  "imagen_referencia": true,
+  "titulo": "Sismo: qué hacer antes, durante y después",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Cómo preparar su casa o negocio para un sismo, qué llevar en la mochila de emergencia y cómo evitar un incendio después.",
+  "puntos": [
+    "Ubique hoy su zona segura",
+    "Mochila de emergencia lista",
+    "Después, revise el gas y la luz"
+  ],
+  "cuerpo": "Durante un sismo o temblor fuerte no hay tiempo para decidir. Lo que funciona es lo que ya se preparó y practicó.\n\n## Antes\n\n- Ubique las zonas seguras y las estructuras firmes.\n- Deje libres los pasillos y las puertas.\n- Fije a la pared los estantes, el televisor y los extintores.\n- Acuerde un punto de reunión afuera, lejos de vidrios y cables.\n- Aprenda a cerrar el gas y a cortar la luz.\n\n## Durante\n\n1. Mantenga la calma y aléjese de ventanas y objetos que puedan caer.\n2. Si no llega rápido a la salida, quédese en la zona segura.\n3. No use el ascensor.\n4. Al salir: no corra, no grite, no empuje y no regrese.\n\n## Después\n\n1. Revise si hay olor a gas o cables dañados. Si los hay, [cierre la llave y no encienda nada](/blog/fuga-de-gas-que-hacer/).\n2. Si hay fuego o heridos, llame al **116** (bomberos) o al **106** (SAMU).\n3. Mande mensajes de texto en lugar de llamar.\n4. Espere réplicas y no vuelva a un local con grietas o paredes inclinadas.\n5. Si está cerca del mar, aléjese hacia una zona alta.\n\n> **Peligro:** muchos incendios empiezan después del sismo, por fugas de gas y cortocircuitos. No encienda velas ni fósforos.\n\n[[cotizar]]\n\n## Mochila de emergencia\n\n[[lista]]\n\nSi hay un bebé, un adulto mayor o una mascota, agregue lo que necesitan: pañales, medicinas, alimento o correa.\n\n## Revise sus extintores después\n\nUn extintor que se cayó puede fallar aunque la aguja siga en verde. Si tiene golpes, el precinto roto o la manguera dañada, llévelo a revisar. Vea [cómo leer la aguja](/blog/partes-del-extintor-y-como-leer-la-aguja/).\n\n## Simulacros nacionales de 2027\n\n- Lunes 31 de mayo, 10:00 a. m.\n- Lunes 16 de agosto, 3:00 p. m.\n- Miércoles 13 de octubre, 8:00 p. m.\n\nConfirme las fechas en la página del INDECI. Use ese día para probar [su plan de evacuación](/blog/plan-de-evacuacion-para-su-local/).\n\n## Fuentes\n\n- [Gob.pe: qué hacer en caso de sismo](https://www.gob.pe/1053-que-hacer-en-caso-de-sismo).\n- [INDECI: simulacros aprobados para 2025, 2026 y 2027](https://www.gob.pe/institucion/indeci/noticias/1115355-indeci-informa-sobre-la-aprobacion-de-simulacros-y-simulaciones-para-el-periodo-2025-2027).\n- [Infobae: guía de respuesta rápida del INDECI](https://www.infobae.com/peru/2026/08/19/que-hacer-antes-durante-y-despues-de-un-sismo-guia-de-respuesta-rapida-de-indeci-para-actuar-y-evacuar-de-forma-segura-ante-una-emergencia/), agosto de 2026.",
+  "lista_titulo": "Mochila de emergencia",
+  "lista": [
+    "Agua embotellada",
+    "Alimentos enlatados o que no se malogren",
+    "Linterna y pilas",
+    "Radio a pilas",
+    "Botiquín: alcohol, vendas, curitas y medicinas",
+    "Frazada o abrigo",
+    "Toalla y artículos de aseo",
+    "Teléfonos escritos en papel"
+  ],
+  "productos_titulo": "Para estar preparado",
+  "productos": [
+    "botiquin",
+    "luces-de-emergencia",
+    "senales-evacuacion",
+    "camilla-rigida"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Debo salir corriendo?",
+      "respuesta": "No. Correr y empujar causa caídas. Si no llega rápido a la salida, protéjase en la zona segura y salga cuando termine."
+    },
+    {
+      "pregunta": "¿Qué señal marca la zona segura?",
+      "respuesta": "La verde con una S, que dice «Zona segura en casos de sismos». Se coloca donde la estructura es más firme."
+    },
+    {
+      "pregunta": "¿Puedo usar el celular?",
+      "respuesta": "Envíe mensajes de texto. Las llamadas saturan la línea que necesitan las emergencias."
+    },
+    {
+      "pregunta": "¿Cuándo puedo volver a entrar?",
+      "respuesta": "Cuando el local no tenga daños visibles ni olor a gas. Si hay grietas o partes inclinadas, no entre hasta que lo revisen."
+    }
+  ],
+  "cotizar_texto": "Señales, luces y botiquín: cotice",
+  "cierre_titulo": "Prepare su local",
+  "cierre_texto": "Le ayudamos con las señales, las luces de emergencia y el botiquín que le faltan.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

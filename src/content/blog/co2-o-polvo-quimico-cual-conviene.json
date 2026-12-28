@@ -1,0 +1,48 @@
+{
+  "imagen": "/images/uploads/nosotros-productos.jpg",
+  "imagen_alt": "Extintores de distintos tipos sobre una mesa, junto a un técnico",
+  "imagen_referencia": true,
+  "titulo": "Extintor de CO2 o de polvo: cuál le conviene",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Compare el extintor de CO2 y el de polvo químico seco ABC: qué fuegos apagan, qué dejan después y cuál poner en cada ambiente.",
+  "puntos": [
+    "Polvo ABC: el más completo",
+    "CO2: no deja residuo",
+    "Muchos locales necesitan los dos"
+  ],
+  "cuerpo": "Si solo va a tener uno, el de polvo ABC cubre más casos. El de CO2 se agrega donde hay equipos que el polvo podría dañar.\n\n## La diferencia, en corto\n\n| Polvo químico seco ABC | CO2 |\n|---|---|\n| Apaga fuegos A, B y C | Apaga fuegos B y C |\n| Sirve para papel, tela y madera | No es para papel, tela ni madera |\n| Ensucia y puede dañar equipos | No deja residuo |\n| Tiene aguja de presión | No tiene aguja: se controla por peso |\n\nLas letras indican qué se quema. Si no las recuerda, vea [las clases de fuego](/blog/clases-de-fuego-que-extintor-elegir/).\n\n## Cuál poner en cada lugar\n\n| Ambiente | Extintor |\n|---|---|\n| Tienda, oficina, almacén, casa | Polvo ABC |\n| Servidores, computadoras, tablero eléctrico | CO2 |\n| Cocina con freidora o plancha | Clase K. Ni el polvo ni el CO2 lo reemplazan |\n\n> **Atención:** si junto a las computadoras hay papel, cartón o muebles, tenga también uno de polvo ABC. El CO2 no apaga bien esos materiales.\n\n## Cuidados con el CO2\n\n- **En ambientes cerrados y pequeños:** el gas reduce el oxígeno. Descárguelo desde la puerta, salga y ventile.\n- **Con viento:** rinde poco, porque el gas se dispersa.\n- **La corneta se enfría mucho:** sujétela por el mango, no por la boca de salida.\n\n## Cuidados con el polvo\n\n- Irrita los ojos y la garganta, y tapa la visión unos segundos.\n- Llega a todos lados. Vea [cómo limpiarlo](/blog/que-hacer-despues-de-usar-un-extintor/).\n\n## ¿Y si no quiero residuo, pero hay papel?\n\nExiste el Halotron, un gas limpio. Los modelos de mayor capacidad cubren también la clase A. Confirme en la etiqueta qué clases apaga antes de comprarlo.\n\n## Fuentes\n\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículo 165.",
+  "productos_titulo": "Compare los modelos",
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "co2-bc-2-kg",
+    "halotron"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿El CO2 daña las computadoras?",
+      "respuesta": "No deja residuo, por eso se prefiere para esos equipos. El polvo, en cambio, puede dañarlos."
+    },
+    {
+      "pregunta": "¿Cuál conviene para la casa?",
+      "respuesta": "El de polvo ABC, porque cubre más casos: papel, tela, combustibles y equipos eléctricos."
+    },
+    {
+      "pregunta": "¿Cómo sé si el de CO2 está lleno?",
+      "respuesta": "Por su peso. No tiene aguja, así que un taller lo pesa y lo compara con el que indica el equipo."
+    },
+    {
+      "pregunta": "¿Puedo tener los dos?",
+      "respuesta": "Sí, y en una oficina es lo recomendable: polvo ABC para el papel y los muebles, y CO2 junto a los servidores."
+    }
+  ],
+  "cotizar_texto": "¿CO2 o polvo? Le cotizamos los dos",
+  "cierre_titulo": "¿Todavía con dudas?",
+  "cierre_texto": "Díganos qué hay en su local y le recomendamos el extintor correcto.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

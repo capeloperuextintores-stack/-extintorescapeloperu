@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/lugar-mercado.jpg",
+  "imagen_alt": "Interior de un mercado techado con puestos y público",
+  "imagen_referencia": true,
+  "titulo": "Seguridad en mercados y galerías comerciales",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué debe tener el mercado o la galería, qué le toca a cada puesto y cómo evitar los incendios más comunes.",
+  "puntos": [
+    "Se clasifican como riesgo muy alto",
+    "Pasillos libres en todo momento",
+    "Cada puesto también debe cuidarse"
+  ],
+  "cuerpo": "Muchos puestos juntos, mercadería que arde y pasillos llenos. Para la ITSE, los mercados y las galerías son de riesgo **muy alto**.\n\n## Quién se ocupa de qué\n\nLo habitual es repartirlo así. Confírmelo en el reglamento interno:\n\n| Administración o junta | Cada puesto |\n|---|---|\n| Pasillos, escaleras y salidas | No sacar mercadería al pasillo |\n| Extintores de las áreas comunes | Su propio extintor, si le corresponde |\n| Alarma, luces y señales | Sus cables y enchufes |\n| Red de agua contra incendios | Apagar todo al cerrar |\n| Brigada y simulacros | Participar en los simulacros |\n\n## Qué equipos pide la norma\n\nTodos necesitan extintores, señales y luces de emergencia. Además:\n\n| Local | También necesita |\n|---|---|\n| Mercado con techo común | [Red de agua](/blog/gabinete-con-manguera-contra-incendio/), detección y alarma |\n| Mercado de puestos independientes | Pulsadores y alarma |\n| Galería comercial de un piso | Detección y alarma |\n\nUna galería de dos pisos o más debe cumplir los requisitos de un conjunto de tiendas. Los mercados mayoristas tienen exigencias mayores. En ambos casos necesita un especialista.\n\n## Qué riesgo tiene su puesto\n\nSi el mercado o la galería tiene licencia corporativa, la matriz oficial ubica al puesto en riesgo **alto**. Las áreas comunes son riesgo **muy alto**.\n\n## Qué extintor va en cada puesto\n\n- **Ropa, telas, plásticos y abarrotes:** polvo ABC.\n- **Celulares y electrónica:** CO2, y uno de polvo ABC cerca.\n- **Comida con freidora o plancha:** clase K, además del ABC.\n\n[[cotizar]]\n\n## Lo que más incendios causa\n\n- Muchos aparatos en una sola extensión.\n- Cables viejos, pelados o tapados con mercadería.\n- Cargadores conectados toda la noche.\n- Cocinas y balones de gas junto a cosas que arden.\n- Velas y adornos con luces en campaña navideña.\n\n> **Peligro:** no cierre las salidas con candado mientras haya personas dentro, tampoco de noche.\n\n## Si hay fuego en un puesto\n\n1. Dé la alarma y llame a los Bomberos, **116**.\n2. Pida cortar la luz del sector.\n3. Use el extintor solo si el fuego es pequeño y tiene la salida a su espalda.\n4. Salga y no vuelva por la mercadería.\n\n## Revise su mercado o galería\n\n[[lista]]\n\n**Vea también:** [Brigada de emergencia: cómo formarla](/blog/brigada-de-emergencia-en-su-empresa/) y [Navidad y Año Nuevo sin incendios](/blog/navidad-y-ano-nuevo-sin-incendios/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 89 a 98, 163 y 165.\n- [Matriz de riesgo para la ITSE, D.S. 002-2018-PCM](https://munijaen.gob.pe/documentos/licenciafuncionamiento/otros/1%20MATRIZ%20DE%20RIESGO.pdf).",
+  "lista_titulo": "Mercado o galería",
+  "lista": [
+    "Pasillos libres de mercadería y carretas",
+    "Salidas abiertas y señaladas",
+    "Extintores a la vista en las áreas comunes",
+    "Alarma que se oye en todos los puestos",
+    "Luces de emergencia que encienden al probarlas",
+    "Tableros con tapa y sin nada delante",
+    "Puestos sin extensiones sobrecargadas",
+    "Brigada con turnos y simulacro hecho"
+  ],
+  "productos_titulo": "Para mercados y puestos",
+  "productos": [
+    "pqs-abc",
+    "acetato-de-potasio-k",
+    "gabinete-manguera-contra-incendio",
+    "senales-evacuacion"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cada puesto necesita su extintor?",
+      "respuesta": "Depende del área, del riesgo y del recorrido hasta el más cercano. Muchas administraciones lo piden a cada puesto. Pregunte en la suya."
+    },
+    {
+      "pregunta": "¿Puede un extintor servir a varios puestos?",
+      "respuesta": "Sí, si está en un área común, señalado, y nadie tiene que caminar más de lo que permite la norma."
+    },
+    {
+      "pregunta": "¿Quién saca el certificado ITSE?",
+      "respuesta": "Las áreas comunes necesitan el suyo. Para cada puesto depende de cómo se tramitó la licencia. Consulte a su junta y a la municipalidad."
+    },
+    {
+      "pregunta": "¿Conviene comprar entre varios puestos?",
+      "respuesta": "Sí. Así pueden coordinar una sola entrega, una sola fecha de recarga y una capacitación para todos."
+    }
+  ],
+  "cotizar_texto": "¿Compran entre varios puestos? Coticen",
+  "cierre_titulo": "Equipe su mercado o galería",
+  "cierre_texto": "Le cotizamos extintores para las áreas comunes y para cada puesto.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

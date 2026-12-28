@@ -1,0 +1,38 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Manómetro de 240 PSI para extintores rodantes UL",
+  "titulo_corto": "240 PSI",
+  "familia": "manometros",
+  "publico": [
+    "Distribuidor"
+  ],
+  "resumen": "Manómetro de 240 PSI con rosca M10 y esfera de 37 mm, para extintores rodantes UL y algunos extintores UL de 30 lb.",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Presión",
+      "valor": "240 PSI"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Extintores rodantes UL y algunos extintores UL de 30 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rosca",
+      "valor": "M10"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro de la esfera",
+      "valor": "37 mm"
+    }
+  ],
+  "orden": 10,
+  "en_menu": false,
+  "imagen": "/images/uploads/manometro-240-psi.jpg",
+  "imagen_alt": "Manómetro de 240 PSI de carátula roja y verde, visto de frente",
+  "imagen_referencia": true
+}

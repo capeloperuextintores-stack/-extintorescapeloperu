@@ -1,0 +1,69 @@
+{
+  "titulo": "Lámpara de emergencia Schubert",
+  "titulo_corto": "Lámpara Schubert",
+  "categoria": "senalizacion-y-emergencia",
+  "familia": "luces-de-emergencia",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Lámpara LED de dos faros que se enciende sola cuando se va la luz. Hasta 9 horas con los dos faros.",
+  "imagen": "/images/uploads/pareja-lampara-schubert.jpg",
+  "imagen_alt": "Lámpara de emergencia blanca Schubert con sus dos faros LED encendidos",
+  "imagen_referencia": true,
+  "tipo": "Señalización",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Schubert"
+    },
+    {
+      "grupo": "",
+      "nombre": "Luz",
+      "valor": "Blanca, 24 LED (12 por faro)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Autonomía",
+      "valor": "9 horas con dos faros"
+    },
+    {
+      "grupo": "",
+      "nombre": "Encendido",
+      "valor": "Automático al cortarse la energía"
+    },
+    {
+      "grupo": "",
+      "nombre": "Flujo luminoso",
+      "valor": "380 lúmenes"
+    },
+    {
+      "grupo": "",
+      "nombre": "Potencia",
+      "valor": "5.7 W"
+    },
+    {
+      "grupo": "",
+      "nombre": "Voltaje",
+      "valor": "220-240 V, 50/60 Hz"
+    },
+    {
+      "grupo": "",
+      "nombre": "Batería",
+      "valor": "4 V, 2.5 Ah"
+    },
+    {
+      "grupo": "",
+      "nombre": "Giro de los faros",
+      "valor": "180°"
+    },
+    {
+      "grupo": "",
+      "nombre": "Carcasa",
+      "valor": "PVC de alto impacto"
+    }
+  ],
+  "en_menu": false,
+  "orden": 2
+}

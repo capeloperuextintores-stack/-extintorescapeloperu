@@ -1,28 +1,22 @@
-// Plan de protección: sugiere clases de fuego y productos, nunca cantidades.
-// Las reglas vienen del CMS (`plan_riesgos`); aquí solo se combinan.
+// Guía del inicio: un extintor por zona. Cada zona suma el suyo; nunca se calculan cantidades.
+// Pesos, productos y textos vienen del CMS; aquí solo se eligen.
 
-export interface Regla {
-  id: string;
-  clase: string;
-  productos: string[]; // slugs de src/content/productos
+export type Papel = 'general' | 'electrico' | 'cocina';
+/** `electrico` vacío: en ese lugar el de uso general también cubre lo eléctrico (hogar). */
+export interface Pesos { lugar: string; desde: number; general: string; electrico?: string }
+export interface Sugerencia { papel: Papel; peso: string }
+
+/** Fila del lugar con el `desde` más alto que no pasa del área. */
+export function pesosPara(tabla: Pesos[], lugar: string, area: number): Pesos | undefined {
+  return tabla.filter((k) => k.lugar === lugar && k.desde <= area).sort((a, b) => b.desde - a.desde)[0];
 }
 
-export const AVISO_PLAN = 'Sugerencia orientativa: la cantidad se define en la visita técnica.';
-
-const USO_GENERAL = { clases: ['A', 'B', 'C'], productos: ['pqs-abc', 'pqs-abc-ul'] };
-
-export function recomendar(riesgosElegidos: string[], reglas: Regla[], catalogo: string[]) {
-  const elegidas = reglas.filter((r) => riesgosElegidos.includes(r.id));
-  const usoGeneral = elegidas.length === 0;
-  // Clase D (metales): no se sugiere producto, se deriva a un técnico.
-  const slugs = usoGeneral ? USO_GENERAL.productos : elegidas.filter((r) => r.clase !== 'D').flatMap((r) => r.productos);
-  const clases = usoGeneral ? USO_GENERAL.clases : elegidas.map((r) => r.clase);
-
-  return {
-    usoGeneral,
-    clases: [...new Set(clases)],
-    productos: [...new Set(slugs)].filter((s) => catalogo.includes(s)),
-    consultarTecnico: clases.includes('D'),
-    aviso: AVISO_PLAN,
-  };
+export function recomendar(clases: string[], pesos: Pick<Pesos, 'general' | 'electrico'>, pesoCocina: string): Sugerencia[] {
+  // El ambiente siempre lleva el suyo: en todo local hay algo que arde.
+  const lista: Sugerencia[] = [{ papel: 'general', peso: pesos.general }];
+  // Junto a tableros y equipos, CO2: el polvo deja residuo.
+  if (clases.includes('C') && pesos.electrico) lista.push({ papel: 'electrico', peso: pesos.electrico });
+  // El polvo ABC no reemplaza al clase K en aceites.
+  if (clases.includes('K')) lista.push({ papel: 'cocina', peso: pesoCocina });
+  return lista;
 }

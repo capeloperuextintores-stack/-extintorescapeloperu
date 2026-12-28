@@ -1,0 +1,12 @@
+{
+  "titulo": "¿Qué necesita cotizar?",
+  "texto": "Toque todo lo que necesita. Después puede cambiar las cantidades.",
+  "productos": [
+    { "nombre": "Extintor de polvo PQS", "producto": "pqs-abc" },
+    { "nombre": "Extintor de CO2", "producto": "co2-bc" },
+    { "nombre": "Extintor para cocina, clase K", "producto": "acetato-de-potasio-k" },
+    { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" },
+    { "nombre": "Luces de emergencia", "producto": "luces-de-emergencia" },
+    { "nombre": "Botiquín", "producto": "botiquin" }
+  ]
+}

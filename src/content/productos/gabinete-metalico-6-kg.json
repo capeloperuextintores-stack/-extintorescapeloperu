@@ -1,0 +1,55 @@
+{
+  "categoria": "accesorios",
+  "tipo": "Accesorio",
+  "titulo": "Gabinete metálico para extintor de 6 kilos PQS-ABC color rojo",
+  "titulo_corto": "Metálico 6 kg",
+  "familia": "gabinetes",
+  "publico": [
+    "Cliente final",
+    "Distribuidor"
+  ],
+  "resumen": "Gabinete metálico rojo con cerradura, para extintores de 4 y 6 kg.",
+  "imagen": "/images/uploads/gabinete-metalico-6-kg.jpg",
+  "imagen_alt": "Gabinete metálico rojo cerrado para extintor, con cerradura push a la derecha",
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Material",
+      "valor": "Plancha LAF 1/32\" (0.8 mm)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "PQS 4 y 6 kg; CO2 5 lb"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cerradura",
+      "valor": "Push con llave"
+    },
+    {
+      "grupo": "",
+      "nombre": "Bisagra",
+      "valor": "De 2\" tropicalizada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Acabado",
+      "valor": "Pintura electrostática, rojo brillante"
+    },
+    {
+      "grupo": "",
+      "nombre": "Dimensiones",
+      "valor": "60 x 34 x 20 cm"
+    }
+  ],
+  "orden": 4,
+  "imagen_referencia": false,
+  "en_menu": false,
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+      "alt": "Técnico coloca un extintor en un gabinete metálico rojo en la pared, bajo la señal de extintor"
+    }
+  ]
+}

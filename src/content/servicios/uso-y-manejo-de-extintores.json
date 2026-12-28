@@ -1,12 +1,113 @@
 {
-  "imagen": "/images/uploads/ref/blog-pass.jpg",
-  "imagen_alt": "Hombre apagando un fuego en un cilindro con un extintor durante una práctica",
+  "imagen": "/images/uploads/capacitacion-empresa.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-capacitacion.jpg",
+  "imagen_alt": "Un instructor guía a una trabajadora con casco que apaga un fuego de práctica con un extintor",
   "imagen_referencia": true,
+  "videos": [
+    {
+      "titulo": "Extintor portátil",
+      "video": "/images/uploads/capacitacion-extintor-portatil.mp4",
+      "portada": "/images/uploads/capacitacion-extintor-portatil.jpg",
+      "movil": "/images/uploads/capacitacion-extintor-portatil-movil.mp4",
+      "portada_movil": "/images/uploads/capacitacion-extintor-portatil-movil.jpg",
+      "texto": "Cómo usar un extintor portátil, paso a paso, con fotos de una de nuestras capacitaciones. Con narración y subtítulos.",
+      "pasos": [
+        {
+          "segundo": 9.5,
+          "titulo": "Dé la alarma"
+        },
+        {
+          "segundo": 17.2,
+          "titulo": "Revise el extintor"
+        },
+        {
+          "segundo": 23.7,
+          "titulo": "Retire el seguro"
+        },
+        {
+          "segundo": 30.4,
+          "titulo": "Apunte a la base"
+        },
+        {
+          "segundo": 38.1,
+          "titulo": "Presione la palanca"
+        },
+        {
+          "segundo": 41.9,
+          "titulo": "Barra de lado a lado"
+        }
+      ],
+      "transcripcion": "Un extintor se descarga en segundos. ¿Sabría usarlo bien?\n\nNo espere a la emergencia para aprender. Son seis pasos.\n\nAvise y llame a los bomberos, al 116. Si el fuego ya es grande o hay mucho humo, salga.\n\nVerifique que sirva para ese tipo de fuego. Si tiene manómetro, la aguja debe estar en verde.\n\nSin apretar la palanca, jale el pasador. El precinto se rompe y la palanca queda libre.\n\nCon el viento a su espalda, y a la distancia que indica la etiqueta, apunte a la base del fuego. No a las llamas.\n\nPresione la palanca a fondo, y sostenga firme la manguera.\n\nMueva la descarga de lado a lado. Acérquese despacio, mientras el fuego retrocede.\n\nCuando se apague, retroceda sin darle la espalda. Y recárguelo siempre, aunque le quede polvo.\n\nPractíquelo con un instructor. Solicite la capacitación."
+    },
+    {
+      "titulo": "Extintor rodante",
+      "video": "/images/uploads/capacitacion-extintor-rodante.mp4",
+      "portada": "/images/uploads/capacitacion-extintor-rodante.jpg",
+      "movil": "/images/uploads/capacitacion-extintor-rodante-movil.mp4",
+      "portada_movil": "/images/uploads/capacitacion-extintor-rodante-movil.jpg",
+      "texto": "Cómo usar un extintor rodante, paso a paso, con fotos de una de nuestras capacitaciones. Con narración y subtítulos.",
+      "pasos": [
+        {
+          "segundo": 11.9,
+          "titulo": "Dé la alarma"
+        },
+        {
+          "segundo": 19,
+          "titulo": "Acerque el equipo"
+        },
+        {
+          "segundo": 25.9,
+          "titulo": "Desenrolle la manguera"
+        },
+        {
+          "segundo": 33,
+          "titulo": "Prepare la presión"
+        },
+        {
+          "segundo": 41,
+          "titulo": "Apunte a la base"
+        },
+        {
+          "segundo": 46.9,
+          "titulo": "Barra de lado a lado"
+        }
+      ],
+      "transcripcion": "El fuego crece en segundos. ¿Su equipo sabría usar un extintor rodante?\n\nLleva más carga que un portátil y rueda hasta el fuego. Úselo así, en seis pasos.\n\nDé la alarma y llame a los bomberos, al 116. Mantenga siempre una salida a su espalda.\n\nLlévelo del asa, mejor entre dos personas. Al aire libre, con el viento a su espalda.\n\nDesenrolle toda la manguera antes de darle presión. Enrollada, puede doblarse y no descargar bien.\n\nSi es presurizado, retire el seguro. Si tiene botella externa, abra la válvula del gas y espere unos segundos.\n\nSujete la boquilla con las dos manos. Apunte a la base del fuego, no al humo.\n\nAbra la boquilla y mueva la descarga de lado a lado. Avance solo cuando el fuego retroceda.\n\nCuando se apague, no le dé la espalda: puede reavivarse. Y mándelo a recargar, aunque lo haya usado poco.\n\nQue su equipo lo practique antes de necesitarlo. Solicite la capacitación."
+    }
+  ],
   "titulo": "Capacitación en uso y manejo de extintores",
   "titulo_corto": "Uso y manejo de extintores",
   "grupo": "Capacitaciones",
   "resumen": "Curso teórico y práctico de prevención y control de incendios, dictado por personal del Cuerpo General de Bomberos del Perú.",
-  "descripcion": "Curso teórico y práctico de prevención y control de incendios, dictado por personal especializado en seguridad y salud en el trabajo, perteneciente al Cuerpo General de Bomberos del Perú.\n\n**Temas**\n\n- Identificación de riesgos de incendio.\n- Teoría del fuego: triángulo y clases de fuego A, B, C, D, K.\n- Métodos de extinción: sofocación, separación, inhibición y enfriamiento.\n- Tipos de extintor por clase de fuego.\n- Uso de extintores y partes del extintor.\n- Forma de uso (práctica).\n- Inspección de dispositivos.\n- Evaluación.\n\n**Objetivos**\n\n- Prevenir incendios.\n- Identificar las clases de fuego.\n- Seleccionar el extintor adecuado.\n- Usarlo correctamente.\n- Mantenerlo e inspeccionarlo.",
+  "dato": "Teoría y práctica, con personal del Cuerpo de Bomberos.",
+  "descripcion": "Curso teórico y práctico de prevención y control de incendios, dictado por personal especializado en seguridad y salud en el trabajo, perteneciente al Cuerpo General de Bomberos del Perú.\n\n**Temas**\n\n- Identificación de riesgos de incendio.\n- Teoría del fuego: triángulo y clases de fuego A, B, C, D, K.\n- Métodos de extinción: sofocación, separación, inhibición y enfriamiento.\n- Tipos de extintor por clase de fuego.\n- Uso de extintores y partes del extintor.\n- Forma de uso (práctica).\n- Inspección de dispositivos.\n- Evaluación.\n\n![Trabajador con casco, lentes y mascarilla descarga un extintor sobre un fuego de práctica](/images/uploads/capacitacion-practica.jpg)\n\n**Objetivos**\n\n- Prevenir incendios.\n- Identificar las clases de fuego.\n- Seleccionar el extintor adecuado.\n- Usarlo correctamente.\n- Mantenerlo e inspeccionarlo.",
+  "pasos_titulo": "Cómo usar un extintor portátil",
+  "pasos": [
+    {
+      "titulo": "Jalar",
+      "texto": "Jale el pasador de seguridad. Al salir, rompe el precinto y libera la palanca.",
+      "imagen": "/images/uploads/uso-1-jalar.jpg",
+      "alt": "Una mano jala la argolla del pasador de un extintor rojo"
+    },
+    {
+      "titulo": "Apuntar",
+      "texto": "Apunte la boquilla a la base del fuego, no a lo alto de las llamas.",
+      "imagen": "/images/uploads/uso-2-apuntar.jpg",
+      "alt": "Una persona sostiene el extintor inclinado, con la boquilla hacia delante"
+    },
+    {
+      "titulo": "Oprimir",
+      "texto": "Oprima la palanca con firmeza para que salga la descarga.",
+      "imagen": "/images/uploads/uso-3-oprimir.jpg",
+      "alt": "Una mano oprime la palanca y el extintor empieza a descargar"
+    },
+    {
+      "titulo": "Dirigir la descarga",
+      "texto": "Mueva la descarga de lado a lado sobre la base del fuego, hasta que se apague.",
+      "imagen": "/images/uploads/uso-4-dirigir.jpg",
+      "alt": "El extintor descarga y una flecha indica el movimiento de lado a lado"
+    }
+  ],
   "en_menu": true,
   "orden": 1
 }

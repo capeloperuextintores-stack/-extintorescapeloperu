@@ -1,16 +1,57 @@
 {
+  "titulo": "Extintor portátil americano de agua presurizada tipo A con certificación UL",
+  "titulo_tarjeta": "Extintor de agua presurizada",
+  "titulo_corto": "Agua presurizada",
+  "titulo_cliente": "Extintor portátil americano de agua presurizada tipo A cargado, con certificación UL",
   "categoria": "extintores-portatiles",
-  "presentaciones": ["Cargado", "Vacío"],
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Agua a presión para fuegos de clase A: madera, papel, cartón y telas. De 9 litros, con certificación UL.",
+  "imagen": "/images/uploads/agua-presurizada-buckeye.jpg",
+  "imagen_alt": "Extintor Buckeye de agua presurizada de acero inoxidable, con base negra, manómetro y manguera",
+  "imagen_referencia": true,
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "capacidades": [
+    "9 litros"
+  ],
   "certificacion": "UL",
   "origen": "Americano",
   "en_menu": true,
-  "titulo": "Extintor portátil americano de agua presurizada tipo A con certificación UL",
-  "titulo_corto": "Agua",
-  "resumen": "Extintor portátil americano de agua presurizada tipo A, con certificación UL.",
   "clases_fuego": [
     "A"
   ],
   "agente": "Agua",
   "tipo": "Portátil",
-  "orden": 6
+  "orden": 6,
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Agua"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso recomendado",
+      "valor": "Oficinas, aulas, bibliotecas, archivos, hoteles y almacenes de papel o telas"
+    },
+    {
+      "grupo": "",
+      "nombre": "No usar en",
+      "valor": "Equipos eléctricos energizados, líquidos inflamables ni aceites de cocina"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Certificación",
+      "valor": "UL, capacidad de extinción 2-A"
+    }
+  ]
 }

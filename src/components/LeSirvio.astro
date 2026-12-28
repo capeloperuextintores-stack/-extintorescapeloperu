@@ -1,0 +1,58 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
+
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+const sitio = await obtenerSitio();
+const boton =
+  'inline-flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white';
+const respuestas = [
+  { valor: 'si', texto: 'Gracias. Si necesita un extintor o una recarga, le cotizamos.', enlace: 'Pedir cotización', mensaje: `Hola, leí la guía «${titulo}» y quiero cotizar.` },
+  { valor: 'no', texto: 'Díganos qué le faltó y se lo explicamos.', enlace: 'Escribir por WhatsApp', mensaje: `Hola, leí la guía «${titulo}» y me quedó una duda: ` },
+];
+---
+
+<div data-le-sirvio class="mt-10 border-t border-linea pt-6 print:hidden">
+  <div role="group" aria-labelledby="le-sirvio" class="flex flex-wrap items-center gap-3">
+    <p id="le-sirvio" class="mr-1 font-semibold text-tinta">¿Le sirvió esta guía?</p>
+    <div class="flex gap-3">
+      <button type="button" data-valor="si" aria-pressed="false" class={boton}>Sí</button>
+      <button type="button" data-valor="no" aria-pressed="false" class={boton}>No</button>
+    </div>
+  </div>
+  <div role="status">
+    {
+      respuestas.map((r) => (
+        <div data-respuesta={r.valor} hidden class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p class="text-tinta">{r.texto}</p>
+          <a href={enlaceWhatsApp(sitio.whatsapp, r.mensaje)} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">
+            <Icono name="whatsapp" class="size-5" />
+            {r.enlace}<span class="sr-only"> (abre WhatsApp en otra pestaña)</span>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  @media (scripting: none) {
+    [data-le-sirvio] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // La respuesta no se envía ni se cuenta: solo abre la salida que corresponde.
+  const caja = document.querySelector<HTMLElement>('[data-le-sirvio]');
+  caja?.addEventListener('click', (e) => {
+    const elegido = (e.target as Element).closest<HTMLElement>('[data-valor]')?.dataset.valor;
+    if (!elegido) return;
+    for (const b of caja.querySelectorAll<HTMLElement>('[data-valor]')) b.setAttribute('aria-pressed', String(b.dataset.valor === elegido));
+    for (const r of caja.querySelectorAll<HTMLElement>('[data-respuesta]')) r.hidden = r.dataset.respuesta !== elegido;
+  });
+</script>

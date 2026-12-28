@@ -1,0 +1,47 @@
+{
+  "titulo": "Extintor rodante y clase teórica",
+  "fecha": "2026-12-27",
+  "descripcion": "Clase teórica y prácticas con extintores rodantes: manejo de la manguera, descarga de polvo y fuego real.",
+  "fotos": [
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-fuego.jpg",
+      "alt": "Un trabajador descarga un extintor rodante sobre una fogata de madera mientras dos instructores observan",
+      "pie": "Fuego real"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+      "alt": "Un trabajador descarga polvo con la manguera de un extintor rodante mientras otro sujeta el equipo",
+      "pie": "Descarga de polvo"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+      "alt": "Instructores y participantes reunidos junto a extintores rodantes en un patio",
+      "pie": "Explicación al grupo"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-traslado.jpg",
+      "alt": "Dos trabajadores con casco trasladan un extintor rodante entre sus compañeros",
+      "pie": "Traslado del equipo"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-manejo.jpg",
+      "alt": "Un instructor muestra la manguera de un extintor rodante a un grupo de trabajadores",
+      "pie": "Manejo de la manguera"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-preparacion.jpg",
+      "alt": "Un trabajador sostiene la manguera y otro sujeta el extintor rodante, listos para la práctica",
+      "pie": "Práctica en pareja"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-rodante-control.jpg",
+      "alt": "Un trabajador apunta la descarga a la base de una fogata cubierta de humo",
+      "pie": "Control del fuego"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-teoria.jpg",
+      "alt": "Un instructor con casco verde da una charla a trabajadores sentados en un almacén",
+      "pie": "Clase teórica"
+    }
+  ]
+}

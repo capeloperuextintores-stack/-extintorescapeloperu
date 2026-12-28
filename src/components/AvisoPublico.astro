@@ -1,0 +1,33 @@
+---
+// Franja al entrar: pregunta para quién es la compra. Desaparece en cuanto se elige (lib/publico.ts).
+import Icono from './Icono.astro';
+const boton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 leading-tight font-semibold';
+---
+
+<aside data-aviso-publico aria-label="¿Para quién es la compra?" class="bg-llama text-noche">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 md:justify-center lg:px-8">
+    <p class="flex-1 text-lg leading-tight font-bold md:flex-none">¿Para quién es la compra?</p>
+    <div class="order-last grid w-full grid-cols-2 gap-2 md:order-none md:flex md:w-auto">
+      <a href="/productos/" data-fijar-publico="final" class={`${boton} bg-white text-noche hover:bg-papel`}>
+        <Icono name="home" class="size-5 shrink-0" />
+        <span>Para mi local<span class="hidden lg:inline">, empresa u hogar</span></span>
+      </a>
+      <a href="/distribuidores/" data-fijar-publico="distribuidor" class={`${boton} bg-noche text-white hover:bg-marca`}>
+        <Icono name="store" class="size-5 shrink-0" />
+        <span>Soy distribuidor<span class="hidden lg:inline">: ver extintores vacíos</span></span>
+      </a>
+    </div>
+    <button type="button" data-fijar-publico="final" aria-label="Cerrar este aviso" class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-noche/10">
+      <Icono name="x" class="size-5" />
+    </button>
+  </div>
+</aside>
+
+<style is:global>
+  :root[data-publico-elegido] [data-aviso-publico] {
+    display: none;
+  }
+  [data-aviso-publico] :focus-visible {
+    outline-color: var(--color-noche);
+  }
+</style>

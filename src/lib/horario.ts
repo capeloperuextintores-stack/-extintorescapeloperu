@@ -46,6 +46,14 @@ export function proximosDias(horario: Tramo[], desde: Date, n: number, feriados:
   return dias;
 }
 
+/** Cuándo se vuelve a abrir si ahora está cerrado: la fecha y la hora de apertura. */
+export function proximaApertura(horario: Tramo[], ahora: Date, feriados: string[] = []): { fecha: Date; desde: string } | undefined {
+  const [fecha] = proximosDias(horario, ahora, 1, feriados);
+  if (!fecha) return;
+  const { dia } = enLima(fecha);
+  return { fecha, desde: horario.find((t) => t.dias_semana.includes(dia))!.desde };
+}
+
 /** "18:00" → "6 p. m." (con espacios duros, para que no se parta). */
 export function horaCorta(hhmm: string): string {
   const [h, m] = hhmm.split(':');

@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/lugar-hotel.jpg",
+  "imagen_alt": "Pasillo largo de un hotel con alfombra y puertas de habitaciones",
+  "imagen_referencia": true,
+  "titulo": "Seguridad contra incendios en hoteles y hospedajes",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Qué equipos pide la norma a hoteles, hostales y albergues, dónde poner los extintores y qué debe saber cada huésped.",
+  "puntos": [
+    "Extintores en todo hospedaje",
+    "Alarma en hoteles, hostales y albergues",
+    "Más de 4 pisos: riesgo muy alto"
+  ],
+  "cuerpo": "En un hospedaje la gente duerme y no conoce el edificio. Por eso la norma pide más que en una tienda: hay que avisar, alumbrar la salida y poder apagar.\n\n## Qué equipos necesita\n\n| Equipo | Dónde es obligatorio |\n|---|---|\n| Extintores | En todo hospedaje |\n| Luces de emergencia | En todo hospedaje. En ecolodges, donde haya electricidad |\n| Señales | Hoteles, hostales y albergues |\n| Detección y alarma centralizada | Hoteles, hostales y albergues |\n| Detectores a pilas en dormitorios | Ecolodges |\n| Red de agua contra incendios | Hoteles de 4 y 5 estrellas. En los demás hoteles y en hostales, con más de 5 pisos |\n\nLos rociadores dependen de los pisos y del recorrido hasta la salida. Un especialista debe revisarlo. Los apart-hoteles y resorts tienen su propia tabla en la norma.\n\n## Qué riesgo tiene para la ITSE\n\n| Su hospedaje | Riesgo de incendio |\n|---|---|\n| Hasta 3 estrellas y 4 pisos, sin sótano | Medio |\n| Igual, pero con sótano | Alto |\n| Más de 4 pisos | Muy alto |\n\nSi usa caldero, un hospedaje de riesgo medio pasa a alto.\n\n## Dónde poner los extintores\n\n- **Pasillos de cada piso:** polvo ABC, a la vista y cerca de la escalera.\n- **Recepción y tableros eléctricos:** CO2, que no deja residuo.\n- **Cocina con freidora o plancha:** clase K, además del ABC.\n- **Lavandería y depósito de ropa blanca:** polvo ABC junto a la puerta.\n\nLa cantidad sale del área y del recorrido. Vea [cómo calcularla](/blog/cuantos-extintores-necesita-mi-local/).\n\n[[cotizar]]\n\n## Qué debe saber el huésped\n\nPonga un plano sencillo detrás de la puerta de cada habitación, con tres datos:\n\n1. Dónde está la salida más cercana.\n2. Dónde está el extintor del piso.\n3. A qué número llamar: recepción y Bomberos, **116**.\n\n> **Atención:** nunca cierre con llave una salida de emergencia por la noche. Si le preocupa la seguridad, consulte por una barra antipánico.\n\n## Si suena la alarma de noche\n\n1. Llame a los Bomberos.\n2. Avise piso por piso, sin usar el ascensor.\n3. Lleve la lista de huéspedes al punto de reunión.\n4. Cuente a las personas y diga a los Bomberos quién falta.\n\n## Revise su hospedaje\n\n[[lista]]\n\n**Vea también:** [Detectores de humo y alarmas](/blog/detectores-de-humo-y-alarmas/) y [Plan de evacuación para su local](/blog/plan-de-evacuacion-para-su-local/).\n\n## Fuentes\n\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), capítulo de hospedaje y artículos 163 y 165.\n- [Matriz de riesgo para la ITSE, D.S. 002-2018-PCM](https://munijaen.gob.pe/documentos/licenciafuncionamiento/otros/1%20MATRIZ%20DE%20RIESGO.pdf).",
+  "lista_titulo": "Hospedaje seguro",
+  "lista": [
+    "Extintor visible en cada piso",
+    "Pasillos y escaleras libres de carritos y colchones",
+    "Salidas que abren sin llave",
+    "Luces de emergencia que encienden al probarlas",
+    "Alarma probada y sin fallas",
+    "Plano de salida en cada habitación",
+    "Personal de noche capacitado",
+    "Lista de huéspedes a la mano"
+  ],
+  "productos_titulo": "Para su hospedaje",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "luces-de-emergencia",
+    "senales-evacuacion"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Debe haber un extintor en cada habitación?",
+      "respuesta": "La norma no pide uno por habitación. Pide que haya la cantidad necesaria según el área y el recorrido, normalmente en los pasillos."
+    },
+    {
+      "pregunta": "¿Un hostal pequeño necesita alarma?",
+      "respuesta": "Sí. La norma pide detección y alarma centralizada a los hostales de 1, 2 y 3 estrellas."
+    },
+    {
+      "pregunta": "¿Y si alquilo habitaciones por aplicación?",
+      "respuesta": "Consulte en su municipalidad cómo lo clasifica. Ponga al menos un extintor, un detector de humo y una luz de emergencia."
+    },
+    {
+      "pregunta": "¿Quién debe capacitarse?",
+      "respuesta": "Todo el personal, y sobre todo quien trabaja de noche, porque suele estar solo cuando hay una emergencia."
+    }
+  ],
+  "cotizar_texto": "¿Tiene un hospedaje? Le cotizamos",
+  "cierre_titulo": "Equipe su hospedaje",
+  "cierre_texto": "Le cotizamos extintores, señales y luces de emergencia para cada piso.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

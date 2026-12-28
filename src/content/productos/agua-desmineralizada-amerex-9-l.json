@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Amerex de agua desmineralizada de 9 litros, con certificación UL",
+  "titulo_corto": "Amerex 9 litros",
+  "categoria": "extintores-portatiles",
+  "familia": "agua-pulverizada",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex C272 de agua desmineralizada de 9 litros, para fuegos A y C. Con certificación UL.",
+  "imagen": "/images/uploads/agua-desmineralizada-amerex-9-l.jpg",
+  "imagen_alt": "Extintor blanco Amerex de agua desmineralizada de 9 litros, con base y etiqueta celestes, manómetro y manguera negra",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "C"
+  ],
+  "agente": "Agua pulverizada",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "C272"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros nominales (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Agua desmineralizada"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 2-A:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "+4 ºC a +49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "80 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 3.7 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "62 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío",
+      "valor": "3.6 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Soporte",
+      "valor": "De pared, no magnético"
+    }
+  ],
+  "orden": 2,
+  "en_menu": false
+}

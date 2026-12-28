@@ -1,0 +1,48 @@
+{
+  "imagen": "/images/uploads/uso-1-jalar.jpg",
+  "imagen_alt": "Mano que jala el seguro de un extintor rojo con manómetro",
+  "imagen_referencia": true,
+  "titulo": "Partes del extintor y cómo leer la aguja",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Uso del extintor",
+  "resumen": "Para qué sirve cada parte del extintor y qué significa que la aguja del manómetro esté en verde o en rojo.",
+  "puntos": [
+    "Verde: tiene presión para funcionar",
+    "Rojo: llame para que lo revisen",
+    "El CO2 no lleva aguja"
+  ],
+  "cuerpo": "Conocer su extintor toma dos minutos. Le sirve para usarlo sin dudar y para notar a tiempo que algo anda mal.\n\n## Las partes\n\n| Parte | Para qué sirve |\n|---|---|\n| Cilindro | Guarda el agente y la presión |\n| Válvula y manija | Abren y cortan la salida |\n| Seguro o pasador | Evita que se dispare solo |\n| Precinto | Muestra que nadie lo ha usado |\n| Manómetro | Indica la presión con una aguja |\n| Manguera y boquilla | Dirigen el chorro |\n| Etiqueta | Dice qué fuegos apaga y cómo usarlo |\n| Tarjeta de control | Registra las fechas de servicio |\n\n## Cómo leer la aguja\n\n- **En verde:** la presión es correcta.\n- **En rojo, a la izquierda:** le falta presión. Puede tener una fuga o haberse usado.\n- **En rojo, a la derecha:** tiene presión de más. Aléjelo del calor y pida que lo revisen.\n\n> **Atención:** la aguja solo mide presión. No dice si el polvo está suelto ni si el mantenimiento venció. Vea [cómo saber si está vencido](/blog/extintor-vencido-como-saberlo/).\n\n## ¿Por qué el de CO2 no tiene aguja?\n\nPorque su carga se controla por peso. Tampoco lleva la manguera delgada del de polvo: usa una corneta por donde sale el gas.\n\n## Señales de que necesita servicio\n\n- La aguja salió del verde.\n- El precinto está roto o falta.\n- La manguera tiene grietas o está tapada.\n- El cilindro tiene golpes u óxido.\n- La etiqueta no se puede leer.\n\n> **Peligro:** no golpee, perfore ni desarme el extintor. Está a presión y puede causar una lesión grave.\n\n## ¿Se cambia solo la parte dañada?\n\nMuchas veces sí: la manguera, el manómetro o el pasador tienen repuesto. Debe hacerlo un taller, porque para cambiar algunas piezas primero hay que quitarle la presión.\n\n## Fuentes\n\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).",
+  "productos_titulo": "Extintores y repuestos",
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "manometros",
+    "manguera-para-extintor"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué significa la aguja en rojo?",
+      "respuesta": "A la izquierda, le falta presión. A la derecha, tiene de más. En los dos casos pida que lo revisen."
+    },
+    {
+      "pregunta": "Se rompió el precinto, pero no lo usé. ¿Pasa algo?",
+      "respuesta": "Sí: ya no se puede saber si alguien lo usó. Pida que revisen el peso y la presión, y que pongan uno nuevo."
+    },
+    {
+      "pregunta": "¿Puedo cambiar yo la manguera?",
+      "respuesta": "No. Algunas piezas solo se cambian después de quitarle la presión. Llévelo a un taller."
+    },
+    {
+      "pregunta": "¿Dónde está el año de fabricación?",
+      "respuesta": "Marcado en el cilindro o en la etiqueta. A los 20 años se da de baja."
+    }
+  ],
+  "cotizar_texto": "¿Algo no se ve bien? Le cotizamos",
+  "cierre_titulo": "¿La aguja no está en verde?",
+  "cierre_texto": "Envíenos una foto y le decimos si necesita recarga o revisión.",
+  "cierre_boton": "Ver el servicio de recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "destacado": false,
+  "borrador": false
+}

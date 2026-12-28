@@ -1,0 +1,85 @@
+{
+  "seo_titulo": "Guías de extintores, multas e ITSE en Perú",
+  "seo_descripcion": "Guías claras sobre extintores en el Perú: cuál elegir, cuándo recargar, multas municipales, certificado ITSE y qué hacer en una emergencia.",
+  "titulo": "Guías de seguridad y extintores",
+  "entradilla": "Respuestas cortas sobre extintores, inspecciones y emergencias.",
+  "portada": [
+    "cuanto-cuesta-recargar-un-extintor",
+    "multas-municipales-por-extintores",
+    "como-usar-un-extintor-metodo-pass"
+  ],
+  "busquedas": [
+    "Multas",
+    "ITSE",
+    "Cuánto cuesta",
+    "Vencido",
+    "Restaurante",
+    "Señales"
+  ],
+  "accesos_titulo": "¿Qué necesita resolver?",
+  "accesos": [
+    {
+      "icono": "clipboard-check",
+      "titulo": "Me van a inspeccionar",
+      "texto": "Qué revisan de sus extintores y cómo prepararse.",
+      "guia": "que-revisan-de-los-extintores-en-la-itse"
+    },
+    {
+      "icono": "clock",
+      "titulo": "Mi extintor venció",
+      "texto": "Qué fechas mirar y si todavía se puede recargar.",
+      "guia": "extintor-vencido-como-saberlo"
+    },
+    {
+      "icono": "cart",
+      "titulo": "Voy a comprar uno",
+      "texto": "Cuál poner según su tipo de negocio.",
+      "guia": "extintores-para-tienda-oficina-y-almacen"
+    },
+    {
+      "icono": "heart-pulse",
+      "titulo": "Hay una persona herida",
+      "texto": "Llame al 106. Vea qué hacer mientras llega la ayuda.",
+      "guia": "primeros-auxilios-que-hacer-en-una-emergencia"
+    }
+  ],
+  "ruta_titulo": "Si va a abrir un negocio",
+  "ruta_texto": "Lea estas guías en este orden y llegue preparado a la inspección municipal.",
+  "ruta": [
+    "requisitos-itse-segun-nivel-de-riesgo",
+    "como-sacar-el-certificado-itse",
+    "cuantos-extintores-necesita-mi-local",
+    "donde-colocar-los-extintores",
+    "senales-de-seguridad-colores-y-norma",
+    "memoria-descriptiva-de-extintores"
+  ],
+  "vencimiento_titulo": "¿Cuándo vence su extintor?",
+  "vencimiento_texto": "Escriba la fecha de su última recarga o mantenimiento y guarde un recordatorio en su calendario.",
+  "temas": [
+    {
+      "tema": "Cómo elegir",
+      "titulo": "Cómo elegir un extintor",
+      "descripcion": "Qué extintor necesita según lo que se puede quemar, el tipo de negocio y el tamaño del local. Guías claras para comprar bien en el Perú."
+    },
+    {
+      "tema": "Uso del extintor",
+      "titulo": "Cómo usar un extintor",
+      "descripcion": "El método PASS paso a paso, las partes del extintor, cómo leer la aguja y qué hacer después de usarlo."
+    },
+    {
+      "tema": "Mantenimiento",
+      "titulo": "Recarga y mantenimiento de extintores",
+      "descripcion": "Cada cuánto recargar, de qué depende el precio, qué incluye el servicio, la prueba hidrostática y qué cubre la garantía."
+    },
+    {
+      "tema": "Normas",
+      "titulo": "Normas, multas e ITSE",
+      "descripcion": "Multas municipales, certificado ITSE, memoria descriptiva, señales, luces de emergencia y altura de los extintores en el Perú."
+    },
+    {
+      "tema": "Prevención",
+      "titulo": "Prevención y emergencias",
+      "descripcion": "Fugas de gas, incendios eléctricos, baterías de litio, evacuación, brigadas y primeros auxilios: cómo prevenir y qué hacer."
+    }
+  ]
+}

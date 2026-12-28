@@ -1,10 +1,10 @@
 ---
 import { getEntry } from 'astro:content';
-import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
 import MigasDePan from '../components/MigasDePan.astro';
 import Foto from '../components/Foto.astro';
 import FichaDatos from '../components/FichaDatos.astro';
+import { aHtml } from '../lib/markdown';
 import { obtenerSitio } from '../lib/sitio';
 
 const pagina = await getEntry('nosotros', 'nosotros');
@@ -12,7 +12,7 @@ if (!pagina) throw new Error("Falta src/content/paginas/nosotros.json");
 const d = pagina.data;
 const sitio = await obtenerSitio();
 const [presentacion, mision, vision] = await Promise.all(
-  [d.presentacion, d.mision, d.vision].map((t) => marked.parse(t)),
+  [d.presentacion, d.mision, d.vision].map((t) => aHtml(t)),
 );
 const plano = d.presentacion.replace(/[*_#>`[\]]|\(https?:[^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 const descripcion = d.seo_descripcion ?? plano.slice(0, 155);

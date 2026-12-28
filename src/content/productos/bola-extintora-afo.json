@@ -1,0 +1,95 @@
+{
+  "titulo": "Extintor automático Fireball AFO 1.3 kg",
+  "titulo_corto": "Bola extintora AFO",
+  "categoria": "extintores-portatiles",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Bola extintora de polvo químico ABC: se activa sola al contacto con la llama, o se lanza al fuego.",
+  "imagen": "/images/uploads/pareja-bola-extintora-afo.jpg",
+  "imagen_alt": "Bola extintora AFO roja sobre su soporte metálico negro, encima de su caja naranja",
+  "imagen_referencia": false,
+  "en_menu": false,
+  "orden": 9,
+  "tipo": "Automático",
+  "agente": "PQS",
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "AFO (Auto Fire Off)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "1.3 kg"
+    },
+    {
+      "grupo": "",
+      "nombre": "Activación",
+      "valor": "Automática, de 3 a 5 segundos en contacto con la llama"
+    },
+    {
+      "grupo": "",
+      "nombre": "Uso",
+      "valor": "Fija en su soporte, o lanzada o rodada hacia el fuego"
+    },
+    {
+      "grupo": "",
+      "nombre": "Polvo",
+      "valor": "ABC, fosfato monoamónico"
+    },
+    {
+      "grupo": "",
+      "nombre": "Diámetro",
+      "valor": "15 cm aprox."
+    },
+    {
+      "grupo": "",
+      "nombre": "Aviso",
+      "valor": "Sonido fuerte al activarse"
+    },
+    {
+      "grupo": "",
+      "nombre": "Vida útil",
+      "valor": "Hasta 5 años, según el fabricante"
+    },
+    {
+      "grupo": "",
+      "nombre": "Incluye",
+      "valor": "Soporte metálico y caja"
+    }
+  ],
+  "descripcion": "Extintor en forma de bola para fuegos pequeños. Se deja fijo sobre el punto de riesgo y se activa solo cuando lo toca la llama, aunque no haya nadie cerca. También se puede lanzar o hacer rodar hacia el fuego.\n\n## Dónde se usa\n\n- Tableros eléctricos.\n- Cocinas.\n- Vehículos.\n- Oficinas, talleres y almacenes.\n\n## Tenga en cuenta\n\n- Es de un solo uso: se reemplaza después de activarse o al vencer.\n- Es para fuegos pequeños. Complementa a los extintores portátiles, no los reemplaza.\n- Protéjalo del agua, la lluvia y la humedad.",
+  "galeria": [
+    {
+      "imagen": "/images/uploads/galeria-afo-cajas.jpg",
+      "alt": "Bola extintora AFO en su soporte negro, sobre dos cajas naranjas que muestran el frente y las cinco ventajas del producto"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-caja.jpg",
+      "alt": "Bola extintora AFO en su soporte negro, junto a su caja"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-tablero.jpg",
+      "alt": "Bola extintora AFO en su soporte dentro de un tablero eléctrico"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-modelos.jpg",
+      "alt": "Tres bolas extintoras AFO de distinto tamaño, dos con soporte y una con argolla, con sus cajas"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-llamas.jpg",
+      "alt": "Bola extintora AFO entre llamas, sobre fondo negro"
+    },
+    {
+      "imagen": "/images/uploads/galeria-afo-activacion.jpg",
+      "alt": "Anuncio de la bola extintora AFO sobre llamas: se activa sola tras 3 a 5 segundos en contacto con una llama de 70 °C y descarga su polvo sobre el fuego"
+    }
+  ]
+}

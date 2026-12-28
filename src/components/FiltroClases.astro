@@ -10,10 +10,10 @@ const { clases, total } = Astro.props;
 const sitio = await obtenerSitio();
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const chip =
-  'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-checked:[&_svg]:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
+  'inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
 ---
 
-<fieldset hidden data-filtro data-total={total} class="mb-8 border-0 p-0">
+<fieldset data-filtro data-total={total} class="mb-8 border-0 p-0">
   <legend class="mb-3 text-[1.0625rem] font-semibold">Filtrar por clase de fuego</legend>
   <div class="flex flex-wrap gap-2">
     <label class="relative">
@@ -25,7 +25,7 @@ const chip =
         <label class="relative">
           <input type="radio" name="clase" value={c} class="peer sr-only" />
           <span class={chip}>
-            <span aria-hidden="true" class="inline-flex"><ClaseFuego clase={c as 'A'} tamano={22} /></span>
+            <span aria-hidden="true" class="inline-flex"><ClaseFuego clase={c as 'A'} tamano={34} /></span>
             Clase {c}
           </span>
         </label>
@@ -40,9 +40,10 @@ const chip =
 </fieldset>
 
 <script>
+  import { EVENTO_PUBLICO, publicoActual } from '../lib/publico.ts';
+
   const VALIDAS = ['A', 'B', 'C', 'D', 'K'];
   document.querySelectorAll<HTMLFieldSetElement>('[data-filtro]').forEach((fs) => {
-    fs.hidden = false;
     const raiz = fs.closest<HTMLElement>('[data-filtrable]') ?? document;
     const tarjetas = [...raiz.querySelectorAll<HTMLElement>('[data-clases]')];
     const secciones = [...raiz.querySelectorAll<HTMLElement>('[data-seccion]')];
@@ -51,14 +52,18 @@ const chip =
     const radios = [...fs.querySelectorAll<HTMLInputElement>('input[type=radio]')];
 
     function aplicar(clase: string, url: boolean) {
-      let n = 0;
-      tarjetas.forEach((t) => {
-        const ok = !clase || t.dataset.clases!.split(' ').includes(clase);
-        t.hidden = !ok;
-        if (ok) n++;
-      });
-      secciones.forEach((s) => (s.hidden = !s.querySelector('[data-clases]:not([hidden])')));
-      conteo.textContent = `Mostrando ${n} de ${tarjetas.length} productos`;
+      const suyas = tarjetas.filter((t) => !t.dataset.para || t.dataset.para === publicoActual());
+      const tiene = (t: HTMLElement, c: string) => t.dataset.clases!.split(' ').includes(c);
+      // Una clase sin productos para este público no se ofrece.
+      radios.forEach((r) => (r.closest('label')!.hidden = !!r.value && !suyas.some((t) => tiene(t, r.value))));
+      if (clase && !suyas.some((t) => tiene(t, clase))) {
+        clase = '';
+        radios.forEach((r) => (r.checked = !r.value));
+      }
+      tarjetas.forEach((t) => (t.hidden = !!clase && !tiene(t, clase)));
+      const n = suyas.filter((t) => !t.hidden).length;
+      secciones.forEach((s) => (s.hidden = !suyas.some((t) => !t.hidden && s.contains(t))));
+      conteo.textContent = `Mostrando ${n} de ${suyas.length} productos`;
       vacio.hidden = n > 0;
       if (url) {
         const u = new URL(location.href);
@@ -72,6 +77,7 @@ const chip =
     const clase0 = VALIDAS.includes(inicial) && radios.some((r) => r.value === inicial) ? inicial : '';
     radios.forEach((r) => (r.checked = r.value === clase0));
     aplicar(clase0, false);
+    window.addEventListener(EVENTO_PUBLICO, () => aplicar(radios.find((r) => r.checked)?.value ?? '', true));
     fs.addEventListener('change', (e) => aplicar((e.target as HTMLInputElement).value, true));
   });
 </script>

@@ -1,0 +1,100 @@
+{
+  "titulo": "Extintor Badger PQS ABC de 20 libras, con certificación UL",
+  "titulo_corto": "Badger 20 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger de polvo químico seco de 20 libras, para fuegos A, B y C. Con certificación UL.",
+  "imagen": "/images/uploads/pqs-abc-badger-20-lb.jpg",
+  "imagen_alt": "Extintor rojo Badger de polvo químico seco ABC de 20 libras, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "STD-20MP-1 (20MB-6H)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "20 libras (9 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC, con 90 % de fosfato monoamónico"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 6-A:120-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "195 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-40 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "28 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "4.9 a 6.1 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "53.7 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "23.5 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "15 kg aprox."
+    }
+  ],
+  "orden": 9,
+  "en_menu": false
+}

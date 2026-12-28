@@ -55,6 +55,7 @@ collections:
     fields:
       - { name: titulo, label: Título, widget: string }
       - { name: titulo_corto, label: Título corto (menú), widget: string, required: false }
+      - { name: titulo_tarjeta, label: Nombre corto en la tarjeta, widget: string, required: false, hint: "Hasta 30 letras. Si lo deja vacío, la tarjeta usa el título completo." }
       - name: categoria
         label: Categoría
         widget: relation
@@ -63,17 +64,40 @@ collections:
         search_fields: [titulo]
         display_fields: [titulo]
         hint: Si borra una categoría con productos, la web no se actualiza hasta corregirlos
+      - name: familia
+        label: ¿Es un modelo de otro producto?
+        widget: relation
+        collection: productos
+        value_field: '{{slug}}'
+        search_fields: [titulo]
+        display_fields: [titulo]
+        required: false
+        hint: "Elija el producto principal (p. ej. Manómetros para extintor), no uno de sus modelos, y este saldrá dentro de su página. Vacío: sale en el catálogo general"
+      - { name: titulo_cliente, label: Título para cliente final, widget: string, required: false, hint: "P. ej. «Extintor PQS ABC de 6 kg, cargado». Vacío: se usa el título" }
+      - { name: titulo_distribuidor, label: Título para distribuidor, widget: string, required: false, hint: "P. ej. «Extintor PQS de 6 kg vacío, incluye accesorios». Vacío: se usa el título" }
+      - { name: resumen_cliente, label: Resumen para cliente final, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
+      - { name: resumen_distribuidor, label: Resumen para distribuidor, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
+      - name: publico
+        label: ¿A quién se le muestra?
+        widget: select
+        multiple: true
+        required: false
+        options: [Cliente final, Distribuidor]
+        hint: Sin marcar, lo ven los dos
       - name: resumen
         label: Resumen
         widget: text
         pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
-      - { name: imagen, label: Imagen, widget: image, required: false, hint: "Cuadrada, 800×800 px" }
+      - { name: imagen, label: Imagen, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, de preferencia con fondo blanco o transparente" }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: galeria
-        label: Galería
+        label: Galería de fotos
+        label_singular: Foto
         widget: list
         required: false
+        summary: "{{alt}}"
+        hint: "Opcional. Más fotos del producto; la imagen principal ya sale primero. Verticales 4:5, 1000×1250 px. Si la deja vacía, la ficha muestra solo la imagen principal"
         fields:
           - { name: imagen, label: Imagen, widget: image }
           - { name: alt, label: Texto alternativo, widget: string }
@@ -97,7 +121,7 @@ collections:
         label: Certificación
         widget: select
         required: false
-        options: [Sin certificación, UL]
+        options: [Sin certificación, ISO, UL]
       - name: origen
         label: Origen
         widget: select
@@ -109,12 +133,12 @@ collections:
         required: false
         field: { name: capacidad, label: Capacidad o modelo, widget: string }
       - name: presentaciones
-        label: Presentaciones (se eligen al cotizar)
+        label: Presentaciones
         widget: select
         multiple: true
         required: false
         options: [Cargado, Vacío]
-        hint: "Vacío: para distribuidores"
+        hint: "Marque Cargado, Vacío o los dos. Con los dos, el cliente final ve Cargado y el distribuidor ve Vacío"
       - name: especificaciones
         label: Especificaciones
         widget: list
@@ -149,8 +173,39 @@ collections:
         widget: text
         pattern: ['^[\s\S]{1,140}$', 'Máximo 140 caracteres']
       - { name: imagen, label: Imagen, widget: image, required: false, hint: "Cuadrada, 800×800 px" }
+      - { name: dato, label: Dato corto en la tarjeta del inicio, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 caracteres'], hint: "Lo más útil para decidir. Ejemplo: Una vez al año · 30 min a 1 h por extintor" }
+      - { name: pregunta, label: Pregunta para cotizar este servicio, widget: string, required: false, hint: "Sale en «Cotice o agende su visita». Ejemplo: ¿Qué señales busca?" }
+      - { name: pregunta_opciones, label: Respuestas de esa pregunta, label_singular: Respuesta, widget: list, required: false, hint: "Una por respuesta. El cliente puede marcar varias" }
+      - { name: imagen_vertical, label: Imagen vertical para la tarjeta del inicio, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, con lo importante en la mitad de arriba: abajo va el título. Sin ella se recorta la imagen de arriba." }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - name: videos
+        label: Videos de la página del servicio
+        label_singular: Video
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        hint: "En la página del servicio reemplazan a la imagen; en las tarjetas sigue la imagen. Con dos o más salen botones para elegir. También salen solos en la Galería."
+        fields:
+          - { name: titulo, label: Título, widget: string, hint: "Corto: es el texto del botón. Ejemplo: Extintor portátil" }
+          - { name: video, label: Video, widget: file, accept: video/mp4, hint: "MP4 horizontal 16:9 de menos de 5 MB." }
+          - { name: portada, label: Portada, widget: image, hint: "Horizontal, 1280×720 px." }
+          - { name: movil, label: Video vertical para celular, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 de 648×960 px y menos de 5 MB, con los mismos tiempos que el horizontal. Sin él, en celular se ve el horizontal." }
+          - { name: portada_movil, label: Portada del video vertical, widget: image, required: false, hint: "Obligatoria si hay video vertical. 810×1200 px." }
+          - { name: texto, label: Texto debajo del video, widget: string, hint: "Diga qué se ve y si tiene sonido." }
+          - name: pasos
+            label: Pasos del video
+            label_singular: Paso
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{titulo}}'
+            hint: "Botones debajo del video: al tocarlos, el video salta a ese momento. En orden."
+            fields:
+              - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
+              - { name: titulo, label: Título, widget: string }
+          - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
       - name: opciones
         label: Opciones (se eligen al cotizar)
         widget: list
@@ -158,6 +213,19 @@ collections:
         field: { name: opcion, label: Opción, widget: string }
       - { name: descripcion, label: Descripción, widget: richtext, required: false }
       - { name: norma, label: Norma, widget: string, required: false }
+      - { name: pasos_titulo, label: Título de los pasos, widget: string, required: false }
+      - name: pasos
+        label: Pasos con foto
+        label_singular: Paso
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: text }
+          - { name: imagen, label: Imagen, widget: image, hint: "Cuadrada, 1000×1000 px" }
+          - { name: alt, label: Texto alternativo de la imagen, widget: string, hint: Describa la foto para quien no la ve }
       - { name: en_menu, label: Mostrar en el menú, widget: boolean, required: false, default: true }
       - { name: orden, label: Orden, widget: number, value_type: int, required: false }
 
@@ -259,7 +327,7 @@ collections:
             label_singular: Diapositiva
             widget: list
             min: 1
-            max: 5
+            max: 6
             fields:
               - { name: titulo, label: Título, widget: string }
               - { name: titulo_acento, label: Palabras destacadas del título, widget: string, required: false }
@@ -267,32 +335,65 @@ collections:
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px. Se muestra entera sobre fondo blanco; sin foto sale una gráfica de marca." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
-              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "16:9, 1920×1080 px. Sin foto sale un fondo gráfico." }
+              - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
+              - { name: fondo_movil, label: Foto de fondo para celular, widget: image, required: false, hint: "Vertical, 1200×1400 px, con lo importante en la mitad de abajo: arriba va el texto. Sin esta foto se usa la de fondo, recortada." }
+              - { name: video, label: Video de fondo, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 sin sonido, de 5 a 10 segundos, 1280×720 px y menos de 500 KB. Necesita la foto de fondo: use el primer cuadro del video." }
+              - { name: video_movil, label: Video de fondo para celular, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 vertical, 720×850 px y menos de 300 KB, con el mismo encuadre que la foto para celular. Sin este video, en celular se ve la foto." }
               - { name: boton_texto, label: Texto del botón, widget: string }
               - { name: boton_enlace, label: Enlace del botón, widget: string, hint: 'Ruta como /servicios/ o la palabra whatsapp para abrir el chat de Ajustes' }
               - { name: boton2_texto, label: Texto del segundo botón, widget: string, required: false }
               - { name: boton2_enlace, label: Enlace del segundo botón, widget: string, required: false, hint: 'Ruta o la palabra whatsapp' }
+              - { name: pregunta, label: Pregunta al visitante, widget: string, required: false, hint: "Obligatoria si agrega opciones. Ejemplo: ¿Cómo está su extintor?" }
+              - name: opciones
+                label: Opciones de respuesta
+                label_singular: Opción
+                widget: list
+                required: false
+                max: 4
+                hint: "Hasta 4 botones. Al pulsar uno se muestra su respuesta y el botón de WhatsApp lleva esa opción."
+                fields:
+                  - { name: texto, label: Texto del botón, widget: string, hint: "Corto, por ejemplo: Ya venció" }
+                  - { name: respuesta, label: Respuesta, widget: text, hint: "Una o dos frases." }
+                  - { name: enlace_texto, label: Texto del enlace, widget: string, required: false, hint: "Ejemplo: Ver portátiles" }
+                  - { name: enlace, label: Enlace, widget: string, required: false, hint: "Ruta como /productos/extintores-portatiles/" }
+                  - { name: imagen, label: Foto de la ficha, widget: image, required: false, hint: "Vertical 4:5, 800×1000 px. Si TODAS las opciones tienen foto, y la diapositiva no tiene foto de fondo, se muestran como fichas." }
+                  - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: "Obligatorio si hay foto. Describa lo que se ve." }
+                  - { name: nombre, label: Nombre corto en la ficha, widget: string, required: false, hint: "Ejemplo: Gas carbónico (CO2)" }
+                  - { name: clases, label: Clases de fuego, widget: select, multiple: true, options: [A, B, C, D, K], required: false, default: [], hint: "Solo para extintores. Déjelo vacío en señales." }
+                  - name: punto
+                    label: Punto sobre la foto
+                    widget: object
+                    required: false
+                    collapsed: true
+                    hint: "Dónde está esta opción en la foto, en % desde arriba a la izquierda. Los puntos salen solo si TODAS las opciones lo tienen."
+                    fields:
+                      - { name: x, label: "Computadora: horizontal", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: y, label: "Computadora: vertical", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: movil_x, label: "Celular: horizontal", widget: number, value_type: float, min: 0, max: 100 }
+                      - { name: movil_y, label: "Celular: vertical", widget: number, value_type: float, min: 0, max: 100 }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false, default: false }
           - name: beneficios
             label: Beneficios
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
           - { name: perfiles_titulo, label: Título de perfiles, widget: string }
+          - { name: perfiles_subtitulo, label: Subtítulo de perfiles, widget: string, required: false }
           - name: perfiles
             label: Perfiles (dónde necesita protección)
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
-              - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
+              - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, restaurante, taller, industria, vehiculo] }
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "16:9, 960×540 px. Sin foto queda solo el icono." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
@@ -312,9 +413,25 @@ collections:
             widget: list
             collapsed: true
             fields:
-              - { name: id, label: Identificador, widget: select, options: [hogar, oficina, tienda, industria, vehiculo] }
+              - { name: id, label: Identificador, widget: select, options: [hogar, oficina, tienda, restaurante, taller, industria, vehiculo] }
               - { name: nombre, label: Nombre, widget: string }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, phone, whatsapp] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 960×640 px. Sin foto queda el icono." }
+              - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+              - { name: zona, label: "Zona del extintor principal, p. ej. Para los comensales", widget: string }
+              - { name: area, label: "Área con la que empieza la barra (m²)", widget: number, value_type: int, min: 0, default: 100 }
+              - name: puntos
+                label: Botones sobre la foto
+                widget: list
+                collapsed: true
+                required: false
+                hint: "Los riesgos que no estén sobre la foto salen debajo, en «¿Hay algo más?»."
+                fields:
+                  - { name: riesgo, label: Riesgo, widget: select, options: [cocina, electricos, combustibles, papel, metales] }
+                  - { name: nombre, label: Texto del botón, widget: string }
+                  - { name: x, label: "Posición horizontal (0 izquierda, 100 derecha)", widget: number, value_type: int, min: 0, max: 100 }
+                  - { name: y, label: "Posición vertical (0 arriba, 100 abajo)", widget: number, value_type: int, min: 0, max: 100 }
           - name: plan_riesgos
             label: "Plan: riesgos"
             widget: list
@@ -322,9 +439,41 @@ collections:
             fields:
               - { name: id, label: Identificador, widget: string, hint: "Corto y sin espacios, p. ej. cocina" }
               - { name: nombre, label: Nombre, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: evitar, label: Qué evitar, widget: text, required: false }
               - { name: clase, label: Clase de fuego, widget: select, options: [A, B, C, D, K] }
-              - { name: productos, label: Productos sugeridos, widget: relation, collection: productos, multiple: true, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false }
-          - { name: plan_tamanos, label: "Plan: tamaños", widget: list, collapsed: true, field: { name: tamano, label: Tamaño, widget: string } }
+          - name: plan_productos
+            label: "Plan: extintores que recomienda"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: general, label: Uso general, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+              - { name: electrico, label: Tableros y equipos eléctricos, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+              - { name: cocina, label: Cocina industrial, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+          - name: plan_kilos
+            label: "Plan: kilos según lugar y área"
+            widget: list
+            collapsed: true
+            hint: "Los kilos deben escribirse igual que en las capacidades del producto, p. ej. 6 kg."
+            fields:
+              - { name: lugar, label: Lugar, widget: select, options: [hogar, oficina, tienda, restaurante, taller, industria] }
+              - { name: desde, label: "Desde (m²)", widget: number, value_type: int, min: 0 }
+              - { name: general, label: Kilos del de uso general, widget: string }
+              - { name: electrico, label: Kilos del CO2 para lo eléctrico, widget: string, required: false, hint: "Vacío: el de uso general cubre también lo eléctrico." }
+          - name: plan_cocinas
+            label: "Plan: clase K según la cocina"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: nombre, label: Tamaño de la cocina, widget: string }
+              - { name: peso, label: "Capacidad, p. ej. 6 L", widget: string }
+          - name: plan_vehiculos
+            label: "Plan: kilos por vehículo"
+            widget: list
+            collapsed: true
+            fields:
+              - { name: nombre, label: Vehículo, widget: string }
+              - { name: kilos, label: Kilos, widget: string }
           - { name: plan_aviso, label: "Plan: aviso", widget: string }
           - { name: marcas_titulo, label: Título de marcas, widget: string }
           - { name: marcas_subtitulo, label: Subtítulo de marcas, widget: string, required: false }
@@ -335,20 +484,53 @@ collections:
             hint: Si la lista está vacía, la sección no se muestra
             fields:
               - { name: nombre, label: Nombre, widget: string }
-              - { name: logo, label: Logo, widget: image, required: false }
+              - { name: logo, label: Logo, widget: image, required: false, hint: "Archivo oficial de la marca, PNG con fondo transparente o blanco, 480 px de ancho. Sin logo se escribe el nombre." }
+              - { name: rubro, label: Qué productos son, widget: string, required: false, hint: "Ejemplo: Extintores." }
+              - { name: icono, label: Icono, widget: select, required: false, options: [flame, flask-flame, gauge, droplets, wrench, package, shield-check] }
+              - { name: pais, label: País, widget: string, required: false }
+              - { name: texto, label: Dato, widget: string, required: false }
+              - { name: puntos, label: Puntos destacados, widget: list, required: false, max: 4, hint: "Hasta 4 frases cortas; salen con un visto." }
+              - { name: enlace, label: Enlace a los productos, widget: string, required: false, hint: "Ejemplo: /productos/extintores-portatiles/" }
+              - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+              - { name: imagen, label: Foto del producto, widget: image, required: false, hint: "Fondo blanco, producto entero, 800 px o más de alto." }
+              - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false }
+              - { name: imagen_referencia, label: "La foto es referencial (desmárquelo al subir su propia foto)", widget: boolean, required: false }
           - { name: proceso_titulo, label: Título de cómo trabajamos, widget: string }
-          - { name: proceso_imagen, label: "Imagen de fondo de cómo trabajamos", widget: image, required: false, hint: "16:9, 1280×720 px. Se ve muy oscurecida." }
-          - { name: proceso_imagen_alt, label: 'Texto alternativo: "imagen de fondo de cómo trabajamos"', widget: string, required: false, hint: Obligatorio si hay imagen }
-          - { name: proceso_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: proceso_subtitulo, label: Subtítulo de cómo trabajamos, widget: string, required: false }
           - name: proceso_pasos
             label: Pasos de cómo trabajamos
+            label_singular: Paso
             widget: list
             collapsed: true
+            summary: "{{corto}}"
+            hint: "Se ven mejor entre 4 y 7 pasos"
             fields:
+              - { name: corto, label: Nombre corto, widget: string, hint: "Una palabra; sale bajo el número en computadora" }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
+              - { name: puntos, label: Puntos, widget: list, required: false, field: { name: punto, label: Punto, widget: string } }
+              - { name: imagen, label: Foto, widget: image, required: false, hint: "Horizontal, 1200×840 px" }
+              - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Obligatorio si hay imagen }
+              - { name: imagen_referencia, label: "La foto es referencial (desmárquelo al subir su propia foto)", widget: boolean, required: false }
           - { name: proceso_whatsapp_titulo, label: Título del panel de WhatsApp, widget: string }
           - { name: proceso_whatsapp_texto, label: Texto del panel de WhatsApp, widget: string }
+          - { name: casos_titulo, label: "Título de los casos (recarga, mantenimiento o garantía)", widget: string }
+          - { name: casos_subtitulo, label: Subtítulo de los casos, widget: string, required: false }
+          - name: casos
+            label: Casos de recarga, mantenimiento y garantía
+            label_singular: Caso
+            widget: list
+            collapsed: true
+            summary: "{{situacion}}"
+            fields:
+              - { name: situacion, label: Qué le pasó al extintor, widget: string }
+              - { name: respuesta, label: Qué corresponde, widget: string }
+              - { name: texto, label: Explicación, widget: text }
+              - { name: puntos, label: Detalles (por qué pasa y qué hacemos), label_singular: Detalle, widget: list, required: false, field: { name: punto, label: Detalle, widget: string } }
+              - { name: aguja, label: Aguja del manómetro, widget: select, options: [{ label: Baja, value: baja }, { label: En verde, value: verde }, { label: Sobrecarga, value: alta }] }
+              - { name: precinto, label: Precinto, widget: select, options: [{ label: Intacto, value: intacto }, { label: Roto, value: roto }] }
+              - { name: garantia, label: ¿Lo cubre la garantía?, widget: select, required: false, options: [{ label: Sí, value: si }, { label: "No", value: "no" }], hint: Vacío si depende del caso }
+              - { name: norma, label: Qué dice la norma, widget: string, required: false, hint: "Una frase con el numeral, p. ej. NTP 350.043-1, 9.4.1.1" }
           - { name: opiniones_titulo, label: Título de opiniones, widget: string }
           - name: opiniones
             label: Opiniones
@@ -361,27 +543,109 @@ collections:
               - { name: texto, label: Reseña, widget: text }
               - { name: fuente, label: Fuente, widget: string, hint: "p. ej. Google" }
           - { name: nosotros_titulo, label: Título de nosotros, widget: string }
-          - name: nosotros_pestanas
-            label: Pestañas de nosotros
+          - { name: nosotros_subtitulo, label: Subtítulo de nosotros, widget: string, required: false }
+          - name: nosotros_temas
+            label: Temas de nosotros
             widget: list
             collapsed: true
+            summary: "{{fields.titulo}}"
+            hint: "Cada tema es un botón con sus fotos. Títulos de una o dos palabras; recomendado: 6 temas"
             fields:
-              - { name: titulo, label: Título, widget: string }
-              - { name: texto, label: Texto, widget: richtext }
-          - { name: nosotros_imagen, label: Imagen de nosotros, widget: image, required: false, hint: "4:3, 1200×900 px" }
-          - { name: nosotros_imagen_alt, label: Texto alternativo de la imagen de nosotros, widget: string, required: false, hint: Obligatorio si hay imagen }
-          - { name: nosotros_imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+              - { name: titulo, label: Título del botón, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [users, wrench, package, signpost, graduation-cap, shield-check, truck, map-pin, clock, badge-check, flame, phone] }
+              - { name: encabezado, label: Encabezado, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: puntos, label: Puntos, widget: list, required: false, field: { name: punto, label: Punto, widget: string } }
+              - { name: enlace, label: Enlace, widget: string, required: false, hint: "p. ej. /productos/" }
+              - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+              - name: fotos
+                label: Fotos y videos
+                widget: list
+                collapsed: true
+                summary: "{{fields.pie}}"
+                hint: Al menos 3 por tema; si hay más, las miniaturas se deslizan
+                fields:
+                  - { name: imagen, label: Foto, widget: image, hint: "4:3, 1200×900 px. En un video es la portada" }
+                  - { name: alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }
+                  - { name: pie, label: Pie de foto, widget: string }
+                  - { name: video, label: Video de YouTube, widget: string, required: false, hint: Pegue el enlace del video }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: faq_titulo, label: Título de preguntas frecuentes, widget: string }
-          - name: faq
-            label: Preguntas frecuentes
+          - { name: faq_subtitulo, label: Subtítulo de preguntas frecuentes, widget: string, required: false }
+          - { name: faq_buscadas, label: Lo más buscado, widget: list, required: false, hint: "Palabras separadas por comas. Al tocarlas se escriben en el buscador, así que deben aparecer en alguna pregunta" }
+          - name: faq_temas
+            label: Preguntas frecuentes por tema
+            label_singular: Tema
             widget: list
             collapsed: true
+            summary: "{{fields.tema}}"
             fields:
-              - { name: categoria, label: Categoría, widget: string }
-              - { name: pregunta, label: Pregunta, widget: string }
-              - { name: respuesta, label: Respuesta, widget: text }
+              - { name: tema, label: Tema, widget: string }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - name: preguntas
+                label: Preguntas
+                label_singular: Pregunta
+                widget: list
+                collapsed: true
+                summary: "{{fields.pregunta}}"
+                fields:
+                  - { name: pregunta, label: Pregunta, widget: string }
+                  - { name: respuesta, label: Respuesta, widget: text }
+                  - { name: dato, label: Dato grande, widget: string, hint: "Máximo 12 letras. Por ejemplo: 5 años", pattern: ['^.{1,12}$', 'Máximo 12 letras'] }
+                  - { name: dato_texto, label: Texto del dato, widget: string, hint: "Máximo 40 letras. Por ejemplo: plazo máximo entre pruebas", pattern: ['^.{1,40}$', 'Máximo 40 letras'] }
+                  - { name: norma, label: Norma que lo respalda, widget: string, required: false }
+                  - { name: enlace, label: Enlace, widget: string, required: false, hint: "Una página de la web o un documento (Word, PDF o Excel), que se descarga" }
+                  - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+                  - { name: imagen, label: Foto, widget: image, hint: "3:2, 900×600 px" }
+                  - { name: imagen_alt, label: Texto alternativo, widget: string, hint: Qué se ve en la foto }
+                  - { name: imagen_completa, label: Mostrar la foto entera (productos con fondo blanco), widget: boolean, required: false }
+                  - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: guias_titulo, label: Título de la sección del blog, widget: string }
+          - { name: guias_subtitulo, label: Subtítulo de la sección del blog, widget: string, required: false }
           - { name: contacto_titulo, label: Título de contacto, widget: string }
           - { name: contacto_subtitulo, label: Subtítulo de contacto, widget: string, required: false }
+          - { name: contacto_visita_texto, label: "Visita técnica: explicación", widget: string, required: false }
+          - name: contacto_visita_motivos
+            label: "Visita técnica: motivos"
+            label_singular: Motivo
+            widget: list
+            collapsed: true
+            summary: '{{titulo}}'
+            hint: "Para qué pide la visita el cliente. Los servicios de la cotización salen solos de «Servicios»."
+            fields:
+              - { name: titulo, label: Motivo, widget: string }
+              - { name: texto, label: Explicación corta, widget: string }
+      - name: distribuidores
+        label: Distribuidores
+        file: src/content/paginas/distribuidores.json
+        format: json
+        fields:
+          - { name: seo_descripcion, label: Descripción SEO, widget: text, required: false }
+          - { name: titulo, label: Título, widget: string }
+          - { name: titulo_acento, label: Título (segunda línea), widget: string, required: false }
+          - { name: entradilla, label: Texto de presentación, widget: text }
+          - { name: imagen, label: Imagen, widget: image, required: false }
+          - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - name: puntos
+            label: Ventajas
+            widget: list
+            required: false
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [truck, flame, wrench, package, shield-check, badge-check, store, clock, users, message-circle] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: string }
+          - { name: extintores_titulo, label: Título de extintores, widget: string }
+          - { name: extintores_texto, label: Texto de extintores, widget: string, required: false }
+          - { name: medidas_titulo, label: Título de medidas, widget: string }
+          - { name: medidas_texto, label: Texto de medidas, widget: string, required: false }
+          - { name: cargados_titulo, label: Título de extintores cargados, widget: string, required: false }
+          - { name: cargados_texto, label: Texto de extintores cargados, widget: string, required: false }
+          - { name: repuestos_titulo, label: Título de repuestos, widget: string }
+          - { name: repuestos_texto, label: Texto de repuestos, widget: string, required: false }
+          - { name: cierre_titulo, label: Título del cierre, widget: string }
+          - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
+          - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string, hint: "Con esta frase empieza el mensaje; después van el pedido, el RUC y el rubro" }
       - name: nosotros
         label: Nosotros
         file: src/content/paginas/nosotros.json
@@ -400,6 +664,66 @@ collections:
           - { name: imagen, label: Imagen, widget: image, required: false }
           - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - name: cotizacion
+        label: Página de cotización
+        file: src/content/paginas/cotizacion.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: string, required: false }
+          - name: productos
+            label: Productos que se agregan con un toque
+            label_singular: Producto
+            widget: list
+            max: 8
+            required: false
+            collapsed: true
+            summary: '{{nombre}}'
+            hint: "Los servicios salen solos. Elija productos principales: el cliente escoge la capacidad en su lista."
+            fields:
+              - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+      - name: blog
+        label: Página del blog
+        file: src/content/paginas/blog.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: entradilla, label: Texto de presentación, widget: string }
+          - { name: portada, label: Guías del comienzo, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 3, required: false, hint: "Tres, en orden: la primera sale grande" }
+          - { name: busquedas, label: Búsquedas frecuentes, label_singular: Búsqueda, widget: list, max: 6, required: false, field: { name: busqueda, label: Palabras, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] } }
+          - { name: accesos_titulo, label: Título de los accesos, widget: string, required: false }
+          - name: accesos
+            label: Accesos según lo que necesita
+            label_singular: Acceso
+            widget: list
+            max: 4
+            required: false
+            collapsed: true
+            summary: '{{titulo}}'
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [clipboard-check, clock, cart, heart-pulse, flame, wrench, store, truck, graduation-cap, file-text] }
+              - { name: titulo, label: Título, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: texto, label: Texto, widget: string, pattern: ['^.{1,80}$', 'Máximo 80 caracteres'] }
+              - { name: guia, label: Guía que abre, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+          - { name: ruta_titulo, label: Título de la ruta de lectura, widget: string, required: false }
+          - { name: ruta_texto, label: Texto de la ruta de lectura, widget: string, required: false }
+          - { name: ruta, label: Guías de la ruta, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "En el orden en que conviene leerlas" }
+          - { name: vencimiento_titulo, label: Título del aviso de vencimiento, widget: string, required: false, hint: "Si se deja vacío, el aviso no sale" }
+          - { name: vencimiento_texto, label: Texto del aviso de vencimiento, widget: string, required: false }
+          - { name: seo_titulo, label: Título para Google, widget: string }
+          - { name: seo_descripcion, label: Descripción para Google, widget: text }
+          - name: temas
+            label: Páginas de cada tema
+            label_singular: Tema
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{tema}}'
+            fields:
+              - { name: tema, label: Tema, widget: select, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas, Prevención] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: descripcion, label: Descripción, widget: text, pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres'] }
 
   - name: blog
     label: Blog
@@ -414,16 +738,44 @@ collections:
     sortable_fields: [fecha, titulo]
     fields:
       - { name: titulo, label: Título, widget: string }
-      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD' }
+      - { name: tema, label: Tema, widget: select, required: false, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas, Prevención] }
+      - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Con una fecha futura se publica sola ese día, en la madrugada.' }
+      - { name: actualizado, label: Última actualización, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: Póngala cuando corrija el contenido de un artículo ya publicado }
       - name: resumen
         label: Resumen
         widget: text
         pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres']
+      - { name: destacado, label: Mostrar en el inicio como importante, widget: boolean, required: false, default: false, hint: "El inicio muestra 4 artículos: primero los marcados aquí y, si faltan, los más recientes" }
+      - { name: puntos, label: Lo esencial (en el inicio y al comenzar el artículo), label_singular: Punto, widget: list, required: false, max: 3, hint: "Hasta 3 frases de 45 caracteres. Sin ellas se muestra el resumen", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,45}$', 'Máximo 45 caracteres'] } }
       - { name: imagen, label: Imagen, widget: image, required: false }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Describa la foto para quien no la ve. Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - { name: imagen_foco, label: Dónde está lo importante de la foto, widget: select, required: false, options: [Centro, Izquierda, Derecha, Arriba, Arriba a la izquierda, Arriba a la derecha], hint: "El inicio y la lista del blog recortan la foto. Elija dónde está la cara o el extintor" }
       - { name: autor, label: Autor, widget: string, required: false }
-      - { name: cuerpo, label: Cuerpo, widget: richtext }
+      - { name: cuerpo, label: Cuerpo, widget: richtext, hint: "Escriba [[pasos]] en una línea sola para poner ahí los pasos con foto del servicio elegido abajo. Sin esa marca, van al final. Para un cuadro de aviso, use una cita que empiece con Peligro:, Atención: o Consejo:. En una tabla con columnas A, B, C, D y K salen los símbolos de cada clase; escriba Sí o No en las celdas." }
+      - { name: pasos_servicio, label: Servicio del que salen los pasos con foto, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false, hint: "Obligatorio si el cuerpo tiene [[pasos]]" }
+      - { name: con_video, label: Mostrar también el primer video de ese servicio, widget: boolean, required: false, default: false }
+      - { name: lista_titulo, label: Título de la lista de revisión, widget: string, required: false, hint: "Si se deja vacío: Lista de revisión" }
+      - { name: lista, label: Lista de revisión (se marca e imprime), label_singular: Punto, widget: list, required: false, max: 12, hint: "Escriba [[lista]] en una línea sola del cuerpo para elegir dónde va. Sin esa marca, va al final.", field: { name: punto, label: Punto, widget: string, pattern: ['^.{1,90}$', 'Máximo 90 caracteres'] } }
+      - name: preguntas
+        label: Preguntas frecuentes
+        label_singular: Pregunta
+        widget: list
+        required: false
+        max: 6
+        collapsed: true
+        summary: '{{pregunta}}'
+        hint: "Salen antes de las fuentes. Escriba [[preguntas]] en una línea sola del cuerpo para ponerlas en otro lugar."
+        fields:
+          - { name: pregunta, label: Pregunta, widget: string, pattern: ['^.{1,90}$', 'Máximo 90 caracteres'] }
+          - { name: respuesta, label: Respuesta, widget: text, pattern: ['^[\s\S]{1,400}$', 'Máximo 400 caracteres'] }
+      - { name: cotizar_texto, label: Frase del botón Cotizar por WhatsApp, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 caracteres'], hint: "Si se deja vacía: ¿Le preparamos una cotización? Sale a la mitad de la guía; escriba [[cotizar]] en una línea sola para elegir dónde." }
+      - { name: productos_titulo, label: Título de los productos, widget: string, required: false, hint: "Si se deja vacío: Productos para esta guía" }
+      - { name: productos, label: Productos para cotizar, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "Salen debajo del artículo, con botón Cotizar. Lo mejor son 4. Un producto principal con modelos muestra «Ver modelos» en vez de Cotizar. Cada comprador ve solo los suyos (cliente final o distribuidor)." }
+      - { name: cierre_titulo, label: Título del bloque final, widget: string, required: false, hint: "Si se deja vacío: ¿Necesita extintores o una recarga?" }
+      - { name: cierre_texto, label: Texto del bloque final, widget: text, required: false }
+      - { name: cierre_boton, label: Texto del botón final, widget: string, required: false, hint: "Si se deja vacío: Pedir cotización" }
+      - { name: cierre_enlace, label: Enlace del botón final, widget: string, required: false, hint: "Página de esta web, por ejemplo /servicios/recarga-de-extintores/" }
       - { name: borrador, label: Borrador (no se publica), widget: boolean, required: false, default: false }
 
   - name: galeria
@@ -449,8 +801,37 @@ collections:
           - { name: imagen, label: Imagen, widget: image }
           - { name: alt, label: Texto alternativo, widget: string, hint: Describa la foto para quien no la ve }
           - { name: pie, label: Pie de foto, widget: string, required: false }
+      - name: videos_propios
+        label: Videos subidos a la web
+        label_singular: Video
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        hint: "Salen en la sección Aprenda paso a paso. Los videos de los servicios ya salen solos: no los repita aquí. Los videos largos o pesados, mejor en YouTube."
+        fields:
+          - { name: titulo, label: Título, widget: string, hint: "Corto: es el texto del botón. Ejemplo: Extintor portátil" }
+          - { name: video, label: Video, widget: file, accept: video/mp4, hint: "MP4 horizontal 16:9 de menos de 5 MB." }
+          - { name: portada, label: Portada, widget: image, hint: "Horizontal, 1280×720 px." }
+          - { name: movil, label: Video vertical para celular, widget: file, required: false, accept: video/mp4, hint: "Opcional. MP4 de 648×960 px y menos de 5 MB, con los mismos tiempos que el horizontal. Sin él, en celular se ve el horizontal." }
+          - { name: portada_movil, label: Portada del video vertical, widget: image, required: false, hint: "Obligatoria si hay video vertical. 810×1200 px." }
+          - { name: texto, label: Texto debajo del video, widget: string, hint: "Diga qué se ve y si tiene sonido." }
+          - name: pasos
+            label: Pasos del video
+            label_singular: Paso
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{titulo}}'
+            hint: "Botones debajo del video: al tocarlos, el video salta a ese momento. En orden."
+            fields:
+              - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
+              - { name: titulo, label: Título, widget: string }
+          - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
       - name: videos
         label: Videos de YouTube
+        label_singular: Video de YouTube
+        summary: '{{titulo}}'
         widget: list
         required: false
         fields:

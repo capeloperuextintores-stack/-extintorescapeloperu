@@ -1,0 +1,45 @@
+{
+  "imagen": "/images/uploads/ref/lugar-hogar.jpg",
+  "imagen_alt": "Cocina de una casa con hornillas a gas y tomacorrientes",
+  "imagen_referencia": true,
+  "titulo": "Cómo evitar incendios eléctricos en casa",
+  "fecha": "2026-12-27",
+  "resumen": "Consejos de los Bomberos y de Osinergmin para enchufes, extensiones, luces y pirotecnia, todo el año y en las fiestas.",
+  "cuerpo": "Según el Ministerio del Interior, en las fiestas de fin de año las emergencias aumentan entre 20 % y 25 %. Muchos incendios se relacionan con la pirotecnia y las instalaciones eléctricas. Estos cuidados sirven todo el año.\n\n## Enchufes y extensiones\n\n- No conecte varios aparatos en un solo tomacorriente, y evite los adaptadores tipo cruz.\n- Use extensiones de cable grueso, llamado vulcanizado.\n- Cambie el tomacorriente que echa chispas.\n- No use cables pelados ni parchados.\n\n## La instalación de su casa\n\nOsinergmin recuerda que toda casa debe tener tres protecciones: interruptor termomagnético, interruptor diferencial y puesta a tierra. Protegen contra sobrecargas, cortocircuitos y fugas de corriente. Si no sabe si las tiene, pida la revisión a un electricista calificado.\n\n## Luces y adornos\n\n- Compre en tiendas formales. Prefiera las luces LED, que se calientan menos.\n- Aleje el árbol y las luces de cortinas y muebles.\n- Enciéndalas 3 horas como máximo y déjelas descansar 30 minutos.\n- En la fachada, use solo luces hechas para exteriores.\n\n## Antes de dormir o salir\n\n- Luces y adornos apagados.\n- Plancha, terma y hornillas eléctricas desconectadas.\n- Nada cargando sobre la cama o el sofá.\n- La llave del gas cerrada.\n- La salida está libre.\n\n## Pirotecnia\n\nLos Bomberos recomiendan evitarla. Si la va a usar, compre solo en lugares autorizados por la Sucamec y no deje que la manipulen niños. En caso de quemadura, eche abundante agua y nada más: ni cremas ni remedios caseros.\n\n## Si un aparato se prende\n\n1. Si puede hacerlo sin riesgo, baje la llave general.\n2. Use un extintor que tenga la letra C, de CO2 o de polvo ABC, solo si el fuego es pequeño.\n3. Si crece, salga con su familia, cierre la puerta y llame al 116.\n\n> **Peligro:** no eche agua a un aparato conectado. Puede recibir una descarga eléctrica.\n\n**Vea también:** [Navidad y Año Nuevo: cómo evitar un incendio](/blog/navidad-y-ano-nuevo-sin-incendios/), [Baterías de litio: qué hacer si se incendian](/blog/baterias-de-litio-que-hacer-si-se-incendian/) y [Fuga de gas: qué hacer paso a paso](/blog/fuga-de-gas-que-hacer/).\n\n## Fuentes\n\n- [El Peruano: campaña de los Bomberos y el Mininter, 2026](https://elperuano.pe/noticia/311218-mininter-y-bomberos-refuerzan-prevencion-para-evitar-incendios-y-accidentes-durante-las-fiestas-de-fin-de-ano).\n- [Andina: emergencias en fiestas de fin de año](https://andina.pe/agencia/noticia-bomberos-voluntarios-estaran-alerta-maxima-durante-las-fiestas-llama-a-linea-116-1105038.aspx).\n- [Osinergmin: recomendaciones de seguridad, 2025](https://www.gob.pe/institucion/osinergmin/noticias/1309793-osinergmin-presenta-recomendaciones-clave-para-una-navidad-segura).",
+  "tema": "Prevención",
+  "puntos": [
+    "No sobrecargue los enchufes",
+    "Apague todo antes de dormir",
+    "Emergencias: llame al 116"
+  ],
+  "borrador": false,
+  "productos_titulo": "Extintores para casa",
+  "productos": [
+    "pqs-abc-2-kg",
+    "pqs-abc-4-kg",
+    "co2-bc-2-kg"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué extintor sirve para un fuego eléctrico en casa?",
+      "respuesta": "Uno que tenga la letra C en la etiqueta: de polvo ABC o de CO2."
+    },
+    {
+      "pregunta": "¿Puedo conectar una extensión a otra?",
+      "respuesta": "Evítelo. Conectar muchos aparatos a un mismo punto calienta los cables. Use una sola, de cable grueso, y conecte pocos aparatos."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo puedo dejar las luces del árbol?",
+      "respuesta": "Tres horas como máximo, con 30 minutos de descanso. Apáguelas al dormir y al salir."
+    },
+    {
+      "pregunta": "¿Cómo sé si mi instalación es segura?",
+      "respuesta": "Debe tener interruptor termomagnético, interruptor diferencial y puesta a tierra. Un electricista calificado se lo confirma."
+    }
+  ],
+  "cotizar_texto": "¿Quiere un extintor para su casa?",
+  "cierre_titulo": "¿Quiere aprender a usar un extintor?",
+  "cierre_texto": "Damos capacitaciones con práctica para empresas y grupos.",
+  "cierre_boton": "Ver la capacitación",
+  "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/"
+}

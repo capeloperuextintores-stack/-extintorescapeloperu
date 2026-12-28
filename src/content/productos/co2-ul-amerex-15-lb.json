@@ -1,0 +1,94 @@
+{
+  "titulo": "Extintor Amerex de CO2 de 15 libras, con certificación UL",
+  "titulo_corto": "Amerex 15 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "co2-bc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex 331 de CO2 de 15 libras, para fuegos B y C. Con certificación UL.",
+  "imagen": "/images/uploads/co2-ul-amerex-15-lb.jpg",
+  "imagen_alt": "Extintor Amerex de CO2 de 15 libras, rojo, con manguera y corneta de descarga negras",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "B",
+    "C"
+  ],
+  "agente": "CO2",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "331"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "15 libras (6.8 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Dióxido de carbono (CO2)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Aluminio"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-30 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "14.5 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "0.9 a 2.4 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "76.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "30.5 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso con empaque",
+      "valor": "17.1 kg"
+    }
+  ],
+  "orden": 7,
+  "en_menu": false
+}

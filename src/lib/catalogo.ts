@@ -1,4 +1,5 @@
 import type { Columna, MegaMenu } from './navegacion.ts';
+import { NOMBRE_PUBLICO, opcionesDePublico, primerosPorPublico, publicosDe } from './publico.ts';
 
 // Tipos estructurales: así este módulo no depende de astro:content.
 interface Entrada {
@@ -6,7 +7,7 @@ interface Entrada {
   data: { titulo: string; titulo_corto?: string; orden?: number; en_menu?: boolean };
 }
 interface Producto extends Entrada {
-  data: Entrada['data'] & { categoria: { id: string } };
+  data: Entrada['data'] & { categoria: { id: string }; publico?: string[]; familia?: { id: string } };
 }
 interface Servicio extends Entrada {
   data: Entrada['data'] & { grupo: string };
@@ -42,6 +43,46 @@ export function agruparPorCategoria<C extends Entrada, P extends Producto>(
   return mapa;
 }
 
+/**
+ * Id del producto principal de un modelo. Tolera lo que se puede elegir mal en el panel: si apunta a otro modelo,
+ * vale la familia de ese modelo; si apunta a sí mismo, en círculo o a un producto borrado, queda como producto suelto.
+ */
+export function familiaDe(p: Producto, productos: Producto[]): string | undefined {
+  const vistos = new Set([p.id]);
+  let id = p.data.familia?.id;
+  while (id) {
+    const madre = productos.find((x) => x.id === id);
+    if (!madre || vistos.has(id)) return undefined;
+    if (!madre.data.familia) return id;
+    vistos.add(id);
+    id = madre.data.familia.id;
+  }
+  return undefined;
+}
+
+/** Los modelos de cada familia: id del producto principal -> sus modelos. */
+export function modelosPorFamilia<P extends Producto>(productos: P[]): Map<string, P[]> {
+  const mapa = new Map<string, P[]>();
+  for (const p of ordenar(productos)) {
+    const id = familiaDe(p, productos);
+    if (id) mapa.set(id, [...(mapa.get(id) ?? []), p]);
+  }
+  return mapa;
+}
+
+/** Lo que sale en el catálogo general: sin los modelos. Una familia la ve quien pueda comprar alguno de sus modelos. */
+export function sinModelos<P extends Producto>(productos: P[]): P[] {
+  const familias = modelosPorFamilia(productos);
+  return productos
+    .filter((p) => !familiaDe(p, productos))
+    .map((p) => {
+      const modelos = familias.get(p.id);
+      if (!modelos) return p;
+      const publico = [...new Set(modelos.flatMap((m) => publicosDe(m.data)))].map((x) => NOMBRE_PUBLICO[x]);
+      return { ...p, data: { ...p.data, publico } };
+    });
+}
+
 /** Destacados primero y luego el resto, cada bloque en su orden, hasta `n`. */
 export function productosPortada<P extends Entrada & { data: { destacado?: boolean } }>(productos: P[], n = 12): P[] {
   return ordenar(productos)
@@ -54,11 +95,12 @@ export function megaMenuProductos(categorias: Entrada[], productos: Producto[]):
   const columnas: Columna[] = ordenar(categorias).map((c) => ({
     titulo: c.data.titulo,
     href: `/productos/${c.id}/`,
-    enlaces: grupos
-      .get(c.id)!
-      .filter((p) => p.data.en_menu)
-      .slice(0, 8) // el título de la columna enlaza a la categoría, donde están todos
-      .map((p) => ({ texto: p.data.titulo_corto ?? p.data.titulo, href: `/productos/${c.id}/${p.id}/` })),
+    // 8 por público: el título de la columna enlaza a la categoría, donde están todos.
+    enlaces: primerosPorPublico(grupos.get(c.id)!.filter((p) => p.data.en_menu), 8).map(({ item: p, para }) => ({
+      texto: p.data.titulo_corto ?? p.data.titulo,
+      href: `/productos/${c.id}/${p.id}/`,
+      ...(para && { para }),
+    })),
   }));
   return { columnas, verTodos: { texto: 'Ver todos los productos', href: '/productos/' } };
 }
@@ -74,15 +116,17 @@ export function megaMenuServicios(servicios: Servicio[]): MegaMenu {
 }
 
 /** Productos comparten categoría; servicios, grupo. Primero los que comparten clave, sin el actual. */
-export function relacionados<T extends Entrada & { data: { grupo?: string; categoria?: { id: string } } }>(
+export function relacionados<T extends Entrada & { data: { grupo?: string; categoria?: { id: string }; familia?: { id: string } } }>(
   actual: T,
   todos: T[],
   n = 3,
 ): T[] {
   const clave = (e: T) => e.data.grupo ?? e.data.categoria?.id;
   const otros = ordenar(todos).filter((e) => e.id !== actual.id);
-  const iguales = otros.filter((e) => clave(e) === clave(actual));
-  return [...iguales, ...otros.filter((e) => !iguales.includes(e))].slice(0, n);
+  // Primero sus hermanos de familia, después su categoría o grupo.
+  const hermano = (e: T) => !!actual.data.familia && e.data.familia?.id === actual.data.familia.id;
+  const peso = (e: T) => (hermano(e) ? 0 : clave(e) === clave(actual) ? 1 : 2);
+  return otros.sort((a, b) => peso(a) - peso(b)).slice(0, n);
 }
 
 export interface EntradaCotizacion { titulo: string; href: string; opciones: string[] }
@@ -92,6 +136,12 @@ export function opcionesProducto(capacidades: string[] = [], presentaciones: str
   if (!presentaciones.length) return capacidades;
   if (!capacidades.length) return presentaciones;
   return capacidades.flatMap((c) => presentaciones.map((p) => `${c} · ${p}`));
+}
+
+/** Lo que de verdad se ofrece: si solo lo compra el cliente final, no sale la presentación vacía. */
+export function opcionesVendidas(d: { capacidades?: string[]; presentaciones?: string[]; publico?: string[] }): string[] {
+  const todas = opcionesProducto(d.capacidades, d.presentaciones);
+  return [...new Set(publicosDe(d).flatMap((p) => opcionesDePublico(todas, p)))];
 }
 
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
@@ -104,7 +154,7 @@ export function indiceCotizacion(
     indice[`producto:${p.id}`] = {
       titulo: p.data.titulo,
       href: `/productos/${p.data.categoria.id}/${p.id}/`,
-      opciones: opcionesProducto(p.data.capacidades, p.data.presentaciones),
+      opciones: opcionesVendidas(p.data),
     };
   }
   for (const s of servicios) {
@@ -118,6 +168,28 @@ export function agruparEspecificaciones(filas: Fila[]): { grupo?: string; filas:
   const grupos = new Map<string, Fila[]>();
   for (const f of filas) if (f.grupo) grupos.set(f.grupo, [...(grupos.get(f.grupo) ?? []), f]);
   return [...(sin.length ? [{ filas: sin }] : []), ...[...grupos].map(([grupo, filas]) => ({ grupo, filas }))];
+}
+
+const AGENTES: Record<string, string> = { PQS: 'Polvo químico seco (PQS)', CO2: 'Gas carbónico (CO2)' };
+
+/** Lo que se sabe del producto por sus campos (tipo, agente…), salvo lo que ya digan sus especificaciones. */
+export function detallesProducto(d: {
+  tipo?: string;
+  agente?: string;
+  origen?: string;
+  certificacion?: string;
+  especificaciones?: Fila[];
+}): Fila[] {
+  const filas = (d.especificaciones ?? []).filter((f) => !f.grupo);
+  const falta = (...nombres: string[]) => !filas.some((f) => nombres.includes(f.nombre));
+  const extintor = d.tipo && d.tipo !== 'Accesorio' && d.tipo !== 'Señalización';
+  return [
+    { nombre: 'Tipo', valor: extintor && falta('Tipo') ? `Extintor ${d.tipo!.toLowerCase()}` : '' },
+    { nombre: 'Agente', valor: d.agente && falta('Agente', 'Se carga con') ? (AGENTES[d.agente] ?? d.agente) : '' },
+    { nombre: 'Origen', valor: d.origen && falta('Procedencia', 'Origen') ? d.origen : '' },
+    { nombre: 'Certificación', valor: d.certificacion && falta('Certificación') ? d.certificacion : '' },
+    ...filas,
+  ].filter((f) => f.valor && !['No aplica', 'Sin certificación'].includes(f.valor));
 }
 
 /** Hasta 3 datos clave de la tarjeta, en orden fijo; lo vacío o "No aplica" no sale. */
@@ -139,6 +211,35 @@ export function fichaCorta(d: {
   ]
     .filter((f) => f.valor)
     .slice(0, 3);
+}
+
+/** Medidas en una línea, de menor a mayor: "10 · 15 · 20 lb". Se leen de textos como "Cono de PVC de 45 cm (18\")"; si hay varias unidades, gana la más repetida. */
+export function tallas(textos: string[]): string {
+  const porUnidad = new Map<string, Map<string, number>>();
+  for (const t of textos) {
+    const m = /(\d+(?:\.\d+)?(?:(?:,| y| ×) \d+(?:\.\d+)?)*)\s?(kg|lb|cm|mm|m|L|PSI|hilos|%|")(?![\p{L}\d])/u.exec(t.replace(/\([^)]*\)/g, ''));
+    if (!m) continue;
+    const valores = porUnidad.get(m[2]) ?? porUnidad.set(m[2], new Map()).get(m[2])!;
+    for (const v of m[1].split(/, | y /)) valores.set(v, (valores.get(v) ?? 0) + 1);
+  }
+  const veces = (v: Map<string, number>) => [...v.values()].reduce((a, b) => a + b, 0);
+  const [unidad, valores] = [...porUnidad].sort((a, b) => veces(b[1]) - veces(a[1]))[0] ?? [];
+  if (!unidad || !valores) return '';
+  const orden = [...valores.keys()].sort((a, b) => parseFloat(a) - parseFloat(b));
+  return unidad === '"' ? orden.map((v) => `${v}"`).join(' · ') : `${orden.join(' · ')} ${unidad}`;
+}
+
+/** Línea bajo el nombre corto de un extintor: lo que el nombre no dice de origen, agente, carga y tamaños. */
+export function lineaTarjeta(d: { nombre: string; origen?: string; agente?: string; presentacion?: string; accesorios?: boolean; medidas?: string }): string {
+  const plano = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const nombre = plano(d.nombre);
+  const falta = (v?: string) => (v && v !== 'No aplica' && !nombre.includes(plano(v).split(' ')[0]) ? v : '');
+  const vacio = d.presentacion === 'Vacío';
+  const agente = vacio ? '' : falta(d.agente);
+  const carga = vacio && d.accesorios ? 'Vacío, con accesorios' : agente === 'PQS' ? 'Cargado con PQS ABC' : (d.presentacion ?? '');
+  const valores = (d.medidas ?? '').split(' · ');
+  const medidas = valores.length > 1 ? `${valores[0]} ${valores.length > 2 ? 'a' : 'y'} ${valores.at(-1)}` : valores[0];
+  return [agente === 'PQS' ? '' : agente, falta(d.origen), carga, medidas].filter(Boolean).join(' · ');
 }
 
 /** Primeros ítems de la primera lista markdown, sin negritas ni punto final. */

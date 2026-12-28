@@ -1,0 +1,161 @@
+---
+import Icono from './Icono.astro';
+import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
+
+interface Props {
+  /** Id del artículo: cada lista guarda sus marcas aparte. */
+  id: string;
+  titulo: string;
+  puntos: string[];
+}
+const { id, titulo, puntos } = Astro.props;
+const sitio = await obtenerSitio();
+/** Extintores que caben en una hoja A4. */
+const columnas = [1, 2, 3, 4, 5];
+const boton =
+  'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white';
+---
+
+<section data-revision={id} aria-labelledby={`revision-${id}`} class="rounded-lg border border-linea bg-superficie p-5 sm:p-6">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h3 id={`revision-${id}`} class="tipo-tarjeta text-noche">{titulo}</h3>
+    <p data-avance role="status" class="cifras con-js text-tinta-suave print:hidden">0 de {puntos.length} revisados</p>
+  </div>
+  <ul role="list" class="mt-3 divide-y divide-linea border-y border-linea">
+    {
+      puntos.map((p) => (
+        <li>
+          <label class="flex min-h-12 cursor-pointer items-center gap-3.5 py-2.5 leading-snug text-tinta has-checked:text-tinta-suave">
+            <input type="checkbox" value={p} autocomplete="off" class="size-6 shrink-0 cursor-pointer accent-marca" />
+            {p}
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="con-js mt-3 text-tinta-suave print:hidden">Sus marcas quedan guardadas en este equipo y se borran solas al empezar otro mes.</p>
+  <div class="mt-4 flex flex-wrap gap-3 print:hidden">
+    <button type="button" data-imprimir-hoja class:list={[boton, 'con-js']}>
+      <Icono name="printer" class="size-5" />
+      Imprimir hoja
+    </button>
+    <a data-ayuda href={enlaceWhatsApp(sitio.whatsapp, 'Hola, revisé mi extintor y tengo una consulta.')} target="_blank" rel="noopener" class={boton}>
+      <Icono name="whatsapp" class="size-5" />
+      Un punto no está bien<span class="sr-only">: consultar por WhatsApp (abre otra pestaña)</span>
+    </a>
+    <button type="button" data-vaciar hidden class="inline-flex min-h-11 cursor-pointer items-center px-2 font-semibold text-marca underline-offset-4 hover:underline">Empezar de nuevo</button>
+  </div>
+
+  {/* Hoja para llevar al lugar: una columna por extintor. Lo marcado en pantalla sale en la primera. */}
+  <template data-hoja>
+    <div class="hoja">
+      <div class="hoja-cabeza">
+        <p class="hoja-titulo">{titulo}</p>
+        <p>{sitio.nombre_comercial}<br />Tel. {sitio.telefonos[0]}</p>
+      </div>
+      <p class="hoja-campos"><span>Fecha: <b data-fecha></b></span><span>Local:</span><span>Revisado por:</span></p>
+      <table>
+        <thead><tr><th scope="col">Extintor</th>{columnas.map((n) => <th scope="col">{n}</th>)}</tr></thead>
+        <tbody>
+          <tr class="hoja-libre"><th scope="row">Ubicación</th>{columnas.map(() => <td />)}</tr>
+          <tr class="hoja-libre"><th scope="row">Tipo y capacidad</th>{columnas.map(() => <td />)}</tr>
+          {puntos.map((p) => <tr data-punto={p}><th scope="row">{p}</th>{columnas.map(() => <td><i /></td>)}</tr>)}
+          <tr class="hoja-libre"><th scope="row">Observaciones</th>{columnas.map(() => <td />)}</tr>
+        </tbody>
+      </table>
+      <p>Si algún punto no está bien, llame a una empresa especializada. No espere al mantenimiento anual.</p>
+    </div>
+  </template>
+</section>
+
+<style>
+  @media (scripting: none) {
+    .con-js {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  .hoja {
+    display: none;
+  }
+  @media print {
+    html[data-solo-hoja] body > main {
+      display: none;
+    }
+    html[data-solo-hoja] body > .hoja {
+      display: block;
+      color: #000;
+    }
+    .hoja-cabeza {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      border-bottom: 2px solid #000;
+      padding-bottom: 0.5rem;
+    }
+    .hoja-cabeza > :last-child {
+      text-align: right;
+    }
+    .hoja-titulo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-stretch: 75%;
+      line-height: 1.1;
+    }
+    .hoja-campos {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1.4fr;
+      gap: 1.25rem;
+      margin-block: 1.75rem 1.25rem;
+    }
+    .hoja-campos span {
+      border-bottom: 1px solid #000;
+    }
+    .hoja table {
+      width: 100%;
+      margin-bottom: 1rem;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .hoja :is(th, td) {
+      border: 1px solid #555;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .hoja th:first-child {
+      width: 40%;
+      text-align: left;
+      font-weight: 500;
+    }
+    .hoja thead th {
+      font-weight: 700 !important;
+    }
+    .hoja-libre {
+      height: 3.5rem;
+    }
+    .hoja td i {
+      display: inline-grid;
+      vertical-align: middle;
+      place-items: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1.5px solid #000;
+      font: 700 1.1rem/1 var(--font-sans);
+    }
+    .hoja td i[data-si]::before {
+      content: '';
+      width: 0.8rem;
+      height: 0.4rem;
+      border: solid #000;
+      border-width: 0 0 2.5px 2.5px;
+      rotate: -45deg;
+      translate: 0 -0.1rem;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/revision.ts';
+</script>

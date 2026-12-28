@@ -1,0 +1,59 @@
+{
+  "imagen": "/images/uploads/ref/blog-manta-ignifuga.jpg",
+  "imagen_alt": "Manta ignífuga en su funda roja, con dos cintas para jalarla",
+  "imagen_referencia": true,
+  "titulo": "Manta ignífuga: cómo usarla en la cocina",
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "tema": "Uso del extintor",
+  "resumen": "Cómo apagar una sartén encendida con una manta ignífuga, dónde colgarla y cuándo no debe usarla.",
+  "puntos": [
+    "Cubra y no la levante",
+    "Cuélguela lejos de la cocina",
+    "Úsela una vez y cámbiela"
+  ],
+  "cuerpo": "La manta ignífuga apaga porque tapa el fuego y le quita el aire. Es sencilla, no ensucia y sirve para la emergencia más común en casa: la sartén que se prende.\n\n## Cómo usarla en una sartén\n\n1. Apague la hornilla, si puede hacerlo sin acercar el brazo a la llama.\n2. Jale las dos cintas y abra la manta.\n3. Cubra sus manos con el borde superior.\n4. Avance despacio, con la manta delante como un escudo.\n5. Póngala sobre la sartén, desde el lado más cercano a usted. No la lance.\n6. Tape todo, sin dejar espacios.\n7. **No la levante.** Espere hasta que esté fría.\n\n> **Peligro:** no eche agua al aceite encendido ni mueva la sartén. El aceite salta y el fuego crece.\n\nSi el fuego no se apaga o sale de la sartén, deje todo, cierre la puerta al salir y llame al **116**.\n\n## Si se prende la ropa\n\n1. La persona se detiene, se tira al piso y rueda.\n2. Cúbrala con la manta desde los hombros hacia abajo, lejos de la cara.\n3. Cuando se apague, enfríe la quemadura con agua corriente.\n4. Llame al **106** (SAMU).\n\n## Cuándo sirve y cuándo no\n\n| Sí | No |\n|---|---|\n| Sartén u olla pequeña | Freidora de restaurante |\n| Tacho pequeño | Fuego más grande que la manta |\n| Ropa encendida | Fuga de gas encendida |\n| Aparato pequeño ya desenchufado | Batería de litio |\n\nEn un restaurante, la manta no reemplaza al extintor clase K, que es obligatorio donde se fríe.\n\n## Dónde colgarla\n\n- En la pared o la puerta de un mueble, camino a la salida.\n- Cerca de la cocina, pero nunca encima ni al costado de las hornillas.\n- A la vista y al alcance de cualquier adulto.\n\nSi para tomarla tiene que pasar junto al fuego, está mal ubicada.\n\n[[cotizar]]\n\n## Qué mirar al comprar\n\n- **Que cubra de sobra** su sartén u olla más grande.\n- **Que diga su norma en el empaque.** En Europa se usa la EN 1869.\n- **Que las cintas salgan de un jalón.**\n- **Que traiga instrucciones en español.**\n\n## Manta o extintor\n\nLo mejor es tener los dos. La manta es para la sartén. El extintor sirve para lo demás. Vea [qué extintor conviene en la cocina](/blog/extintor-para-cocina-casa-y-restaurante/).\n\n## Revise su manta\n\n[[lista]]\n\n## Fuentes\n\n- [CFA, bomberos de Victoria, Australia: cómo usar una manta, en inglés](https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/what-to-do-if-your-house-catches-fire/using-a-fire-blanket).\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículo 165.",
+  "lista_titulo": "Manta lista para usar",
+  "lista": [
+    "Colgada y a la vista",
+    "Lejos de las hornillas",
+    "Cintas hacia abajo y sin nudos",
+    "Funda sin grasa ni humedad",
+    "Tela sin huecos ni quemaduras",
+    "Sin uso anterior",
+    "Todos en casa saben dónde está",
+    "Extintor cerca, además de la manta"
+  ],
+  "productos_titulo": "Para su cocina",
+  "productos": [
+    "manta-ignifuga",
+    "acetato-de-potasio-k",
+    "pqs-abc",
+    "botiquin"
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Se puede volver a usar?",
+      "respuesta": "No. Después de un fuego, cámbiela, aunque se vea bien. El calor debilita la tela."
+    },
+    {
+      "pregunta": "¿Cuánto debo esperar para levantarla?",
+      "respuesta": "Hasta que la sartén y el aceite estén fríos. Si la levanta antes, entra aire y puede encenderse de nuevo."
+    },
+    {
+      "pregunta": "¿Tiene fecha de vencimiento?",
+      "respuesta": "Depende del fabricante. Revise el empaque y cámbiela si está rota, sucia de grasa o húmeda."
+    },
+    {
+      "pregunta": "¿Y si no tengo manta?",
+      "respuesta": "Tape la sartén con una tapa de metal, deslizándola desde un lado, y apague la hornilla. No use trapos mojados."
+    }
+  ],
+  "cotizar_texto": "¿Qué medida necesita? Consúltenos",
+  "cierre_titulo": "Una manta para su cocina",
+  "cierre_texto": "Cuéntenos si es para casa o negocio y le decimos qué medidas tenemos.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/?tipo=producto&slug=manta-ignifuga&cantidad=1",
+  "destacado": false,
+  "borrador": false
+}

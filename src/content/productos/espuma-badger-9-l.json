@@ -1,0 +1,99 @@
+{
+  "titulo": "Extintor Badger de espuma química de 9 litros, con certificación UL",
+  "titulo_corto": "Badger 9 L",
+  "categoria": "extintores-portatiles",
+  "familia": "espuma-quimica",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Badger de espuma química de 9 litros, para fuegos A y B. Con certificación UL.",
+  "imagen": "/images/uploads/espuma-badger-9-l.jpg",
+  "imagen_alt": "Extintor Badger de espuma química de 9 litros, de acero inoxidable, con manómetro y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B"
+  ],
+  "agente": "Espuma",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Badger"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "F-250"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "9 litros (2.5 galones)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Espuma AR-AFFF, resistente al alcohol"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 1-A:30-B"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero inoxidable"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "100 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "1.7 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Bronce cromado"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "90 a 110 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "3 a 4.6 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "62.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "22.2 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso vacío con empaque",
+      "valor": "5.4 kg"
+    }
+  ],
+  "orden": 5,
+  "en_menu": false
+}

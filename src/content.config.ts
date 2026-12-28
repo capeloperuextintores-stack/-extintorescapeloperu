@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { idYouTube } from './lib/youtube.ts';
+import { TEMAS, tieneMarca } from './lib/blog.ts';
 
 const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
@@ -21,7 +22,7 @@ const ajustes = defineCollection({
     telefonos: z.array(z.string()),
     correos: z.array(z.string()),
     direcciones: z.array(
-      z.object({ nombre: z.string(), direccion: z.string(), maps_url: z.string().url().optional() }),
+      z.object({ nombre: z.string(), direccion: z.string(), maps_url: opc(z.string().url()) }),
     ),
     horario: z.array(
       z.object({
@@ -37,10 +38,10 @@ const ajustes = defineCollection({
     feriados: z.array(z.object({ fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), nombre: z.string() })).default([]),
     mensajes_barra: z.array(z.string()).default([]),
     redes: z.object({
-      facebook: z.string().url().optional(),
-      instagram: z.string().url().optional(),
-      tiktok: z.string().url().optional(),
-      youtube: z.string().url().optional(),
+      facebook: opc(z.string().url()),
+      instagram: opc(z.string().url()),
+      tiktok: opc(z.string().url()),
+      youtube: opc(z.string().url()),
     }),
     credenciales: z.array(z.string()),
     fundacion: z.number().int(),
@@ -71,13 +72,26 @@ const categorias = defineCollection({
     .superRefine(conAlt),
 });
 
+const porcentaje = z.number().min(0).max(100);
+
 const productos = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/productos' }),
   schema: z
     .object({
       titulo: z.string(),
       titulo_corto: opc(z.string()),
+      // Nombre breve para la tarjeta del catálogo; el completo sigue en la ficha.
+      titulo_tarjeta: opc(z.string()),
+      // Lo que lee cada público (cargado o vacío); sin ellos, `titulo` y `resumen`.
+      titulo_cliente: opc(z.string()),
+      titulo_distribuidor: opc(z.string()),
+      resumen_cliente: opc(z.string().max(140)),
+      resumen_distribuidor: opc(z.string().max(140)),
       categoria: reference('categorias'),
+      // Modelo de otro producto: sale en la página de ese producto, no en el catálogo general.
+      familia: opc(reference('productos')),
+      // Sin marcar, lo ven los dos (lib/publico.ts).
+      publico: z.array(z.enum(['Cliente final', 'Distribuidor'])).optional(),
       resumen,
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
@@ -88,7 +102,7 @@ const productos = defineCollection({
         z.enum(['PQS', 'CO2', 'Agua', 'Agua pulverizada', 'Espuma', 'Halotron', 'Acetato de potasio', 'No aplica']),
       ),
       tipo: opc(z.enum(['Portátil', 'Rodante', 'Automático', 'Accesorio', 'Señalización'])),
-      certificacion: opc(z.enum(['Sin certificación', 'UL'])),
+      certificacion: opc(z.enum(['Sin certificación', 'UL', 'ISO'])),
       origen: opc(z.enum(['Asiático', 'Americano', 'Nacional', 'No aplica'])),
       capacidades: z.array(z.string()).optional(),
       presentaciones: z.array(z.enum(['Cargado', 'Vacío'])).optional(),
@@ -104,6 +118,21 @@ const productos = defineCollection({
     .superRefine(conAlt),
 });
 
+/** Video subido a la web (no de YouTube): servicios y galería. */
+const videoPropio = z
+  .object({
+    titulo: z.string(),
+    video: z.string().regex(/\.mp4$/i, 'El video debe ser MP4'),
+    portada: z.string(),
+    // Vertical, solo para celulares.
+    movil: opc(z.string().regex(/\.mp4$/i, 'El video debe ser MP4')),
+    portada_movil: opc(z.string()),
+    texto: z.string(),
+    pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).default([]),
+    transcripcion: opc(z.string()),
+  })
+  .refine((v) => !v.movil || v.portada_movil, { path: ['portada_movil'], message: 'portada_movil es obligatoria si hay video vertical' });
+
 const servicios = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/servicios' }),
   schema: z
@@ -113,11 +142,21 @@ const servicios = defineCollection({
       grupo: z.enum(['Mantenimiento', 'Capacitaciones', 'Instalaciones']),
       resumen,
       imagen: opc(z.string()),
+      dato: opc(z.string().max(60)),
+      // Para la tarjeta del inicio (4:5); sin ella se recorta `imagen`.
+      imagen_vertical: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
+      // En la ficha ocupan el lugar de `imagen`, que sigue en las tarjetas. Con dos o más salen botones para elegir.
+      videos: z.array(videoPropio).default([]),
+      // Pregunta propia en «Cotice o agende su visita», además de las de su grupo.
+      pregunta: opc(z.string()),
+      pregunta_opciones: z.array(z.string()).default([]),
       opciones: z.array(z.string()).optional(),
       descripcion: opc(z.string()),
       norma: opc(z.string()),
+      pasos_titulo: opc(z.string()),
+      pasos: z.array(z.object({ titulo: z.string(), texto: z.string(), imagen: z.string(), alt: z.string() })).default([]),
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })
@@ -127,11 +166,10 @@ const servicios = defineCollection({
 const paginaUnica = (archivo: string) =>
   glob({ pattern: archivo, base: './src/content/paginas' });
 
-const logos = z.array(z.object({ nombre: z.string(), logo: opc(z.string()) })).default([]);
 
 // Los mismos nombres que en Icono.astro y en los select de public/admin/config.yml.
-const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'phone', 'whatsapp']);
-const lugar = z.enum(['hogar', 'oficina', 'tienda', 'industria', 'vehiculo']);
+const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame']);
+const lugar = z.enum(['hogar', 'oficina', 'tienda', 'restaurante', 'taller', 'industria', 'vehiculo']);
 const tarjeta = { icono, titulo: z.string(), texto: z.string() };
 
 const inicio = defineCollection({
@@ -155,22 +193,55 @@ const inicio = defineCollection({
               etiqueta: z.string(),
               fondo: opc(z.string()),
               fondo_alt: opc(z.string()),
+              fondo_movil: opc(z.string()),
+              // Se reproduce encima de la foto, sin sonido y en bucle; la foto es lo primero que se ve.
+              video: opc(z.string()),
+              video_movil: opc(z.string()),
               boton_texto: z.string(),
               boton_enlace: z.string(),
               boton2_texto: opc(z.string()),
               boton2_enlace: opc(z.string()),
+              pregunta: opc(z.string()),
+              opciones: z
+                .array(
+                  z
+                    .object({
+                      texto: z.string(),
+                      respuesta: z.string(),
+                      enlace_texto: opc(z.string()),
+                      enlace: opc(z.string()),
+                      // Ficha: si todas las opciones tienen foto, sustituyen a la foto de la diapositiva.
+                      imagen: opc(z.string()),
+                      imagen_alt: opc(z.string()),
+                      nombre: opc(z.string()),
+                      clases: z.array(z.enum(['A', 'B', 'C', 'D', 'K'])).default([]),
+                      imagen_referencia: z.boolean().default(false),
+                      // Punto sobre la foto, en % desde arriba a la izquierda: horizontal y vertical, en computadora y en celular.
+                      punto: z.object({ x: porcentaje, y: porcentaje, movil_x: porcentaje, movil_y: porcentaje }).optional(),
+                    })
+                    .superRefine(conAlt),
+                )
+                .max(4)
+                .default([]),
             })
             .superRefine(conAlt)
             .superRefine((d, ctx) => {
               if (d.fondo && !d.fondo_alt) {
                 ctx.addIssue({ code: 'custom', path: ['fondo_alt'], message: 'fondo_alt es obligatorio si hay fondo' });
               }
+              if ((d.video || d.video_movil) && !d.fondo) {
+                ctx.addIssue({ code: 'custom', path: ['fondo'], message: 'fondo es obligatorio si hay video' });
+              }
+              if (d.opciones.length && !d.pregunta) {
+                ctx.addIssue({ code: 'custom', path: ['pregunta'], message: 'pregunta es obligatoria si hay opciones' });
+              }
             }),
         )
         .min(1)
-        .max(5),
+        .max(6),
       beneficios: z.array(z.object(tarjeta)),
       perfiles_titulo: z.string(),
+      perfiles_subtitulo: opc(z.string()),
       perfiles: z.array(
         z
           .object({ ...tarjeta, lugar, imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() })
@@ -183,47 +254,116 @@ const inicio = defineCollection({
       plan_banda_imagen_referencia: z.boolean().optional(),
       plan_titulo: z.string(),
       plan_subtitulo: opc(z.string()),
-      plan_lugares: z.array(z.object({ id: lugar, nombre: z.string(), icono })).min(1),
+      plan_lugares: z
+        .array(
+          z
+            .object({
+              id: lugar,
+              nombre: z.string(),
+              icono,
+              imagen: opc(z.string()),
+              imagen_alt: opc(z.string()),
+              imagen_referencia: z.boolean().optional(),
+              zona: z.string(),
+              area: z.number().min(0).default(100),
+              // Botones sobre la foto; x e y en % desde la esquina superior izquierda.
+              puntos: z.array(z.object({ riesgo: z.string(), nombre: z.string(), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).default([]),
+            })
+            .superRefine(conAlt),
+        )
+        .min(1),
       plan_riesgos: z
         .array(
           z.object({
             id: z.string(),
             nombre: z.string(),
+            icono: icono.default('flame'),
+            evitar: opc(z.string()),
             clase: z.enum(['A', 'B', 'C', 'D', 'K']),
-            productos: z.array(reference('productos')).default([]),
           }),
         )
         .min(1),
-      plan_tamanos: z.array(z.string()).min(1),
+      plan_productos: z.object({ general: reference('productos'), electrico: reference('productos'), cocina: reference('productos') }),
+      plan_kilos: z.array(z.object({ lugar, desde: z.number().min(0), general: z.string(), electrico: opc(z.string()) })).min(1),
+      plan_cocinas: z.array(z.object({ nombre: z.string(), peso: z.string() })).min(1),
+      plan_vehiculos: z.array(z.object({ nombre: z.string(), kilos: z.string() })).min(1),
       plan_aviso: z.string(),
       proceso_titulo: z.string(),
-      proceso_imagen: opc(z.string()),
-      proceso_imagen_alt: opc(z.string()),
-      proceso_imagen_referencia: z.boolean().optional(),
-      proceso_pasos: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+      proceso_subtitulo: opc(z.string()),
+      proceso_pasos: z
+        .array(z.object({ corto: z.string(), titulo: z.string(), texto: z.string(), puntos: z.array(z.string()).optional(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }).superRefine(conAlt))
+        .min(2),
       proceso_whatsapp_titulo: z.string(),
       proceso_whatsapp_texto: z.string(),
+      casos_titulo: z.string(),
+      casos_subtitulo: opc(z.string()),
+      casos: z
+        .array(z.object({ situacion: z.string(), respuesta: z.string(), texto: z.string(), aguja: z.enum(['baja', 'verde', 'alta']), precinto: z.enum(['intacto', 'roto']), garantia: opc(z.enum(['si', 'no'])), norma: opc(z.string()), puntos: z.array(z.string()).optional() }))
+        .min(1),
       opiniones_titulo: z.string(),
       opiniones: z.array(z.object({ nombre: z.string(), texto: z.string(), fuente: z.string() })).default([]),
-      nosotros_pestanas: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
+      nosotros_temas: z
+        .array(
+          z.object({
+            titulo: z.string(),
+            icono,
+            encabezado: z.string(),
+            texto: z.string(),
+            puntos: z.array(z.string()).default([]),
+            enlace: opc(z.string()),
+            enlace_texto: opc(z.string()),
+            fotos: z.array(z.object({ imagen: z.string(), alt: z.string(), pie: z.string(), video: opc(z.string()), imagen_referencia: z.boolean().optional() })).min(1),
+          }),
+        )
+        .min(1),
       faq_titulo: z.string(),
-      faq: z.array(z.object({ categoria: z.string(), pregunta: z.string(), respuesta: z.string() })),
+      faq_subtitulo: opc(z.string()),
+      faq_buscadas: z.array(z.string()).default([]),
+      faq_temas: z
+        .array(
+          z.object({
+            tema: z.string(),
+            icono,
+            preguntas: z
+              .array(
+                z.object({
+                  pregunta: z.string(),
+                  respuesta: z.string(),
+                  dato: z.string().max(12),
+                  dato_texto: z.string().max(40),
+                  norma: opc(z.string()),
+                  enlace: opc(z.string()),
+                  enlace_texto: opc(z.string()),
+                  imagen: z.string(),
+                  imagen_alt: z.string(),
+                  imagen_completa: z.boolean().optional(),
+                  imagen_referencia: z.boolean().optional(),
+                }),
+              )
+              .min(1),
+          }),
+        )
+        .min(1),
       servicios_titulo: z.string(),
       servicios_subtitulo: opc(z.string()),
       productos_titulo: z.string(),
       productos_subtitulo: opc(z.string()),
       marcas_titulo: z.string(),
       marcas_subtitulo: opc(z.string()),
-      marcas: logos,
+      marcas: z
+        .array(z.object({ nombre: z.string(), logo: opc(z.string()), rubro: opc(z.string()), pais: opc(z.string()), texto: opc(z.string()), puntos: z.array(z.string()).optional(), enlace: opc(z.string()), enlace_texto: opc(z.string()), icono: icono.optional(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }))
+        .default([]),
       nosotros_titulo: z.string(),
-      nosotros_imagen: opc(z.string()),
-      nosotros_imagen_alt: opc(z.string()),
-      nosotros_imagen_referencia: z.boolean().optional(),
+      nosotros_subtitulo: opc(z.string()),
+      guias_titulo: z.string(),
+      guias_subtitulo: opc(z.string()),
       contacto_titulo: z.string(),
       contacto_subtitulo: opc(z.string()),
+      contacto_visita_texto: opc(z.string()),
+      contacto_visita_motivos: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
     })
     .superRefine((d, ctx) => {
-      for (const campo of ['nosotros_imagen', 'plan_banda_imagen', 'proceso_imagen'] as const) {
+      for (const campo of ['plan_banda_imagen'] as const) {
         if (d[campo] && !d[`${campo}_alt`]) {
           ctx.addIssue({ code: 'custom', path: [`${campo}_alt`], message: `${campo}_alt es obligatorio si hay imagen` });
         }
@@ -248,6 +388,64 @@ const nosotros = defineCollection({
     .superRefine(conAlt),
 });
 
+const distribuidores = defineCollection({
+  loader: paginaUnica('distribuidores.json'),
+  schema: z
+    .object({
+      seo_descripcion: opc(z.string()),
+      titulo: z.string(),
+      titulo_acento: opc(z.string()),
+      entradilla: z.string(),
+      imagen: opc(z.string()),
+      imagen_alt: opc(z.string()),
+      imagen_referencia: z.boolean().optional(),
+      puntos: z.array(z.object({ icono, titulo: z.string(), texto: z.string() })).default([]),
+      extintores_titulo: z.string(),
+      extintores_texto: opc(z.string()),
+      medidas_titulo: z.string(),
+      medidas_texto: opc(z.string()),
+      cargados_titulo: opc(z.string()),
+      cargados_texto: opc(z.string()),
+      repuestos_titulo: z.string(),
+      repuestos_texto: opc(z.string()),
+      cierre_titulo: z.string(),
+      cierre_texto: opc(z.string()),
+      saludo_whatsapp: z.string(),
+    })
+    .superRefine(conAlt),
+});
+
+// Lo que se ofrece con un toque en /cotizacion/. Los servicios salen solos, todos.
+const paginaCotizacion = defineCollection({
+  loader: paginaUnica('cotizacion.json'),
+  schema: z.object({
+    titulo: z.string(),
+    texto: opc(z.string()),
+    productos: z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(8).default([]),
+  }),
+});
+
+const paginaBlog = defineCollection({
+  loader: paginaUnica('blog.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    titulo: z.string(),
+    entradilla: z.string(),
+    // Las tres del comienzo, en orden.
+    portada: z.array(reference('blog')).max(3).default([]),
+    busquedas: z.array(z.string().max(24)).max(6).default([]),
+    accesos_titulo: opc(z.string()),
+    accesos: z.array(z.object({ icono: z.enum(['clipboard-check', 'clock', 'cart', 'heart-pulse', 'flame', 'wrench', 'store', 'truck', 'graduation-cap', 'file-text']), titulo: z.string().max(40), texto: z.string().max(80), guia: reference('blog') })).max(4).default([]),
+    ruta_titulo: opc(z.string()),
+    ruta_texto: opc(z.string()),
+    ruta: z.array(reference('blog')).max(8).default([]),
+    vencimiento_titulo: opc(z.string()),
+    vencimiento_texto: opc(z.string()),
+    temas: z.array(z.object({ tema: z.enum(TEMAS), titulo: z.string(), descripcion: z.string().max(160) })).default([]),
+  }),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/blog' }),
   schema: z
@@ -259,10 +457,51 @@ const blog = defineCollection({
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
+      tema: opc(z.enum(TEMAS)),
+      actualizado: opc(z.coerce.date()),
+      // Para la sección del blog en el inicio.
+      destacado: z.boolean().optional(),
+      // Cada punto cabe en una línea del panel abierto.
+      puntos: z.array(z.string().max(45)).max(3).default([]),
+      // Dónde está lo importante de la foto, para cuando el panel la recorta.
+      imagen_foco: opc(z.enum(['Centro', 'Izquierda', 'Derecha', 'Arriba', 'Arriba a la izquierda', 'Arriba a la derecha'])),
+      // [[pasos]] en una línea sola marca dónde van los pasos con foto de `pasos_servicio`; sin la marca, van al final.
       cuerpo: z.string(),
+      pasos_servicio: opc(reference('servicios')),
+      // El primer video de `pasos_servicio`, debajo de los pasos.
+      con_video: z.boolean().optional(),
+      // Lista que el lector marca e imprime. [[lista]] en una línea sola dice dónde va; sin la marca, al final.
+      lista_titulo: opc(z.string()),
+      lista: z.array(z.string().max(90)).max(12).default([]),
+      // Antes de las fuentes; [[preguntas]] en una línea sola las pone en otro lugar.
+      preguntas: z.array(z.object({ pregunta: z.string().max(90), respuesta: z.string().max(400) })).max(6).default([]),
+      // Frase del botón de WhatsApp. Sale a la mitad de la guía, o donde diga [[cotizar]].
+      cotizar_texto: opc(z.string().max(60)),
+      // Tarjetas para cotizar, debajo del artículo.
+      productos_titulo: opc(z.string()),
+      productos: z.array(reference('productos')).max(8).default([]),
+      // Bloque final; sin ellos, el texto general.
+      cierre_titulo: opc(z.string()),
+      cierre_texto: opc(z.string()),
+      cierre_boton: opc(z.string()),
+      cierre_enlace: opc(z.string().regex(/^\//, 'El enlace debe empezar con /')),
       borrador: z.boolean().optional(),
     })
-    .superRefine(conAlt),
+    .superRefine(conAlt)
+    .superRefine((d, ctx) => {
+      if (tieneMarca(d.cuerpo, 'pasos') && !d.pasos_servicio) {
+        ctx.addIssue({ code: 'custom', path: ['pasos_servicio'], message: 'El cuerpo tiene [[pasos]]: elija de qué servicio salen los pasos con foto' });
+      }
+      if (tieneMarca(d.cuerpo, 'lista') && !d.lista.length) {
+        ctx.addIssue({ code: 'custom', path: ['lista'], message: 'El cuerpo tiene [[lista]]: escriba los puntos de la lista de revisión' });
+      }
+      if (/!\[\s*\]\(/.test(d.cuerpo)) {
+        ctx.addIssue({ code: 'custom', path: ['cuerpo'], message: 'Una foto del cuerpo no tiene descripción (texto alternativo)' });
+      }
+      if (!!d.cierre_boton !== !!d.cierre_enlace) {
+        ctx.addIssue({ code: 'custom', path: ['cierre_enlace'], message: 'El botón final necesita texto y enlace' });
+      }
+    }),
 });
 
 const galeria = defineCollection({
@@ -275,10 +514,12 @@ const galeria = defineCollection({
       fotos: z
         .array(z.object({ imagen: z.string(), alt: z.string().min(1), pie: opc(z.string()) }))
         .default([]),
+      videos_propios: z.array(videoPropio).default([]),
+      // De YouTube.
       videos: z.array(z.object({ titulo: z.string(), url: z.string(), miniatura: opc(z.string()) })).default([]),
     })
     .superRefine((d, ctx) => {
-      if (d.fotos.length === 0 && d.videos.length === 0) {
+      if (d.fotos.length + d.videos.length + d.videos_propios.length === 0) {
         ctx.addIssue({ code: 'custom', message: 'Agregue al menos una foto o un video' });
       }
       d.videos.forEach((v, i) => {
@@ -289,4 +530,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, blog, galeria };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, blog, galeria, cotizacion: paginaCotizacion };

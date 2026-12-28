@@ -1,0 +1,100 @@
+{
+  "titulo": "Extintor Amerex PQS ABC de 30 libras Serie Z, con certificación UL",
+  "titulo_corto": "Amerex 30 lb",
+  "categoria": "extintores-portatiles",
+  "familia": "pqs-abc-ul",
+  "publico": [
+    "Cliente final"
+  ],
+  "resumen": "Extintor americano Amerex Serie Z de 30 libras, de alto rendimiento. Descarga larga y el rating más alto de los dos Amerex de 30 libras.",
+  "imagen": "/images/uploads/pqs-abc-amerex-30-lb.jpg",
+  "imagen_alt": "Extintor rojo Amerex Serie Z de polvo químico seco ABC de 30 libras, con base de jebe negra y manguera",
+  "imagen_referencia": true,
+  "clases_fuego": [
+    "A",
+    "B",
+    "C"
+  ],
+  "agente": "PQS",
+  "tipo": "Portátil",
+  "certificacion": "UL",
+  "origen": "Americano",
+  "presentaciones": [
+    "Cargado",
+    "Vacío"
+  ],
+  "especificaciones": [
+    {
+      "grupo": "",
+      "nombre": "Marca",
+      "valor": "Amerex"
+    },
+    {
+      "grupo": "",
+      "nombre": "Modelo",
+      "valor": "715 Serie Z, Compliance Flow"
+    },
+    {
+      "grupo": "",
+      "nombre": "Capacidad",
+      "valor": "30 libras (13.6 kg)"
+    },
+    {
+      "grupo": "",
+      "nombre": "Agente",
+      "valor": "Polvo químico seco ABC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rating",
+      "valor": "UL 10-A:160-B:C"
+    },
+    {
+      "grupo": "",
+      "nombre": "Cilindro",
+      "valor": "Acero, con recubrimiento de zinc y base de jebe"
+    },
+    {
+      "grupo": "",
+      "nombre": "Presión de operación",
+      "valor": "240 psi"
+    },
+    {
+      "grupo": "",
+      "nombre": "Rango de temperatura",
+      "valor": "-54 ºC a 49 ºC"
+    },
+    {
+      "grupo": "",
+      "nombre": "Válvula de descarga",
+      "valor": "Latón cromado, con protector de manómetro"
+    },
+    {
+      "grupo": "",
+      "nombre": "Descarga",
+      "valor": "34 s"
+    },
+    {
+      "grupo": "",
+      "nombre": "Alcance de chorro",
+      "valor": "12.2 a 15.2 m"
+    },
+    {
+      "grupo": "",
+      "nombre": "Altura",
+      "valor": "67.3 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Ancho",
+      "valor": "27.9 cm"
+    },
+    {
+      "grupo": "",
+      "nombre": "Peso",
+      "valor": "25.4 kg con empaque"
+    }
+  ],
+  "orden": 6,
+  "en_menu": false
+}
