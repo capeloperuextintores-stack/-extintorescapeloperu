@@ -1,0 +1,185 @@
+---
+// «Quiénes somos»: cuatro fotos a la vista. La elegida se agranda y muestra su texto.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  texto: string;
+  quienes: CollectionEntry<'nosotros'>['data']['quienes'];
+}
+const { titulo, texto, quienes } = Astro.props;
+/** Qué lado de la foto se conserva cuando el marco es más angosto que ella. */
+const ENCUADRE = { izquierda: '12%', derecha: '80%' };
+---
+
+<section aria-labelledby="quienes-somos" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+  <TituloFuego id="quienes-somos" {titulo} subtitulo={texto} />
+
+  <div data-quienes class="mt-7 flex flex-col gap-3 lg:h-112 lg:flex-row">
+    {quienes.map((q, i) => (
+      <div data-panel data-activa={i === 0 ? '' : undefined} class="panel relative overflow-clip rounded-2xl bg-noche text-white">
+        <Foto src={q.imagen} alt={q.imagen_alt} width="1280" height="720" sizes="(width >= 64rem) 800px, 100vw" loading="lazy" class="panel-foto absolute inset-x-0 top-1/2 h-84 w-full -translate-y-1/2 object-cover sm:h-96 lg:h-full" style={q.encuadre && `object-position: ${ENCUADRE[q.encuadre]}`} />
+        <div class="panel-velo absolute inset-0" aria-hidden="true"></div>
+        <Icono name="plus" class="panel-mas pointer-events-none absolute top-1/2 right-4 size-9 -translate-y-1/2 rounded-full bg-white p-2 text-noche lg:top-4 lg:translate-y-0" />
+        <div class="absolute inset-x-0 bottom-0 p-5">
+          <h3>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`quienes-texto-${i}`} class="panel-palabra cursor-pointer text-left">{q.palabra}</button>
+          </h3>
+          <div id={`quienes-texto-${i}`} class="panel-texto">
+            <p class="overflow-hidden text-base leading-relaxed text-pretty sm:text-lg lg:w-[26rem]"><span class="block pt-2">{q.texto}</span></p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-7"><slot /></div>
+</section>
+
+<style>
+  .panel {
+    height: 5.25rem;
+  }
+  .panel[data-activa] {
+    height: 21rem;
+  }
+  /* El velo mide lo mismo que el texto, para que siempre se lea sobre la foto. */
+  .panel-velo {
+    background: linear-gradient(to top, rgb(11 12 58 / 0.94), rgb(11 12 58 / 0.8) 11rem, transparent 19rem);
+  }
+  .panel:not([data-activa]) .panel-velo {
+    background: linear-gradient(to right, rgb(11 12 58 / 0.88), rgb(11 12 58 / 0.6) 55%, transparent);
+  }
+  .panel-palabra {
+    font-size: 2rem;
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 1.35;
+    text-transform: uppercase;
+    transform-origin: left bottom;
+  }
+  /* Toda la foto es el botón. */
+  .panel-palabra::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+  .panel-palabra:focus-visible {
+    outline: none;
+  }
+  .panel:has(.panel-palabra:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+  .panel[data-activa] .panel-palabra {
+    cursor: default;
+  }
+  .panel-texto {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  .panel[data-activa] .panel-texto {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .panel[data-activa] :global(.panel-mas) {
+    opacity: 0;
+  }
+
+  @media (width >= 40rem) {
+    .panel[data-activa] {
+      height: 24rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .panel,
+    .panel[data-activa] {
+      flex: 1 1 0;
+      min-width: 0;
+      height: auto;
+    }
+    .panel[data-activa] {
+      flex-grow: 3.2;
+    }
+    .panel-velo {
+      background: linear-gradient(to top, rgb(11 12 58 / 0.94), rgb(11 12 58 / 0.78) 8.5rem, transparent 14.5rem);
+    }
+    .panel:not([data-activa]) .panel-velo {
+      background: linear-gradient(to top, rgb(11 12 58 / 0.92), rgb(11 12 58 / 0.55) 5rem, transparent 12rem);
+    }
+    .panel-palabra {
+      font-size: clamp(1.375rem, 2.15vw, 1.875rem);
+    }
+    .panel[data-activa] .panel-palabra {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel {
+      transition:
+        flex-grow 0.6s var(--ease-salida),
+        height 0.6s var(--ease-salida);
+    }
+    .panel-texto {
+      transition: grid-template-rows 0.6s var(--ease-salida);
+    }
+    .panel :global(.panel-mas) {
+      transition: opacity 0.25s;
+    }
+  }
+
+  /* Sin JavaScript se leen todos los textos. */
+  @media (scripting: none) {
+    .panel {
+      height: 21rem;
+    }
+    .panel-texto {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    .panel .panel-texto p {
+      width: auto;
+    }
+    .panel :global(.panel-mas) {
+      display: none;
+    }
+    .panel .panel-velo,
+    .panel:not([data-activa]) .panel-velo {
+      background: rgb(11 12 58 / 0.8);
+    }
+    .panel,
+    .panel[data-activa] {
+      flex: 1 1 0;
+      height: auto;
+      min-height: 21rem;
+    }
+  }
+</style>
+
+<script>
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-quienes]')) {
+    const paneles = [...raiz.querySelectorAll<HTMLElement>('[data-panel]')];
+    const abrir = (elegido: HTMLElement) => {
+      for (const p of paneles) {
+        p.toggleAttribute('data-activa', p === elegido);
+        p.querySelector('button')!.setAttribute('aria-expanded', String(p === elegido));
+      }
+    };
+    const enFila = matchMedia('(width >= 64rem) and (hover: hover)');
+    let espera = 0;
+    for (const p of paneles) {
+      p.querySelector('button')!.addEventListener('click', () => abrir(p));
+      // En computadora basta con detenerse sobre la foto; la pausa evita que se abran al pasar de largo.
+      p.addEventListener('pointerenter', () => {
+        if (enFila.matches) espera = window.setTimeout(abrir, 140, p);
+      });
+      p.addEventListener('pointerleave', () => clearTimeout(espera));
+    }
+  }
+</script>

@@ -5,10 +5,38 @@
   "entradilla": "Vendemos, recargamos y enseñamos a usar extintores desde Independencia, Lima.",
   "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
   "imagen_alt": "Instructor de Capelo Perú apaga un fuego de práctica con un extintor portátil",
-  "presentacion_titulo": "Quiénes somos",
-  "presentacion": "Desde 2007 nos dedicamos a prevenir y controlar incendios. Vendemos, recargamos y damos mantenimiento a extintores, instalamos señales de seguridad y capacitamos a su personal.\n\nImportamos extintores y accesorios, entre ellos los de nuestra marca Capelo Perú. Atendemos hogares, negocios y empresas, y también a distribuidores que compran por mayor.\n\nLe explicamos qué necesita su local y por qué, para que decida con tranquilidad.",
-  "presentacion_imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
-  "presentacion_imagen_alt": "Instructores de Capelo Perú explican el uso de extintores rodantes a un grupo de trabajadores",
+  "quienes_titulo": "Quiénes somos",
+  "quienes_texto": "Desde 2007 ayudamos a hogares, negocios y empresas a prevenir y controlar incendios.",
+  "quienes": [
+    {
+      "palabra": "Prevenimos",
+      "texto": "Le explicamos qué necesita su local y por qué, para que decida con tranquilidad.",
+      "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+      "imagen_alt": "Instructores de Capelo Perú con extintores rodantes, frente a un grupo de trabajadores",
+      "encuadre": "izquierda"
+    },
+    {
+      "palabra": "Importamos",
+      "texto": "Traemos extintores y accesorios, entre ellos los de nuestra marca Capelo Perú. Vendemos a hogares, negocios, empresas y distribuidores.",
+      "imagen": "/images/uploads/nosotros-repuestos.jpg",
+      "imagen_alt": "Extintores en pedestal, gabinetes, manguera, pitones, soportes y válvulas",
+      "imagen_referencia": true
+    },
+    {
+      "palabra": "Recargamos",
+      "texto": "Revisamos, recargamos y damos mantenimiento a su extintor. También instalamos las señales de seguridad de su local.",
+      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "imagen_alt": "Técnico anota la prueba de presión de un extintor en el taller",
+      "imagen_referencia": true
+    },
+    {
+      "palabra": "Enseñamos",
+      "texto": "Capacitamos a su personal con teoría y práctica con fuego real. El curso lo dicta personal del Cuerpo General de Bomberos del Perú.",
+      "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+      "imagen_alt": "Trabajadores descargan un extintor rodante durante una práctica",
+      "encuadre": "derecha"
+    }
+  ],
   "trabajo_titulo": "Cómo trabajamos",
   "trabajo": [
     {
@@ -32,8 +60,8 @@
       "texto": "Respalda el servicio que hacemos a su extintor."
     }
   ],
-  "trabajo_imagen": "/images/uploads/taller-revision.jpg",
-  "trabajo_imagen_alt": "Técnico anota la revisión de un extintor en la mesa del taller",
+  "trabajo_imagen": "/images/uploads/proceso-inspeccion.jpg",
+  "trabajo_imagen_alt": "Técnico de Capelo Perú revisa el extintor de un local",
   "trabajo_imagen_referencia": true,
   "respaldo_titulo": "Certificaciones y homologaciones",
   "respaldo_texto": "Somos una empresa formal, homologada por SGS, inscrita en registros del Estado y afiliada a gremios.",

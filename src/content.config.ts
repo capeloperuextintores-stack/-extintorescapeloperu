@@ -383,11 +383,11 @@ const nosotros = defineCollection({
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
-      presentacion_titulo: z.string(),
-      presentacion: z.string(),
-      presentacion_imagen: opc(z.string()),
-      presentacion_imagen_alt: opc(z.string()),
-      presentacion_imagen_referencia: z.boolean().optional(),
+      quienes_titulo: z.string(),
+      quienes_texto: z.string(),
+      quienes: z
+        .array(z.object({ palabra: z.string(), texto: z.string(), imagen: z.string(), imagen_alt: z.string(), encuadre: opc(z.enum(['izquierda', 'derecha'])), imagen_referencia: z.boolean().optional() }))
+        .min(1),
       trabajo_titulo: z.string(),
       trabajo: z.array(z.object(tarjeta)).default([]),
       trabajo_imagen: opc(z.string()),

@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
+import Quienes from '../components/nosotros/Quienes.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { horasTexto } from '../lib/horario';
-import { aHtml } from '../lib/markdown';
 import { jsonLd, localBusiness } from '../lib/seo';
 import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
@@ -15,7 +15,6 @@ const sitio = await obtenerSitio();
 const inicio = (await getEntry('inicio', 'inicio'))!.data;
 // Al distribuidor no se le venden extintores americanos ni lámparas.
 const soloFinal = (m: (typeof inicio.marcas)[number]) => m.pais === 'Estados Unidos' || /lámpara/i.test(m.rubro ?? '');
-const presentacion = await aHtml(d.presentacion);
 const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
 
 const local = sitio.direcciones[0];
@@ -27,6 +26,7 @@ const ld = jsonLd({ '@context': contexto, '@type': 'AboutPage', name: d.seo_titu
 
 const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
+const dato = 'mt-0.5 text-[1.625rem] leading-tight font-extrabold text-balance text-noche [font-stretch:75%] lg:text-[1.75rem]';
 const botonClaro = `${boton} border border-borde-campo text-noche hover:border-noche hover:bg-noche hover:text-white`;
 ---
 
@@ -43,39 +43,32 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
   </PortadaFoto>
 
   <div data-nosotros-pagina>
-    <section aria-labelledby="quienes-somos" class:list={[contenedor, 'py-12 lg:py-16']}>
-      <TituloFuego id="quienes-somos" titulo={d.presentacion_titulo} />
-      <div class="mt-7 grid items-center gap-7 lg:mt-10 lg:grid-cols-2 lg:gap-12">
-        {d.presentacion_imagen && (
-          <Foto src={d.presentacion_imagen} alt={d.presentacion_imagen_alt ?? ''} width="1280" height="720" sizes="(width >= 64rem) 600px, 100vw" loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
-        )}
-        <div>
-          <div class="prosa" set:html={presentacion} />
-          <dl class="mt-6 grid gap-4 border-t border-linea pt-5 sm:grid-cols-2">
-            <div>
-              <dt class="text-tinta-suave">Razón social</dt>
-              <dd class="font-semibold text-noche">{sitio.razon_social}</dd>
-            </div>
-            {sitio.ruc && (
-              <div>
-                <dt class="text-tinta-suave">RUC</dt>
-                <dd class="cifras flex min-h-6 items-center gap-1 font-semibold text-noche">
-                  {sitio.ruc}
-                  <button type="button" hidden data-copiar={sitio.ruc} aria-label="Copiar el RUC" class="-my-3 grid size-11 cursor-pointer place-items-center rounded-full text-tinta-suave transition-colors duration-200 hover:bg-bruma hover:text-marca">
-                    <Icono name="copy" class="size-5" />
-                  </button>
-                </dd>
-              </div>
-            )}
-          </dl>
+    <Quienes titulo={d.quienes_titulo} texto={d.quienes_texto} quienes={d.quienes}>
+      <div class="flex flex-col items-center gap-x-10 gap-y-5 text-center xl:flex-row xl:justify-center xl:text-left">
+        <dl class="flex flex-col gap-x-10 gap-y-4 sm:flex-row">
+          <div>
+            <dt class="text-tinta-suave">Razón social</dt>
+            <dd class={dato}>{sitio.razon_social}</dd>
+          </div>
           {sitio.ruc && (
-            <a href="https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp" target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">
-              Consultar el RUC en SUNAT<span class="sr-only"> (abre otra pestaña)</span>
-            </a>
+            <div>
+              <dt class="text-tinta-suave">RUC</dt>
+              <dd class={`${dato} cifras flex items-center justify-center gap-1 xl:justify-start`}>
+                {sitio.ruc}
+                <button type="button" hidden data-copiar={sitio.ruc} aria-label="Copiar el RUC" class="-my-3 grid size-11 cursor-pointer place-items-center rounded-full text-tinta-suave transition-colors duration-200 hover:bg-bruma hover:text-marca">
+                  <Icono name="copy" class="size-5" />
+                </button>
+              </dd>
+            </div>
           )}
-        </div>
+        </dl>
+        {sitio.ruc && (
+          <a href="https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp" target="_blank" rel="noopener" class={botonClaro}>
+            Consultar el RUC en SUNAT<span class="sr-only"> (abre otra pestaña)</span>
+          </a>
+        )}
       </div>
-    </section>
+    </Quienes>
 
     {d.trabajo.length > 0 && (
       <section aria-labelledby="trabajo" class="bg-superficie py-12 lg:py-16">

@@ -657,11 +657,21 @@ collections:
           - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha: el texto tapa la izquierda en computadora" }
           - { name: imagen_alt, label: Texto alternativo de la portada, widget: string, required: false, hint: Obligatorio si hay foto }
           - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: presentacion_titulo, label: "Quiénes somos: título", widget: string }
-          - { name: presentacion, label: "Quiénes somos: texto", widget: richtext }
-          - { name: presentacion_imagen, label: "Quiénes somos: foto", widget: image, required: false }
-          - { name: presentacion_imagen_alt, label: "Quiénes somos: texto alternativo de la foto", widget: string, required: false }
-          - { name: presentacion_imagen_referencia, label: "Quiénes somos: imagen de referencia", widget: boolean, required: false }
+          - { name: quienes_titulo, label: "Quiénes somos: título", widget: string }
+          - { name: quienes_texto, label: "Quiénes somos: frase", widget: string, hint: "Una frase que defina a la empresa" }
+          - name: quienes
+            label: Quiénes somos
+            label_singular: Palabra
+            widget: list
+            min: 1
+            hint: "Cuatro es lo ideal. Al tocar cada palabra se ven su foto y su texto"
+            fields:
+              - { name: palabra, label: Palabra, widget: string, hint: "Una sola, por ejemplo Prevenimos" }
+              - { name: texto, label: Texto, widget: text, hint: "Dos frases cortas" }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 1280×720 px o más, con lo importante al centro" }
+              - { name: imagen_alt, label: Texto alternativo, widget: string }
+              - { name: encuadre, label: Lado de la foto que no debe cortarse, widget: select, required: false, hint: Vacío para el centro, options: [{ label: Izquierda, value: izquierda }, { label: Derecha, value: derecha }] }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: trabajo_titulo, label: "Cómo trabajamos: título", widget: string }
           - name: trabajo
             label: Cómo trabajamos
