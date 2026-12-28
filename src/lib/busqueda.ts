@@ -30,6 +30,10 @@ const OTRAS: Record<string, string[]> = {
   uber: ['taxi'],
   indeci: ['indeci', 'itse'],
   bodega: ['bodega', 'tienda'],
+  checklist: ['formato', 'lista'],
+  ficha: ['formato'],
+  plantilla: ['formato', 'modelo'],
+  constancia: ['constancia', 'certificado'],
 };
 
 /** Raíz corta: quita el plural y la vocal final. «extintores» → «extintor», «recargas» → «recarg», «luces» → «luz». */

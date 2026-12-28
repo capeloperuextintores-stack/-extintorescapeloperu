@@ -1,0 +1,32 @@
+{
+  "imagen_referencia": true,
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "imagen": "/images/uploads/categoria-extintores-portatiles.jpg",
+  "imagen_alt": "Varios extintores rojos con manómetro, vistos de cerca",
+  "tema": "Cómo elegir",
+  "titulo": "Tipos de extintores y para qué sirve cada uno",
+  "resumen": "Tipos de extintores y su uso en el Perú: polvo PQS, CO2, clase K, agua, espuma y Halotron. Qué apaga cada uno y dónde ponerlo.",
+  "puntos": [
+    "Polvo ABC: el más usado",
+    "CO2: para equipos eléctricos",
+    "Clase K: para freidoras"
+  ],
+  "cuerpo": "El tipo de extintor depende de lo que lleva dentro. Cada agente apaga unos fuegos y no otros. Aquí los tiene en una sola página.\n\n## Los tipos, en corto\n\n| Extintor | Para qué sirve |\n|---|---|\n| Polvo químico seco (PQS) ABC | Tiendas, oficinas, almacenes, casas y autos |\n| CO2 | Tableros, servidores y computadoras |\n| Acetato de potasio (clase K) | Cocinas con freidora o plancha |\n| Agua presurizada | Papel, madera y tela |\n| Agua desmineralizada | Papel y madera, cerca de equipos eléctricos* |\n| Espuma | Combustibles líquidos, papel y madera |\n| Halotron | Equipos delicados que no deben ensuciarse |\n\n\\* Solo si su etiqueta indica la clase C.\n\n¿No recuerda qué significan las letras? Vea [las clases de fuego](/blog/clases-de-fuego-que-extintor-elegir/).\n\n## Extintor PQS: para qué sirve\n\nApaga fuegos de sólidos, líquidos inflamables y equipos eléctricos. Por eso es el más común. Su desventaja es que ensucia y puede dañar aparatos electrónicos. Vea los [extintores de polvo ABC](/productos/extintores-portatiles/pqs-abc/).\n\n## Extintor de CO2: para qué sirve\n\nApaga líquidos inflamables y equipos eléctricos sin dejar residuo. No apaga bien papel, tela ni madera. No tiene aguja: su carga se controla por peso. Vea los [extintores de CO2](/productos/extintores-portatiles/co2-bc/).\n\n> **Peligro:** en un cuarto pequeño y cerrado, el CO2 reduce el oxígeno. Descárguelo desde la puerta, salga y ventile.\n\n## Extintor tipo K: para qué sirve\n\nEs el de las cocinas con aceite caliente. Enfría el aceite y forma una capa que evita que vuelva a prender. Ni el polvo ni el CO2 lo reemplazan. Vea los [extintores de acetato de potasio](/productos/extintores-portatiles/acetato-de-potasio-k/).\n\n## Agua, espuma y Halotron\n\n- **[Agua presurizada](/productos/extintores-portatiles/agua-presurizada/):** solo para papel, madera y tela. Nunca en aceite ni en equipos con corriente.\n- **[Agua desmineralizada](/productos/extintores-portatiles/agua-pulverizada/):** sale como niebla. Sirve cerca de equipos eléctricos si la etiqueta lo dice.\n- **[Espuma](/productos/extintores-portatiles/espuma-quimica/):** cubre los combustibles líquidos. No la use en equipos eléctricos.\n- **[Halotron](/productos/extintores-portatiles/halotron/):** gas limpio, sin residuo. Los de mayor capacidad cubren también papel y madera.\n\n## Según cómo se usan\n\n- **Portátiles:** se llevan en la mano.\n- **[Rodantes](/productos/extintores-rodantes/):** de 25 o 50 kg, con ruedas. Para industrias, grifos y almacenes grandes.\n- **[Automáticos](/productos/extintores-portatiles/automatico-pqs-abc/):** se instalan en el techo y se activan solos con el calor.\n\n## Cómo saber cuál tiene\n\nMire la etiqueta: dice el agente y las clases de fuego. Si tiene una corneta negra y no tiene aguja, casi siempre es de CO2.\n\n> **Consejo:** si solo va a comprar uno para su casa o tienda, el de polvo ABC cubre más casos. Si tiene freidora, agregue uno clase K.\n\n**Vea también:** [Extintor de CO2 o de polvo: cuál le conviene](/blog/co2-o-polvo-quimico-cual-conviene/) y [Cuánto cuesta un extintor](/blog/cuanto-cuesta-un-extintor/).\n\n## Fuentes\n\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).\n- NTP 350.043-1, extintores portátiles.",
+  "productos_titulo": "Vea cada tipo",
+  "productos": [
+    "pqs-abc",
+    "co2-bc",
+    "acetato-de-potasio-k",
+    "agua-presurizada",
+    "agua-pulverizada",
+    "espuma-quimica",
+    "halotron",
+    "automatico-pqs-abc"
+  ],
+  "cierre_titulo": "¿No sabe cuál le toca?",
+  "cierre_texto": "Cuéntenos qué hay en su local y le recomendamos el tipo y el tamaño.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "borrador": false
+}

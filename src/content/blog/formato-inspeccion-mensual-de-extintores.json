@@ -1,0 +1,27 @@
+{
+  "imagen_referencia": true,
+  "fecha": "2026-12-28",
+  "imagen_foco": "Derecha",
+  "imagen": "/images/uploads/proceso-contacto.jpg",
+  "imagen_alt": "Dueña de una tienda toma una foto de su extintor con el celular",
+  "tema": "Mantenimiento",
+  "titulo": "Formato de inspección de extintores en Excel y PDF",
+  "resumen": "Descargue gratis el formato de inspección mensual de extintores en Excel o PDF. Vea qué revisar, cómo llenarlo y cuánto tiempo guardarlo.",
+  "puntos": [
+    "Se hace cada 30 días",
+    "La puede hacer usted",
+    "Guarde los últimos 12 meses"
+  ],
+  "cuerpo": "La norma peruana pide revisar cada extintor cada 30 días y dejarlo por escrito. No necesita herramientas: bastan sus ojos y esta hoja.\n\n## Descargue el formato\n\n- [Formato en Excel](/documentos/formato-inspeccion-mensual-extintores.xlsx): para hasta 30 extintores, con una hoja por mes. Calcula solo los vencimientos.\n- [Formato en PDF](/documentos/formato-inspeccion-mensual-extintores.pdf): una hoja para imprimir y llenar a mano, con 14 extintores.\n\nSon gratis y no piden sus datos.\n\n## Qué se revisa\n\n| Punto | Está bien si |\n|---|---|\n| Ubicación | Está en su lugar |\n| Acceso | Se ve y nada lo tapa |\n| Instrucciones | Se leen y están en español |\n| Seguro | El precinto y el pasador están enteros |\n| Presión | La aguja está en verde. En CO2, el peso es el correcto |\n| Cilindro | No tiene golpes, óxido ni fugas |\n| Manguera y boquilla | No están rotas ni tapadas |\n| Etiquetas | Las fechas están vigentes |\n\nEn los extintores rodantes, mire también las ruedas.\n\n## Cómo llenar el Excel\n\n1. En la hoja «Extintores», escriba uno por fila: ubicación, agente, serie y fechas.\n2. Abra la hoja del mes. Sus extintores ya aparecen ahí.\n3. Elija «Sí», «No» o «No aplica» en cada punto.\n4. Mire el resultado: «Conforme», «Corregir hoy» o «Enviar al taller».\n5. Escriba la fecha y su nombre. Luego imprima y firme.\n\n## Qué hacer si algo está mal\n\n- **Está tapado, fuera de su sitio o sin instrucciones:** corríjalo el mismo día.\n- **Falla el seguro, la presión, el cilindro o la manguera:** envíelo a un taller. No lo repare usted.\n\n> **Atención:** mientras el extintor esté en el taller, su local no debe quedarse sin protección. Pida uno en préstamo.\n\n## Cuándo revisar más seguido\n\nLa norma pide no esperar al mes si el riesgo es alto, si suelen tapar los extintores, si hay mucho calor o humedad que oxida, o si van en vehículos.\n\n## Lo que este formato no reemplaza\n\n- **La tarjeta de inspección** que cuelga de cada extintor. Anote ahí también la fecha y sus iniciales.\n- **El mantenimiento anual**, que hace una empresa especializada.\n\n**Vea también:** [Cada cuánto recargar un extintor](/blog/cada-cuanto-recargar-un-extintor/) y [Las partes del extintor y cómo leer la aguja](/blog/partes-del-extintor-y-como-leer-la-aguja/).\n\n## Fuentes\n\n- NTP 350.043-1, numerales 9.2.1 a 9.2.6: frecuencia, puntos de revisión y registros.",
+  "productos_titulo": "Para tener su extintor visible y en su sitio",
+  "productos": [
+    "gabinete-metalico-6-kg",
+    "pedestal-metalico-de-piso",
+    "senales-contra-incendio"
+  ],
+  "cierre_titulo": "¿Encontró un extintor con problemas?",
+  "cierre_texto": "Díganos qué falló y le indicamos si necesita recarga, mantenimiento o cambio.",
+  "cierre_boton": "Ver el servicio de recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "borrador": false
+}

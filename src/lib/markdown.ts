@@ -95,4 +95,12 @@ const md = new Marked({
   },
 });
 
-export const aHtml = async (texto: string): Promise<string> => md.parse(texto);
+/** Cada tabla se anuncia con el título de su sección: «Tabla: Extintores de CO2». */
+export const aHtml = async (texto: string): Promise<string> => {
+  let titulo = '';
+  return (await md.parse(texto)).replace(/<h[2-6]>([\s\S]*?)<\/h[2-6]>|aria-label="Tabla"/g, (todo, encabezado?: string) => {
+    if (encabezado === undefined) return titulo ? `aria-label="Tabla: ${titulo}"` : todo;
+    titulo = encabezado.replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
+    return todo;
+  });
+};

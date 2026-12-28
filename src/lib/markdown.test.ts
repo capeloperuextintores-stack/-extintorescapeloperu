@@ -47,3 +47,9 @@ test('tabla y lista de clases de fuego con sus símbolos', async () => {
   assert.match(await aHtml('- **Clase A:** x\n- **Clase B:** y'), /lista-clases"><li><svg.*?<\/svg><div><strong>Clase A:/);
   assert.match(await aHtml('- **PQS:** x\n- **Clase D:** y'), /^<ul>\s*<li>/);
 });
+
+test('cada tabla se anuncia con el título de su sección', async () => {
+  const tabla = '| a | b |\n|---|---|\n| 1 | 2 |\n';
+  const h = await aHtml(`${tabla}\n## De «6 kg»\n\n${tabla}\n## De CO2\n\n${tabla}`);
+  assert.deepEqual(h.match(/aria-label="[^"]*"/g), ['aria-label="Tabla"', 'aria-label="Tabla: De «6 kg»"', 'aria-label="Tabla: De CO2"']);
+});

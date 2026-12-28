@@ -1,0 +1,28 @@
+{
+  "imagen_referencia": true,
+  "fecha": "2026-12-28",
+  "imagen_foco": "Centro",
+  "imagen": "/images/uploads/ref/heroe-venta.jpg",
+  "imagen_alt": "Cinco extintores rojos en fila sobre una pared verde",
+  "tema": "Cómo elegir",
+  "titulo": "Cuánto cuesta un extintor en Perú",
+  "resumen": "Precios de extintores vistos en tiendas del Perú: de 1, 2, 4, 6 y 9 kg y de CO2. Por qué cambian y cuál comprar para auto, casa o negocio.",
+  "puntos": [
+    "De 2 kg: desde S/ 47",
+    "De 6 kg: desde S/ 120",
+    "CO2 de 5 kg: cerca de S/ 345"
+  ],
+  "cuerpo": "Un extintor de polvo de 6 kg se ve en tiendas desde unos S/ 120. Uno de CO2 cuesta más del doble. Aquí tiene una referencia para no pagar de más ni comprar uno que no le sirve.\n\n> **Atención:** son precios vistos en las páginas de Sodimac y Promart el 28 de diciembre de 2026. **No son precios de Capelo** y pueden cambiar en cualquier momento.\n\n## Extintores de polvo PQS ABC\n\n| Tamaño | Precio visto en tiendas |\n|---|---|\n| 1 kg | S/ 45 a S/ 83 |\n| 2 kg | S/ 47 a S/ 92 |\n| 4 kg | S/ 90 a S/ 131 |\n| 6 kg | S/ 120 a S/ 168 |\n| 9 kg | S/ 140 a S/ 245 |\n\n## Extintores de CO2\n\n| Tamaño | Precio visto en tiendas |\n|---|---|\n| 2 kg (5 lb) | S/ 188 a S/ 230 |\n| 5 kg (10 lb) | S/ 345 |\n| 7 kg | S/ 380 |\n\nLos de clase K, para cocina, no aparecían en esas tiendas. Pida una cotización.\n\n## Por qué dos de 6 kg no cuestan igual\n\n- **El polvo:** en las tiendas se ven de 40% y de 75%. Pregunte cuál es; el de 40% suele ser más barato.\n- **La certificación:** uno americano con certificación UL cuesta mucho más. De 20 lb se vio a S/ 1,485.\n- **Los accesorios:** el soporte, la señal o el gabinete pueden cobrarse aparte.\n- **Los documentos:** algunos vienen sin certificado.\n\n## Cuál comprar según su caso\n\n| Para | Lo usual |\n|---|---|\n| Auto particular | PQS de 2 kg |\n| Camioneta de pasajeros o bus | PQS de 6 kg |\n| Casa | PQS ABC, de un peso que pueda levantar |\n| Tienda u oficina | PQS de 6 kg |\n| Tablero o servidores | CO2 |\n| Cocina con freidora | Clase K |\n\nLa cantidad y el tamaño para un negocio dependen del riesgo. Vea [cuántos extintores necesita su local](/blog/cuantos-extintores-necesita-mi-local/).\n\n## Antes de pagar, revise\n\n1. Que tenga marca, número de serie y año de fabricación.\n2. Que la aguja esté en verde. Los de CO2 no llevan aguja.\n3. Que el precinto esté entero.\n4. Que la etiqueta diga para qué clases de fuego sirve.\n5. Que le den comprobante y garantía.\n\n> **Consejo:** sume el mantenimiento de cada año. Uno muy barato que después no se puede recargar termina costando más.\n\n**Vea también:** [Tipos de extintores y para qué sirve cada uno](/blog/tipos-de-extintores-y-para-que-sirven/) y [Cuánto cuesta recargar un extintor](/blog/cuanto-cuesta-recargar-un-extintor/).\n\n## Fuentes\n\n- [Sodimac: extintores](https://www.sodimac.com.pe/sodimac-pe/lista/CATG15149/Extintores), visto el 28 de diciembre de 2026.\n- [Promart: extintores](https://www.promart.pe/herramientas/articulos-de-seguridad-industrial/extintores), visto el 28 de diciembre de 2026.\n- NTP 350.043-1, Anexo B: extintores que no se deben usar.",
+  "productos_titulo": "Pida precio de estos modelos",
+  "productos": [
+    "pqs-abc-2-kg",
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "acetato-de-potasio-k"
+  ],
+  "cierre_titulo": "¿Quiere el precio de Capelo?",
+  "cierre_texto": "Díganos el tipo, el tamaño y la cantidad, y le enviamos la cotización.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "borrador": false
+}

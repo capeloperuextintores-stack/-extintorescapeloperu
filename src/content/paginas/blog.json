@@ -46,6 +46,7 @@
   "ruta_titulo": "Si va a abrir un negocio",
   "ruta_texto": "Lea estas guías en este orden y llegue preparado a la inspección municipal.",
   "ruta": [
+    "requisitos-itse-segun-nivel-de-riesgo",
     "como-sacar-el-certificado-itse",
     "cuantos-extintores-necesita-mi-local",
     "donde-colocar-los-extintores",
