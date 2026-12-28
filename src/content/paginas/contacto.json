@@ -6,6 +6,15 @@
   "formulario_titulo": "Envíe su consulta",
   "formulario_texto": "Elija qué necesita y su mensaje se arma solo.",
   "datos_titulo": "Visítenos o llámenos",
+  "rotulos": {
+    "horario": "Horario de atención",
+    "telefonos": "Llámenos",
+    "direcciones": "Visítenos",
+    "correos": "Escríbanos",
+    "mapa": "Vea dónde estamos",
+    "mapa_texto": "El mapa es de Google y se carga cuando usted lo abre.",
+    "mapa_boton": "Ver el mapa"
+  },
   "preguntas_titulo": "Antes de escribirnos",
   "preguntas": [
     {

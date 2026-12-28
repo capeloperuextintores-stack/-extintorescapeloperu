@@ -106,6 +106,8 @@ const marcar = (b: HTMLElement, si: boolean) => {
   b.querySelector('input:not([type=radio], [type=checkbox]), select, textarea')?.setAttribute('aria-invalid', String(si));
 };
 
+const rotuloDetalle = $('[data-rotulo-detalle]');
+const rotuloNormal = rotuloDetalle.textContent;
 function elegirServicio(clave: string) {
   $$('[data-preguntas]').forEach((d) => (d.hidden = d.dataset.preguntas !== clave));
   const otra = clave === 'otra';
@@ -113,7 +115,7 @@ function elegirServicio(clave: string) {
   $('[data-opcional]').hidden = otra;
   $<HTMLSelectElement>('#inicio-cotizar-distrito').required = !otra;
   $('[data-opcional-distrito]').hidden = !otra;
-  $('[data-rotulo-detalle]').textContent = otra ? '¿En qué le ayudamos?' : '¿Algo más que debamos saber?';
+  rotuloDetalle.textContent = otra ? rotuloDetalle.dataset.otra! : rotuloNormal;
 }
 
 $$('[data-contador]').forEach((c) => {

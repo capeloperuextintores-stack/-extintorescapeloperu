@@ -63,7 +63,7 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
     <TituloFuego id="titulo-datos" titulo={pagina.datos_titulo} />
     <div class="mt-7 grid gap-4 lg:mt-9 lg:grid-cols-[1.2fr_1fr] lg:gap-5">
       <div class="sobre-marca flex flex-col rounded-xl bg-noche p-4 text-white sm:p-7">
-        <h3 class="tipo-tarjeta flex items-center gap-2.5"><Icono name="clock" class="size-6 text-llama" />Horario de atención</h3>
+        <h3 class="tipo-tarjeta flex items-center gap-2.5"><Icono name="clock" class="size-6 text-llama" />{pagina.rotulos.horario}</h3>
         <p data-estado hidden class="group mt-4 flex items-baseline gap-3 text-[clamp(1.625rem,1.3rem+1.4vw,2.375rem)] leading-tight font-extrabold text-balance [font-stretch:78%]">
           <span aria-hidden="true" class="size-3.5 shrink-0 rounded-full bg-llama group-data-abierto:bg-whatsapp"></span>
           <span data-estado-texto></span>
@@ -81,7 +81,7 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
       </div>
 
       <div class={panel}>
-        <h3 class={titulo}><Icono name="phone" class="size-6 text-accion" />Llámenos</h3>
+        <h3 class={titulo}><Icono name="phone" class="size-6 text-accion" />{pagina.rotulos.telefonos}</h3>
         <ul role="list" class="mt-2 divide-y divide-linea">
           {sitio.telefonos.map((t) => (
             <li>
@@ -96,7 +96,7 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
       </div>
 
       <div class={panel}>
-        <h3 class={titulo}><Icono name="map-pin" class="size-6 text-accion" />Visítenos</h3>
+        <h3 class={titulo}><Icono name="map-pin" class="size-6 text-accion" />{pagina.rotulos.direcciones}</h3>
         <div class="mt-2 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {sitio.direcciones.map((d) => (
             <div class="flex flex-col">
@@ -123,7 +123,7 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
       </div>
 
       <div class={panel}>
-        <h3 class={titulo}><Icono name="mail" class="size-6 text-accion" />Escríbanos</h3>
+        <h3 class={titulo}><Icono name="mail" class="size-6 text-accion" />{pagina.rotulos.correos}</h3>
         <ul role="list" class="mt-2">
           {sitio.correos.map((c) => {
             const [usuario, dominio] = c.split('@');
@@ -152,10 +152,10 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
         <div class="flex flex-col items-center gap-4 px-5 py-8 text-center sm:flex-row sm:px-7 sm:py-6 sm:text-left">
           <Icono name="map-pin" class="size-10 shrink-0 text-accion" />
           <p class="grow text-pretty">
-            <strong class="tipo-tarjeta block text-noche">Vea dónde estamos</strong>
-            El mapa es de Google y se carga cuando usted lo abre.
+            <strong class="tipo-tarjeta block text-noche">{pagina.rotulos.mapa}</strong>
+            {pagina.rotulos.mapa_texto}
           </p>
-          <button type="button" class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-noche px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca">Ver el mapa</button>
+          <button type="button" class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-noche px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca">{pagina.rotulos.mapa_boton}</button>
         </div>
       </div>
     )}

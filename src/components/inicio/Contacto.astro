@@ -1,6 +1,6 @@
 ---
 // Lo usan el inicio y la página de contacto. Dos pedidos (cotizar y agendar visita): las preguntas cambian según lo elegido y se arma el mensaje de WhatsApp a la vista. Una sola vez por página: los ids llevan "inicio-".
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Preguntas, { type Pregunta } from './PreguntasPedido.astro';
 import TituloFuego from './TituloFuego.astro';
@@ -34,16 +34,12 @@ const datos = JSON.stringify({
   feriados: sitio.feriados.map((f) => f.fecha),
 }).replace(/</g, '\\u003c');
 
-const LOCAL: Pregunta = { nombre: 'local', texto: '¿Cómo es su local?', etiqueta: 'Local', tipo: 'una', opciones: ['Tienda', 'Oficina', 'Restaurante', 'Almacén', 'Industria', 'Otro'] };
+const form = (await getEntry('formulario', 'formulario'))!.data;
 /** Un servicio nuevo hereda las preguntas de su grupo; en el panel se le puede sumar una propia. Ninguna es obligatoria. */
 const porGrupo: Record<CollectionEntry<'servicios'>['data']['grupo'], Pregunta[]> = {
-  Mantenimiento: [
-    { nombre: 'tipo', texto: '¿Qué extintores tiene?', etiqueta: 'Extintores', tipo: 'varias', opciones: ['Polvo ABC', 'CO2', 'Rodante', 'Otro o no sé'] },
-    { nombre: 'cantidad', texto: '¿Cuántos son?', etiqueta: 'Cantidad', tipo: 'cantidad', inicial: 1 },
-    { nombre: 'estado', texto: '¿Cómo están?', etiqueta: 'Estado', tipo: 'varias', opciones: ['Se usaron', 'Vencidos o por vencer', 'La aguja no está en verde', 'No lo sé'] },
-  ],
-  Capacitaciones: [{ nombre: 'personas', texto: '¿Cuántas personas?', etiqueta: 'Personas', tipo: 'cantidad', inicial: 10, salto: 5 }],
-  Instalaciones: [LOCAL],
+  Mantenimiento: form.mantenimiento,
+  Capacitaciones: form.capacitaciones,
+  Instalaciones: form.instalaciones,
 };
 interface Pedido {
   clave: string;
@@ -58,24 +54,17 @@ const pedidos: Pedido[] = [
   {
     clave: 'comprar',
     para: 'final',
-    titulo: 'Comprar extintores',
-    ayuda: '¿No sabe cuál le conviene?',
+    titulo: form.comprar.titulo,
+    ayuda: form.comprar.ayuda,
     enlace: { texto: 'Arme su plan', href: enPagina ? '/#plan' : '#plan' },
-    lista: [
-      { nombre: 'tipo', texto: '¿Qué extintor busca?', etiqueta: 'Extintor', tipo: 'varias', opciones: ['Polvo ABC', 'CO2', 'Clase K (cocinas)', 'Agua o espuma', 'No sé cuál'] },
-      { nombre: 'cantidad', texto: '¿Cuántos necesita?', etiqueta: 'Cantidad', tipo: 'cantidad', inicial: 1 },
-      { nombre: 'lugar', texto: '¿Para dónde es?', etiqueta: 'Para', tipo: 'una', opciones: ['Local o empresa', 'Casa', 'Vehículo', 'Para revender'] },
-    ],
+    lista: form.comprar.preguntas,
   },
   {
     clave: 'mayorista',
     para: 'distribuidor',
-    titulo: 'Comprar para mi negocio',
-    ayuda: 'Extintores vacíos, repuestos y señales para quien recarga o revende.',
-    lista: [
-      { nombre: 'tipo', texto: '¿Qué necesita?', etiqueta: 'Productos', tipo: 'varias', opciones: ['Extintores vacíos', 'Extintores de CO2', 'Repuestos y accesorios', 'Señales', 'Gabinetes o botiquines'] },
-      { nombre: 'cantidad', texto: '¿Cuántas unidades, más o menos?', etiqueta: 'Cantidad aproximada', tipo: 'cantidad', inicial: 10, salto: 10 },
-    ],
+    titulo: form.distribuidor.titulo,
+    ayuda: form.distribuidor.ayuda,
+    lista: form.distribuidor.preguntas,
   },
   ...servicios.map(({ id, data: s }) => ({
     clave: id,
@@ -83,18 +72,15 @@ const pedidos: Pedido[] = [
     ayuda: s.dato ?? s.resumen,
     lista: [
       ...(s.pregunta && s.pregunta_opciones.length
-        ? [{ nombre: 'propia', texto: s.pregunta, etiqueta: s.pregunta.replace(/[¿?]/g, ''), tipo: 'varias' as const, opciones: s.pregunta_opciones }]
+        ? [{ texto: s.pregunta, etiqueta: s.pregunta.replace(/[¿?]/g, ''), tipo: 'varias' as const, opciones: s.pregunta_opciones }]
         : []),
       ...porGrupo[s.grupo],
     ],
   })),
 ];
-const visita: Pregunta[] = [
-  { nombre: 'cuantos', texto: '¿Cuántos extintores tiene?', etiqueta: 'Extintores', tipo: 'una', opciones: ['Ninguno todavía', '1 a 5', '6 a 20', 'Más de 20'] },
-];
 const tipos = [
-  { clave: 'cotizar', icono: 'clipboard-check' as const, pestana: 'Cotizar', ayuda: 'Extintores, recarga o capacitación', titulo: 'Cotizar por WhatsApp', saludo: 'Hola, Extintores Capelo. Quiero cotizar.' },
-  { clave: 'agendar', icono: 'calendar' as const, pestana: 'Agendar visita', ayuda: 'Sin costo, en su local', titulo: 'Agendar visita técnica', saludo: 'Hola, Extintores Capelo. Quiero agendar una visita técnica.' },
+  { clave: 'cotizar', icono: 'clipboard-check' as const, ...form.cotizar },
+  { clave: 'agendar', icono: 'calendar' as const, ...form.agendar },
 ];
 
 const campo =
@@ -140,7 +126,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 
             {f.clave === 'agendar' && (
               <fieldset data-etiqueta="Motivo" aria-describedby="inicio-motivo-error">
-                <legend class="text-base font-semibold">¿Para qué necesita la visita? <span class={opcional}>Puede marcar varias</span></legend>
+                <legend class="text-base font-semibold">{form.textos.motivo} <span class={opcional}>Puede marcar varias</span></legend>
                 {visitaTexto && <p class="text-base">{visitaTexto}</p>}
                 <div class="mt-2 grid gap-2 sm:grid-cols-2">
                   {motivos.map((m) => (
@@ -158,9 +144,9 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
             {f.clave === 'cotizar' && (
               <>
                 <fieldset data-etiqueta="Servicio" aria-describedby="inicio-servicio-error">
-                  <legend class={rotulo}>¿Qué quiere cotizar?</legend>
+                  <legend class={rotulo}>{form.textos.servicio}</legend>
                   <div class="flex flex-wrap gap-2">
-                    {[...pedidos, { clave: 'otra', titulo: 'Otra consulta', para: undefined }].map((p) => (
+                    {[...pedidos, { clave: 'otra', titulo: form.textos.otra, para: undefined }].map((p) => (
                       <label class="ficha-pedido" data-para={p.para}>
                         <input type="radio" name="servicio" value={p.clave} data-texto={p.titulo} class="sr-only" />
                         {p.titulo}
@@ -208,7 +194,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
             {f.clave === 'cotizar' ? (
               <>
                 <div data-etiqueta="Detalle">
-                  <label for="inicio-detalle" class={rotulo}><span data-rotulo-detalle>¿Algo más que debamos saber?</span> <span data-opcional class={opcional}>(opcional)</span></label>
+                  <label for="inicio-detalle" class={rotulo}><span data-rotulo-detalle data-otra={form.textos.detalle_otra}>{form.textos.detalle}</span> <span data-opcional class={opcional}>(opcional)</span></label>
                   <textarea id="inicio-detalle" rows="2" maxlength="500" aria-describedby="inicio-detalle-error" class={`${campo} py-2`}></textarea>
                   <p id="inicio-detalle-error" data-error hidden class={fallo}>Cuéntenos su consulta.</p>
                 </div>
@@ -219,14 +205,14 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
                   <label for="inicio-direccion" class={rotulo}>Dirección o referencia <span class={opcional}>(opcional)</span></label>
                   <input id="inicio-direccion" type="text" maxlength="160" autocomplete="street-address" class={campo} />
                 </div>
-                <Preguntas prefijo="inicio-visita" lista={visita} />
+                <Preguntas prefijo="inicio-visita" lista={form.visita} />
                 <fieldset data-etiqueta="Día" aria-describedby="inicio-dia-error">
-                  <legend class={rotulo}>¿Qué día prefiere?</legend>
+                  <legend class={rotulo}>{form.textos.dia}</legend>
                   <div data-dias class="grid grid-cols-3 gap-2 sm:grid-cols-6"></div>
                   <p id="inicio-dia-error" data-error hidden class={fallo}>Elija un día.</p>
                 </fieldset>
                 <fieldset data-etiqueta="Horario" aria-describedby="inicio-franja-error">
-                  <legend class={rotulo}>¿En qué horario?</legend>
+                  <legend class={rotulo}>{form.textos.horario}</legend>
                   <div data-franjas class="flex flex-wrap gap-2"></div>
                   <p data-elija-dia class="text-base text-tinta-suave">Primero elija el día.</p>
                   <p id="inicio-franja-error" data-error hidden class={fallo}>Elija un horario.</p>
@@ -236,7 +222,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
 
             <button type="submit" disabled class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accion px-4 text-lg font-semibold text-white transition-colors hover:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 lg:mt-auto">
               <Icono name="whatsapp" class="size-6" />
-              Enviar por WhatsApp
+              {form.textos.boton}
             </button>
             <p data-cerrado hidden class="text-base text-tinta-suave"></p>
             <p data-enviado role="status" hidden class="text-base">
@@ -250,7 +236,7 @@ const enlace = 'font-semibold underline decoration-2 underline-offset-4';
     <div class="flex min-w-0 flex-col gap-5">
       <div class="rounded-xl bg-white/10 p-3 sm:p-4">
         <p class="font-semibold">Así llegará su mensaje</p>
-        <p data-vista class="mt-2 ml-auto w-fit max-w-full rounded-md rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-base leading-snug whitespace-pre-wrap text-tinta [overflow-wrap:anywhere]">Hola, Extintores Capelo. Quiero cotizar.</p>
+        <p data-vista class="mt-2 ml-auto w-fit max-w-full rounded-md rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-base leading-snug whitespace-pre-wrap text-tinta [overflow-wrap:anywhere]">{form.cotizar.saludo}</p>
         <p class="mt-2 text-base text-white/80">Se abre en WhatsApp y usted lo envía. Esta web no guarda sus datos.</p>
       </div>
 

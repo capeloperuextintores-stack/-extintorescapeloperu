@@ -426,6 +426,34 @@ const paginaCotizacion = defineCollection({
   }),
 });
 
+const preguntaPedido = z.object({
+  texto: z.string().max(70),
+  etiqueta: z.string().max(40),
+  tipo: z.enum(['una', 'varias', 'cantidad']),
+  opciones: z.array(z.string().max(40)).max(8).default([]),
+  inicial: opc(z.number().int().min(1).max(9999)),
+  salto: opc(z.number().int().min(1).max(100)),
+});
+/** Las de elegir sin al menos dos opciones no salen: un descuido en el panel no detiene la web. */
+const preguntasPedido = z.array(preguntaPedido).max(5).default([]).transform((l) => l.filter((p) => p.tipo === 'cantidad' || p.opciones.length > 1));
+const solicitud = z.object({ pestana: z.string().max(20), ayuda: z.string().max(60), titulo: z.string().max(40), saludo: z.string() });
+const pedido = z.object({ titulo: z.string().max(40), ayuda: opc(z.string()), preguntas: preguntasPedido });
+// El formulario del inicio y de contacto.
+const formulario = defineCollection({
+  loader: paginaUnica('formulario.json'),
+  schema: z.object({
+    cotizar: solicitud,
+    agendar: solicitud,
+    textos: z.object({ servicio: z.string(), otra: z.string().max(40), detalle: z.string(), detalle_otra: z.string(), motivo: z.string(), dia: z.string(), horario: z.string(), boton: z.string().max(30) }),
+    comprar: pedido,
+    distribuidor: pedido,
+    mantenimiento: preguntasPedido,
+    capacitaciones: preguntasPedido,
+    instalaciones: preguntasPedido,
+    visita: preguntasPedido,
+  }),
+});
+
 // Los teléfonos, correos, direcciones y horarios salen de Ajustes.
 const paginaContacto = defineCollection({
   loader: paginaUnica('contacto.json'),
@@ -439,6 +467,7 @@ const paginaContacto = defineCollection({
     formulario_titulo: z.string(),
     formulario_texto: opc(z.string()),
     datos_titulo: z.string(),
+    rotulos: z.object({ horario: z.string(), telefonos: z.string(), direcciones: z.string(), correos: z.string(), mapa: z.string(), mapa_texto: opc(z.string()), mapa_boton: z.string() }),
     preguntas_titulo: opc(z.string()),
     preguntas: z.array(z.object({ pregunta: z.string().max(90), respuesta: z.string().max(400) })).max(8).default([]),
   }),
@@ -574,4 +603,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto };
+export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto };

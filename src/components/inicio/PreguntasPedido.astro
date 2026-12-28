@@ -3,7 +3,6 @@
 import Icono from '../Icono.astro';
 
 export interface Pregunta {
-  nombre: string;
   /** Lo que se pregunta y cómo sale en el mensaje. */
   texto: string;
   etiqueta: string;
@@ -20,14 +19,14 @@ const { prefijo, lista } = Astro.props;
 const redondo = 'grid size-11 shrink-0 cursor-pointer place-items-center text-noche transition-colors duration-200 hover:bg-bruma';
 ---
 
-{lista.map((p) => {
-  const id = `${prefijo}-${p.nombre}`;
+{lista.map((p, i) => {
+  const id = `${prefijo}-${i + 1}`;
   return p.tipo === 'cantidad' ? (
     <div class="mt-3 first:mt-0" data-etiqueta={p.etiqueta}>
       <label for={id} class="mb-1 block text-base font-semibold">{p.texto}</label>
       <div class="inline-flex overflow-hidden rounded-md border border-borde-campo bg-superficie focus-within:border-marca" data-contador data-salto={p.salto ?? 1}>
         <button type="button" data-suma="-1" aria-label="Quitar" class={redondo}><Icono name="minus" class="size-5" /></button>
-        <input id={id} type="number" inputmode="numeric" min="1" max="9999" value={p.inicial} class="cifras h-11 w-16 border-x border-linea text-center font-bold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+        <input id={id} type="number" inputmode="numeric" min="1" max="9999" value={p.inicial ?? 1} class="cifras h-11 w-16 border-x border-linea text-center font-bold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
         <button type="button" data-suma="1" aria-label="Agregar" class={redondo}><Icono name="plus" class="size-5" /></button>
       </div>
     </div>

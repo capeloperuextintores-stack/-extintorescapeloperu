@@ -1,0 +1,153 @@
+{
+  "cotizar": {
+    "pestana": "Cotizar",
+    "ayuda": "Extintores, recarga o capacitación",
+    "titulo": "Cotizar por WhatsApp",
+    "saludo": "Hola, Extintores Capelo. Quiero cotizar."
+  },
+  "agendar": {
+    "pestana": "Agendar visita",
+    "ayuda": "Sin costo, en su local",
+    "titulo": "Agendar visita técnica",
+    "saludo": "Hola, Extintores Capelo. Quiero agendar una visita técnica."
+  },
+  "textos": {
+    "servicio": "¿Qué quiere cotizar?",
+    "otra": "Otra consulta",
+    "detalle": "¿Algo más que debamos saber?",
+    "detalle_otra": "¿En qué le ayudamos?",
+    "motivo": "¿Para qué necesita la visita?",
+    "dia": "¿Qué día prefiere?",
+    "horario": "¿En qué horario?",
+    "boton": "Enviar por WhatsApp"
+  },
+  "comprar": {
+    "titulo": "Comprar extintores",
+    "ayuda": "¿No sabe cuál le conviene?",
+    "preguntas": [
+      {
+        "texto": "¿Qué extintor busca?",
+        "etiqueta": "Extintor",
+        "tipo": "varias",
+        "opciones": [
+          "Polvo ABC",
+          "CO2",
+          "Clase K (cocinas)",
+          "Agua o espuma",
+          "No sé cuál"
+        ]
+      },
+      {
+        "texto": "¿Cuántos necesita?",
+        "etiqueta": "Cantidad",
+        "tipo": "cantidad",
+        "inicial": 1,
+        "salto": 1
+      },
+      {
+        "texto": "¿Para dónde es?",
+        "etiqueta": "Para",
+        "tipo": "una",
+        "opciones": [
+          "Local o empresa",
+          "Casa",
+          "Vehículo",
+          "Para revender"
+        ]
+      }
+    ]
+  },
+  "distribuidor": {
+    "titulo": "Comprar para mi negocio",
+    "ayuda": "Extintores vacíos, repuestos y señales para quien recarga o revende.",
+    "preguntas": [
+      {
+        "texto": "¿Qué necesita?",
+        "etiqueta": "Productos",
+        "tipo": "varias",
+        "opciones": [
+          "Extintores vacíos",
+          "Extintores de CO2",
+          "Repuestos y accesorios",
+          "Señales",
+          "Gabinetes o botiquines"
+        ]
+      },
+      {
+        "texto": "¿Cuántas unidades, más o menos?",
+        "etiqueta": "Cantidad aproximada",
+        "tipo": "cantidad",
+        "inicial": 10,
+        "salto": 10
+      }
+    ]
+  },
+  "mantenimiento": [
+    {
+      "texto": "¿Qué extintores tiene?",
+      "etiqueta": "Extintores",
+      "tipo": "varias",
+      "opciones": [
+        "Polvo ABC",
+        "CO2",
+        "Rodante",
+        "Otro o no sé"
+      ]
+    },
+    {
+      "texto": "¿Cuántos son?",
+      "etiqueta": "Cantidad",
+      "tipo": "cantidad",
+      "inicial": 1,
+      "salto": 1
+    },
+    {
+      "texto": "¿Cómo están?",
+      "etiqueta": "Estado",
+      "tipo": "varias",
+      "opciones": [
+        "Se usaron",
+        "Vencidos o por vencer",
+        "La aguja no está en verde",
+        "No lo sé"
+      ]
+    }
+  ],
+  "capacitaciones": [
+    {
+      "texto": "¿Cuántas personas?",
+      "etiqueta": "Personas",
+      "tipo": "cantidad",
+      "inicial": 10,
+      "salto": 5
+    }
+  ],
+  "instalaciones": [
+    {
+      "texto": "¿Cómo es su local?",
+      "etiqueta": "Local",
+      "tipo": "una",
+      "opciones": [
+        "Tienda",
+        "Oficina",
+        "Restaurante",
+        "Almacén",
+        "Industria",
+        "Otro"
+      ]
+    }
+  ],
+  "visita": [
+    {
+      "texto": "¿Cuántos extintores tiene?",
+      "etiqueta": "Extintores",
+      "tipo": "una",
+      "opciones": [
+        "Ninguno todavía",
+        "1 a 5",
+        "6 a 20",
+        "Más de 20"
+      ]
+    }
+  ]
+}
