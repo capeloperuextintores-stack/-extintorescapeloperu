@@ -6,7 +6,6 @@
   "videos": [
     {
       "titulo": "Extintor portátil",
-      "nombre": "Cómo usar un extintor portátil",
       "video": "/images/uploads/capacitacion-extintor-portatil.mp4",
       "fecha": "2026-12-27",
       "portada": "/images/uploads/capacitacion-extintor-portatil.jpg",
@@ -43,7 +42,6 @@
     },
     {
       "titulo": "Extintor rodante",
-      "nombre": "Cómo usar un extintor rodante",
       "video": "/images/uploads/capacitacion-extintor-rodante.mp4",
       "fecha": "2026-12-27",
       "portada": "/images/uploads/capacitacion-extintor-rodante.jpg",

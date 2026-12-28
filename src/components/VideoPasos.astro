@@ -18,10 +18,8 @@ interface Props {
   transcripcion?: string;
   /** false: no adelanta la portada (el video no es lo primero que se ve). */
   primero?: boolean;
-  /** La portada se pide recién con el evento `preparar`: para videos dentro de una ventana cerrada. */
-  diferido?: boolean;
 }
-const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion, primero = true, diferido = false } = Astro.props;
+const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion, primero = true } = Astro.props;
 /** La copia WebP que crea scripts/optimizar-imagenes.mjs: pesa menos y la portada es lo primero que se ve. */
 const ligera = (src?: string, ancho = 1280) => {
   const webp = src?.replace(/\.(jpe?g|png)$/i, `-${ancho}.webp`);
@@ -39,11 +37,9 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
   <div class="relative">
   <video
     src={video}
-    poster={movil || diferido ? undefined : poster}
-    data-ancho={(movil || diferido) && JSON.stringify([video, poster])}
-    data-movil={(movil || diferido) && JSON.stringify(movil ? [movil, posterMovil] : [video, poster])}
-    data-solo-ancho={!movil || undefined}
-    data-diferido={diferido || undefined}
+    poster={movil ? undefined : poster}
+    data-ancho={movil && JSON.stringify([video, poster])}
+    data-movil={movil && JSON.stringify([movil, posterMovil])}
     controls
     playsinline
     preload="none"
@@ -51,23 +47,19 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
     class="aspect-video max-h-[88svh] w-full data-vertical:aspect-[27/40] rounded-md bg-noche object-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
   ></video>
   {/* Antes de pintar: elige horizontal o vertical y descarga una sola portada. Al girar el celular cambia solo si aún no se reprodujo. */}
-  {(movil || diferido) && (
+  {movil && (
     <script is:inline>
       (() => {
         const v = document.currentScript.previousElementSibling;
         const celular = matchMedia('(width < 40rem)');
         const elegir = () => {
-          if (v.readyState > 0 || !v.paused || 'diferido' in v.dataset) return;
+          if (v.readyState > 0 || !v.paused) return;
           const [src, portada] = JSON.parse(celular.matches ? v.dataset.movil : v.dataset.ancho);
-          v.toggleAttribute('data-vertical', celular.matches && !('soloAncho' in v.dataset));
-          if (portada) v.poster = portada;
+          v.toggleAttribute('data-vertical', celular.matches);
+          v.poster = portada;
           if (v.getAttribute('src') !== src) v.src = src;
         };
         elegir();
-        v.addEventListener('preparar', () => {
-          delete v.dataset.diferido;
-          elegir();
-        });
         celular.addEventListener('change', elegir);
       })();
     </script>

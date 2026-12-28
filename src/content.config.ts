@@ -122,8 +122,6 @@ const productos = defineCollection({
 const videoPropio = z
   .object({
     titulo: z.string(),
-    // Nombre completo, para la galería.
-    nombre: opc(z.string()),
     video: z.string().regex(/\.mp4$/i, 'El video debe ser MP4'),
     portada: z.string(),
     // Vertical, solo para celulares.
@@ -440,6 +438,7 @@ const paginaGaleria = defineCollection({
     imagen: opc(z.string()),
     imagen_alt: opc(z.string()),
     videos_titulo: z.string(),
+    fotos_titulo: z.string(),
     youtube_titulo: z.string(),
     cierre_titulo: opc(z.string()),
     cierre_texto: opc(z.string()),
