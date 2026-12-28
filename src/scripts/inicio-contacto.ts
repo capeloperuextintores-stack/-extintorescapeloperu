@@ -130,6 +130,46 @@ $$('[data-contador]').forEach((c) => {
   i.addEventListener('change', () => poner(Number(i.value)));
 });
 
+// Lo escrito se conserva en esta pestaña hasta que se abre WhatsApp: recargar o cambiar de página no lo borra.
+const BORRADOR = 'capelo-consulta';
+type Campo = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+const campos = () => forms.flatMap((f) => $$<Campo>('input, select, textarea', f));
+const esMarca = (c: Campo): c is HTMLInputElement => c.type === 'radio' || c.type === 'checkbox';
+const clave = (c: Campo) => (esMarca(c) ? `${c.name}=${c.value}` : c.id);
+function guardar() {
+  const valores = Object.fromEntries(campos().flatMap((c) => (esMarca(c) ? (c.checked ? [[clave(c), '1']] : []) : [[clave(c), c.value]])));
+  try {
+    sessionStorage.setItem(BORRADOR, JSON.stringify({ visita: !visita.closest('[hidden]'), valores }));
+  } catch {
+    // Sin almacenamiento, el formulario funciona igual.
+  }
+}
+function olvidar() {
+  try {
+    sessionStorage.removeItem(BORRADOR);
+  } catch {
+    // Nada que borrar.
+  }
+}
+function recuperar(): { visita: boolean } | undefined {
+  try {
+    const b = JSON.parse(sessionStorage.getItem(BORRADOR) ?? 'null');
+    if (!b) return;
+    const poner = () =>
+      campos().forEach((c) => {
+        if (esMarca(c)) c.checked = clave(c) in b.valores;
+        else if (clave(c) in b.valores) c.value = b.valores[clave(c)];
+      });
+    poner();
+    // Los horarios dependen del día: salen recién cuando está marcado.
+    pintarFranjas();
+    poner();
+    return b;
+  } catch {
+    return;
+  }
+}
+
 for (const form of forms) {
   const enviado = $('[data-enviado]', form);
   const alCambiar = (e: Event) => {
@@ -140,6 +180,7 @@ for (const form of forms) {
     if (b && !mal(b)) marcar(b, false);
     enviado.hidden = true;
     pintarMensaje();
+    guardar();
   };
   form.addEventListener('input', alCambiar);
   form.addEventListener('change', alCambiar);
@@ -165,6 +206,7 @@ for (const form of forms) {
       ? 'Su mensaje se abrió en WhatsApp: solo falta que presione enviar. ¿No se abrió?'
       : 'Su navegador no dejó abrir WhatsApp. Toque el enlace para continuar:';
     enviado.hidden = false;
+    if (ventana) olvidar();
     if (!ventana) enlace.focus();
   });
 }
@@ -188,19 +230,24 @@ pintarEstado();
 setInterval(pintarEstado, 60_000);
 
 // Al cambiar de público, lo elegido puede dejar de estar en la lista.
-addEventListener(EVENTO_PUBLICO, () => {
+function quitarAjeno() {
   const r = $$<HTMLInputElement>('[name=servicio]').find((x) => x.checked);
   if (r?.closest<HTMLElement>('[data-para]')?.dataset.para === (publicoActual() === 'final' ? 'distribuidor' : 'final')) {
     r.checked = false;
     elegirServicio('');
   }
+}
+addEventListener(EVENTO_PUBLICO, () => {
+  quitarAjeno();
   pintarMensaje();
 });
 
 pintarDias();
+const borrador = recuperar();
+quitarAjeno();
 // Un enlace puede traer el pedido elegido: /contacto/?pedido=recarga-de-extintores o ?pedido=visita.
 const pedido = new URLSearchParams(location.search).get('pedido');
-if (pedido === 'visita') $('[data-panel="inicio-agendar"]').click();
+if (pedido === 'visita' || (!pedido && borrador?.visita)) $('[data-panel="inicio-agendar"]').click();
 else if (pedido) {
   const r = $$<HTMLInputElement>('[name=servicio]').find((x) => x.value === pedido);
   if (r) r.checked = true;

@@ -22,7 +22,7 @@ const ajustes = defineCollection({
     telefonos: z.array(z.string()),
     correos: z.array(z.string()),
     direcciones: z.array(
-      z.object({ nombre: z.string(), direccion: z.string(), maps_url: opc(z.string().url()) }),
+      z.object({ nombre: z.string(), direccion: z.string(), maps_url: opc(z.string().url()), coordenadas: opc(z.string().regex(/^-?\d+\.\d+, ?-?\d+\.\d+$/, 'Latitud y longitud: -11.98,-77.05')) }),
     ),
     horario: z.array(
       z.object({
@@ -439,6 +439,8 @@ const paginaContacto = defineCollection({
     formulario_titulo: z.string(),
     formulario_texto: opc(z.string()),
     datos_titulo: z.string(),
+    preguntas_titulo: opc(z.string()),
+    preguntas: z.array(z.object({ pregunta: z.string().max(90), respuesta: z.string().max(400) })).max(8).default([]),
   }),
 });
 

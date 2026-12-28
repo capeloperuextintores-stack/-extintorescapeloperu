@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Contacto from '../components/inicio/Contacto.astro';
+import PreguntasGuia from '../components/PreguntasGuia.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { horasTexto } from '../lib/horario';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
@@ -15,6 +16,12 @@ const inicio = (await getEntry('inicio', 'inicio'))!.data;
 const servicios = await getCollection('servicios');
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
+
+const local = sitio.direcciones.find((d) => d.coordenadas);
+// Con el número del local (cid), el mapa muestra su nombre; sin él, solo el punto.
+const cid = local?.maps_url?.match(/[?&]cid=(\d+)/)?.[1];
+const mapa = local && `https://www.google.com/maps?${cid ? `cid=${cid}` : `q=${encodeURIComponent(local.coordenadas!)}&z=17`}&hl=es&output=embed`;
+const waze = (c: string) => `https://www.waze.com/ul?ll=${encodeURIComponent(c.replace(/\s/g, ''))}&navigate=yes`;
 
 const redes = (['facebook', 'instagram', 'tiktok', 'youtube'] as const).flatMap((r) => (sitio.redes[r] ? [{ icono: r, url: sitio.redes[r] }] : []));
 const nombreRed = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
@@ -99,12 +106,17 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
               </div>
               {/* El guion de «4–5» no se parte entre dos líneas. */}
               <p class="mt-1 text-pretty text-tinta-suave">{d.direccion.replace(/–/g, '\u2060–\u2060')}</p>
+              <div class="mt-4 flex flex-wrap gap-2 empty:hidden">
                 {d.maps_url && (
-                  <a href={d.maps_url} target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-noche px-5 font-semibold text-white transition-colors duration-200 hover:bg-marca">
+                  <a href={d.maps_url} target="_blank" rel="noopener" class="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-noche px-5 font-semibold text-white transition-colors duration-200 hover:bg-marca">
                     <Icono name="navigation" class="size-5" />
                     Cómo llegar<span class="sr-only"> a la dirección {d.nombre.toLowerCase()} en Google Maps (abre otra pestaña)</span>
                   </a>
                 )}
+                {d.coordenadas && (
+                  <a href={waze(d.coordenadas)} target="_blank" rel="noopener" class={boton}><span class="sr-only">Ir a la dirección {d.nombre.toLowerCase()} con </span>Waze<span class="sr-only"> (abre otra pestaña)</span></a>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -135,8 +147,40 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
         </ul>
       </div>
     </div>
+    {local && (
+      <div data-mapa={mapa} hidden class="mt-4 overflow-hidden rounded-xl border border-linea bg-bruma lg:mt-5">
+        <div class="flex flex-col items-center gap-4 px-5 py-8 text-center sm:flex-row sm:px-7 sm:py-6 sm:text-left">
+          <Icono name="map-pin" class="size-10 shrink-0 text-accion" />
+          <p class="grow text-pretty">
+            <strong class="tipo-tarjeta block text-noche">Vea dónde estamos</strong>
+            El mapa es de Google y se carga cuando usted lo abre.
+          </p>
+          <button type="button" class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-noche px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca">Ver el mapa</button>
+        </div>
+      </div>
+    )}
+    {sitio.ruc && (
+      <dl class="mt-6 flex flex-col gap-x-10 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+        <div class="sm:flex sm:items-baseline sm:gap-2">
+          <dt class="text-tinta-suave">Razón social</dt>
+          <dd class="font-semibold text-noche">{sitio.razon_social}</dd>
+        </div>
+        <div class="flex items-center gap-2">
+          <dt class="text-tinta-suave">RUC</dt>
+          <dd class="cifras flex items-center gap-1 font-semibold text-noche">{sitio.ruc}<button type="button" hidden data-copiar={sitio.ruc} aria-label="Copiar el RUC" class={copiar}><Icono name="copy" class="size-5" /></button></dd>
+        </div>
+      </dl>
+    )}
     <p data-copiado role="status" class="pointer-events-none fixed inset-x-4 bottom-20 z-40 mx-auto w-fit rounded-full bg-noche px-5 py-3 font-semibold text-white shadow-elevada empty:hidden"></p>
   </section>
+
+  {pagina.preguntas.length > 0 && (
+    <div class="bg-superficie px-4 py-10 sm:px-6 lg:py-14">
+      <PreguntasGuia preguntas={pagina.preguntas} class="mx-auto">
+        <TituloFuego slot="titulo" id="preguntas-frecuentes" titulo={pagina.preguntas_titulo ?? 'Preguntas frecuentes'} />
+      </PreguntasGuia>
+    </div>
+  )}
 
   <script type="application/ld+json" is:inline set:html={ld} />
 </Base>

@@ -6,6 +6,29 @@
   "formulario_titulo": "Envíe su consulta",
   "formulario_texto": "Elija qué necesita y su mensaje se arma solo.",
   "datos_titulo": "Visítenos o llámenos",
+  "preguntas_titulo": "Antes de escribirnos",
+  "preguntas": [
+    {
+      "pregunta": "¿La visita a mi local tiene costo?",
+      "respuesta": "No. Un técnico va a su local, revisa y le dice qué hace falta. Elija «Agendar visita» en el formulario y marque el día y el horario."
+    },
+    {
+      "pregunta": "¿Qué datos envío para cotizar?",
+      "respuesta": "Qué necesita, cuántas unidades y su distrito. Para una recarga, díganos también qué extintores tiene y cómo están. Si no sabe el tipo, elija «Otro o no sé»."
+    },
+    {
+      "pregunta": "¿Recogen los extintores para la recarga?",
+      "respuesta": "Sí. Los recogemos en su local y le dejamos otros en préstamo, para que no se quede sin protección. Al terminar, le devolvemos los suyos."
+    },
+    {
+      "pregunta": "¿Por qué no hay precios en la web?",
+      "respuesta": "Dependen de la cantidad, la capacidad y el servicio. Díganos qué necesita y le enviamos la cotización por WhatsApp."
+    },
+    {
+      "pregunta": "¿Qué documentos entregan?",
+      "respuesta": "Con el servicio recibe el certificado y el protocolo de garantía, su factura y la tarjeta en cada extintor. Guárdelos: respaldan lo que declara en la inspección de su local (ITSE)."
+    }
+  ],
   "seo_titulo": "Contacto: extintores en Independencia, Lima",
   "seo_descripcion": "Contacte a Extintores Capelo en Independencia, Lima: WhatsApp, teléfonos, correos, dirección y horario. Cotice extintores, recargas y capacitaciones."
 }

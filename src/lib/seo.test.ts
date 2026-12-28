@@ -15,6 +15,7 @@ test('localBusiness con el sitio.json real', () => {
   const sitio = JSON.parse(readFileSync('src/content/ajustes/sitio.json', 'utf8')) as SitioSeo;
   const lb = localBusiness(sitio, 'https://www.extintorescapeloperu.com.pe/contacto/') as any;
   assert.equal(lb.telephone, '+51954150054');
+  assert.equal(lb.taxID, sitio.ruc);
   assert.equal(lb.contactPoint.length, sitio.telefonos.length);
   assert.equal(lb.address.addressCountry, 'PE');
   assert.equal(lb.address.postalCode, '15311');

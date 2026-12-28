@@ -26,6 +26,7 @@ export const horarioSchema = (h: Tramo[]): Horario[] =>
 export interface SitioSeo {
   nombre_comercial: string;
   razon_social: string;
+  ruc?: string;
   telefonos: string[];
   correos: string[];
   direcciones: { direccion: string; maps_url?: string }[];
@@ -44,6 +45,7 @@ export function localBusiness(sitio: SitioSeo, url: string, imagen = '/logo-cape
     '@id': `${origen}/#negocio`,
     name: sitio.nombre_comercial,
     legalName: sitio.razon_social,
+    ...(sitio.ruc && { taxID: sitio.ruc }),
     url: origen + '/',
     logo: `${origen}/logo-capelo.png`,
     image: `${origen}${imagen}`,

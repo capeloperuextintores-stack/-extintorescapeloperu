@@ -20,6 +20,7 @@ const filas = [
   { etiqueta: 'Desde', valor: String(sitio.fundacion) },
   ...sitio.credenciales.map((c) => ({ etiqueta: 'Credencial', valor: c })),
   { etiqueta: 'Razón social', valor: sitio.razon_social },
+  ...(sitio.ruc ? [{ etiqueta: 'RUC', valor: sitio.ruc }] : []),
 ];
 ---
 

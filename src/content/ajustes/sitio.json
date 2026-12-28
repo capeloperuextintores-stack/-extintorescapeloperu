@@ -1,6 +1,7 @@
 {
   "nombre_comercial": "Extintores Capelo Perú",
   "razon_social": "EXTINTORES CAPELO PERU G&D E.I.R.L.",
+  "ruc": "20515589873",
   "lema": "Velando por su Seguridad",
   "whatsapp": "51954150054",
   "saludo_whatsapp": "Hola, Extintores Capelo. Quisiera información.",
@@ -18,7 +19,8 @@
     {
       "nombre": "Principal",
       "direccion": "Av. Gerardo Unger 4511, Urb. Naranjal, Zona Industrial, Independencia, Lima 15311 (CC. Rodeo I)",
-      "maps_url": "https://maps.google.com/?cid=16202393125233264282"
+      "maps_url": "https://maps.google.com/?cid=16202393125233264282",
+      "coordenadas": "-11.9809818,-77.0594224"
     },
     {
       "nombre": "Sucursal",

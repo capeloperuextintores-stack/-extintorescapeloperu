@@ -30,7 +30,7 @@ RedirectMatch 301 ^/servicios/venta-de-extintores/?$ /productos/extintores-porta
   # Solo se cargan programas, letras, imágenes y videos de esta web; de fuera, únicamente el reproductor de YouTube.
   # Si algún día se agrega un servicio externo (estadísticas, mapa, chat), su dirección va aquí o el navegador lo bloquea.
   # El panel tiene la suya: admin/.htaccess.
-  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   # Siempre por https, seis meses. El navegador lo ignora si llega por http.
   Header set Strict-Transport-Security "max-age=15552000"

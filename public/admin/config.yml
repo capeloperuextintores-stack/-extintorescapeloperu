@@ -262,6 +262,7 @@ collections:
               - { name: nombre, label: Nombre, widget: string }
               - { name: direccion, label: Dirección, widget: string }
               - { name: maps_url, label: Enlace de Google Maps, widget: string, required: false, pattern: ['^https?://', 'Debe ser una URL'] }
+              - { name: coordenadas, label: Coordenadas, widget: string, required: false, hint: "Para el mapa y el botón de Waze. En Google Maps, clic derecho sobre el local y clic en los números", pattern: ['^-?[0-9]+\.[0-9]+, ?-?[0-9]+\.[0-9]+$', 'Dos números con coma, como -11.98098,-77.05942'] }
           - name: horario
             label: Horario
             widget: list
@@ -695,6 +696,17 @@ collections:
           - { name: formulario_titulo, label: Título del formulario, widget: string }
           - { name: formulario_texto, label: Texto del formulario, widget: string, required: false, hint: "Los motivos de la visita se cambian en «Inicio»" }
           - { name: datos_titulo, label: Título de los datos, widget: string }
+          - { name: preguntas_titulo, label: Título de las preguntas, widget: string, required: false }
+          - name: preguntas
+            label: Preguntas frecuentes
+            label_singular: Pregunta
+            widget: list
+            max: 8
+            required: false
+            hint: "Sin preguntas, la sección no sale"
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string, pattern: ['^.{1,90}$', 'Hasta 90 letras'] }
+              - { name: respuesta, label: Respuesta, widget: text, pattern: ['^[\s\S]{1,400}$', 'Hasta 400 letras'] }
           - { name: seo_titulo, label: Título SEO, widget: string }
           - { name: seo_descripcion, label: Descripción SEO, widget: text }
       - name: galeria
