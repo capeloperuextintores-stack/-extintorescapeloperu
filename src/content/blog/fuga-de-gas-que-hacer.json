@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/blog-fuga-gas.jpg",
+  "imagen_alt": "Mano que cierra la llave de un balón de gas junto a una ventana",
+  "imagen_referencia": true,
+  "titulo": "Fuga de gas: qué hacer paso a paso",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Huele a gas en casa o en su negocio: qué hacer primero, qué no tocar y a quién llamar, según Osinergmin.",
+  "puntos": [
+    "No toque la luz ni enchufes",
+    "Ventile y salga",
+    "Llame al 116 desde afuera"
+  ],
+  "cuerpo": "Si huele a gas, una chispa basta para causar una explosión. Encender la luz ya puede producirla.\n\n## Qué hacer\n\n1. Cierre la perilla del regulador y las llaves de la cocina. Si es gas natural, cierre la válvula general.\n2. Apague todo fuego cercano: velas, cigarros, hornillas.\n3. Abra puertas y ventanas.\n4. Salga con todos.\n5. Desde afuera, llame al **116**, los bomberos. Si es gas natural en Lima, llame también a Cálidda, al **1808**.\n\n> **Peligro:** no prenda ni apague la luz. No conecte ni desconecte aparatos. No use el celular adentro.\n\nSi el olor es muy fuerte o el gas no se puede cerrar rápido, salga de inmediato. Nada de la casa vale más que usted.\n\n## Cómo reconocer una fuga\n\n- Huele a huevo podrido. El gas no tiene olor: se lo agregan para que lo note.\n- Se oye un silbido cerca de la conexión.\n- Al poner agua con jabón en la conexión, salen burbujas.\n\n> **Peligro:** nunca busque una fuga con un fósforo o un encendedor.\n\n## ¿Sirve el extintor?\n\nUn extintor no detiene una fuga. Si el gas ya se prendió y no puede cerrarlo sin acercarse al fuego, salga y llame al 116. Apagar la llama con el gas abierto es peligroso: el gas sigue saliendo y puede explotar.\n\n## Cómo prevenirla\n\n- Ponga el balón parado, en un lugar ventilado y lejos de la hornilla y los enchufes.\n- Compre el balón a un distribuidor formal y no reciba uno golpeado u oxidado.\n- Cambie el regulador de palanca roja por uno de perilla, como recomienda Osinergmin.\n- Pruebe la conexión con agua y jabón cada vez que cambie el balón.\n- No tape las rejillas de ventilación.\n- Cierre el gas cuando no lo use y al salir de casa.\n\n## Si tiene un restaurante\n\nQue todo el personal sepa dónde se corta el gas, y señálelo. Tenga también el [extintor correcto para la cocina](/blog/extintor-para-cocina-casa-y-restaurante/).\n\n## Fuentes\n\n- [Osinergmin: uso seguro del balón de gas](https://www.osinergmin.gob.pe/Paginas/Folletos/folletos/combustibles.html).\n- [Osinergmin: emergencias con gas natural](https://www.osinergmin.gob.pe/seccion/centro_documental/gas_natural/Documentos/Publicaciones/Cartillas/Cartilla-02-Instalaciones-GN-que-hacer-ante-una-emergencia.pdf).\n- [Municipalidad de San Isidro: fuga de gas natural](https://www.gob.pe/institucion/munisanisidro-lima/campa%C3%B1as/141957-tips-de-seguridad-que-hacer-ante-una-fuga-de-gas-natural-en-tu-hogar).",
+  "productos_titulo": "Para la cocina",
+  "productos": [
+    "pqs-abc-4-kg",
+    "acetato-amerex-6-l",
+    "manta-ignifuga",
+    "senales-advertencia"
+  ],
+  "cierre_titulo": "Prepare a su equipo",
+  "cierre_texto": "En el curso practican qué hacer ante un fuego y cuándo salir.",
+  "cierre_boton": "Ver la capacitación",
+  "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/",
+  "destacado": false,
+  "borrador": false
+}

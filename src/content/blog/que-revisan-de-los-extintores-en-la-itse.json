@@ -1,0 +1,40 @@
+{
+  "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+  "imagen_alt": "Extintor colgado en un pasillo, con su señal encima",
+  "imagen_referencia": true,
+  "titulo": "Qué revisan de sus extintores en la ITSE",
+  "fecha": "2026-12-27",
+  "resumen": "Lo que pide el formato oficial de la inspección municipal sobre extintores, y una lista para revisar su local antes de la visita.",
+  "cuerpo": "La ITSE es la Inspección Técnica de Seguridad en Edificaciones. Mucha gente todavía la llama «inspección de Defensa Civil», pero la hace la municipalidad. El certificado dura 2 años.\n\n## Qué dice el formato oficial\n\nEn los locales de riesgo bajo o medio, el dueño firma una declaración jurada. Sobre los extintores, declara lo que está en esta lista. Úsela para revisar su local:\n\n[[lista]]\n\n## ¿Y si mi local es de riesgo alto?\n\nEn riesgo alto o muy alto, la inspección es antes de abrir y se presentan más documentos, como la memoria descriptiva o los protocolos de los extintores. Vea [qué lleva la memoria descriptiva y descargue un modelo](/blog/memoria-descriptiva-de-extintores/).\n\n> **Consejo:** la municipalidad define el nivel de riesgo de su local. Confirme allí qué documentos le toca presentar.\n\n## Qué pasa si encuentran algo mal\n\nEl acta oficial tiene observaciones que se pueden corregir dentro de un plazo. Estas son las de extintores:\n\n- Recargar los que tienen la fecha vencida.\n- Completar la cantidad que declaró.\n- Actualizar la tarjeta de control.\n- Bajarlos a 1.50 m o menos, y numerarlos.\n- Presentar la constancia de operatividad y mantenimiento.\n- Proteger los que están a la intemperie.\n\nPara demostrar que ya lo corrigió, se presenta una declaración jurada con fotos. Si no lo corrige, puede haber sanción: vea [las multas de la municipalidad](/blog/multas-municipales-por-extintores/).\n\n## ¿Cuántos extintores necesito?\n\nDepende del riesgo y del recorrido, no solo de los metros cuadrados. Para fuego de sólidos, como papel o madera, desde cualquier punto del local se debe llegar a un extintor caminando 22.9 m o menos. Con líquidos inflamables la distancia baja a 9 o 15 m.\n\n## Fuentes\n\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).\n- [CENEPRED: acta de diligencia de ITSE, Anexo 9](https://www.cenepred.gob.pe/web/wp-content/uploads/Itse/Anexo%202018/Anexo-9-Acta-de-Diligencia-de-ITSE.pdf).\n- D.S. 002-2018-PCM, reglamento de la ITSE.\n- NTP 350.043-1: tablas 1 y 3.",
+  "tema": "Normas",
+  "puntos": [
+    "Tarjeta y constancia al día",
+    "Altura máxima: 1.50 m",
+    "La inspección la hace la municipalidad"
+  ],
+  "imagen_foco": "Izquierda",
+  "borrador": false,
+  "lista_titulo": "Antes de la inspección",
+  "lista": [
+    "Hay extintores suficientes para el riesgo del local",
+    "Todos están operativos",
+    "Cada uno tiene su tarjeta de control al día",
+    "Tengo la constancia de operatividad y mantenimiento",
+    "Están a 1.50 m del piso o menos",
+    "Están numerados y en lugares accesibles",
+    "Tienen su señal",
+    "Los que están a la intemperie tienen gabinete o cobertor",
+    "Si hay freidora o vapores de grasa: tengo uno de acetato de potasio"
+  ],
+  "productos_titulo": "Para dejar su local en orden",
+  "productos": [
+    "pqs-abc-6-kg",
+    "acetato-amerex-6-l",
+    "gabinete-metalico-6-kg",
+    "senales-contra-incendio"
+  ],
+  "cierre_titulo": "¿Tiene inspección pronto?",
+  "cierre_texto": "Díganos qué hay en su local y le ayudamos a dejar los extintores en regla.",
+  "cierre_boton": "Ver el servicio de recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/"
+}

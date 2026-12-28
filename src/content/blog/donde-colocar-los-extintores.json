@@ -1,0 +1,39 @@
+{
+  "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+  "imagen_alt": "Técnico coloca un extintor en un gabinete rojo, debajo de la señal de extintor",
+  "imagen_referencia": true,
+  "titulo": "Dónde colocar los extintores y a qué altura",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "Altura máxima, lugar, señal y soporte: cómo instalar un extintor para que se vea, se alcance rápido y no lo observen en la inspección.",
+  "puntos": [
+    "Hasta 18 kg: tope a 1.50 m",
+    "A la vista y sin nada delante",
+    "Con su señal encima"
+  ],
+  "cuerpo": "Un extintor escondido detrás de cajas no sirve, aunque esté recién recargado. El lugar importa tanto como la carga.\n\n## A qué altura\n\nEn los extintores de hasta 18 kg, la parte más alta no debe pasar de **1.50 m** desde el piso. Se mide hasta la manija, no hasta el soporte.\n\n> **Consejo:** pruebe que la persona más baja de su equipo pueda descolgarlo sin subirse a nada.\n\n## En qué lugar\n\n- Cerca de la salida y en el camino hacia ella. Así tiene el escape a su espalda.\n- A la vista desde lejos.\n- Cerca del riesgo, pero no encima. Si el fuego empieza en la cocina, debe poder alcanzarlo sin acercarse a las llamas.\n- Lejos de golpes, lluvia y calor fuerte.\n\n## Colgado, en gabinete o en pedestal\n\n| Soporte | Cuándo conviene |\n|---|---|\n| Colgado en la pared | Oficinas, tiendas y pasillos |\n| Gabinete | Exteriores, patios o zonas con polvo y golpes |\n| Pedestal | Donde no hay pared cerca o no se puede perforar |\n\nEl gabinete protege el extintor, pero debe abrirse rápido. No lo cierre con candado.\n\n## La señal\n\nColoque la señal roja de extintor encima o al lado, donde ningún mueble la tape. Vea [qué tamaño le corresponde](/blog/senales-de-seguridad-colores-y-norma/).\n\n## Errores que se ven a diario\n\n- Mercadería, sillas o carteles delante.\n- El extintor en el piso, donde lo golpean al limpiar.\n- La puerta abierta que lo tapa.\n- Todos los extintores juntos en un solo sitio.\n- Guardado en la oficina del jefe, con llave.\n\n## Revise los suyos\n\n[[lista]]\n\nBloquear un extintor también se multa. Vea [cuánto cobra la municipalidad](/blog/multas-municipales-por-extintores/).\n\n## Fuentes\n\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículo 163.\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf).",
+  "lista_titulo": "Ubicación del extintor",
+  "lista": [
+    "Se ve desde lejos",
+    "Tiene su señal y nada la tapa",
+    "La parte más alta está a 1.50 m o menos",
+    "No hay cajas, muebles ni carteles delante",
+    "El soporte está firme",
+    "Se descuelga sin esfuerzo y sin llave",
+    "No le cae lluvia ni sol directo"
+  ],
+  "productos_titulo": "Para instalarlo bien",
+  "productos": [
+    "gabinete-metalico-6-kg",
+    "gabinete-policarbonato-6-kg",
+    "pedestal-metalico-de-piso",
+    "senales-contra-incendio"
+  ],
+  "cierre_titulo": "¿Los quiere instalados?",
+  "cierre_texto": "Le llevamos el extintor, el soporte y la señal, y los dejamos en su lugar.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

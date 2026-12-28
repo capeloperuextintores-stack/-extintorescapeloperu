@@ -1,0 +1,27 @@
+{
+  "imagen": "/images/uploads/ref/lugar-restaurante.jpg",
+  "imagen_alt": "Restaurante con la cocina abierta al fondo",
+  "imagen_referencia": true,
+  "titulo": "Extintor para cocina: casa y restaurante",
+  "fecha": "2026-12-27",
+  "resumen": "Qué extintor conviene en casa y cuál se exige en un restaurante con freidora. Y qué hacer si se prende el aceite.",
+  "cuerpo": "El aceite caliente arde distinto que el papel o la madera, y puede volver a encenderse. Por eso, el extintor de una cocina depende de cuánto aceite se usa.\n\n## En un restaurante\n\nSi hay freidora, o si se producen humos y vapores de grasa, se necesita un extintor de **acetato de potasio**, el de clase K. La declaración jurada de la ITSE lo pide, además de los extintores del resto del local.\n\nEl agente enfría el aceite y forma una capa que evita que se vuelva a encender.\n\n- **El polvo ABC no lo reemplaza.** Sirve para el salón y el almacén, no para la freidora.\n- **El CO2 no es apropiado** para grasa de cocina.\n\n## En casa\n\nEl Reglamento Nacional de Edificaciones no exige extintor en una vivienda unifamiliar, pero conviene tener uno. El polvo ABC sirve para los fuegos más comunes: sólidos, combustibles y equipos eléctricos.\n\nColóquelo cerca de la salida de la cocina, no junto a las hornillas. Así puede tomarlo sin acercarse al fuego.\n\n## Si se prende la sartén\n\n1. Apague la hornilla, si puede hacerlo sin quemarse.\n2. Deslice una tapa sobre la sartén, desde un costado.\n3. Déjela tapada hasta que se enfríe.\n4. Si el fuego no se apaga o crece, salga, cierre la puerta y llame al 116.\n\n> **Peligro:** nunca eche agua al aceite encendido y no lleve la sartén a otro lado. El aceite salpica y extiende el fuego.\n\n## Para que no ocurra\n\n- No deje la cocina sola con la hornilla encendida.\n- Si el aceite empieza a humear, apague la hornilla.\n- Tenga siempre una tapa a la mano.\n- Limpie la grasa de la cocina y del horno.\n- Aleje los trapos y los envases de las hornillas.\n\n## Fuentes\n\n- [CENEPRED: declaración jurada de ITSE, Anexo 4](https://cenepred.gob.pe/web/wp-content/uploads/2018/04/Anexo4-Declaracion-Jurada-ITSE-Posterior.docx).\n- [Bomberos del Perú: empleo y uso de extintores](https://www3.congreso.gob.pe/Docs/riesgodesastres/files/extintoresempleouso140526.pdf).\n- Reglamento Nacional de Edificaciones, Norma A.130, artículos 163 y 165.\n- [U.S. Fire Administration: incendios al cocinar](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/) y [Indiana DHS: seguridad en la cocina](https://www.in.gov/dhs/get-prepared/files/cooking-safety.pdf), en inglés.",
+  "tema": "Cómo elegir",
+  "puntos": [
+    "En casa: polvo ABC",
+    "Con freidora: acetato de potasio",
+    "Nunca eche agua al aceite"
+  ],
+  "borrador": false,
+  "productos_titulo": "Extintores para cocina",
+  "productos": [
+    "pqs-abc-2-kg",
+    "pqs-abc-6-kg",
+    "acetato-amerex-6-l",
+    "acetato-amerex-9-l"
+  ],
+  "cierre_titulo": "¿No sabe cuál le toca?",
+  "cierre_texto": "Cuéntenos qué equipos tiene en su cocina y le ayudamos a elegir.",
+  "cierre_boton": "Ver extintores clase K",
+  "cierre_enlace": "/productos/extintores-portatiles/acetato-de-potasio-k/"
+}

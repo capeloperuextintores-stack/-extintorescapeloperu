@@ -1,0 +1,35 @@
+{
+  "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
+  "imagen_alt": "Furgoneta blanca estacionada en la calle",
+  "imagen_referencia": true,
+  "titulo": "Extintor para auto, taxi y carga",
+  "fecha": "2026-12-27",
+  "resumen": "De cuántos kilos debe ser el extintor según su vehículo, cuánto es la multa en 2026 y qué revisar antes de salir.",
+  "cuerpo": "No llevar extintor es una de las infracciones más frecuentes que encuentra la Sutran. Entre enero y mayo de 2026 levantó más de 1381 actas por este motivo.\n\n## De cuántos kilos debe ser\n\nEsta es la capacidad mínima que indica la Sutran:\n\n| Vehículo | Mínimo |\n|---|---|\n| Automóvil (M1) | 2 kg |\n| Minibús y cúster (M2) | 4 kg |\n| Bus (M3) | 6 kg |\n| Camioneta (N1) | 6 kg |\n| Camión (N2 y N3) | 9 kg |\n\nUn bus de dos pisos lleva dos extintores: uno en cada piso. La categoría, como M1 o N1, figura en la tarjeta de identificación vehicular.\n\n## Cuánto es la multa\n\nEn el servicio de transporte, la infracción S.2.a se sanciona con 0.05 de la UIT. En 2026 son **S/ 275**. Se aplica cuando falta el extintor, y la Dirección de Transportes de Tacna advierte que también si está vencido.\n\n## ¿Y en un auto particular?\n\nEsa multa es del reglamento de transporte: taxis, buses y carga. Aun así, la Sutran indica 2 kg también para los automóviles particulares. Si va a pasar la revisión técnica, pregunte antes en el centro de inspección si se lo van a pedir.\n\n## Qué revisar antes de salir\n\n[[lista]]\n\n## Si el vehículo se incendia\n\n1. Deténgase en un lugar seguro y apague el motor.\n2. Haga bajar a todos y aléjelos.\n3. Llame al 116.\n4. Use el extintor solo si el fuego es pequeño: retire el seguro y apunte a la base de las llamas.\n\n> **Peligro:** si las llamas son grandes, no intente apagarlas. Aléjese y espere a los bomberos.\n\n## Fuentes\n\n- [Sutran: importancia de los extintores, 5 de junio de 2026](https://www.gob.pe/institucion/sutran/noticias/1402225-sutran-conoce-la-importancia-de-los-extintores-y-como-pueden-salvar-vidas-en-las-carreteras).\n- [Dirección Regional de Transportes de Tacna: multa por extintor](https://www.gob.pe/institucion/regiontacna-drtc/campa%C3%B1as/146753-sabias-que-circular-sin-extintor-o-con-uno-vencido-te-puede-costar-caro).",
+  "tema": "Normas",
+  "puntos": [
+    "Auto: 2 kg",
+    "Bus y camioneta: 6 kg",
+    "Multa en transporte: S/ 275 en 2026"
+  ],
+  "borrador": false,
+  "lista_titulo": "Antes de cada viaje",
+  "lista": [
+    "La fecha no está vencida",
+    "La aguja del manómetro está en verde",
+    "El seguro y el precinto están enteros",
+    "Está bien fijado",
+    "El conductor lo alcanza con facilidad"
+  ],
+  "productos_titulo": "Extintores por tamaño",
+  "productos": [
+    "pqs-abc-2-kg",
+    "pqs-abc-4-kg",
+    "pqs-abc-6-kg",
+    "pqs-abc-9-kg"
+  ],
+  "cierre_titulo": "¿Tiene varios vehículos?",
+  "cierre_texto": "Díganos cuántos son y de qué tipo, y le cotizamos todo junto.",
+  "cierre_boton": "Ver los extintores",
+  "cierre_enlace": "/productos/extintores-portatiles/"
+}

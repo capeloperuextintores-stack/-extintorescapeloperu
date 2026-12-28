@@ -1,0 +1,30 @@
+{
+  "imagen": "/images/uploads/ref/servicio-primeros-auxilios.jpg",
+  "imagen_alt": "Manos con guantes practican compresiones en un maniquí",
+  "imagen_referencia": true,
+  "titulo": "Primeros auxilios: qué hacer en una emergencia",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Qué hacer mientras llega la ambulancia: paro cardíaco, atragantamiento, quemaduras, sangrado y convulsiones. Con video y teléfonos.",
+  "puntos": [
+    "SAMU 106 y bomberos 116",
+    "Primero, que el lugar sea seguro",
+    "Quemadura: agua, nunca pomada ni hielo"
+  ],
+  "pasos_servicio": "primeros-auxilios",
+  "con_video": true,
+  "cuerpo": "Los primeros minutos cuentan. Esta guía le sirve para actuar mientras llega la ayuda. No reemplaza un curso ni la atención médica.\n\n> **Peligro:** llame al **106** (SAMU) o al **116** (bomberos). Son gratuitos y atienden las 24 horas. Si hay más gente, pida a una persona que llame mientras usted ayuda.\n\n## Antes de acercarse\n\n1. Mire si el lugar es seguro: fuego, humo, electricidad o tránsito.\n2. Háblele fuerte a la persona y tóquele el hombro.\n3. Mire si respira con normalidad.\n\n## No responde y no respira\n\n1. Pida ayuda y llame al 106.\n2. Ponga las manos en el centro del pecho, una sobre la otra.\n3. Comprima fuerte y rápido, con los brazos rectos: de 5 a 6 cm de profundidad en adultos, de 100 a 120 veces por minuto.\n4. Deje que el pecho suba después de cada compresión.\n5. Si está capacitado, dé 2 ventilaciones cada 30 compresiones. Si no, siga solo con las compresiones.\n\nNo se detenga hasta que llegue la ayuda. Vea el video:\n\n[[pasos]]\n\n## Se atragantó\n\n- **Si puede hablar o toser:** anímelo a toser fuerte.\n- **Si no puede hablar ni respirar:** colóquese detrás y rodéelo con los brazos. Ponga un puño encima del ombligo, sujételo con la otra mano y presione con un movimiento rápido hacia adentro y arriba. Es la maniobra de Heimlich.\n\n> **Atención:** en bebés menores de un año y en embarazadas no se presiona el abdomen; la técnica es otra. Llame al 106 y siga sus indicaciones.\n\n## Se quemó\n\n- Aléjelo del calor. Quítele anillos, reloj y ropa de la zona, salvo que estén pegados a la piel.\n- Deje correr agua a temperatura ambiente de 15 a 20 minutos.\n- No use hielo, pomada, aceite, café ni pasta de dientes.\n- No reviente las ampollas ni ponga algodón.\n\n## Tiene una herida que sangra\n\n1. Póngase guantes.\n2. Presione con una gasa limpia, sin soltar.\n3. Coloque un vendaje firme, sin cortar la circulación.\n\nSi el sangrado no para, llame al 106.\n\n## Está convulsionando\n\n- Retire los objetos que puedan golpearlo.\n- Ponga algo blando bajo su cabeza y acuéstelo de lado.\n- No le abra la boca ni le meta nada.\n\n## El botiquín en su negocio\n\nLa Ley 30200 pide que todo negocio abierto al público tenga un botiquín. El SAMU recomienda incluir alcohol, algodón, agua oxigenada, vendas y termómetro, entre otros. La Municipalidad de Lima también menciona gasas, esparadrapo, curitas y guantes.\n\n> **Consejo:** revíselo cada tres meses. Retire lo vencido y reponga lo que se usó.\n\n## Fuentes\n\n- [SAMU: recomendaciones de primeros auxilios, 2024](https://www.gob.pe/institucion/minsa/noticias/1021672-samu-brinda-recomendaciones-de-primeros-auxilios-ante-casos-de-urgencias-y-emergencias-medicas).\n- [Ministerio de Salud: cómo atender quemaduras](https://www.gob.pe/16785-como-dar-primeros-auxilios-en-caso-de-emergencia-por-desastres-naturales-atender-quemaduras-en-casos-de-emergencia).\n- [Ley 30200, artículo 3](https://vlex.com.pe/vid/ley-n-30200-ley-1048840663).\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf), código 05-0125.",
+  "productos_titulo": "Botiquines para su local",
+  "productos": [
+    "botiquin-30x40",
+    "botiquin-20x30",
+    "botiquin-maletin-horizontal",
+    "camilla-rigida"
+  ],
+  "cierre_titulo": "¿Su personal sabría qué hacer?",
+  "cierre_texto": "Dictamos el curso de primeros auxilios para empresas, con práctica.",
+  "cierre_boton": "Ver el curso",
+  "cierre_enlace": "/servicios/primeros-auxilios/",
+  "borrador": false
+}

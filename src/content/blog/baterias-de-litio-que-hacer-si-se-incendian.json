@@ -1,0 +1,20 @@
+{
+  "imagen": "/images/uploads/blog-bateria-litio.jpg",
+  "imagen_alt": "Scooter eléctrico cargando en una habitación despejada, con el cargador conectado a la pared",
+  "imagen_referencia": true,
+  "titulo": "Baterías de litio: qué hacer si se incendian",
+  "fecha": "2026-12-27",
+  "resumen": "Por qué un extintor común no basta con una batería de litio, qué señales avisan del peligro y cómo cargarla con cuidado.",
+  "cuerpo": "Los scooters, las bicicletas eléctricas, los celulares y las laptops usan baterías de litio. Se incendian pocas veces, pero cuando ocurre el fuego avanza muy rápido y suelta gases peligrosos.\n\n> **Peligro:** si una batería de litio se incendia, no intente apagarla. Salga, cierre la puerta y llame al 116.\n\n## ¿Qué extintor sirve?\n\nLos Bomberos de Nueva York, que atienden muchos de estos incendios, advierten que los extintores no funcionan con ellos y que el agua puede no detenerlos. El problema está dentro de la batería: sigue generando calor aunque ya no se vean llamas.\n\nUn extintor puede ayudar con lo que arde alrededor, pero no confíe en él para apagar la batería. Si le ofrecen uno «para litio», pida la ficha del fabricante y vea para qué tamaño de batería fue probado.\n\n## Señales de peligro\n\nDeje de usar la batería si nota alguna de estas señales:\n\n- Está hinchada o cambió de forma o de color.\n- Se calienta demasiado.\n- Huele raro, gotea o echa humo.\n- Suena, como un silbido o un chasquido.\n- Ya no mantiene la carga.\n\n## Cómo cargarla\n\n- Use el cargador original o el que indica el fabricante.\n- Conéctela directo a la pared, no a una extensión.\n- Desconéctela cuando termine. No la deje cargando toda la noche.\n- No la cargue sobre la cama ni el sofá, ni debajo de la almohada.\n- No cargue el scooter o la bicicleta junto a la puerta: si se incendia, le bloquea la salida.\n\n## Después del fuego\n\nLa batería puede volver a encenderse minutos, horas o días después. No la toque ni la guarde. Espere las indicaciones de los bomberos.\n\nNo bote baterías a la basura. Llévelas a un punto de reciclaje.\n\n## Fuentes\n\nSon fuentes de Estados Unidos, en inglés:\n\n- [Bomberos de Nueva York (FDNY): peligros de las baterías de litio](https://www.nyc.gov/assets/fdny/downloads/pdf/codes/dangers-of-lithium-ion-batteries.pdf).\n- [U.S. Fire Administration: riesgos y respuesta](https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/).\n- [NFPA: consejos para bicicletas y scooters eléctricos](https://www.fireengineering.com/fire-safety/nfpa-provides-tips-on-e-bike-e-scooter-safety-and-micromobility-device-fires/).",
+  "tema": "Prevención",
+  "puntos": [
+    "Salga, cierre la puerta y llame al 116",
+    "Un extintor común no basta",
+    "Puede volver a encenderse"
+  ],
+  "borrador": false,
+  "cierre_titulo": "Prepare a su equipo",
+  "cierre_texto": "En la capacitación, su personal aprende cuándo usar un extintor y cuándo salir.",
+  "cierre_boton": "Ver la capacitación",
+  "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/"
+}

@@ -10,7 +10,8 @@ import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
 const posts = (await getCollection('blog', ({ data }) => publicado(data))).sort(
-  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
+  // Con la misma fecha, primero los marcados como importantes.
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || Number(!!b.data.destacado) - Number(!!a.data.destacado),
 );
 const [reciente] = posts;
 const blogLd = {

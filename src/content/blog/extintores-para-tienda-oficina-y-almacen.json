@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/ref/lugar-industria.jpg",
+  "imagen_alt": "Interior de un almacén",
+  "imagen_referencia": true,
+  "titulo": "Extintores para tienda, oficina y almacén",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "Qué extintor poner según su negocio: bodega, oficina, almacén, taller o restaurante, y los errores más comunes al comprar.",
+  "puntos": [
+    "Polvo ABC para empezar",
+    "CO2 junto a los equipos",
+    "Clase K donde se fríe"
+  ],
+  "cuerpo": "Compre pensando en lo que se puede quemar en su local, no en el precio ni en el tamaño del vecino.\n\n## Guía rápida por negocio\n\n| Su local | Qué conviene |\n|---|---|\n| Bodega o tienda | Polvo ABC |\n| Oficina | Polvo ABC y CO2 junto a los servidores y equipos |\n| Almacén | Polvo ABC de mayor capacidad; uno rodante si el riesgo es alto |\n| Taller o ferretería | Polvo ABC cerca de pinturas y solventes |\n| Restaurante o pollería | Clase K en la cocina y polvo ABC en la sala |\n| Grifo o industria | Necesita una evaluación técnica |\n\nEs un punto de partida. El tipo y la capacidad se confirman viendo el local.\n\n## Tienda o bodega\n\nHay cartón, plástico y enchufes en poco espacio. Ponga el extintor cerca de la salida, no en el fondo. Cuide que la mercadería nueva no lo tape.\n\n## Oficina\n\nEl papel y los muebles piden polvo ABC. Las computadoras y los servidores, CO2, para no dañarlos. Vea [la comparación entre los dos](/blog/co2-o-polvo-quimico-cual-conviene/).\n\n## Almacén\n\nLos estantes altos alargan el camino. Mida la distancia caminando por los pasillos. Vea [cómo calcular cuántos necesita](/blog/cuantos-extintores-necesita-mi-local/).\n\n> **Atención:** si guarda pinturas, solventes, alcohol o baterías de litio, dígalo al pedir la cotización. Cambia el tipo y la distancia.\n\n## Qué revisar antes de comprar\n\n- Que la etiqueta diga qué clases de fuego apaga.\n- El año de fabricación, marcado en el cilindro o en la etiqueta.\n- La aguja en verde y el precinto entero.\n- La tarjeta, el certificado y la factura.\n- **Si le ofrecen UL o ISO:** UL significa que ese modelo fue probado. ISO 9001 se refiere a la fábrica, no al modelo.\n\n## Errores comunes\n\n- Comprar solo CO2 para un local lleno de papel.\n- Usar polvo ABC en la freidora en vez de clase K.\n- Comprar uno muy pesado que nadie puede levantar.\n- Comprarlo y nunca [enseñar a usarlo](/blog/como-usar-un-extintor-metodo-pass/).\n\n## Fuentes\n\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 163 y 165.\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).",
+  "productos_titulo": "Para su negocio",
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "acetato-amerex-6-l",
+    "rodante-presurizado-50-kg"
+  ],
+  "cierre_titulo": "Le armamos la lista",
+  "cierre_texto": "Cuéntenos qué negocio tiene y cuánto mide, y le decimos qué necesita.",
+  "cierre_boton": "Pedir cotización",
+  "cierre_enlace": "/cotizacion/",
+  "destacado": false,
+  "borrador": false
+}

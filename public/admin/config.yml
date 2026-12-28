@@ -678,7 +678,7 @@ collections:
     sortable_fields: [fecha, titulo]
     fields:
       - { name: titulo, label: Título, widget: string }
-      - { name: tema, label: Tema, widget: select, required: false, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas] }
+      - { name: tema, label: Tema, widget: select, required: false, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas, Prevención] }
       - { name: fecha, label: Fecha, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: 'Con una fecha futura se publica sola ese día, en la madrugada.' }
       - { name: actualizado, label: Última actualización, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false, hint: Póngala cuando corrija el contenido de un artículo ya publicado }
       - name: resumen

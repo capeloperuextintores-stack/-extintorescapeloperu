@@ -1513,10 +1513,10 @@
         },
         {
           "pregunta": "¿Es obligatorio en un vehículo?",
-          "respuesta": "Sí, en el transporte público, interprovincial, de carga y de materiales peligrosos. En 2023, la multa de la Sutran por no llevarlo era de S/ 247.50, y sube cuando sube la UIT. En un auto particular también conviene llevarlo.",
+          "respuesta": "Sí, en el transporte público, interprovincial, de carga y de materiales peligrosos. No llevarlo se multa con 0.05 de la UIT: S/ 275 en 2026. En un auto particular también conviene llevarlo.",
           "dato": "Sí",
           "dato_texto": "en transporte público y de carga",
-          "norma": "Sutran, infracción S2a (nota del 25/10/2023)",
+          "norma": "Reglamento de transporte, infracción S.2.a",
           "imagen": "/images/uploads/ref/lugar-vehiculo.jpg",
           "imagen_alt": "Furgoneta blanca estacionada en la calle",
           "imagen_referencia": true

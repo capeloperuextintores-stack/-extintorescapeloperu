@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/proceso-inspeccion.jpg",
+  "imagen_alt": "Técnico con una tabla de apuntes revisa un extintor colgado en un pasillo",
+  "imagen_referencia": true,
+  "titulo": "Multas de la municipalidad por extintores",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Derecha",
+  "tema": "Normas",
+  "destacado": true,
+  "resumen": "Cuánto es la multa por no tener extintor o tenerlo vencido, qué más se sanciona y cómo evitar la clausura de su local.",
+  "puntos": [
+    "Cada municipalidad fija sus montos",
+    "En Lima: S/ 1,375 por extintor vencido",
+    "También pueden clausurar el local"
+  ],
+  "cuerpo": "Cada municipalidad tiene su propia tabla de multas, en porcentaje de la UIT. En 2026 la UIT es de S/ 5,500. Además de la multa, pueden cerrarle el local hasta que corrija la falta.\n\n## Cuánto cobra la Municipalidad de Lima\n\nEstos son los montos de la tabla de la Municipalidad Metropolitana de Lima:\n\n| Falta | Multa |\n|---|---|\n| No tener extintor o no mostrarlo en la inspección | S/ 1,375 (0.25 UIT) |\n| Tenerlo vencido, sin señal, inoperativo, o tener menos de los necesarios | S/ 1,375 (0.25 UIT) |\n| Obstruir los extintores o gabinetes contra incendio | S/ 5,500 (1 UIT) |\n| Luces de emergencia que no funcionan o mal ubicadas | S/ 1,375 (0.25 UIT) |\n| No usar las señales de seguridad normadas | S/ 5,500 (1 UIT) |\n| Salidas de emergencia bloqueadas | S/ 5,500 (1 UIT) |\n| No tener certificado ITSE vigente | S/ 11,000 (2 UIT) |\n| No tener botiquín, o tenerlo incompleto | S/ 275 (0.05 UIT) |\n\nEn las siete primeras, la tabla ordena también la clausura hasta que corrija la falta.\n\n## ¿Y en otros distritos?\n\nLos montos cambian. Por ejemplo, la tabla de Independencia publicada en 2015 fija 20% de la UIT por no tener extintor, tenerlo vencido o no tener la tarjeta al día, y también la clausura temporal.\n\n> **Atención:** las tablas se actualizan. Confirme el monto vigente en la municipalidad de su distrito.\n\n## Qué hacer si ya lo observaron\n\n1. Lea en el acta qué falta le anotaron y qué plazo tiene.\n2. Corrija el problema y guarde el certificado y la factura del servicio.\n3. Tome fotos del extintor con su señal y su tarjeta.\n4. Presente todo en la municipalidad dentro del plazo.\n\n## Cómo evitar la multa\n\n- Anote la fecha de vencimiento de cada extintor y pida el servicio antes.\n- Mire la aguja y el precinto una vez al mes.\n- Deje libre el acceso: sin cajas ni muebles delante.\n- Ponga la señal encima de cada extintor.\n- Tenga a la mano la tarjeta y la constancia.\n\nPara vehículos las multas son otras. Vea [Extintor para auto, taxi y carga](/blog/extintor-para-auto-taxi-y-carga/).\n\n## Fuentes\n\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf), códigos 05-0105 a 05-0125.\n- [Municipalidad de Independencia: cuadro de sanciones, Ordenanza 331-2015](https://www.muniindependencia.gob.pe/data_files/cuis2015.pdf), código 03-110.",
+  "productos_titulo": "Para dejar su local en orden",
+  "productos": [
+    "pqs-abc-6-kg",
+    "senales-contra-incendio",
+    "luces-de-emergencia",
+    "botiquin-30x40"
+  ],
+  "cierre_titulo": "¿Se le vence el extintor?",
+  "cierre_texto": "Le dejamos extintores en préstamo mientras hacemos el servicio, para que su local no se quede sin protección.",
+  "cierre_boton": "Ver el servicio de recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "borrador": false
+}

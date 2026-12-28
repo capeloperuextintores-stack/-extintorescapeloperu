@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+  "imagen_alt": "Grupo de trabajadores escucha a un instructor en una práctica con extintores",
+  "imagen_referencia": true,
+  "titulo": "Brigada de emergencia: cómo formarla",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Prevención",
+  "resumen": "Qué es una brigada de emergencia, qué hace cada grupo y cómo formarla en su empresa, aunque tenga poco personal.",
+  "puntos": [
+    "Tres grupos: fuego, salida y auxilio",
+    "Un reemplazo por cada turno",
+    "Practiquen con simulacros"
+  ],
+  "cuerpo": "La brigada es el grupo de trabajadores que sabe qué hacer mientras llega la ayuda. No reemplaza a los bomberos: gana los primeros minutos.\n\n## Qué hace cada grupo\n\n| Brigada | Su tarea |\n|---|---|\n| Contra incendios | Revisa los extintores y ataca el fuego cuando recién empieza |\n| Evacuación | Abre las salidas, guía a la gente y la cuenta afuera |\n| Primeros auxilios | Atiende a los heridos hasta que llegue el SAMU |\n\nUna persona dirige a todos y otra llama a emergencias.\n\n## ¿Es obligatoria?\n\nEl reglamento de seguridad y salud en el trabajo pide que la empresa prepare a su personal en primeros auxilios, extinción de incendios y evacuación. En locales de riesgo alto o muy alto, el plan de seguridad de la ITSE debe incluir las brigadas y sus capacitaciones.\n\n## Si tiene poco personal\n\nCon cinco personas también se puede. Reparta las tareas, no los títulos:\n\n1. Quién llama al **116** y al **106**.\n2. Quién usa el extintor.\n3. Quién corta la luz y el gas.\n4. Quién guía a los clientes hacia afuera.\n5. Quién lleva el botiquín y cuenta a la gente.\n\n> **Consejo:** nombre un reemplazo para cada tarea. La emergencia puede ocurrir en vacaciones o en otro turno.\n\n## Cómo formarla\n\n1. Busque voluntarios tranquilos, que conozcan el local y estén en todos los turnos.\n2. Asigne tareas por escrito.\n3. Capacítelos con práctica real, no solo con una charla.\n4. Entrégueles un chaleco o distintivo.\n5. Publique sus nombres en un lugar visible.\n6. Hagan simulacros y anoten qué falló.\n\n## Antes, durante y después\n\n- **Antes:** revisan extintores, salidas, luces y botiquín cada mes.\n- **Durante:** dan la alarma, evacuan y actúan solo si es seguro.\n- **Después:** cuentan a la gente, informan a los bomberos y no dejan entrar a nadie.\n\n> **Peligro:** un brigadista no es un bombero. Si el fuego crece, hay mucho humo o no tiene salida a su espalda, debe irse.\n\n## Siga con\n\n- [Cómo preparar la evacuación](/blog/plan-de-evacuacion-para-su-local/).\n- [Qué debe enseñar un buen curso](/blog/capacitacion-en-extintores-para-empresas/).\n\n## Fuentes\n\n- [Ministerio de Cultura: guía de planes de seguridad y brigadas](https://transparencia.cultura.gob.pe/sites/default/files/transparencia/2022/06/resoluciones-secretaria-general/rsg091-2022-sg-mcanexo.pdf).\n- [Ley 29783 y su reglamento, El Peruano](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=38), artículo 83 del reglamento.\n- [Municipalidad de Lima: requisitos para la ITSE](https://www.munlima.gob.pe/images/Recomendaciones_generales_-_ITSE_-_Requisitos_para_Inspecciones_T%C3%A9cnicas.pdf).",
+  "productos_titulo": "Equipo para la brigada",
+  "productos": [
+    "pqs-abc-6-kg",
+    "botiquin-maletin-horizontal",
+    "camilla-rigida",
+    "luces-de-emergencia"
+  ],
+  "cierre_titulo": "Capacite a su brigada",
+  "cierre_texto": "Teoría y práctica con fuego, a cargo de personal del Cuerpo de Bomberos.",
+  "cierre_boton": "Ver la capacitación",
+  "cierre_enlace": "/servicios/uso-y-manejo-de-extintores/",
+  "destacado": false,
+  "borrador": false
+}

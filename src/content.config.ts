@@ -426,7 +426,7 @@ const blog = defineCollection({
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
-      tema: opc(z.enum(['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas'])),
+      tema: opc(z.enum(['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas', 'Prevención'])),
       actualizado: opc(z.coerce.date()),
       // Para la sección del blog en el inicio.
       destacado: z.boolean().optional(),

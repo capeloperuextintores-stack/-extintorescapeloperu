@@ -1,0 +1,21 @@
+{
+  "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+  "imagen_alt": "Técnico anota los datos de un extintor dentro de una cabina de prueba",
+  "imagen_referencia": true,
+  "titulo": "Prueba hidrostática: qué es y cuándo toca",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Izquierda",
+  "tema": "Mantenimiento",
+  "resumen": "Qué es la prueba hidrostática de un extintor, cada cuántos años se hace, cómo se realiza y qué pasa si el cilindro no la aprueba.",
+  "puntos": [
+    "Prueba si el cilindro resiste la presión",
+    "Toca cada 5 años como máximo",
+    "Si no la pasa, no se recarga"
+  ],
+  "cuerpo": "La prueba hidrostática comprueba si el cilindro todavía resiste la presión. Se hace con agua, no con el agente del extintor. No reemplaza a la recarga ni al mantenimiento anual.\n\n## Cada cuánto se hace\n\nEn el Perú, cada 5 años como máximo, según la NTP 350.043-1. Si ya pasó el plazo, el extintor no se recarga hasta hacer la prueba.\n\n> **Atención:** quizá haya leído que los de polvo la necesitan cada 12 años. Ese plazo es de la NFPA 10, una norma de Estados Unidos.\n\n## Por qué es importante\n\nEl cilindro guarda presión todos los días. Con los años, el óxido y los golpes lo debilitan, y a veces no se nota por fuera. Un cilindro débil puede romperse al presurizarlo o al usarlo.\n\n## Cómo se hace\n\n1. Se vacía el extintor y se le quita la presión.\n2. Se desmonta la válvula y se revisa el cilindro por dentro y por fuera.\n3. Se llena de agua y se conecta al equipo de prueba.\n4. Se sube la presión hasta el valor que corresponde a ese cilindro y se mantiene un tiempo.\n5. Se mira si hay fugas o deformaciones.\n6. Se seca bien por dentro, antes de poner el agente.\n7. Se anota la fecha en la etiqueta y en el certificado.\n\nLa manguera también se prueba.\n\n> **Peligro:** esta prueba solo se hace en un taller, con equipo y protección. Nunca la intente con aire comprimido.\n\n## Cómo saber si a su extintor le toca\n\nBusque en la etiqueta o en el cilindro la fecha de la última prueba. Si no la encuentra, mire el año de fabricación:\n\n- **Menos de 5 años:** todavía no le toca.\n- **Más de 5 años y sin fecha de prueba:** pídala con la próxima recarga.\n- **20 años o más:** se da de baja.\n\n## ¿Y si no la aprueba?\n\nEl cilindro se retira y no se vuelve a llenar. No acepte que lo parchen, lo suelden o lo pinten para seguir usándolo.\n\n## Qué pedir después de la prueba\n\n- La fecha marcada en el extintor.\n- El certificado, con el número de serie.\n- La fecha en que toca la siguiente.\n\n## Fuentes\n\n- NTP 350.043-1: numerales 10.3.1 y 10.3.6, y Anexo B.\n- [Electro Puno: bases del servicio de recarga y mantenimiento](https://cdn.www.gob.pe/uploads/document/file/9474760/7757148-1-servicio-de-recarga-y-mantenimiento-de-extintores-de-electro-puno-s-a-a-v3-r.pdf).\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).",
+  "cierre_titulo": "¿No sabe si le toca la prueba?",
+  "cierre_texto": "Envíenos una foto de la etiqueta y del año del cilindro. Se lo decimos.",
+  "cierre_boton": "Ver el servicio de recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "borrador": false
+}

@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/blog-botiquin.jpg",
+  "imagen_alt": "Botiquines metálicos blancos de cuatro tamaños",
+  "imagen_referencia": true,
+  "titulo": "Botiquín para su negocio: qué debe tener",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Normas",
+  "resumen": "La ley pide un botiquín en todo negocio que atiende público. Vea qué poner, dónde colocarlo y cada cuánto revisarlo.",
+  "puntos": [
+    "Obligatorio si atiende público",
+    "Revise los vencimientos",
+    "A la mano y sin llave"
+  ],
+  "cuerpo": "Una bodega, un restaurante o una ferretería: si entra público, debe tener un botiquín. Lo dice la Ley 30200.\n\n## Qué pide la ley\n\n| Negocio | Qué debe tener |\n|---|---|\n| Local abierto al público | Un botiquín de primeros auxilios |\n| Centro comercial | Botiquín y, además, un espacio para atender, equipo y personal capacitado |\n\n## Qué poner adentro\n\nNo encontramos una lista nacional única para todos los negocios. Esta se basa en la que usa la Municipalidad de Lima en su tabla de infracciones:\n\n- **Para limpiar:** alcohol, agua oxigenada, jabón antiséptico y algodón.\n- **Para cubrir heridas:** gasas, apósitos, esparadrapo, curitas y venda elástica.\n- **Para protegerse:** guantes y mascarillas.\n- **Para controlar:** termómetro.\n- **Para personal entrenado:** equipo para RCP.\n\n> **Atención:** no regale pastillas a los clientes, ni siquiera para el dolor. Pueden tener alergias o tomar otro medicamento.\n\n## Qué tamaño elegir\n\nDepende de cuántas personas hay y de los riesgos. Un local pequeño se arregla con una caja de pared; un taller o una obra necesita más material. Si se mueve entre varios lugares, conviene un maletín.\n\n## Dónde colocarlo\n\n- A la vista y con su señal verde.\n- Al alcance de la mano y sin candado.\n- Lejos del calor y la humedad: ni en el baño ni sobre la cocina.\n- Con los teléfonos de emergencia pegados: **106** SAMU, **116** Bomberos y **117** EsSalud.\n\n## Revíselo cada mes\n\n1. Mire las fechas de vencimiento.\n2. Reponga lo que se usó.\n3. Cambie los paquetes abiertos o mojados.\n4. Anote la fecha y quién lo revisó.\n\n## Tenerlo no basta\n\nAlguien debe saber usarlo. Empiece por [qué hacer en una emergencia](/blog/primeros-auxilios-que-hacer-en-una-emergencia/) y capacite a su personal.\n\n## ¿Hay multa?\n\nEn Lima, no tener botiquín o tenerlo incompleto cuesta 0.05 UIT: S/ 275 en 2026.\n\n## Fuentes\n\n- Ley 30200, artículos 3 y 4.\n- [D.S. 004-2026-SA, cambio al reglamento de la Ley 30200](https://edicioneslegales.com.pe/wp-content/uploads/2026/04/004-2026-SA.pdf).\n- [Municipalidad de Lima: cuadro de infracciones y sanciones, Ordenanza 2200](https://www.munlima.gob.pe/wp-content/uploads/2023/02/Cuadro-de-Infracciones-y-Sanciones-Administrativos-%E2%80%93-CISA.pdf), código 05-0125.",
+  "productos_titulo": "Botiquines",
+  "productos": [
+    "botiquin-20x30",
+    "botiquin-30x40",
+    "botiquin-maletin-horizontal",
+    "camilla-rigida"
+  ],
+  "cierre_titulo": "¿Su personal sabe qué hacer?",
+  "cierre_texto": "Damos cursos de primeros auxilios con práctica para empresas.",
+  "cierre_boton": "Ver el curso",
+  "cierre_enlace": "/servicios/primeros-auxilios/",
+  "destacado": false,
+  "borrador": false
+}

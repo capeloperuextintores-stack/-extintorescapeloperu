@@ -1,0 +1,28 @@
+{
+  "imagen": "/images/uploads/heroe-capacitacion-polvo.jpg",
+  "imagen_alt": "Tres personas en una práctica descargan un extintor de polvo al aire libre",
+  "imagen_referencia": true,
+  "titulo": "Qué hacer después de usar un extintor",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Derecha",
+  "tema": "Uso del extintor",
+  "resumen": "El fuego se apagó, ¿y ahora? Cómo evitar que vuelva, limpiar el polvo sin dañar sus equipos y dejar listo el extintor.",
+  "puntos": [
+    "Vigile que el fuego no vuelva",
+    "Limpie con mascarilla y guantes",
+    "Recargue aunque sobre polvo"
+  ],
+  "cuerpo": "Apagar el fuego no es el final. Un material caliente puede volver a prenderse, y el polvo hay que limpiarlo con cuidado.\n\n## En los primeros minutos\n\n1. Aléjese sin darle la espalda al fuego.\n2. Llame al **116** aunque parezca apagado, si hubo humo, daños o tiene dudas.\n3. Ventile y espere afuera hasta que el polvo baje.\n4. No conecte la luz ni los equipos afectados hasta que los vea un electricista.\n\n> **Peligro:** si alguien tose sin parar, respira mal o se siente mareado, sáquelo al aire libre y llame al 106.\n\n## Cómo limpiar el polvo ABC\n\nEl polvo irrita los ojos y la garganta, y un poco la piel.\n\n1. Póngase mascarilla, lentes y guantes.\n2. Corte la corriente de la zona.\n3. Junte el polvo con una aspiradora o un trapeador húmedo. Barrer en seco lo levanta otra vez.\n4. Métalo en una bolsa cerrada.\n5. Pase un paño húmedo y seque bien.\n6. Lávese las manos.\n\n> **Atención:** no lo eche al desagüe. En computadoras, tableros y motores no use agua: llame a un técnico. Mientras más tiempo quede el polvo, más daño puede hacer.\n\n## ¿Y si cayó en la comida?\n\nBote los alimentos que estaban descubiertos y lave los utensilios con agua y jabón.\n\n## ¿Y si usé CO2?\n\nNo deja nada que limpiar. Solo ventile muy bien antes de volver a entrar, porque el gas reduce el oxígeno.\n\n## El extintor ya no sirve hasta recargarlo\n\nAunque lo haya usado un segundo, debe [recargarlo](/blog/que-incluye-la-recarga-de-un-extintor/). Puede perder la presión que le queda. No lo cuelgue otra vez en su lugar: alguien podría confiar en él.\n\n## Guarde pruebas\n\nTome fotos antes de limpiar y guarde la factura de la recarga. Le servirán para su seguro y para explicar a la municipalidad qué pasó.\n\n## Fuentes\n\n- [Hoja de seguridad del polvo químico seco ABC, Buckeye](http://www.abrasilsa.com/ABC_Spanish_MSDS.pdf).\n- [NFPA: guía de extintores portátiles](https://www.nfpa.org/es/education-and-research/fire-protection-systems/comprehensive-guide-to-portable-fire-extinguishers).\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga.",
+  "productos_titulo": "Mientras lo recarga",
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "halotron"
+  ],
+  "cierre_titulo": "¿Usó su extintor?",
+  "cierre_texto": "Lo recogemos, le dejamos uno en préstamo y se lo devolvemos recargado.",
+  "cierre_boton": "Pedir la recarga",
+  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "destacado": false,
+  "borrador": false
+}

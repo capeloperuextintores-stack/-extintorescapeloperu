@@ -1,0 +1,29 @@
+{
+  "imagen": "/images/uploads/ref/lugar-oficina.jpg",
+  "imagen_alt": "Interior de una oficina con escritorios",
+  "imagen_referencia": true,
+  "titulo": "Cuántos extintores necesita su local",
+  "fecha": "2026-12-27",
+  "imagen_foco": "Centro",
+  "tema": "Cómo elegir",
+  "resumen": "No hay un número fijo por local. Aprenda a calcular cuántos extintores necesita según lo que hay que caminar y lo que se puede quemar.",
+  "puntos": [
+    "Se llega a uno en 22.9 m o menos",
+    "La distancia se mide caminando",
+    "Con combustibles van más cerca"
+  ],
+  "cuerpo": "No existe un número igual para todos los locales. La norma no pregunta cuántos tiene, sino cuánto hay que caminar para llegar a uno.\n\n## La regla de la distancia\n\n| Qué se puede quemar | Máximo que se camina |\n|---|---|\n| Papel, tela, madera, cartón (clase A) | 22.9 m |\n| Líquidos inflamables, como gasolina o solventes (clase B) | 9 o 15 m, según el riesgo y el extintor |\n\n> **Atención:** se mide el camino que hace una persona, rodeando muebles, estantes y paredes. No es la línea recta del plano.\n\n## Cómo calcularlo en su local\n\n1. Dibuje un croquis con las paredes, los muebles grandes y las salidas.\n2. Marque los puntos de riesgo: tablero eléctrico, cocina, depósito y equipos.\n3. Ubique un extintor cerca de una salida y en el camino hacia ella.\n4. Camine desde el punto más lejano hasta ese extintor y mida.\n5. Si pasa de la distancia, agregue otro y vuelva a medir.\n6. Haga lo mismo en cada piso.\n\n## Qué más cambia la cantidad\n\n- **El área:** un ambiente grande necesita más extintores o de mayor capacidad.\n- **El riesgo:** no es igual una oficina que un depósito de pinturas.\n- **Los riesgos especiales:** una freidora necesita un extintor de clase K, aunque ya tenga uno de polvo cerca.\n- **Las divisiones:** una pared o una puerta cerrada alarga el camino.\n\n## Un ejemplo\n\nUna tienda de un solo ambiente, donde desde cualquier punto se llega al extintor en 15 m, cumple la distancia con uno. Si detrás hay un almacén con puerta y el recorrido sube a 28 m, ya necesita otro en el almacén.\n\nEs solo un ejemplo de la distancia. El tamaño y el tipo se definen viendo el local.\n\n## ¿Es obligatorio?\n\nSí, en toda edificación, salvo la vivienda unifamiliar. En casa no lo exigen, pero un extintor pequeño ayuda a controlar un fuego que recién empieza.\n\nCuando sepa cuántos necesita, vea [dónde colocarlos](/blog/donde-colocar-los-extintores/) y [qué tipo elegir para tienda, oficina o almacén](/blog/extintores-para-tienda-oficina-y-almacen/).\n\n## Fuentes\n\n- NTP 350.043-1, extintores portátiles: selección, distribución, inspección, mantenimiento y recarga, tablas 1 y 3.\n- [Norma A.130 del Reglamento Nacional de Edificaciones](https://limacap.org/normatividad-2019/deportes/2012_11.09_A.130%20REQUISITOS%20DE%20SEGURIDAD%20DS%20N%C2%B0%20017-2012.pdf), artículos 163 y 165.",
+  "productos_titulo": "Los más usados en locales",
+  "productos": [
+    "pqs-abc-6-kg",
+    "co2-bc-5-kg",
+    "acetato-amerex-6-l",
+    "senales-contra-incendio"
+  ],
+  "cierre_titulo": "¿No sabe cuántos necesita?",
+  "cierre_texto": "Le hacemos una visita técnica sin costo y le decimos cuántos y dónde van.",
+  "cierre_boton": "Agendar una visita",
+  "cierre_enlace": "/contacto/",
+  "destacado": false,
+  "borrador": false
+}
