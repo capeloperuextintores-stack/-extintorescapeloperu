@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca } from './blog.ts';
+import { conPortada, indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca, tituloPagina } from './blog.ts';
 
 test('publicado: oculta borradores y fechas futuras, con la hora de Lima', () => {
   const fecha = new Date('2026-12-15');
@@ -47,9 +47,23 @@ test('paraPortada: importantes primero, luego recientes, y no cambia la lista or
   assert.equal(paraPortada(lista, 9).length, 3);
 });
 
-test('relacionadas: mismo tema primero, sin repetir la propia', () => {
-  const p = (id: string, dia: string, tema?: string) => ({ id, data: { fecha: new Date(dia), tema } });
-  const lista = [p('a', '2026-01-01', 'Uso'), p('b', '2026-04-01', 'Otro'), p('c', '2026-02-01', 'Uso'), p('d', '2026-03-01')];
-  assert.deepEqual(relacionadas(lista[0], lista, 3).map((x) => x.id), ['c', 'b', 'd']);
-  assert.deepEqual(relacionadas(lista[3], lista, 2).map((x) => x.id), ['b', 'c']); // sin tema: las recientes
+test('relacionadas: siguen las del mismo tema y todas salen en alguna', () => {
+  const p = (id: string, tema?: string) => ({ id, data: { tema } });
+  const lista = [p('a', 'Uso'), p('b', 'Otro'), p('c', 'Uso'), p('d'), p('e', 'Uso')];
+  const de = (i: number, n: number) => relacionadas(lista[i], lista, n).map((x) => x.id);
+  assert.deepEqual(de(0, 3), ['c', 'e', 'b']);
+  assert.deepEqual(de(2, 2), ['e', 'a']);
+  assert.deepEqual(de(3, 2), ['e', 'a']); // sin tema: las que siguen
+  assert.deepEqual([...new Set(lista.flatMap((_, i) => de(i, 3)))].sort(), ['a', 'b', 'c', 'd', 'e']);
+});
+
+test('conPortada: en el orden elegido, sin repetir ni inventar', () => {
+  const lista = ['a', 'b', 'c'].map((id) => ({ id }));
+  assert.deepEqual(conPortada(lista, ['c', 'x', 'c', 'a']).map((x) => x.id), ['c', 'a', 'b']);
+});
+
+test('tituloPagina: cabe en Google', () => {
+  assert.equal(tituloPagina('Corto', 'Extintores Capelo Perú'), 'Corto | Extintores Capelo Perú');
+  assert.equal(tituloPagina('x'.repeat(44), 'Extintores Capelo Perú'), `${'x'.repeat(44)} | Capelo Perú`);
+  assert.equal(tituloPagina('x'.repeat(57), 'Extintores Capelo Perú'), 'x'.repeat(57));
 });

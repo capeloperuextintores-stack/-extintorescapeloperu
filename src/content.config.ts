@@ -2,7 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { idYouTube } from './lib/youtube.ts';
-import { tieneMarca } from './lib/blog.ts';
+import { TEMAS, tieneMarca } from './lib/blog.ts';
 
 const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
@@ -415,6 +415,27 @@ const distribuidores = defineCollection({
     .superRefine(conAlt),
 });
 
+const paginaBlog = defineCollection({
+  loader: paginaUnica('blog.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    titulo: z.string(),
+    entradilla: z.string(),
+    // Las tres del comienzo, en orden.
+    portada: z.array(reference('blog')).max(3).default([]),
+    busquedas: z.array(z.string().max(24)).max(6).default([]),
+    accesos_titulo: opc(z.string()),
+    accesos: z.array(z.object({ icono: z.enum(['clipboard-check', 'clock', 'cart', 'heart-pulse', 'flame', 'wrench', 'store', 'truck', 'graduation-cap', 'file-text']), titulo: z.string().max(40), texto: z.string().max(80), guia: reference('blog') })).max(4).default([]),
+    ruta_titulo: opc(z.string()),
+    ruta_texto: opc(z.string()),
+    ruta: z.array(reference('blog')).max(8).default([]),
+    vencimiento_titulo: opc(z.string()),
+    vencimiento_texto: opc(z.string()),
+    temas: z.array(z.object({ tema: z.enum(TEMAS), titulo: z.string(), descripcion: z.string().max(160) })).default([]),
+  }),
+});
+
 const blog = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/blog' }),
   schema: z
@@ -426,7 +447,7 @@ const blog = defineCollection({
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       autor: opc(z.string()),
-      tema: opc(z.enum(['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas', 'Prevención'])),
+      tema: opc(z.enum(TEMAS)),
       actualizado: opc(z.coerce.date()),
       // Para la sección del blog en el inicio.
       destacado: z.boolean().optional(),
@@ -495,4 +516,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, blog, galeria };
+export const collections = { ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, blog, galeria };

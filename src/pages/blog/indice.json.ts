@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { publicado } from '../../lib/blog';
-import { normalizar } from '../../lib/seo';
+import { palabras, type Ficha } from '../../lib/busqueda';
 
-/** Texto de cada guía para el buscador del blog; se descarga solo al buscar. */
+/** Texto de cada guía para el buscador del blog; se descarga solo al buscar. Las fuentes no cuentan. */
 export const GET: APIRoute = async () => {
   const posts = await getCollection('blog', ({ data }) => publicado(data));
-  const texto = (s: string) => normalizar(s.replace(/\]\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}.\s-]+/gu, ' ').replace(/\s+/g, ' '));
-  return Response.json(Object.fromEntries(posts.map(({ id, data: d }) => [id, texto([d.titulo, d.tema, d.resumen, d.puntos.join(' '), d.lista.join(' '), d.cuerpo].join(' '))])));
+  const texto = (...partes: (string | undefined)[]) => palabras(partes.join(' ').replace(/\]\([^)]*\)/g, ' ')).join(' ');
+  const ficha = (d: (typeof posts)[number]['data']): Ficha => [texto(d.titulo), texto(d.tema, d.resumen, ...d.puntos), texto(...d.lista, d.cuerpo.split(/^## Fuentes/m)[0])];
+  return Response.json(Object.fromEntries(posts.map(({ id, data }) => [id, ficha(data)])));
 };

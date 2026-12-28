@@ -15,6 +15,9 @@ const fechas = new Map(
     }),
 );
 
+// La lista cambia cuando cambia una guía.
+fechas.set('/blog/', [...fechas.values()].sort().at(-1));
+
 export default defineConfig({
   site: 'https://www.extintorescapeloperu.com.pe',
   trailingSlash: 'always',

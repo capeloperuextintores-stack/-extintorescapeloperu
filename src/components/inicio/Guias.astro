@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import TituloFuego from './TituloFuego.astro';
-import { ancla, minutosLectura, paraPortada, publicado, estiloFoco } from '../../lib/blog';
+import { minutosLectura, paraPortada, publicado, estiloFoco, rutaTema } from '../../lib/blog';
 
 interface Props {
   titulo: string;
@@ -77,7 +77,7 @@ const temas = [...cuenta];
             <ul role="list" aria-label="Temas del blog" class="flex flex-wrap justify-center gap-2">
               {temas.map(([t, n]) => (
                 <li>
-                  <a href={`/blog/?tema=${ancla(t)}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-noche">
+                  <a href={rutaTema(t)} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-noche">
                     {t}
                     <span class="cifras opacity-80">{n}</span>
                   </a>

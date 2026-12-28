@@ -1,23 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntries, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MigasDePan from '../components/MigasDePan.astro';
 import Icono from '../components/Icono.astro';
-import TarjetaGuia from '../components/TarjetaGuia.astro';
-import { ancla, publicado } from '../lib/blog';
+import ListaGuias from '../components/ListaGuias.astro';
+import AvisoVencimiento from '../components/AvisoVencimiento.astro';
+import { conPortada, paraPortada, publicado, recientes, tituloPagina } from '../lib/blog';
 import { jsonLd } from '../lib/seo';
-import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
+import { obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();
-const posts = (await getCollection('blog', ({ data }) => publicado(data))).sort(
-  // Con la misma fecha, primero los marcados como importantes.
-  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || Number(!!b.data.destacado) - Number(!!a.data.destacado),
-);
-const [reciente] = posts;
+const pagina = (await getEntry('paginaBlog', 'blog'))!.data;
+const todas = recientes(await getCollection('blog', ({ data }) => publicado(data)));
+// Si faltan elegidas en el panel, completan las importantes.
+const posts = conPortada(todas, [...pagina.portada.map((g) => g.id), ...paraPortada(todas, 3).map((g) => g.id)].slice(0, Math.max(3, pagina.portada.length)));
+const porId = new Map(todas.map((p) => [p.id, p]));
+// Una guía retirada o en borrador no deja un enlace roto.
+const accesos = pagina.accesos.filter((a) => porId.has(a.guia.id));
+const ruta = (await getEntries(pagina.ruta)).filter((g) => g && porId.has(g.id));
 const blogLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: `Blog de ${sitio.nombre_comercial}`,
+  description: pagina.seo_descripcion,
   url: new URL('/blog/', Astro.site).href,
   inLanguage: 'es-PE',
   blogPost: posts.map(({ id, data }) => ({
@@ -30,99 +35,53 @@ const blogLd = {
     ...(data.imagen && { image: new URL(data.imagen, Astro.site).href }),
   })),
 };
-/** Guías por página, además de las tres de la portada: doce llenan filas de dos y de tres. */
-const porPagina = 12;
-const boton =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-borde-campo bg-superficie px-3 font-semibold tabular-nums transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white';
-const temas = [...new Set(posts.flatMap((p) => p.data.tema ?? []))];
-const chip =
-  'inline-flex min-h-11 cursor-pointer items-center rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors duration-200 hover:border-marca peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
 ---
 
-<Base titulo={`Blog | ${sitio.nombre_comercial}`} descripcion="Guías breves sobre extintores: clases de fuego, mantenimiento, recarga y cómo usarlos." imagen={reciente?.data.imagen} imagenAlt={reciente?.data.imagen_alt}>
-  <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }]} />
-  <h1 class="tipo-titulo mt-4 text-marca">Blog</h1>
-  <p class="tipo-entradilla mt-3">Guías breves para elegir, mantener y usar bien un extintor.</p>
+<Base titulo={tituloPagina(pagina.seo_titulo, sitio.nombre_comercial, 65)} descripcion={pagina.seo_descripcion} imagen={posts[0]?.data.imagen} imagenAlt={posts[0]?.data.imagen_alt}>
+  <div class="-mt-10"><MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }]} /></div>
+  <h1 class="titulo-blog mt-1 text-marca sm:mt-2">{pagina.titulo}</h1>
+  <p class="tipo-entradilla mt-2">{pagina.entradilla}</p>
 
-  {
-    !reciente ? (
-      <p class="mt-10">Pronto publicaremos guías sobre extintores.</p>
-    ) : (
-      <div data-lista={porPagina} class="scroll-mt-24">
-        <div data-filtro class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <form role="search" class="w-full sm:w-80">
-            <label class="relative block">
-              <span class="sr-only">Buscar en el blog</span>
-              <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
-              <input type="search" autocomplete="off" enterkeyhint="search" placeholder="Buscar una guía" class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie pr-3 pl-11 placeholder:text-tinta-suave" />
-            </label>
-          </form>
-          {temas.length > 1 && (
-            <fieldset data-temas class="min-w-0">
-              <legend class="sr-only">Filtrar por tema</legend>
-              <div class="flex flex-wrap gap-2">
-                {['', ...temas].map((t) => (
-                  <label class="relative">
-                    <input type="radio" name="tema" value={t && ancla(t)} checked={!t} class="peer sr-only" />
-                    <span class={chip}>{t || 'Todas'}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
-        </div>
-        <p data-conteo tabindex="-1" aria-live="polite" class="cifras mt-5 text-tinta-suave focus:outline-none">
-          {posts.length === 1 ? '1 guía' : `${posts.length} guías`}
-        </p>
-        <div data-vacio hidden class="mt-5 rounded-lg border border-linea bg-superficie p-6">
-          <p data-vacio-texto class="tipo-tarjeta text-tinta" />
-          <p class="mt-1 text-tinta-suave">Pruebe con otra palabra o pregúntenos directamente.</p>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <button type="button" data-ver-todas class="inline-flex min-h-12 cursor-pointer items-center rounded-full bg-marca px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca-oscuro">Ver todas las guías</button>
-            <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola')} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo px-6 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
-              <Icono name="whatsapp" class="size-5" />
-              Preguntar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+  {posts.length === 0 ? <p class="mt-10">Pronto publicaremos guías sobre extintores.</p> : <ListaGuias {posts} {todas} busquedas={pagina.busquedas} />}
+
+  {accesos.length > 0 && (
+    <section aria-labelledby="titulo-accesos" class="mt-14">
+      <h2 id="titulo-accesos" class="titulo-guia text-noche">{pagina.accesos_titulo ?? '¿Qué necesita resolver?'}</h2>
+      <ul role="list" class="mt-4 grid border-t border-linea sm:grid-cols-2 sm:gap-x-10">
+        {accesos.map((a) => (
+          <li class="border-b border-linea">
+            <a href={`/blog/${a.guia.id}/`} class="group flex h-full items-center gap-4 py-4">
+              <Icono name={a.icono} class="size-7 shrink-0 text-accion" />
+              <span class="min-w-0 flex-1">
+                <span class="tipo-tarjeta block text-tinta group-hover:text-marca">{a.titulo}</span>
+                <span class="mt-0.5 block text-tinta-suave">{a.texto}</span>
+              </span>
+              <Icono name="arrow-right" class="size-5 shrink-0 text-marca transition-transform duration-200 group-hover:translate-x-1" />
             </a>
-          </div>
-        </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
-        <ul role="list" data-portada={posts.length >= 3 ? '' : undefined} class="group/lista mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
-          {posts.map((p, i) => (
-            <li
-              data-guia={p.id}
-              data-tema={ancla(p.data.tema ?? '')}
-              data-extra={i >= porPagina + 3 ? '' : undefined}
-              class:list={[
-                'lg:col-span-4',
-                i === 0 && 'group-data-portada/lista:sm:col-span-2 lg:group-data-portada/lista:col-span-7 lg:group-data-portada/lista:row-span-2',
-                (i === 1 || i === 2) && 'lg:group-data-portada/lista:col-span-5',
-              ]}
-            >
-              <TarjetaGuia post={p} puesto={i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} />
+  <div class="mt-14 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+    {ruta.length > 1 && (
+      <section aria-labelledby="titulo-ruta">
+        <h2 id="titulo-ruta" class="titulo-guia text-noche">{pagina.ruta_titulo ?? 'Lea en este orden'}</h2>
+        {pagina.ruta_texto && <p class="mt-2 max-w-[52ch] text-tinta-suave">{pagina.ruta_texto}</p>}
+        <ol role="list" class="mt-3">
+          {ruta.map((g, i) => (
+            <li>
+              <a href={`/blog/${g.id}/`} class="group flex min-h-12 items-center gap-4 py-1.5 font-semibold text-tinta hover:text-marca">
+                <span aria-hidden="true" class="cifras grid size-8 shrink-0 place-items-center rounded-full bg-marca text-white">{i + 1}</span>
+                <span class="underline-offset-4 group-hover:underline">{g.data.titulo}</span>
+              </a>
             </li>
           ))}
-        </ul>
-
-        <nav data-paginas data-boton={boton} hidden aria-label="Páginas del blog" class="mt-10 flex flex-wrap items-center justify-center gap-2">
-          <a data-anterior href="/blog/" class={boton} aria-label="Página anterior"><Icono name="chevron-left" class="size-5" /></a>
-          <ul role="list" class="flex flex-wrap items-center gap-2" />
-          <a data-siguiente href="/blog/" class={boton} aria-label="Página siguiente"><Icono name="chevron-right" class="size-5" /></a>
-        </nav>
-      </div>
-    )
-  }
+        </ol>
+      </section>
+    )}
+    {pagina.vencimiento_titulo && <AvisoVencimiento titulo={pagina.vencimiento_titulo} texto={pagina.vencimiento_texto} />}
+  </div>
   <script type="application/ld+json" is:inline set:html={jsonLd(blogLd)} />
 </Base>
-
-<style>
-  /* Antes de que cargue el código, solo la primera página: así la lista no se encoge a la vista. */
-  @media (scripting: enabled) {
-    [data-lista]:not([data-lista-js]) [data-extra] {
-      display: none;
-    }
-  }
-</style>
-
-<script>
-  import '../scripts/blog.ts';
-</script>

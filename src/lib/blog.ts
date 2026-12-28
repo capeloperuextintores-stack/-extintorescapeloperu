@@ -29,7 +29,7 @@ export function partirCuerpo(cuerpo: string, bloques: Marca[]): ({ texto: string
 /** Minutos de lectura, a 200 palabras por minuto. */
 export const minutosLectura = (cuerpo: string) => Math.max(1, Math.round(cuerpo.split(/\s+/).filter(Boolean).length / 200));
 
-/** «Cómo elegir» → «como-elegir»: ids de los subtítulos y ?tema= del blog. */
+/** «Cómo elegir» → «como-elegir»: ids de los subtítulos y dirección de cada tema. */
 export const ancla = (texto: string) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&[a-z0-9#]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -39,15 +39,30 @@ export const paraPortada = <T extends { data: { fecha: Date; destacado?: boolean
     .sort((a, b) => Number(!!b.data.destacado) - Number(!!a.data.destacado) || b.data.fecha.getTime() - a.data.fecha.getTime())
     .slice(0, n);
 
-/** Otras guías para leer después: primero las del mismo tema y luego las más recientes. */
-export const relacionadas = <T extends { id: string; data: { fecha: Date; tema?: string } }>(post: T, posts: T[], n: number): T[] =>
-  posts
-    .filter((p) => p.id !== post.id)
-    .sort((a, b) => {
-      const mismo = (p: T) => Number(!!p.data.tema && p.data.tema === post.data.tema);
-      return mismo(b) - mismo(a) || b.data.fecha.getTime() - a.data.fecha.getTime();
-    })
-    .slice(0, n);
+/** Otras guías para leer después: las que siguen en su mismo tema y, si faltan, las que siguen en la lista. Al ir en ronda, todas salen en alguna. */
+export function relacionadas<T extends { id: string; data: { tema?: string } }>(post: T, posts: T[], n: number): T[] {
+  const i = posts.findIndex((p) => p.id === post.id);
+  const ronda = [...posts.slice(i + 1), ...posts.slice(0, i)];
+  const mismo = (p: T) => !!p.data.tema && p.data.tema === post.data.tema;
+  return [...ronda.filter(mismo), ...ronda.filter((p) => !mismo(p))].slice(0, n);
+}
+
+export const TEMAS = ['Cómo elegir', 'Uso del extintor', 'Mantenimiento', 'Normas', 'Prevención'] as const;
+export const rutaTema = (tema: string) => `/blog/tema/${ancla(tema)}/`;
+
+/** De la más nueva a la más antigua; con la misma fecha, por título. */
+export const recientes = <T extends { data: { fecha: Date; titulo: string } }>(posts: T[]): T[] =>
+  [...posts].sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || a.data.titulo.localeCompare(b.data.titulo, 'es'));
+
+/** Las elegidas en el panel van primero, en su orden; un id que ya no existe se ignora. */
+export function conPortada<T extends { id: string }>(posts: T[], elegidas: string[]): T[] {
+  const primero = [...new Set(elegidas)].flatMap((id) => posts.find((p) => p.id === id) ?? []);
+  return [...primero, ...posts.filter((p) => !primero.includes(p))];
+}
+
+/** Google corta los títulos largos: el nombre de la empresa va entero, corto o no va. */
+export const tituloPagina = (titulo: string, marca: string, tope = 60): string =>
+  [marca, marca.split(' ').slice(1).join(' ')].filter(Boolean).map((m) => `${titulo} | ${m}`).find((t) => t.length <= tope) ?? titulo;
 
 /** Pone un id a cada h2 y devuelve la lista para el índice. `usados` evita repetir ids entre trozos del mismo artículo. */
 export function indexar(html: string, usados = new Set<string>()): { html: string; indice: { id: string; texto: string }[] } {

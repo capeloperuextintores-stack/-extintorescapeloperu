@@ -664,6 +664,47 @@ collections:
           - { name: imagen, label: Imagen, widget: image, required: false }
           - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
           - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - name: blog
+        label: Página del blog
+        file: src/content/paginas/blog.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - { name: entradilla, label: Texto de presentación, widget: string }
+          - { name: portada, label: Guías del comienzo, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 3, required: false, hint: "Tres, en orden: la primera sale grande" }
+          - { name: busquedas, label: Búsquedas frecuentes, label_singular: Búsqueda, widget: list, max: 6, required: false, field: { name: busqueda, label: Palabras, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] } }
+          - { name: accesos_titulo, label: Título de los accesos, widget: string, required: false }
+          - name: accesos
+            label: Accesos según lo que necesita
+            label_singular: Acceso
+            widget: list
+            max: 4
+            required: false
+            collapsed: true
+            summary: '{{titulo}}'
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [clipboard-check, clock, cart, heart-pulse, flame, wrench, store, truck, graduation-cap, file-text] }
+              - { name: titulo, label: Título, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: texto, label: Texto, widget: string, pattern: ['^.{1,80}$', 'Máximo 80 caracteres'] }
+              - { name: guia, label: Guía que abre, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+          - { name: ruta_titulo, label: Título de la ruta de lectura, widget: string, required: false }
+          - { name: ruta_texto, label: Texto de la ruta de lectura, widget: string, required: false }
+          - { name: ruta, label: Guías de la ruta, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "En el orden en que conviene leerlas" }
+          - { name: vencimiento_titulo, label: Título del aviso de vencimiento, widget: string, required: false, hint: "Si se deja vacío, el aviso no sale" }
+          - { name: vencimiento_texto, label: Texto del aviso de vencimiento, widget: string, required: false }
+          - { name: seo_titulo, label: Título para Google, widget: string }
+          - { name: seo_descripcion, label: Descripción para Google, widget: text }
+          - name: temas
+            label: Páginas de cada tema
+            label_singular: Tema
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{tema}}'
+            fields:
+              - { name: tema, label: Tema, widget: select, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas, Prevención] }
+              - { name: titulo, label: Título, widget: string }
+              - { name: descripcion, label: Descripción, widget: text, pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres'] }
 
   - name: blog
     label: Blog

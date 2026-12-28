@@ -1,65 +1,95 @@
+import { preparar, type Ficha } from '../lib/busqueda.ts';
 import { numerosPagina, paginaValida } from '../lib/paginas.ts';
-import { coincide } from '../lib/seo.ts';
 
-/** Blog: tema, búsqueda y página a la vez. La dirección guarda los tres, para volver atrás o compartir. */
+/** Blog: búsqueda y página. La dirección guarda las dos, para volver atrás o compartir. */
 const raiz = document.querySelector<HTMLElement>('[data-lista]');
 if (raiz) {
   const una = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
   const porPagina = Number(raiz.dataset.lista);
+  const enTema = raiz.hasAttribute('data-en-tema');
+  const conPortada = raiz.hasAttribute('data-con-portada');
+  const lista = una('[data-guias-lista]');
   const guias = [...raiz.querySelectorAll<HTMLElement>('[data-guia]')];
-  const opciones = [...raiz.querySelectorAll<HTMLInputElement>('[name="tema"]')];
+  const porId = new Map(guias.map((g) => [g.dataset.guia!, g]));
+  const textos = new Map([...raiz.querySelectorAll<HTMLElement>('[data-resaltar]')].map((e) => [e, e.textContent!]));
   const buscar = una<HTMLInputElement>('[type="search"]');
   const conteo = una('[data-conteo]');
   const vacio = una('[data-vacio]');
   const nav = una('[data-paginas]');
   // Hasta que llega el índice se busca en lo que muestra la tarjeta.
-  let indice: Record<string, string> = Object.fromEntries(guias.map((g) => [g.dataset.guia!, g.textContent!]));
+  let consultar = preparar(Object.fromEntries(guias.map((g) => [g.dataset.guia!, [g.querySelector('a')!.textContent!, g.textContent!, ''] satisfies Ficha])));
   let pedido: Promise<void> | undefined;
   let pagina = 1;
 
   const cargarIndice = () =>
     (pedido ??= fetch('/blog/indice.json')
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((datos) => {
-        indice = datos;
+      .then((datos: Record<string, Ficha>) => {
+        consultar = preparar(Object.fromEntries(Object.entries(datos).filter(([id]) => porId.has(id))));
         if (buscar.value.trim()) pintar();
       })
       // Sin conexión se sigue buscando en título y resumen; la próxima vez lo reintenta.
       .catch(() => (pedido = undefined)));
 
-  const tema = () => opciones.find((o) => o.checked)?.value ?? '';
   const direccion = (n: number) => {
     const url = new URL(location.href);
-    for (const [k, v] of [['tema', tema()], ['q', buscar.value.trim()], ['pagina', n > 1 ? String(n) : '']]) {
+    for (const [k, v] of [['q', buscar.value.trim()], ['pagina', n > 1 ? String(n) : '']]) {
       if (v) url.searchParams.set(k, v);
       else url.searchParams.delete(k);
     }
     return url;
   };
 
+  /** Marca en el título y el resumen las palabras encontradas. Siempre como texto: nada de lo escrito se interpreta. */
+  function resaltar(marcar?: (palabra: string) => boolean) {
+    for (const [e, texto] of textos) {
+      if (!marcar) {
+        if (e.childElementCount) e.textContent = texto;
+        continue;
+      }
+      e.replaceChildren(
+        ...texto.split(/([\p{L}\p{N}]+)/u).map((t, i) => {
+          if (i % 2 === 0 || !marcar(t)) return t;
+          const m = document.createElement('mark');
+          m.textContent = t;
+          return m;
+        }),
+      );
+    }
+  }
+
   function pintar() {
     const q = buscar.value.trim();
-    const t = tema();
-    const halladas = guias.filter((g) => (!t || g.dataset.tema === t) && (!q || coincide(indice[g.dataset.guia!] ?? '', q)));
-    // La portada (una grande y dos al lado) solo va sin filtros; sus tres guías se suman a la primera página.
-    const extra = !t && !q && guias.length >= 3 ? 3 : 0;
+    const r = q ? consultar(q) : undefined;
+    const halladas = r ? r.ids.map((id) => porId.get(id)!) : guias;
+    // La portada (una grande y dos al lado) solo va sin búsqueda; sus tres guías se suman a la primera página.
+    const extra = !q && conPortada ? 3 : 0;
     const total = Math.ceil((halladas.length - extra) / porPagina);
     pagina = paginaValida(String(pagina), total);
     const hasta = pagina * porPagina + extra;
     const visibles = new Set(halladas.slice(pagina === 1 ? 0 : hasta - porPagina, hasta));
+    // El orden de la página es el que se ve: también para el teclado y el lector de pantalla.
+    // Si ya está en orden no se toca: mover las tarjetas atrasa la primera foto.
+    const orden = [...new Set([...halladas, ...guias])];
+    if (orden.some((g, i) => lista.children[i] !== g)) lista.append(...orden);
     for (const g of guias) g.hidden = !visibles.has(g);
-    una('ul[role="list"]').toggleAttribute('data-portada', extra > 0 && pagina === 1);
+    lista.toggleAttribute('data-portada', extra > 0 && pagina === 1);
+    resaltar(r?.marcar);
     raiz!.toggleAttribute('data-lista-js', true);
 
     const n = halladas.length;
-    conteo.textContent = (n === 1 ? '1 guía' : `${n} guías`) + (total > 1 ? ` · página ${pagina} de ${total}` : '');
-    conteo.hidden = n === 0;
+    const nada = `No encontramos guías sobre «${q}»${enTema ? ' en este tema' : ''}.`;
+    // Sin resultados se lee el mismo aviso que se ve en el recuadro.
+    conteo.textContent = n ? (n === 1 ? '1 guía' : `${n} guías`) + (q ? ` sobre «${q}»` : '') + (total > 1 ? ` · página ${pagina} de ${total}` : '') : nada;
+    conteo.classList.toggle('sr-only', n === 0);
     vacio.hidden = n > 0;
-    una('[data-vacio-texto]').textContent = q ? `No encontramos guías sobre «${q}»${t ? ' en este tema' : ''}.` : 'Todavía no hay guías de este tema.';
-    const wa = una<HTMLAnchorElement>('[data-vacio] a');
+    una('[data-vacio-texto]').textContent = nada;
+    const wa = una<HTMLAnchorElement>('[data-preguntar]');
     const enlace = new URL(wa.href);
-    enlace.searchParams.set('text', q ? `Hola, busqué «${q}» en su blog y no lo encontré. ¿Me pueden ayudar?` : 'Hola, tengo una consulta sobre extintores.');
+    enlace.searchParams.set('text', `Hola, busqué «${q}» en su blog y no lo encontré. ¿Me pueden ayudar?`);
     wa.href = enlace.href.replaceAll('+', '%20'); // WhatsApp puede mostrar el «+» tal cual
+    // Al cambiar de tema se conserva lo buscado.
+    for (const a of raiz!.querySelectorAll<HTMLAnchorElement>('[data-tema], [data-todo-el-blog]')) a.search = q ? `?q=${encodeURIComponent(q)}` : '';
 
     nav.hidden = total < 2;
     nav.querySelector('ul')!.replaceChildren(
@@ -89,31 +119,46 @@ if (raiz) {
     }
   }
 
+  // Safari bloquea el historial si cambia en cada letra: la dirección se guarda al hacer una pausa o al salir del campo.
+  let espera = 0;
+  const guardar = () => {
+    clearTimeout(espera);
+    const url = direccion(pagina);
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  };
   const cambiar = () => {
     pagina = 1;
     pintar();
-    history.replaceState(null, '', direccion(1));
+    clearTimeout(espera);
+    espera = window.setTimeout(guardar, 400);
   };
-  raiz.querySelector('[data-temas]')?.addEventListener('change', cambiar);
   buscar.addEventListener('focus', cargarIndice);
   buscar.addEventListener('input', () => {
     cargarIndice();
     cambiar();
   });
+  buscar.addEventListener('blur', guardar);
   una('form').addEventListener('submit', (e) => {
     e.preventDefault();
     buscar.blur(); // cierra el teclado del celular y deja ver los resultados
   });
-  una('[data-ver-todas]').addEventListener('click', () => {
+  raiz.querySelector('[data-ver-todas]')?.addEventListener('click', () => {
     buscar.value = '';
-    if (opciones[0]) opciones[0].checked = true;
     cambiar();
     buscar.focus();
   });
-  nav.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-ir]');
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  raiz.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('[data-ir], [data-busqueda]');
+    if (!a) return;
     e.preventDefault();
+    if (a.dataset.busqueda) {
+      buscar.value = a.dataset.busqueda;
+      cargarIndice();
+      cambiar();
+      return;
+    }
+    guardar();
     pagina = Number(a.dataset.ir);
     history.pushState(null, '', direccion(pagina));
     pintar();
@@ -123,15 +168,18 @@ if (raiz) {
 
   const deLaUrl = () => {
     const p = new URLSearchParams(location.search);
-    const opcion = opciones.find((o) => o.value === p.get('tema')) ?? opciones[0];
-    if (opcion) opcion.checked = true;
     buscar.value = p.get('q') ?? '';
     pagina = paginaValida(p.get('pagina'), Infinity);
     if (buscar.value.trim()) cargarIndice();
     pintar();
+    guardar(); // «?pagina=99» pasa a la última que existe
   };
   addEventListener('popstate', deLaUrl);
   // Al volver a la página el navegador repone los campos: manda la dirección.
   addEventListener('pageshow', deLaUrl);
   deLaUrl();
+  // En celular, el tema elegido puede quedar fuera de la fila.
+  const actual = una('[data-tema][aria-current]');
+  const fila = actual?.closest('ul');
+  if (fila) fila.scrollLeft = actual.offsetLeft - 24;
 }

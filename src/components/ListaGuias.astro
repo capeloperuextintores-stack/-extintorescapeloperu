@@ -1,0 +1,151 @@
+---
+/** Buscador, temas y tarjetas del blog. Lo usan la página del blog y la de cada tema. */
+import type { CollectionEntry } from 'astro:content';
+import Icono from './Icono.astro';
+import TarjetaGuia from './TarjetaGuia.astro';
+import { rutaTema, TEMAS } from '../lib/blog';
+import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  /** Todas las publicadas: de ellas sale la cantidad de cada tema. */
+  todas: CollectionEntry<'blog'>[];
+  tema?: string;
+  busquedas?: string[];
+}
+const { posts, todas, tema, busquedas = [] } = Astro.props;
+const sitio = await obtenerSitio();
+/** Guías por página, además de las tres de la portada: doce llenan filas de dos y de tres. */
+const porPagina = 12;
+const portada = !tema && posts.length >= 3;
+const temas = [
+  { texto: 'Todas', href: '/blog/', n: todas.length, actual: !tema },
+  ...TEMAS.map((t) => ({ texto: t as string, href: rutaTema(t), n: todas.filter((p) => p.data.tema === t).length, actual: t === tema })).filter((t) => t.n),
+];
+const boton =
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-borde-campo bg-superficie px-3 font-semibold tabular-nums transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white';
+const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-full bg-marca px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca-oscuro';
+---
+
+<div data-lista={porPagina} data-en-tema={tema && ''} data-con-portada={portada ? '' : undefined} class="scroll-mt-24">
+  {/* Si la dirección trae una búsqueda o una página, la lista espera al código: así no se ve entera un instante. */}
+  <script is:inline>if (/[?&](q|pagina)=/.test(location.search)) document.currentScript.parentElement.dataset.espera = '';</script>
+  <div data-filtro class="mt-5 flex flex-col gap-x-6 gap-y-1 sm:gap-y-2 lg:flex-row lg:items-center">
+    <form role="search" class="w-full lg:max-w-xl">
+      <label class="relative block">
+        <span class="sr-only">{tema ? `Buscar en ${tema}` : 'Buscar en el blog'}</span>
+        <Icono name="search" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-marca" />
+        <input type="search" autocomplete="off" enterkeyhint="search" placeholder={tema ? 'Buscar en este tema' : '¿Qué quiere saber?'} class="min-h-14 w-full rounded-lg border border-borde-campo bg-superficie pr-3 pl-12 text-[1.125rem] shadow-suave placeholder:text-tinta-suave" />
+      </label>
+    </form>
+    {busquedas.length > 0 && (
+      <div class="min-w-0 sm:flex sm:items-center sm:gap-x-1">
+        <p id="mas-buscado" class="shrink-0 pr-2 text-tinta-suave max-sm:sr-only">Lo más buscado:</p>
+        <ul role="list" aria-labelledby="mas-buscado" class="fila-desliza -mx-1.5">
+          {busquedas.map((b) => (
+            <li class="shrink-0">
+              <a data-busqueda={b} href={`/blog/?q=${encodeURIComponent(b)}`} class="inline-flex min-h-11 min-w-11 items-center px-1.5 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">{b}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+  <nav aria-label="Temas del blog" class="mt-2 sm:mt-4">
+    <ul role="list" class="fila-desliza gap-2">
+      {temas.map((t) => (
+        <li class="shrink-0">
+          <a data-tema href={t.href} aria-current={t.actual ? 'page' : undefined} class="group/tema inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white">
+            {t.texto}
+            <span class="cifras text-tinta-suave group-aria-[current=page]/tema:text-white">{t.n}<span class="sr-only"> {t.n === 1 ? 'guía' : 'guías'}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <p data-conteo tabindex="-1" aria-live="polite" class="cifras mt-3 text-tinta-suave focus:outline-none sm:mt-4">
+    {posts.length === 1 ? '1 guía' : `${posts.length} guías`}
+  </p>
+  <div data-vacio hidden class="mt-4 rounded-lg border border-linea bg-superficie p-6">
+    <p data-vacio-texto class="tipo-tarjeta text-tinta" />
+    <p class="mt-1 text-tinta-suave">Pruebe con otra palabra o pregúntenos directamente.</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {tema ? <a data-todo-el-blog href="/blog/" class={botonVacio}>Buscar en todo el blog</a> : <button type="button" data-ver-todas class={botonVacio}>Ver todas las guías</button>}
+      <a data-preguntar href={enlaceWhatsApp(sitio.whatsapp, 'Hola')} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo px-6 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+        <Icono name="whatsapp" class="size-5" />
+        Preguntar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+      </a>
+    </div>
+  </div>
+
+  <ul role="list" data-guias-lista data-portada={portada ? '' : undefined} class="group/lista mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
+    {posts.map((p, i) => (
+      <li
+        data-guia={p.id}
+        data-extra={i >= porPagina + (portada ? 3 : 0) ? '' : undefined}
+        class:list={[
+          'lg:col-span-4',
+          i === 0 && 'group-data-portada/lista:sm:col-span-2 lg:group-data-portada/lista:col-span-7 lg:group-data-portada/lista:row-span-2',
+          (i === 1 || i === 2) && 'lg:group-data-portada/lista:col-span-5',
+        ]}
+      >
+        <TarjetaGuia post={p} puesto={!portada ? undefined : i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} primera={i === 0} />
+      </li>
+    ))}
+  </ul>
+
+  <nav data-paginas data-boton={boton} hidden aria-label="Páginas de guías" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+    <a data-anterior href="/blog/" class={boton} aria-label="Página anterior"><Icono name="chevron-left" class="size-5" /></a>
+    <ul role="list" class="flex flex-wrap items-center gap-2" />
+    <a data-siguiente href="/blog/" class={boton} aria-label="Página siguiente"><Icono name="chevron-right" class="size-5" /></a>
+  </nav>
+</div>
+
+<style>
+  /* En celular, una fila que se desliza; llega al borde para que se note que sigue. */
+  .fila-desliza {
+    /* `relative`: los textos ocultos se quedan dentro y no ensanchan la página. */
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+  @media (width >= 40rem) {
+    .fila-desliza {
+      flex-wrap: wrap;
+    }
+  }
+  @media (width < 40rem) {
+    .fila-desliza {
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      padding-block: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: 1.5rem;
+    }
+  }
+  /* Antes de que cargue el código, solo la primera página: así la lista no se encoge a la vista. */
+  @media (scripting: enabled) {
+    [data-lista]:not([data-lista-js]) [data-extra] {
+      display: none;
+    }
+    /* Si el código no llegara a cargar, la lista aparece igual a los 3 segundos. */
+    [data-espera]:not([data-lista-js]) :is([data-guias-lista], [data-conteo]) {
+      animation: aparecer 0s 3s both;
+    }
+  }
+  @keyframes aparecer {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+  }
+  [data-lista] :global(mark) {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-chispa) 45%, transparent);
+    color: inherit;
+  }
+</style>
+
+<script>
+  import '../scripts/blog.ts';
+</script>
