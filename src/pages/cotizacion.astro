@@ -28,6 +28,7 @@ const sugeridos: { titulo: string; para: Publico; lista: Toque[] }[] = [
   { titulo: 'Productos', para: 'final' as const, lista: await deUnToque(pagina.productos, 'final') },
   { titulo: 'Por mayor', para: 'distribuidor' as const, lista: await deUnToque(pagina.productos_distribuidor, 'distribuidor') },
 ].filter((g) => g.lista.length);
+const A_LA_VISTA = 6;
 const mini = (clave: string) => `/mini/${clave.replace(':', '-')}.webp`;
 const distribuidores = await getEntry('distribuidores', 'distribuidores');
 const datos = JSON.stringify({
@@ -45,6 +46,10 @@ const etiqueta = 'flex flex-col gap-1 text-base font-semibold';
 const boton =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-borde-campo bg-superficie font-semibold text-marca transition-colors hover:border-marca hover:bg-papel aria-disabled:cursor-not-allowed aria-disabled:opacity-50';
 const textoBoton = 'inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+const toque =
+  'group flex min-h-16 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-1.5 pr-3 text-left leading-snug font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma';
+const marcaToque =
+  'grid size-7 shrink-0 place-items-center rounded-full border border-borde-campo text-marca group-aria-pressed:border-marca group-aria-pressed:bg-marca group-aria-pressed:text-white';
 const rojo = 'items-center justify-center gap-2 rounded-md bg-accion font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover';
 const opcional = 'font-normal text-tinta-suave';
 const fallo = '-mt-2 text-base font-semibold text-error';
@@ -63,8 +68,16 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
       migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Cotización', href: '/cotizacion/' }]}
       {contenedor}
       encuadre="50% 0%"
-      baja
-    />
+    >
+      <a href="#cot-elija" data-portada-ir class={`inline-flex min-h-12 px-6 ${rojo.replace('rounded-md', 'rounded-full')}`}>
+        <Icono name="cart" class="size-5" />
+        <span data-portada-texto>Armar mi lista</span>
+      </a>
+      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/50 px-6 font-semibold text-white transition-colors hover:bg-white/10">
+        <Icono name="whatsapp" class="size-5" />
+        Pedir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+      </a>
+    </PortadaFoto>
 
     {/* La lista se pinta en el navegador: este alto deja el pie fuera de la pantalla para que no salte. */}
     <div class:list={[contenedor, 'min-h-svh pt-8 pb-16 lg:pt-10']}>
@@ -92,7 +105,7 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
         <div class="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-start">
           <div class="flex min-w-0 flex-col gap-10 lg:col-span-7">
             <section aria-labelledby="cot-elija">
-              <h2 id="cot-elija" class={titulo}><span class={numero}>1</span>{pagina.titulo}</h2>
+              <h2 id="cot-elija" tabindex="-1" class:list={[titulo, 'scroll-mt-28']}><span class={numero}>1</span>{pagina.titulo}</h2>
               <fieldset data-selector-publico class="mt-4">
                 <legend class="mb-2 text-base font-semibold">¿Para quién es la compra?</legend>
                 <div class="grid gap-2 sm:grid-cols-2">
@@ -106,6 +119,16 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                 </div>
               </fieldset>
 
+              <div class="mt-4">
+                <label for="cot-buscar" class="text-base font-semibold">Busque en todo el catálogo</label>
+                <div class="relative mt-1">
+                  <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
+                  <input id="cot-buscar" type="search" autocomplete="off" maxlength="60" placeholder="Por ejemplo: válvula, 6 kg, gabinete" class={`${campo} min-h-12 pl-10 placeholder:text-tinta-suave`} />
+                </div>
+                <p data-busca-estado role="status" class="mt-2 text-base text-tinta-suave empty:hidden"></p>
+                <ul role="list" data-busca-lista class="mt-2 grid gap-2 empty:hidden sm:grid-cols-2"></ul>
+              </div>
+
               <button type="button" data-cot-abrir hidden aria-expanded="false" class={`${boton} mt-4 px-4`}>
                 <Icono name="plus" class="size-5" />
                 Agregar algo más
@@ -117,17 +140,17 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                     <div role="group" aria-label={g.titulo} data-para={g.para} class="mt-4">
                       <h3 class="tipo-tarjeta text-noche">{g.titulo}</h3>
                       <ul role="list" class="mt-2 grid gap-2 sm:grid-cols-2">
-                        {g.lista.map((x) => (
-                          <li class="grid">
+                        {g.lista.map((x, n) => (
+                          <li class="grid" hidden={n >= A_LA_VISTA} data-sobra-toque={n >= A_LA_VISTA && ''}>
                             <button
                               type="button"
                               data-sugerido={x.clave}
                               aria-pressed="false"
-                              class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-1.5 pr-3 text-left leading-snug font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma"
+                              class={toque}
                             >
                               {indice[x.clave].foto && <img src={mini(x.clave)} alt="" width="160" height="160" loading="lazy" decoding="async" class="size-14 shrink-0 rounded-sm bg-white object-contain" />}
                               <span class="min-w-0 flex-1">{x.nombre}</span>
-                              <span aria-hidden="true" class="grid size-7 shrink-0 place-items-center rounded-full border border-borde-campo text-marca group-aria-pressed:border-marca group-aria-pressed:bg-marca group-aria-pressed:text-white">
+                              <span aria-hidden="true" class={marcaToque}>
                                 <Icono name="plus" class="size-4 group-aria-pressed:hidden" />
                                 <Icono name="check" class="hidden size-4 group-aria-pressed:block" />
                               </span>
@@ -135,6 +158,12 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                           </li>
                         ))}
                       </ul>
+                      {g.lista.length > A_LA_VISTA && (
+                        <button type="button" data-ver-mas class={`${textoBoton} mt-2`}>
+                          Ver {g.lista.length - A_LA_VISTA} más
+                          <Icono name="chevron-down" class="size-5" />
+                        </button>
+                      )}
                     </div>
                   ))
                 }
@@ -171,7 +200,7 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                     <input type="text" readonly data-compartir-enlace class={`${campo} font-normal`} />
                   </label>
                 </div>
-                <p data-compartir-aviso class="text-base font-semibold text-marca"></p>
+                <p data-compartir-aviso class="mt-2 empty:hidden text-base font-semibold text-marca"></p>
               </div>
 
               <div data-cot-deshacer hidden class="mt-3 flex flex-wrap items-center gap-x-4 rounded-md bg-bruma px-4 py-1">
@@ -192,6 +221,18 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                 <input id="cot-nombre" name="nombre" type="text" maxlength="80" autocomplete="name" aria-required="true" aria-describedby="cot-nombre-error" class={`${campo} font-normal`} />
               </label>
               <p id="cot-nombre-error" hidden class={fallo}></p>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class={etiqueta}>
+                  <span>Teléfono <span class={opcional}>(opcional)</span></span>
+                  <input id="cot-telefono" name="telefono" type="tel" maxlength="25" autocomplete="tel" aria-describedby="cot-telefono-error" class={`${campo} font-normal`} />
+                </label>
+                <label class={etiqueta}>
+                  <span>Correo <span class={opcional}>(opcional)</span></span>
+                  <input id="cot-correo" name="correo" type="email" maxlength="100" autocomplete="email" aria-describedby="cot-correo-error" class={`${campo} font-normal`} />
+                </label>
+              </div>
+              <p id="cot-telefono-error" hidden class={fallo}></p>
+              <p id="cot-correo-error" hidden class={fallo}></p>
               <div data-para="distribuidor" class="flex flex-col gap-4">
                 <label class={etiqueta}>
                   <span>RUC <span class={opcional}>(11 dígitos)</span></span>
@@ -231,6 +272,10 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
               </div>
               <datalist id="cot-distritos">{DISTRITOS.map((d) => <option value={d} />)}</datalist>
               <p id="cot-distrito-error" hidden class={fallo}></p>
+              <label class={etiqueta}>
+                <span>Dirección <span class={opcional}>(para entrega, recojo o visita; opcional)</span></span>
+                <input id="cot-direccion" name="direccion" type="text" maxlength="150" autocomplete="street-address" class={`${campo} font-normal`} />
+              </label>
               <label class={etiqueta}>
                 <span>Comentario <span data-comentario-opcional class={opcional}>(opcional)</span></span>
                 <textarea id="cot-comentario" name="comentario" rows="3" maxlength="500" aria-describedby="cot-comentario-ayuda cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
@@ -306,6 +351,19 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
     <p class="mt-4">Este documento es un pedido de cotización: no incluye precios ni confirma disponibilidad.</p>
   </section>
 
+  <template data-cot-hallado>
+    <li class="grid">
+      <button type="button" aria-pressed="false" class={toque}>
+        <img alt="" width="160" height="160" decoding="async" class="size-14 shrink-0 rounded-sm bg-white object-contain" />
+        <span data-nombre class="min-w-0 flex-1"></span>
+        <span aria-hidden="true" class={marcaToque}>
+          <Icono name="plus" class="size-4 group-aria-pressed:hidden" />
+          <Icono name="check" class="hidden size-4 group-aria-pressed:block" />
+        </span>
+      </button>
+    </li>
+  </template>
+
   <template data-cot-fila>
     <li class="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-3 py-4 sm:gap-x-4">
       <span class="size-16 overflow-hidden rounded-md border border-linea bg-white"><img data-foto alt="" width="160" height="160" decoding="async" class="size-full object-contain" /></span>
@@ -338,14 +396,8 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
 </Base>
 
 <style is:global>
-  /* La barra ya lleva a enviar: el botón flotante de WhatsApp le quitaría sitio. */
-  @media (width < 64rem) {
-    body:has([data-cot-barra]:not([hidden])) [data-flotante] {
-      display: none;
-    }
-  }
-  /* Entre tablet y escritorio taparía el formulario, que ya envía por WhatsApp. */
-  @media (64rem <= width < 85rem) {
+  /* La portada, la barra y el formulario ya llevan a WhatsApp: donde no hay margen libre, el botón flotante taparía las opciones. */
+  @media (width < 85rem) {
     [data-flotante] {
       display: none;
     }

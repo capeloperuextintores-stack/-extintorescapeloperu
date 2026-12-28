@@ -14,7 +14,13 @@
     { "nombre": "Extintor para cocina, clase K", "producto": "acetato-de-potasio-k" },
     { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" },
     { "nombre": "Luces de emergencia", "producto": "luces-de-emergencia" },
-    { "nombre": "Botiquín", "producto": "botiquin" }
+    { "nombre": "Botiquín", "producto": "botiquin" },
+    { "nombre": "Extintor rodante", "producto": "rodante-presurizado" },
+    { "nombre": "Gabinetes para extintor", "producto": "gabinetes" },
+    { "nombre": "Bola extintora AFO", "producto": "bola-extintora-afo" },
+    { "nombre": "Manta ignífuga", "producto": "manta-ignifuga" },
+    { "nombre": "Mangueras contra incendio", "producto": "manguera-contra-incendio" },
+    { "nombre": "Conos y barreras", "producto": "conos-de-seguridad" }
   ],
   "productos_distribuidor": [
     { "nombre": "Extintores PQS vacíos", "producto": "pqs-vacio" },
@@ -26,6 +32,10 @@
     { "nombre": "Polvo químico seco", "producto": "polvo-quimico-seco" },
     { "nombre": "Gabinetes", "producto": "gabinetes" },
     { "nombre": "Pedestales", "producto": "pedestales" },
-    { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" }
+    { "nombre": "Señales de seguridad", "producto": "senales-de-seguridad" },
+    { "nombre": "Extintores automáticos", "producto": "automatico-pqs-abc" },
+    { "nombre": "Acero inoxidable", "producto": "acero-inoxidable-portatil" },
+    { "nombre": "Bola extintora AFO", "producto": "bola-extintora-afo" },
+    { "nombre": "Botiquines", "producto": "botiquin" }
   ]
 }

@@ -3,7 +3,7 @@ import type { Publico } from './publico.ts';
 export type Tipo = 'producto' | 'servicio';
 export interface Item { id: string; tipo: Tipo; slug: string; titulo: string; opcion: string; cantidad: number }
 /** `ruc` y `rubro` solo se piden al distribuidor; para él, `empresa` es la razón social. */
-export interface Cliente { nombre: string; ruc: string; empresa: string; rubro: string; distrito: string; plazo: string; comentario: string }
+export interface Cliente { nombre: string; telefono: string; correo: string; ruc: string; empresa: string; rubro: string; distrito: string; direccion: string; plazo: string; comentario: string }
 /** `numero`: el del pedido, desde que se envía o imprime hasta que se vacía la lista. */
 export interface Estado { items: Item[]; cliente: Cliente; numero?: string }
 
@@ -14,7 +14,7 @@ export const MAX = 999;
 export const LIMITE_URL = 4000;
 export const SALUDO_CORTO = 'Hola, Extintores Capelo. Les envío mi lista de cotización.';
 
-const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, ruc: 20, empresa: 120, rubro: 60, distrito: 60, plazo: 40, comentario: 500 };
+const MAX_CLIENTE: Record<keyof Cliente, number> = { nombre: 80, telefono: 25, correo: 100, ruc: 20, empresa: 120, rubro: 60, distrito: 60, direccion: 150, plazo: 40, comentario: 500 };
 /** Los datos de la persona se olvidan 30 días después del último cambio; la lista se queda. */
 const DIAS_DATOS = 30;
 
@@ -53,7 +53,7 @@ export function cambiarOpcion(items: Item[], id: string, opcion: string): Item[]
   return items.map((i) => (i.id === id ? { ...i, id: nuevoId, opcion } : i));
 }
 
-export const vacio = (): Estado => ({ items: [], cliente: { nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', plazo: '', comentario: '' } });
+export const vacio = (): Estado => ({ items: [], cliente: { nombre: '', telefono: '', correo: '', ruc: '', empresa: '', rubro: '', distrito: '', direccion: '', plazo: '', comentario: '' } });
 const texto = (v: unknown) => (typeof v === 'string' ? v : '');
 
 function itemValido(x: unknown): Item | null {
@@ -109,6 +109,9 @@ export function rucValido(ruc: string): boolean {
 export function erroresCliente(c: Cliente, publico: Publico, hayItems: boolean): Partial<Record<keyof Cliente, string>> {
   const e: Partial<Record<keyof Cliente, string>> = {};
   if (!c.nombre.trim()) e.nombre = 'Escriba su nombre para que sepamos a quién responder.';
+  // Son opcionales: solo se revisan si los escribió.
+  if (c.telefono.trim() && !/^(\+?51)?\d{7,9}$/.test(c.telefono.replace(/[\s().-]/g, ''))) e.telefono = 'Revise el teléfono: 9 dígitos si es celular.';
+  if (c.correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.correo.trim())) e.correo = 'Revise el correo. Por ejemplo: nombre@empresa.com';
   if (publico !== 'distribuidor') {
     if (!hayItems && !c.comentario.trim()) e.comentario = 'Elija lo que necesita en la lista o escríbalo aquí.';
     return e;
@@ -139,10 +142,13 @@ export function construirMensaje(items: Item[], cliente: Cliente, urlWeb: string
     ['Pedido', numero],
     ['Compra como', publico ? { final: 'Cliente final', distribuidor: 'Distribuidor' }[publico] : ''],
     ['Nombre', linea(cliente.nombre)],
+    ['Teléfono', linea(cliente.telefono)],
+    ['Correo', linea(cliente.correo)],
     [mayorista ? 'Razón social' : 'Empresa/RUC', linea(cliente.empresa)],
     ['RUC', mayorista ? soloDigitos(cliente.ruc) : ''],
     ['Rubro', mayorista ? linea(cliente.rubro) : ''],
     [mayorista ? 'Ciudad' : 'Distrito', linea(cliente.distrito)],
+    ['Dirección', linea(cliente.direccion)],
     ['Lo necesita', linea(cliente.plazo)],
     ['Comentario', cliente.comentario.trim()],
   ]

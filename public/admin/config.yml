@@ -681,11 +681,11 @@ collections:
             label: Productos de un toque para el cliente final
             label_singular: Producto
             widget: list
-            max: 10
+            max: 16
             required: false
             collapsed: true
             summary: '{{nombre}}'
-            hint: "Los servicios salen solos. Elija productos principales: el cliente escoge la capacidad en su lista."
+            hint: "Se ven los seis primeros y los demás con «Ver más». Los servicios salen solos. Elija productos principales: el cliente escoge la capacidad en su lista."
             fields:
               - { name: nombre, label: Nombre corto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
               - { name: producto, label: Producto, widget: relation, collection: productos, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
@@ -693,7 +693,7 @@ collections:
             label: Productos de un toque para distribuidores
             label_singular: Producto
             widget: list
-            max: 10
+            max: 16
             required: false
             collapsed: true
             summary: '{{nombre}}'

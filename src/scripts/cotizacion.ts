@@ -2,6 +2,7 @@ import {
   EVENTO, CLAVE, agregar, cambiarCantidad, cambiarOpcion, cargar as leerGuardado, crearId, enlaceCotizacion, erroresCliente,
   guardar as guardarEnNavegador, limitar, quitar, vacio, type Cliente, type Estado, type Item, type Tipo,
 } from '../lib/carrito.ts';
+import { preparar } from '../lib/busqueda.ts';
 import { ajustarLista, enlaceLista, leerEnlace, nuevoNumero, paraEnviar, revisar, type Indice, type Motivo, type Revisado } from '../lib/pedido.ts';
 import { EVENTO_PUBLICO, fijarPublico, publicoActual } from '../lib/publico.ts';
 
@@ -11,6 +12,8 @@ const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = docu
 const seccion = $('[data-cot-seccion]');
 const lleno = $('[data-cot-lleno]');
 const sugeridos = $('[data-cot-sugeridos]');
+/** Todo el paso 1: las opciones de un toque y los resultados del buscador. */
+const elegibles = $('section[aria-labelledby="cot-elija"]');
 const abrir = $('[data-cot-abrir]');
 const panelForm = $('[data-cot-form]');
 const deshacerCaja = $('[data-cot-deshacer]');
@@ -25,10 +28,13 @@ const barra = $('[data-cot-barra]');
 const h2Lista = $('#cot-lista');
 const campos = {
   nombre: $<HTMLInputElement>('#cot-nombre'),
+  telefono: $<HTMLInputElement>('#cot-telefono'),
+  correo: $<HTMLInputElement>('#cot-correo'),
   ruc: $<HTMLInputElement>('#cot-ruc'),
   empresa: $<HTMLInputElement>('#cot-empresa'),
   rubro: $<HTMLSelectElement>('#cot-rubro'),
   distrito: $<HTMLInputElement>('#cot-distrito'),
+  direccion: $<HTMLInputElement>('#cot-direccion'),
   plazo: $<HTMLSelectElement>('#cot-plazo'),
   comentario: $<HTMLTextAreaElement>('#cot-comentario'),
 } satisfies Record<keyof Cliente, HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
@@ -117,7 +123,7 @@ const filas = () => [...lleno.querySelectorAll<HTMLLIElement>('li[data-id]')];
 let pintado = ''; // lo que ya está en pantalla: escribir en el formulario no rehace la lista
 
 function pintarLista(estado: Estado) {
-  const firma = publicoActual() + JSON.stringify(estado.items);
+  const firma = publicoActual() + JSON.stringify(estado.items.map((i) => [i.id, i.cantidad]));
   if (firma === pintado) return;
   pintado = firma;
   const activo = document.activeElement as HTMLElement | null;
@@ -135,7 +141,7 @@ function pintarLista(estado: Estado) {
     bloque.hidden = !suyos.length;
     $('ul', bloque).replaceChildren(...suyos.map(crearFila));
   }
-  for (const b of sugeridos.querySelectorAll<HTMLElement>('[data-sugerido]')) {
+  for (const b of elegibles.querySelectorAll<HTMLElement>('[data-sugerido]')) {
     b.setAttribute('aria-pressed', String(estado.items.some((i) => `${i.tipo}:${i.slug}` === b.dataset.sugerido)));
   }
   $('[data-compartir-caja]').hidden = true;
@@ -148,6 +154,8 @@ function pintarBarra(estado: Estado) {
   const n = paraEnviar(revisados(estado.items)).length;
   barra.hidden = !n || formVisible;
   $('[data-barra-texto]').textContent = `${n} en su lista`;
+  $('[data-portada-texto]').textContent = n ? `Ver mi lista (${n})` : 'Armar mi lista';
+  $<HTMLAnchorElement>('[data-portada-ir]').hash = n ? 'cot-lista' : 'cot-elija';
 }
 
 let mensajeEnviado = ''; // si el pedido cambia, lo ya preparado para enviar deja de servir
@@ -187,7 +195,7 @@ const cerrarDeshacer = () => {
 };
 const reponer = (quitados: Item[], posicion: number) => (items: Item[]) => {
   const faltan = quitados.filter((q) => !items.some((i) => i.id === q.id));
-  return items.toSpliced(posicion, 0, ...faltan);
+  return [...items.slice(0, posicion), ...faltan, ...items.slice(posicion)];
 };
 
 $('[data-deshacer]').addEventListener('click', () => {
@@ -208,7 +216,7 @@ abrir.addEventListener('click', () => {
   [...sugeridos.querySelectorAll<HTMLElement>('[data-sugerido]')].find((b) => b.offsetHeight > 0)?.focus();
 });
 
-sugeridos.addEventListener('click', (e) => {
+elegibles.addEventListener('click', (e) => {
   const clave = (e.target as Element).closest<HTMLElement>('[data-sugerido]')?.dataset.sugerido;
   const entrada = clave && datos.indice[clave];
   if (!entrada) return;
@@ -226,6 +234,48 @@ sugeridos.addEventListener('click', (e) => {
   cambiar((x) => agregar(x, { tipo, slug, titulo: entrada.titulo, opcion: '', cantidad: 1 }));
   anunciar(`Agregado: ${entrada.titulo}.`);
 });
+
+for (const b of sugeridos.querySelectorAll<HTMLElement>('[data-ver-mas]')) {
+  b.addEventListener('click', () => {
+    const resto = [...b.parentElement!.querySelectorAll<HTMLElement>('[data-sobra-toque]')];
+    resto.forEach((li) => (li.hidden = false));
+    b.remove();
+    resto[0].querySelector('button')!.focus();
+  });
+}
+
+// ---- Buscar en todo el catálogo ----
+
+const cajaBuscar = $<HTMLInputElement>('#cot-buscar');
+const hallado = $<HTMLTemplateElement>('template[data-cot-hallado]');
+const MAX_HALLADOS = 8;
+let buscador: ReturnType<typeof preparar> | undefined;
+function buscar() {
+  buscador ??= preparar(Object.fromEntries(Object.entries(datos.indice).map(([k, v]) => [k, [v.titulo, v.opciones.join(' '), v.href]])));
+  const consulta = cajaBuscar.value.trim();
+  const publico = publicoActual();
+  const ids = consulta.length > 1 ? buscador(consulta).ids.filter((k) => (datos.indice[k].para ?? publico) === publico) : [];
+  const items = cargar().items;
+  $('[data-busca-lista]').replaceChildren(
+    ...ids.slice(0, MAX_HALLADOS).map((k) => {
+      const li = hallado.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const boton = $('button', li);
+      const foto = $<HTMLImageElement>('img', li);
+      boton.dataset.sugerido = k;
+      boton.setAttribute('aria-pressed', String(items.some((i) => `${i.tipo}:${i.slug}` === k)));
+      $('[data-nombre]', li).textContent = datos.indice[k].titulo;
+      if (datos.indice[k].foto) foto.src = `/mini/${k.replace(':', '-')}.webp`;
+      else foto.remove();
+      return li;
+    }),
+  );
+  $('[data-busca-estado]').textContent =
+    consulta.length < 2 ? ''
+    : !ids.length ? 'No lo encontramos. Escríbalo en el comentario y le respondemos.'
+    : ids.length > MAX_HALLADOS ? `${MAX_HALLADOS} de ${ids.length} resultados. Escriba algo más para acercarse.`
+    : `${ids.length} ${ids.length === 1 ? 'resultado' : 'resultados'}.`;
+}
+cajaBuscar.addEventListener('input', buscar);
 
 // ---- Revisar ----
 
@@ -274,6 +324,14 @@ $('[data-vaciar]').addEventListener('click', () => {
   $('[data-deshacer]').focus();
 });
 
+/** Copia el texto; en direcciones sin https solo queda la forma antigua, sobre una caja a la vista. */
+async function copiar(texto: string, caja: HTMLInputElement | HTMLTextAreaElement): Promise<boolean> {
+  if (await (navigator.clipboard?.writeText(texto).then(() => true, () => false) ?? false)) return true;
+  caja.focus({ preventScroll: true });
+  caja.select();
+  return document.execCommand('copy');
+}
+
 $('[data-compartir]').addEventListener('click', async () => {
   const { items } = cargar();
   const url = enlaceLista(`${location.origin}/cotizacion/`, items.filter((_, n) => !revisados(items)[n].fuera), publicoActual());
@@ -282,15 +340,14 @@ $('[data-compartir]').addEventListener('click', async () => {
     const error = await navigator.share({ title: 'Lista de cotización de Extintores Capelo', url }).then(() => null, (e: Error) => e);
     if (!error || error.name === 'AbortError') return;
   }
-  const copiado = await (navigator.clipboard?.writeText(url).then(() => true, () => false) ?? false);
+  const caja = $<HTMLInputElement>('[data-compartir-enlace]');
+  caja.value = url;
+  $('[data-compartir-caja]').hidden = false;
+  const copiado = await copiar(url, caja);
   texto.textContent = copiado ? 'Enlace copiado. Lleva solo los productos, no sus datos.' : 'El enlace lleva solo los productos, no sus datos.';
   anunciar(texto.textContent);
   $('[data-compartir-caja]').hidden = copiado;
-  if (!copiado) {
-    const caja = $<HTMLInputElement>('[data-compartir-enlace]');
-    caja.value = url;
-    caja.select();
-  }
+  if (copiado) $('[data-compartir]').focus({ preventScroll: true });
 });
 
 // ---- Imprimir o guardar en PDF ----
@@ -311,9 +368,12 @@ addEventListener('beforeprint', () => {
   $('[data-hoja-fecha]').textContent = new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
   const filasCliente: [string, string][] = [
     ['Nombre', cliente.nombre],
+    ['Teléfono', cliente.telefono],
+    ['Correo', cliente.correo],
     [mayorista() ? 'Razón social' : 'Empresa o RUC', cliente.empresa],
     ['RUC', mayorista() ? cliente.ruc : ''],
     [mayorista() ? 'Ciudad' : 'Distrito', cliente.distrito],
+    ['Dirección', cliente.direccion],
     ['Lo necesita', cliente.plazo],
     ['Comentario', cliente.comentario],
   ];
@@ -380,8 +440,7 @@ form.addEventListener('submit', (e) => {
 
 $('[data-copiar]').addEventListener('click', async () => {
   const area = $<HTMLTextAreaElement>('textarea', largo);
-  const copiado = await (navigator.clipboard?.writeText(area.value).then(() => true, () => false) ?? false);
-  if (!copiado) area.select();
+  const copiado = await copiar(area.value, area);
   enviado.hidden = false;
   if (!copiado) aviso.textContent = 'No se pudo copiar solo. El mensaje quedó seleccionado: cópielo y abra WhatsApp con este enlace:';
   else aviso.textContent = abrirChat(enlaceWa.href) ? 'Mensaje copiado: péguelo en el chat. ¿No se abrió?' : 'Mensaje copiado. Abra WhatsApp con este enlace y péguelo:';
@@ -464,6 +523,7 @@ window.addEventListener(EVENTO, render);
 window.addEventListener(EVENTO_PUBLICO, () => {
   claves.forEach((k) => marcarError(k));
   ajustarAlPublico();
+  buscar();
   render();
 });
 window.addEventListener('storage', (e) => {

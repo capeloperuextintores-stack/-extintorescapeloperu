@@ -15,26 +15,24 @@ interface Props {
   encuadre?: string;
   /** La foto tiene algo importante también a la izquierda: se funde menos. */
   fundidoCorto?: boolean;
-  /** Portada de poca altura: lo que sigue (una lista, un formulario) queda cerca. */
-  baja?: boolean;
 }
-const { titulo, texto, imagen, imagenAlt = '', migas, contenedor, encuadre, fundidoCorto = false, baja = false } = Astro.props;
+const { titulo, texto, imagen, imagenAlt = '', migas, contenedor, encuadre, fundidoCorto = false } = Astro.props;
 ---
 
 <section class="sobre-marca relative overflow-hidden bg-noche text-white">
   {
     imagen && (
-      <div class:list={[baja ? 'aspect-[5/2] sm:aspect-[7/2]' : 'aspect-video sm:aspect-[5/2]', 'overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto', fundidoCorto ? 'lg:w-[60%]' : 'lg:w-[66%]']}>
+      <div class:list={['aspect-video overflow-hidden sm:aspect-[5/2] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto', fundidoCorto ? 'lg:w-[60%]' : 'lg:w-[66%]']}>
         <Foto src={imagen} alt={imagenAlt} width="1280" height="720" sizes="(width >= 64rem) 66vw, 100vw" loading="eager" fetchpriority="high" class="size-full object-cover" style={encuadre && `object-position:${encuadre}`} />
       </div>
     )
   }
   {/* Funde la foto con el azul para que el texto se lea. */}
   {imagen && <div class:list={['absolute inset-0 hidden bg-linear-to-r from-noche to-transparent lg:block', fundidoCorto ? 'from-41% to-54%' : 'from-36% via-noche/75 via-50% to-76%']} />}
-  <div class:list={[contenedor, 'relative pt-3 lg:pt-6', baja ? 'pb-6 lg:min-h-[17.5rem] lg:pb-8' : 'pb-9 lg:min-h-[27rem] lg:pb-14']}>
+  <div class:list={[contenedor, 'relative pt-3 pb-9 lg:min-h-[27rem] lg:pt-6 lg:pb-14']}>
     <MigasDePan claro items={migas} />
-    <h1 class:list={['tipo-seccion max-w-[17ch] text-white lg:text-[3.5rem]', baja ? 'mt-1 lg:mt-2' : 'mt-2 lg:mt-5']}>{titulo}</h1>
-    <p class:list={[baja ? 'mt-2' : 'mt-4', 'max-w-[34ch] text-lg leading-relaxed text-white/85 sm:max-w-[52ch] lg:max-w-[34ch] lg:text-xl']}>{texto}</p>
+    <h1 class="tipo-seccion mt-2 max-w-[17ch] text-white lg:mt-5 lg:text-[3.5rem]">{titulo}</h1>
+    <p class="mt-4 max-w-[34ch] text-lg leading-relaxed text-white/85 sm:max-w-[52ch] lg:max-w-[34ch] lg:text-xl">{texto}</p>
     {Astro.slots.has('default') && <div class="mt-6 flex flex-wrap gap-3"><slot /></div>}
   </div>
 </section>

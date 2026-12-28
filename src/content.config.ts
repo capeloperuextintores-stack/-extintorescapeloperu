@@ -417,7 +417,7 @@ const distribuidores = defineCollection({
 });
 
 // Lo que se ofrece con un toque en /cotizacion/. Los servicios salen solos, todos.
-const deUnToque = z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(10).default([]);
+const deUnToque = z.array(z.object({ nombre: z.string().max(40), producto: reference('productos') })).max(16).default([]);
 const paginaCotizacion = defineCollection({
   loader: paginaUnica('cotizacion.json'),
   schema: z

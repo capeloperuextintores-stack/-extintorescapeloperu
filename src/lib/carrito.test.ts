@@ -22,7 +22,7 @@ const URL_WEB = 'https://www.extintorescapeloperu.com.pe/cotizacion/';
 const it = (tipo: Item['tipo'], slug: string, titulo: string, opcion: string, cantidad: number) =>
   ({ tipo, slug, titulo, opcion, cantidad }) as Omit<Item, 'id'>;
 const lista = (...xs: Omit<Item, 'id'>[]) => xs.reduce<Item[]>((a, x) => agregar(a, x), []);
-const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', ruc: '', empresa: '', rubro: '', distrito: '', plazo: '', comentario: '', ...extra });
+const cli = (extra: Partial<Cliente> = {}): Cliente => ({ nombre: '', telefono: '', correo: '', ruc: '', empresa: '', rubro: '', distrito: '', direccion: '', plazo: '', comentario: '', ...extra });
 
 const EJEMPLO = lista(
   it('producto', 'pqs-abc', 'Extintor PQS-ABC', '6 kg', 4),
@@ -232,4 +232,14 @@ test('leer: los datos de la persona se olvidan a los 30 días; la lista no', () 
 test('construirMensaje: número de pedido y plazo', () => {
   const m = construirMensaje([], cli({ nombre: 'Ana', plazo: 'Este mes' }), URL_WEB, 'final', undefined, 'CP-2812-7KX');
   assert.ok(m.includes('Pedido: CP-2812-7KX\nCompra como: Cliente final\nNombre: Ana\nLo necesita: Este mes\n'));
+});
+
+test('erroresCliente: teléfono y correo son opcionales, pero si se escriben se revisan', () => {
+  const con = (x: Partial<Cliente>) => Object.keys(erroresCliente(cli({ nombre: 'Ana', ...x }), 'final', true));
+  for (const telefono of ['', '954150054', '954 150 054', '+51 954-150-054', '(01) 5231234', '5231234']) assert.deepEqual(con({ telefono }), [], telefono);
+  for (const telefono of ['12345', 'mi número', '95415005499999']) assert.deepEqual(con({ telefono }), ['telefono'], telefono);
+  assert.deepEqual(con({ correo: ' ana@empresa.com.pe ' }), []);
+  for (const correo of ['ana', 'ana@', 'ana@empresa', 'ana @empresa.com']) assert.deepEqual(con({ correo }), ['correo'], correo);
+  const m = construirMensaje([], cli({ nombre: 'Ana', telefono: '954 150 054', correo: 'a@b.pe', direccion: 'Av. Uno 123' }), URL_WEB);
+  assert.ok(m.includes('Nombre: Ana\nTeléfono: 954 150 054\nCorreo: a@b.pe\nDirección: Av. Uno 123\n'));
 });
