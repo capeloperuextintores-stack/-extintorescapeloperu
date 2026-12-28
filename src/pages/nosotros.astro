@@ -5,6 +5,7 @@ import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Quienes from '../components/nosotros/Quienes.astro';
+import Trabajo from '../components/nosotros/Trabajo.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { horasTexto } from '../lib/horario';
 import { jsonLd, localBusiness } from '../lib/seo';
@@ -70,26 +71,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
       </div>
     </Quienes>
 
-    {d.trabajo.length > 0 && (
-      <section aria-labelledby="trabajo" class="bg-superficie py-12 lg:py-16">
-        <div class={contenedor}>
-          <TituloFuego id="trabajo" titulo={d.trabajo_titulo} />
-          <div class="mt-7 grid items-center gap-7 lg:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
-            <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:gap-y-9">
-              {d.trabajo.map((t) => (
-                <div>
-                  <dt class="flex items-start gap-2.5 text-lg leading-snug font-bold text-noche"><Icono name={t.icono} class="size-6 shrink-0 text-accion" />{t.titulo}</dt>
-                  <dd class="mt-1 pl-8.5 text-pretty text-tinta-suave">{t.texto}</dd>
-                </div>
-              ))}
-            </dl>
-            {d.trabajo_imagen && (
-              <Foto src={d.trabajo_imagen} alt={d.trabajo_imagen_alt ?? ''} width="1280" height="720" sizes="(width >= 64rem) 520px, 100vw" loading="lazy" class="aspect-video w-full rounded-lg object-cover max-lg:order-first" />
-            )}
-          </div>
-        </div>
-      </section>
-    )}
+    {d.trabajo.length > 0 && <Trabajo titulo={d.trabajo_titulo} pasos={d.trabajo} />}
 
     {d.hacemos.length > 0 && (
       <section aria-labelledby="que-hacemos" class:list={[contenedor, 'py-12 lg:py-16']}>

@@ -675,16 +675,21 @@ collections:
           - { name: trabajo_titulo, label: "Cómo trabajamos: título", widget: string }
           - name: trabajo
             label: Cómo trabajamos
-            label_singular: Punto
+            label_singular: Paso
             widget: list
             required: false
+            hint: "Cuatro es lo ideal"
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: corto, label: Nombre corto, widget: string, hint: "Una sola palabra, por ejemplo Visita" }
+              - { name: icono, label: Icono, widget: select, hint: "map-pin, truck, file-text y shield-check tienen dibujo animado", options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: dato, label: Compromiso, widget: string, hint: "Sale en grande. Dos o tres palabras, por ejemplo Sin costo" }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: string }
-          - { name: trabajo_imagen, label: "Cómo trabajamos: foto", widget: image, required: false }
-          - { name: trabajo_imagen_alt, label: "Cómo trabajamos: texto alternativo de la foto", widget: string, required: false }
-          - { name: trabajo_imagen_referencia, label: "Cómo trabajamos: imagen de referencia", widget: boolean, required: false }
+              - { name: puntos, label: Puntos, label_singular: Punto, widget: list, required: false, max: 3, field: { name: punto, label: Punto, widget: string } }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 1200×840 px o más" }
+              - { name: imagen_alt, label: Texto alternativo, widget: string }
+              - { name: acercar, label: Hacia dónde se acerca la foto, widget: select, required: false, hint: Vacío para el centro, options: [{ label: Izquierda, value: izquierda }, { label: Derecha, value: derecha }] }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: respaldo_titulo, label: "Respaldo: título", widget: string }
           - { name: respaldo_texto, label: "Respaldo: texto", widget: string, required: false }
           - name: respaldo

@@ -1,0 +1,319 @@
+---
+// «Cómo trabajamos»: cuatro paradas unidas por una línea. Cada una muestra su foto y, en grande, a qué se compromete la empresa.
+// Avanza sola cada 5 segundos: el reloj es el anillo que se pinta alrededor del ícono. Se detiene con el botón, al poner el mouse
+// encima del contenido, con el teclado y cuando la sección no está a la vista.
+// Sin JavaScript se leen todas, una debajo de otra.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import IconoParada from './IconoParada.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  pasos: CollectionEntry<'nosotros'>['data']['trabajo'];
+}
+const { titulo, pasos } = Astro.props;
+/** Hacia dónde se acerca la foto. */
+const FOCO = { izquierda: '25% 45%', derecha: '75% 45%' };
+const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
+---
+
+<section aria-labelledby="trabajo" class="bg-superficie py-12 lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="trabajo" {titulo} />
+
+    <div data-trabajo class="mt-7 lg:mt-9" style={`--total:${pasos.length};--paso:0`}>
+      <div role="tablist" aria-label="Cómo trabajamos, paso a paso" class="paradas relative mx-auto flex max-w-5xl">
+        {pasos.map((p, i) => (
+          <button type="button" role="tab" id={`parada-${i}`} aria-controls={`parada-detalle-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="parada relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-2 rounded-lg">
+            <span class="punto relative grid size-15 place-items-center rounded-full bg-noche p-3 sm:size-20 sm:p-3.5 lg:size-24 lg:p-4">
+              <svg viewBox="0 0 100 100" aria-hidden="true" class="anillo absolute -inset-1.5 -rotate-90"><circle class="pista" cx="50" cy="50" r="48" /><circle class="avance" cx="50" cy="50" r="48" pathLength="1" /></svg>
+              <IconoParada name={p.icono} />
+            </span>
+            <span class="nombre font-bold text-noche sm:text-lg lg:text-xl">{p.corto}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="pila sobre-marca relative mt-6 overflow-clip rounded-2xl bg-noche text-white">
+        <button type="button" data-pausa class="pausa con-js absolute right-5 bottom-6 z-10 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/60 font-semibold transition-colors duration-200 hover:bg-white hover:text-noche md:right-6 lg:right-8 lg:bottom-10 xl:px-5">
+          <Icono name="pause" class="de-pausa size-5" />
+          <Icono name="play" class="de-seguir size-5" />
+          <span data-pausa-texto class="max-xl:sr-only">Pausar</span>
+        </button>
+        {pasos.map((p, i) => (
+          <div role="tabpanel" id={`parada-detalle-${i}`} aria-labelledby={`parada-${i}`} data-activo={i === 0 ? '' : undefined} class="detalle grid max-md:grid-rows-[auto_1fr] md:grid-cols-2 lg:grid-cols-[1.3fr_1fr]">
+            <div class="relative h-64 overflow-clip sm:h-88 md:h-auto md:min-h-104 lg:min-h-112">
+              <Foto src={p.imagen} alt={p.imagen_alt} width="1200" height="840" sizes="(width >= 64rem) 690px, (width >= 48rem) 50vw, 100vw" loading="lazy" class="foto absolute inset-0 size-full object-cover" style={p.acercar && `transform-origin: ${FOCO[p.acercar]}`} />
+            </div>
+            <div class="texto flex flex-col p-6 lg:p-10">
+              <p class="dato">{p.dato}</p>
+              <h3 class="mt-3 text-xl leading-snug font-bold text-balance lg:text-2xl">{p.titulo}</h3>
+              <p class="mt-2 text-pretty text-white/85 lg:text-lg">{p.texto}</p>
+              {p.puntos && (
+                <ul role="list" class="puntos mt-4 grid gap-2.5">
+                  {p.puntos.map((t) => (
+                    <li class="flex gap-3"><Icono name="check" class="mt-0.5 size-5 shrink-0 text-llama" /><span>{t}</span></li>
+                  ))}
+                </ul>
+              )}
+              <div class="mt-auto pt-6">
+                {i < pasos.length - 1 ? (
+                  <button type="button" data-siguiente={i + 1} class={`${boton} con-js border border-white/60 hover:bg-white hover:text-noche`}>
+                    Siguiente: {pasos[i + 1].corto.toLowerCase()}
+                    <Icono name="arrow-right" class="size-5" />
+                  </button>
+                ) : (
+                  <a href="/cotizacion/" class={`${boton} bg-accion hover:bg-accion-hover`}>
+                    <Icono name="cart" class="size-5" />
+                    Pedir cotización
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* La línea une los centros de la primera y la última parada, y se pinta hasta la elegida. */
+  .paradas::before,
+  .paradas::after {
+    position: absolute;
+    top: 1.875rem;
+    left: calc(50% / var(--total));
+    width: calc(100% - 100% / var(--total));
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+    background: var(--color-linea);
+    content: '';
+  }
+  .paradas::after {
+    background: var(--color-accion);
+    transform: scaleX(calc(var(--paso) / (var(--total) - 1)));
+    transform-origin: left;
+  }
+  .punto {
+    z-index: 1;
+    box-shadow: 0 10px 20px -10px rgb(11 12 58 / 0.55);
+    transition: scale 0.5s var(--ease-salida);
+  }
+  .parada:hover .punto {
+    scale: 1.05;
+  }
+  .parada[aria-selected='true'] .punto {
+    scale: 1.12;
+  }
+  .anillo circle {
+    fill: none;
+    stroke: var(--color-linea);
+    stroke-width: 4;
+  }
+  .anillo .avance {
+    stroke: var(--color-accion);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .parada[data-hecha] .anillo .avance,
+  .parada[aria-selected='true'] .anillo .avance {
+    stroke-dashoffset: 0;
+  }
+  .parada[aria-selected='true'] .nombre {
+    color: var(--color-accion);
+  }
+
+  .pila {
+    display: grid;
+  }
+  .detalle {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .detalle[data-activo] {
+    z-index: 1;
+    visibility: visible;
+  }
+  /* La foto anterior se queda debajo mientras entra la nueva. */
+  .detalle[data-sale] .foto {
+    visibility: visible;
+  }
+  .foto {
+    filter: contrast(1.05) saturate(1.1);
+  }
+  [data-detenido] :global(.de-pausa),
+  :not([data-detenido]) > .pila :global(.de-seguir) {
+    display: none;
+  }
+  .dato {
+    color: var(--color-llama);
+    font-size: clamp(2.75rem, 2rem + 2.6vw, 4.25rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.95;
+    word-spacing: 0.14em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  @media (width >= 40rem) {
+    .paradas::before,
+    .paradas::after {
+      top: 2.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .paradas::before,
+    .paradas::after {
+      top: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .paradas::after {
+      transition: transform 0.7s var(--ease-salida);
+    }
+    /* Reloj de 5 segundos. */
+    [data-corre] .parada[aria-selected='true'] .anillo .avance {
+      animation: reloj 5s linear;
+    }
+    [data-detenido] .anillo .avance,
+    [data-corre]:has(:focus-visible) .anillo .avance {
+      animation-play-state: paused !important;
+    }
+    .detalle[data-activo] .foto {
+      scale: 1.16;
+      animation: acercar 7s cubic-bezier(0.25, 0.5, 0.4, 1);
+    }
+    .detalle[data-sale] .foto {
+      scale: 1.16;
+    }
+    [data-movido] .detalle[data-activo] .foto {
+      animation:
+        acercar 7s cubic-bezier(0.25, 0.5, 0.4, 1),
+        descubrir 0.9s var(--ease-salida);
+    }
+    [data-movido] .detalle[data-activo] .dato {
+      animation: estampar 0.7s var(--ease-salida) 0.1s backwards;
+    }
+    [data-movido] .detalle[data-activo] .texto > :nth-child(2),
+    [data-movido] .detalle[data-activo] .texto > :nth-child(3) {
+      animation: llegar 0.6s var(--ease-salida) 0.22s backwards;
+    }
+    [data-movido] .detalle[data-activo] .puntos > li {
+      animation: llegar 0.6s var(--ease-salida) backwards;
+    }
+    .puntos > li:nth-child(1) {
+      animation-delay: 0.34s !important;
+    }
+    .puntos > li:nth-child(2) {
+      animation-delay: 0.44s !important;
+    }
+    .puntos > li:nth-child(3) {
+      animation-delay: 0.54s !important;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    [data-corre]:has(.pila:hover) .anillo .avance {
+      animation-play-state: paused !important;
+    }
+  }
+  /* Quien pide menos movimiento avanza a mano. */
+  @media (prefers-reduced-motion: reduce) {
+    .pausa {
+      display: none;
+    }
+  }
+  @keyframes reloj {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes acercar {
+    from {
+      scale: 1;
+    }
+  }
+  @keyframes descubrir {
+    from {
+      clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes estampar {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: scale(1.25);
+      transform-origin: left center;
+    }
+  }
+  @keyframes llegar {
+    from {
+      opacity: 0;
+      translate: 1.25rem 0;
+    }
+  }
+
+  @media (scripting: none) {
+    .paradas,
+    .con-js {
+      display: none;
+    }
+    .detalle {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+</style>
+
+<script>
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-trabajo]')) {
+    const paradas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const detalles = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    let actual = 0;
+    const ir = (n: number, enfocar = false) => {
+      if (n === actual) return;
+      raiz.setAttribute('data-movido', '');
+      raiz.style.setProperty('--paso', String(n));
+      paradas.forEach((p, i) => {
+        p.setAttribute('aria-selected', String(i === n));
+        p.tabIndex = i === n ? 0 : -1;
+        p.toggleAttribute('data-hecha', i < n);
+      });
+      detalles.forEach((d, i) => {
+        d.toggleAttribute('data-sale', i === actual);
+        d.toggleAttribute('data-activo', i === n);
+      });
+      actual = n;
+      // El botón «Siguiente» desaparece al pulsarlo: el foco pasa a la parada para no perderse.
+      if (enfocar) paradas[n].focus({ preventScroll: true });
+    };
+    paradas.forEach((p, i) => {
+      p.addEventListener('click', () => ir(i));
+      p.addEventListener('keydown', (e) => {
+        const a = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: paradas.length - 1 }[e.key];
+        if (a === undefined) return;
+        e.preventDefault();
+        ir((a + paradas.length) % paradas.length, true);
+      });
+    });
+    raiz.querySelectorAll<HTMLElement>('[data-siguiente]').forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.siguiente), true)));
+
+    // Al terminar de pintarse el anillo, pasa a la siguiente; después de la última vuelve a la primera.
+    raiz.addEventListener('animationend', (e) => {
+      if ((e.target as Element).closest('.anillo')) ir((actual + 1) % paradas.length);
+    });
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    pausa.addEventListener('click', () => {
+      const detenido = raiz.toggleAttribute('data-detenido');
+      pausa.querySelector('[data-pausa-texto]')!.textContent = detenido ? 'Seguir' : 'Pausar';
+    });
+    new IntersectionObserver(([e]) => raiz.toggleAttribute('data-corre', e.isIntersecting), { threshold: 0.35 }).observe(raiz);
+  }
+</script>

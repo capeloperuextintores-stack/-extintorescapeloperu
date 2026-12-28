@@ -40,29 +40,68 @@
   "trabajo_titulo": "Cómo trabajamos",
   "trabajo": [
     {
+      "corto": "Visita",
       "icono": "map-pin",
+      "dato": "Sin costo",
       "titulo": "Vamos a su local",
-      "texto": "Un técnico revisa y le dice qué hace falta. La visita no tiene costo."
+      "texto": "Un técnico revisa sus extintores y le explica qué hace falta.",
+      "puntos": [
+        "Válvula, manómetro y manguera",
+        "Fechas de vencimiento",
+        "Repuestos que conviene cambiar"
+      ],
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "imagen_alt": "Técnico de Capelo Perú revisa el extintor de un local",
+      "acercar": "derecha",
+      "imagen_referencia": true
     },
     {
-      "icono": "clock",
-      "titulo": "Listo en 1 o 2 días hábiles",
-      "texto": "Es lo que tardan la recarga o el mantenimiento en el taller."
+      "corto": "Recojo",
+      "icono": "truck",
+      "dato": "1 o 2 días",
+      "titulo": "Su local sigue protegido",
+      "texto": "La recarga o el mantenimiento tardan 1 o 2 días hábiles. Mientras tanto, no se queda sin extintores.",
+      "puntos": [
+        "Le dejamos extintores en préstamo",
+        "Revisamos cada extintor al recogerlo",
+        "Hacemos la prueba para detectar fugas"
+      ],
+      "imagen": "/images/uploads/proceso-recojo.jpg",
+      "imagen_alt": "Técnico sube un extintor a la furgoneta",
+      "acercar": "izquierda",
+      "imagen_referencia": true
     },
     {
+      "corto": "Entrega",
       "icono": "file-text",
-      "titulo": "Todo con documentos",
-      "texto": "Factura, certificado, protocolo de garantía y tarjeta en cada extintor."
+      "dato": "En regla",
+      "titulo": "Volvemos con todo listo",
+      "texto": "Le entregamos sus extintores en su local, con los papeles que prueban el servicio.",
+      "puntos": [
+        "Factura",
+        "Certificado y protocolo de garantía",
+        "Tarjeta de inspección en cada extintor"
+      ],
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "imagen_alt": "Dueño de un restaurante firma la entrega de sus extintores",
+      "imagen_referencia": true
     },
     {
+      "corto": "Garantía",
       "icono": "shield-check",
-      "titulo": "Garantía de 1 año",
-      "texto": "Respalda el servicio que hacemos a su extintor."
+      "dato": "1 año",
+      "titulo": "Seguimos en contacto",
+      "texto": "La garantía cubre el servicio que hicimos a su extintor.",
+      "puntos": [
+        "Le enseñamos a revisarlo cada mes: aguja, precinto y manguera",
+        "Guardamos sus datos para el seguimiento"
+      ],
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "imagen_alt": "Una persona anota la revisión en la tarjeta de su extintor",
+      "acercar": "derecha",
+      "imagen_referencia": true
     }
   ],
-  "trabajo_imagen": "/images/uploads/proceso-inspeccion.jpg",
-  "trabajo_imagen_alt": "Técnico de Capelo Perú revisa el extintor de un local",
-  "trabajo_imagen_referencia": true,
   "respaldo_titulo": "Certificaciones y homologaciones",
   "respaldo_texto": "Somos una empresa formal, homologada por SGS, inscrita en registros del Estado y afiliada a gremios.",
   "respaldo": [
