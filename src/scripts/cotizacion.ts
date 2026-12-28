@@ -160,10 +160,32 @@ function pintarBarra(estado: Estado) {
 
 let mensajeEnviado = ''; // si el pedido cambia, lo ya preparado para enviar deja de servir
 
+const celda = (etiqueta: string, texto: string) => Object.assign(document.createElement(etiqueta), { textContent: texto });
+let hojaPintada = '';
+/** La lista de la hoja se arma al cambiar el pedido, no al imprimir: así las fotos llegan a cargar. */
+function pintarHoja(items: Item[]) {
+  const filas = paraEnviar(revisados(items));
+  const firma = JSON.stringify(filas);
+  if (firma === hojaPintada) return;
+  hojaPintada = firma;
+  $('[data-hoja-lista]').replaceChildren(
+    ...filas.map((i) => {
+      const tr = document.createElement('tr');
+      const foto = document.createElement('td');
+      if (datos.indice[`${i.tipo}:${i.slug}`]?.foto) foto.append(Object.assign(new Image(160, 160), { alt: '', src: `/mini/${i.tipo}-${i.slug}.webp` }));
+      const nombre = celda('td', i.titulo);
+      nombre.className = 'font-semibold';
+      tr.append(foto, nombre, celda('td', i.opcion || '—'), celda('td', String(i.cantidad)));
+      return tr;
+    }),
+  );
+}
+
 function render() {
   const estado = cargar();
   pintarLista(estado);
   pintarBarra(estado);
+  pintarHoja(estado.items);
   const hay = paraEnviar(revisados(estado.items)).length > 0;
   $('[data-comentario-opcional]').hidden = !hay || (mayorista() && estado.cliente.rubro === 'Otro');
   for (const k of claves) if (document.activeElement !== campos[k]) campos[k].value = estado.cliente[k];
@@ -359,9 +381,8 @@ const conNumero = (): Estado => {
   guardar(nuevo);
   return nuevo;
 };
-const celda = (etiqueta: string, texto: string) => Object.assign(document.createElement(etiqueta), { textContent: texto });
 const tituloPagina = document.title;
-addEventListener('beforeprint', () => {
+function prepararHoja() {
   const { items, cliente, numero } = conNumero();
   document.title = `Solicitud ${numero} - Extintores Capelo`; // así se llama el PDF
   $('[data-hoja-numero]').textContent = `N.º ${numero}`;
@@ -377,17 +398,28 @@ addEventListener('beforeprint', () => {
     ['Lo necesita', cliente.plazo],
     ['Comentario', cliente.comentario],
   ];
-  $('[data-hoja-cliente]').replaceChildren(...filasCliente.filter(([, v]) => v.trim()).flatMap(([k, v]) => [celda('dt', k), celda('dd', v.trim())]));
-  $('[data-hoja-lista]').replaceChildren(
-    ...paraEnviar(revisados(items)).map((i) => {
-      const tr = document.createElement('tr');
-      tr.append(celda('td', String(i.cantidad)), celda('td', i.titulo), celda('td', i.opcion || '—'));
-      return tr;
-    }),
-  );
-});
+  $('[data-hoja-cliente]').replaceChildren(...filasCliente.filter(([, v]) => v.trim()).map(([k, v]) => {
+    const dato = document.createElement('div');
+    if (k === 'Dirección' || k === 'Comentario') dato.className = 'col-span-2';
+    const nombre = celda('dt', k);
+    nombre.className = 'text-tinta-suave';
+    const valor = celda('dd', v.trim());
+    valor.className = 'font-semibold break-words';
+    dato.append(nombre, valor);
+    return dato;
+  }));
+  $('[data-hoja-datos]').hidden = !filasCliente.some(([, v]) => v.trim());
+  pintarHoja(items);
+}
+addEventListener('beforeprint', prepararHoja);
 addEventListener('afterprint', () => (document.title = tituloPagina));
-$('[data-imprimir]').addEventListener('click', () => print());
+$('[data-imprimir]').addEventListener('click', async () => {
+  prepararHoja(); // hay celulares que no avisan antes de imprimir
+  const fotos = [...document.querySelectorAll<HTMLImageElement>('[data-hoja] img')];
+  // Normalmente ya están; con internet lento se esperan tres segundos como mucho.
+  if (fotos.some((f) => !f.complete)) await Promise.race([Promise.allSettled(fotos.map((f) => f.decode())), new Promise((listo) => setTimeout(listo, 3000))]);
+  print();
+});
 
 // ---- Enviar ----
 
