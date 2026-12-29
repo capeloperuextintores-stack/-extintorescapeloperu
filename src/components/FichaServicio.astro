@@ -1,0 +1,183 @@
+---
+// Tarjeta grande de la página de Servicios: la foto manda y pasa por los momentos del servicio.
+import type { CollectionEntry } from 'astro:content';
+import AgregarCotizacion from './AgregarCotizacion.astro';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { puntosIncluye } from '../lib/catalogo';
+
+interface Props {
+  servicio: CollectionEntry<'servicios'>;
+}
+const { servicio } = Astro.props;
+const d = servicio.data;
+const href = `/servicios/${servicio.id}/`;
+const fotos = d.fotos.length ? d.fotos : d.imagen ? [{ imagen: d.imagen, alt: d.imagen_alt ?? '', rotulo: '' }] : [];
+// Solo el nombre de cada punto, sin su explicación.
+const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim());
+---
+
+<article data-ficha-servicio class="ficha-servicio group flex w-full flex-col overflow-clip rounded-2xl border border-linea bg-superficie shadow-suave">
+  <div class="escenario sobre-marca relative isolate aspect-square overflow-clip bg-noche text-white sm:aspect-[4/3] xl:aspect-[3/2]">
+    {fotos.map((f, i) => (
+      <div class="toma absolute inset-0 -z-10" data-toma data-activa={i === 0 ? '' : undefined}>
+        <Foto src={f.imagen} alt={f.alt} width="1200" height="900" loading="lazy" sizes="(width >= 80rem) 620px, (width >= 48rem) 50vw, 100vw" class="size-full object-cover" />
+      </div>
+    ))}
+    <div class="velo-servicio absolute inset-0 -z-10" aria-hidden="true"></div>
+    <h3 class="nombre absolute inset-x-5 bottom-10 lg:inset-x-7 lg:bottom-14">
+      <a href={href} class="enlace-foto">{d.titulo_corto ?? d.titulo}</a>
+    </h3>
+  </div>
+  <div class="flex flex-1 flex-col gap-4 px-5 pt-1 pb-3 lg:px-7">
+    {fotos.length > 1 && (
+      <div role="group" aria-label={`Fotos: ${d.titulo}`} class="tomas flex flex-wrap gap-1.5 sm:gap-2">
+        {fotos.map((f, i) => (
+          <button type="button" data-elegir={i} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 cursor-pointer rounded-full border border-borde-campo px-2 font-semibold sm:px-3 transition-colors duration-200 max-sm:flex-1 lg:px-4 hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white">
+            {f.rotulo}
+          </button>
+        ))}
+      </div>
+    )}
+    {d.dato && <p class="text-lg leading-snug font-semibold">{d.dato}</p>}
+    <ul role="list" class="flex flex-col gap-1.5">
+      {puntos.map((p) => (
+        <li class="flex gap-2.5"><Icono name="check" class="mt-0.5 size-5 shrink-0 text-accion" />{p}</li>
+      ))}
+    </ul>
+    <div class="mt-auto flex flex-wrap items-start gap-x-3 gap-y-1 pt-1">
+      <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" />
+      <a href={href} class="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-marca px-4 font-semibold text-marca transition-colors hover:bg-marca hover:text-white">
+        Ver servicio<span class="sr-only">: {d.titulo}</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  /* El mismo corte en diagonal de la portada. */
+  .escenario {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.25rem), 0 100%);
+  }
+  .velo-servicio {
+    background: linear-gradient(to top, rgb(11 12 58 / 0.95), rgb(11 12 58 / 0.72) 6rem, transparent 10.5rem);
+  }
+  @media (width >= 64rem) {
+    .velo-servicio {
+      background: linear-gradient(to top, rgb(11 12 58 / 0.95), rgb(11 12 58 / 0.72) 8rem, transparent 14rem);
+    }
+  }
+  .nombre {
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .enlace-foto::after {
+    position: absolute;
+    inset: -40rem -4rem -4rem;
+    content: '';
+  }
+  .enlace-foto:focus-visible {
+    outline: none;
+  }
+  .ficha-servicio:has(.enlace-foto:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+  .toma {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .toma[data-activa] {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ficha-servicio {
+      transition: translate 0.35s var(--ease-salida), box-shadow 0.35s;
+    }
+    .toma {
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+    .toma :global(img) {
+      transition: scale 3s var(--ease-salida);
+    }
+    .nombre {
+      transition: translate 0.45s var(--ease-salida);
+    }
+    @media (hover: hover) {
+      .ficha-servicio:hover {
+        translate: 0 -0.375rem;
+        box-shadow: var(--shadow-elevada);
+      }
+      .ficha-servicio:hover .toma[data-activa] :global(img) {
+        scale: 1.08;
+      }
+      .ficha-servicio:hover .nombre {
+        translate: 0.5rem 0;
+      }
+    }
+  }
+  @media (scripting: none) {
+    .tomas {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const PAUSA = 1600;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const fichas = [...document.querySelectorAll<HTMLElement>('[data-ficha-servicio]')];
+  // En pantallas táctiles, la vuelta empieza cuando la foto queda a la vista.
+  const recorridos = new Map<Element, () => void>();
+  const vista = new IntersectionObserver(
+    (entradas) =>
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        vista.unobserve(e.target);
+        recorridos.get(e.target)?.();
+      }),
+    { threshold: 0.9 },
+  );
+  for (const ficha of fichas) {
+    const tomas = [...ficha.querySelectorAll('[data-toma]')];
+    const botones = [...ficha.querySelectorAll<HTMLButtonElement>('[data-elegir]')];
+    if (tomas.length < 2) continue;
+    let actual = 0;
+    let turno = 0;
+    const ver = (n: number) => {
+      actual = n;
+      tomas.forEach((t, i) => t.toggleAttribute('data-activa', i === n));
+      botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    };
+    const parar = () => clearInterval(turno);
+    // Da una sola vuelta y se detiene: no hace falta botón de pausa.
+    const recorrer = () => {
+      parar();
+      if (quieto.matches) return;
+      let quedan = tomas.length;
+      turno = window.setInterval(() => {
+        ver((actual + 1) % tomas.length);
+        if (--quedan === 0) parar();
+      }, PAUSA);
+    };
+    botones.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        parar();
+        ver(i);
+      }),
+    );
+    const escenario = ficha.querySelector('.escenario')!;
+    if (matchMedia('(hover: hover)').matches) {
+      escenario.addEventListener('mouseenter', recorrer);
+      escenario.addEventListener('mouseleave', parar);
+    } else {
+      recorridos.set(escenario, recorrer);
+      vista.observe(escenario);
+    }
+  }
+</script>

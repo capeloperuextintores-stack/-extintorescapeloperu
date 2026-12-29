@@ -3,6 +3,23 @@
   "imagen_vertical": "/images/uploads/servicio-vertical-recarga.jpg",
   "imagen_alt": "Técnico anota datos junto a un extintor dentro de una cabina de prueba",
   "imagen_referencia": true,
+  "fotos": [
+    {
+      "imagen": "/images/uploads/servicio-recarga-revision.jpg",
+      "rotulo": "Revisión",
+      "alt": "Un técnico revisa un extintor en el taller y anota los datos"
+    },
+    {
+      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "rotulo": "Presión",
+      "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba"
+    },
+    {
+      "imagen": "/images/uploads/proceso-servicio.jpg",
+      "rotulo": "Llenado",
+      "alt": "Un técnico con lentes de seguridad carga un extintor con nitrógeno"
+    }
+  ],
   "titulo": "Recarga de extintores",
   "grupo": "Mantenimiento",
   "resumen": "Recarga de extintores portátiles: inspección, descarga, limpieza, llenado, pruebas, etiquetado y revisión final.",

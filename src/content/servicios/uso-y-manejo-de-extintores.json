@@ -77,6 +77,23 @@
       "transcripcion": "El fuego crece en segundos. ¿Su equipo sabría usar un extintor rodante?\n\nLleva más carga que un portátil y rueda hasta el fuego. Úselo así, en seis pasos.\n\nDé la alarma y llame a los bomberos, al 116. Mantenga siempre una salida a su espalda.\n\nLlévelo del asa, mejor entre dos personas. Al aire libre, con el viento a su espalda.\n\nDesenrolle toda la manguera antes de darle presión. Enrollada, puede doblarse y no descargar bien.\n\nSi es presurizado, retire el seguro. Si tiene botella externa, abra la válvula del gas y espere unos segundos.\n\nSujete la boquilla con las dos manos. Apunte a la base del fuego, no al humo.\n\nAbra la boquilla y mueva la descarga de lado a lado. Avance solo cuando el fuego retroceda.\n\nCuando se apague, no le dé la espalda: puede reavivarse. Y mándelo a recargar, aunque lo haya usado poco.\n\nQue su equipo lo practique antes de necesitarlo. Solicite la capacitación."
     }
   ],
+  "fotos": [
+    {
+      "imagen": "/images/uploads/nosotros-practica.jpg",
+      "rotulo": "Práctica",
+      "alt": "Un trabajador con casco descarga un extintor sobre un fuego de práctica"
+    },
+    {
+      "imagen": "/images/uploads/capacitacion-teoria.jpg",
+      "rotulo": "Teoría",
+      "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén"
+    },
+    {
+      "imagen": "/images/uploads/heroe-capacitacion-polvo.jpg",
+      "rotulo": "Instructor",
+      "alt": "Dos instructores guían a una persona que descarga un extintor"
+    }
+  ],
   "titulo": "Capacitación en uso y manejo de extintores",
   "titulo_corto": "Uso y manejo de extintores",
   "grupo": "Capacitaciones",

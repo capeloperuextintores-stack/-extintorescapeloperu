@@ -146,6 +146,8 @@ const servicios = defineCollection({
       dato: opc(z.string().max(60)),
       // Para la tarjeta del inicio (4:5); sin ella se recorta `imagen`.
       imagen_vertical: opc(z.string()),
+      // En la página de Servicios la tarjeta pasa de una a otra; sin ellas sale `imagen`.
+      fotos: z.array(z.object({ imagen: z.string(), rotulo: z.string().max(18), alt: z.string() })).max(3).default([]),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       // En la ficha ocupan el lugar de `imagen`, que sigue en las tarjetas. Con dos o más salen botones para elegir.
@@ -544,6 +546,30 @@ const paginaContacto = defineCollection({
   }),
 });
 
+const paginaServicios = defineCollection({
+  loader: paginaUnica('servicios.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    titulo: z.string(),
+    titulo_acento: opc(z.string()),
+    entradilla: z.string(),
+    imagen: opc(z.string()),
+    imagen_alt: opc(z.string()),
+    situaciones_titulo: z.string(),
+    situaciones_texto: opc(z.string()),
+    // Sin servicio, la situación lleva a agendar la visita técnica.
+    situaciones: z
+      .array(z.object({ icono, titulo: z.string().max(28), texto: z.string().max(120), servicio: opc(reference('servicios')), imagen: opc(z.string()), imagen_alt: opc(z.string()) }))
+      .max(5)
+      .default([]),
+    lista_titulo: z.string(),
+    lista_texto: opc(z.string()),
+    cierre_titulo: z.string(),
+    cierre_texto: opc(z.string()),
+  }),
+});
+
 const paginaGaleria = defineCollection({
   loader: paginaUnica('galeria.json'),
   schema: z.object({
@@ -676,4 +702,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto };
+export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto, paginaServicios };

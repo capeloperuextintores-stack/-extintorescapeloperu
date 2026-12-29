@@ -1,5 +1,5 @@
 ---
-// Portada de Cotización, Distribuidores y Contacto: título gigante, foto cortada en diagonal y una franja de tres iconos que se encienden por turnos.
+// Portada de Cotización, Distribuidores, Contacto y Servicios: título gigante, foto cortada en diagonal y una franja de tres iconos que se encienden por turnos.
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import MigasDePan from '../MigasDePan.astro';
@@ -17,6 +17,8 @@ interface Props {
   encuadre?: string;
   /** Inclina el corte al otro lado: para fotos con algo importante arriba a la izquierda. */
   corteAbajo?: boolean;
+  /** Un poco más de alto, para que entre más de la foto. */
+  alta?: boolean;
   /** Tres iconos de la franja; sin `href` son solo informativos. */
   pasos?: { href?: string; icono: ComponentProps<typeof Icono>['name']; nombre: string; texto?: string }[];
   /** Nombre de la franja para lectores de pantalla. */
@@ -27,7 +29,7 @@ const PASOS: NonNullable<Props['pasos']> = [
   { href: '#cot-lista', icono: 'clipboard-check', nombre: 'Revise' },
   { href: '#cot-envie', icono: 'whatsapp', nombre: 'Envíe' },
 ];
-const { titulo, texto, imagen, imagenAlt = '', acento, miga = { texto: 'Cotización', href: '/cotizacion/' }, encuadre, pasos = PASOS, rotulo = 'Pasos del pedido', corteAbajo = false } = Astro.props;
+const { titulo, texto, imagen, imagenAlt = '', acento, miga = { texto: 'Cotización', href: '/cotizacion/' }, encuadre, pasos = PASOS, rotulo = 'Pasos del pedido', corteAbajo = false, alta = corteAbajo } = Astro.props;
 const palabras = titulo.trim().split(/\s+/);
 const ultima = acento ?? palabras.pop();
 const enlazados = pasos.some((p) => p.href);
@@ -35,7 +37,7 @@ const Franja = enlazados ? 'nav' : 'div';
 ---
 
 <header class="sobre-marca overflow-clip bg-noche text-white">
-  <div class:list={['relative', corteAbajo ? 'lg:min-h-120' : 'lg:min-h-104']}>
+  <div class:list={['relative', alta ? 'lg:min-h-120' : 'lg:min-h-104']}>
     {imagen && (
       <div class:list={['recorte', corteAbajo && 'recorte-abajo', 'aspect-video overflow-clip lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto', corteAbajo ? 'lg:w-[62%]' : 'lg:w-[58%]']}>
         <Foto src={imagen} alt={imagenAlt} width="1400" height="933" loading="eager" fetchpriority="high" sizes="(width >= 64rem) 62vw, 100vw" class="foto size-full object-cover object-top" style={encuadre} />
@@ -83,7 +85,7 @@ const Franja = enlazados ? 'nav' : 'div';
     font-size: clamp(2.875rem, 2rem + 3.2vw, 4.75rem);
   }
   .ventaja {
-    font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.625rem);
+    font-size: clamp(1rem, 0.7rem + 1.35vw, 1.625rem);
     text-align: center;
     text-wrap: balance;
   }

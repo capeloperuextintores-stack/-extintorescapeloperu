@@ -1,16 +1,105 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
 import Base from '../layouts/Base.astro';
-import TarjetaServicio from '../components/TarjetaServicio.astro';
-import { ordenar } from '../lib/catalogo';
+import Icono from '../components/Icono.astro';
+import FichaServicio from '../components/FichaServicio.astro';
+import Situaciones from '../components/blog/Situaciones.astro';
+import BarraPedido from '../components/cotizacion/BarraPedido.astro';
+import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
+import { GRUPOS_SERVICIO, ordenar, puntosIncluye } from '../lib/catalogo';
+import '../styles/fichas.css';
 
+const d = (await getEntry('paginaServicios', 'servicios'))!.data;
 const servicios = ordenar(await getCollection('servicios'));
+const porId = new Map(servicios.map((s) => [s.id, s]));
+const visita = { texto: 'Agendar visita', href: '/contacto/?pedido=visita' };
+const situaciones = d.situaciones.flatMap((x): ComponentProps<typeof Situaciones>['situaciones'] => {
+  if (!x.servicio) return [{ ...x, puntos: [], foto: x.imagen, alt: x.imagen_alt, enlace: visita }];
+  const s = porId.get(x.servicio.id);
+  // Si el servicio se borró en el panel, su situación sobra.
+  if (!s) return [];
+  return [{
+    ...x,
+    puntos: puntosIncluye(s.data.descripcion),
+    foto: x.imagen ?? s.data.imagen,
+    alt: x.imagen ? x.imagen_alt : s.data.imagen_alt,
+    enlace: { texto: 'Ver el servicio', href: `/servicios/${s.id}/` },
+    otro: { texto: 'Cotizar', href: `/contacto/?pedido=${s.id}` },
+  }];
+});
+const iconoGrupo = { Mantenimiento: 'wrench', Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const;
+const grupos = GRUPOS_SERVICIO.flatMap((g) => {
+  const suyos = servicios.filter((s) => s.data.grupo === g);
+  return suyos.length ? [{ href: `#${suyos[0].id}`, icono: iconoGrupo[g as keyof typeof iconoGrupo], nombre: g, texto: suyos.map((s) => s.data.titulo_corto ?? s.data.titulo).join(', ') }] : [];
+});
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base titulo="Servicios | Extintores Capelo Perú" descripcion="Recarga, mantenimiento y capacitaciones en extintores. Cotice sin compromiso por WhatsApp.">
-  <h1 class="tipo-titulo text-marca">Servicios</h1>
-  <h2 class="sr-only">Lista de servicios</h2>
-  <div class="rejilla-centrada mt-10 sm:[--columnas:2] xl:[--columnas:4]">
-    {servicios.map((s) => <TarjetaServicio servicio={s} />)}
-  </div>
+<Base titulo={`${d.seo_titulo} | Capelo Perú`} descripcion={d.seo_descripcion} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+  <PortadaPedido
+    titulo={d.titulo}
+    acento={d.titulo_acento}
+    texto={d.entradilla}
+    imagen={d.imagen}
+    imagenAlt={d.imagen_alt}
+    miga={{ texto: 'Servicios', href: '/servicios/' }}
+    rotulo="Tipos de servicio"
+    pasos={grupos}
+    alta
+  >
+    <a href="#servicios" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="wrench" class="size-5" />
+      Ver servicios
+    </a>
+    <a href={visita.href} class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+      <Icono name="calendar" class="size-5" />
+      {visita.texto}
+    </a>
+  </PortadaPedido>
+
+  {situaciones.length > 1 && <Situaciones titulo={d.situaciones_titulo} subtitulo={d.situaciones_texto} {situaciones} />}
+
+  <section id="servicios" aria-labelledby="servicios-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <TituloFuego id="servicios-titulo" titulo={d.lista_titulo} subtitulo={d.lista_texto} />
+      <div class="rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:2rem]">
+        {servicios.map((s, n) => <div id={s.id} class="servicio-caja ficha-caja grid" style={`--n:${n}`}><FichaServicio servicio={s} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cierre-titulo" class="sobre-marca bg-marca px-4 py-10 text-center text-white lg:py-12">
+    <TituloFuego oscuro id="cierre-titulo" titulo={d.cierre_titulo} />
+    {d.cierre_texto && <p class="mx-auto mt-3 max-w-[56ch] text-lg text-balance text-white/85">{d.cierre_texto}</p>}
+    <a href={visita.href} class={`${boton} mt-5 bg-white text-noche hover:bg-papel`}>
+      <Icono name="calendar" class="size-5" />
+      {visita.texto}
+    </a>
+  </section>
+
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
 </Base>
+
+<script>
+  import { barraDePedido } from '../scripts/barra-pedido.ts';
+  barraDePedido();
+</script>
+
+<style>
+  .servicio-caja {
+    scroll-margin-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Al llegar desde la franja de la portada, la tarjeta se señala sola. */
+    .servicio-caja:target {
+      animation: ser-senala 0.7s var(--ease-salida) 0.35s;
+    }
+  }
+  @keyframes ser-senala {
+    40% {
+      scale: 1.04;
+    }
+  }
+</style>

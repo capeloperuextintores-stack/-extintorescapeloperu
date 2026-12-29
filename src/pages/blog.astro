@@ -55,7 +55,11 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
     )}
   </PortadaFoto>
 
-  {accesos.length > 1 && <Situaciones titulo={pagina.accesos_titulo ?? '¿Qué necesita resolver?'} {accesos} guias={porId} />}
+  {accesos.length > 1 && <Situaciones titulo={pagina.accesos_titulo ?? '¿Qué necesita resolver?'} situaciones={accesos.map((a) => {
+    const guia = porId.get(a.guia.id)!;
+    const propia = !!a.imagen;
+    return { ...a, puntos: guia.data.puntos, foto: a.imagen ?? guia.data.imagen, alt: propia ? a.imagen_alt : guia.data.imagen_alt, foco: propia ? undefined : guia.data.imagen_foco, enlace: { texto: 'Leer la guía', href: `/blog/${guia.id}/` } };
+  })} />}
 
   <div class:list={[contenedor, 'pt-2 pb-12 lg:pb-16']}>
     {posts.length === 0 ? <p class="mt-10">Pronto publicaremos guías sobre extintores.</p> : <ListaGuias {posts} {todas} titulo={pagina.guias_titulo ?? 'Todas las guías'} busquedas={pagina.busquedas} />}

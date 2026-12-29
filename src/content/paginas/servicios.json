@@ -1,0 +1,48 @@
+{
+  "seo_titulo": "Servicios: recarga, capacitación y señales",
+  "seo_descripcion": "Recarga de extintores, capacitación en uso de extintores y primeros auxilios, e instalación de señales de seguridad en Lima. Cotice por WhatsApp.",
+  "titulo": "Servicios",
+  "titulo_acento": "de seguridad",
+  "entradilla": "Recargamos sus extintores, capacitamos a su personal e instalamos las señales de su local.",
+  "imagen": "/images/uploads/proceso-servicio.jpg",
+  "imagen_alt": "Un técnico de Capelo Perú con lentes de seguridad carga un extintor en el taller",
+  "situaciones_titulo": "¿Qué necesita resolver?",
+  "situaciones_texto": "Toque su caso y vea el servicio que le corresponde.",
+  "situaciones": [
+    {
+      "icono": "gauge",
+      "titulo": "Se usó o venció",
+      "texto": "Le toca recarga: el extintor vuelve revisado, lleno y con presión.",
+      "servicio": "recarga-de-extintores"
+    },
+    {
+      "icono": "flame",
+      "titulo": "Nadie sabe usarlo",
+      "texto": "Capacite a su personal con teoría y práctica.",
+      "servicio": "uso-y-manejo-de-extintores"
+    },
+    {
+      "icono": "signpost",
+      "titulo": "Faltan señales",
+      "texto": "Le indicamos qué señales colocar y dónde.",
+      "servicio": "instalacion-de-senales-de-seguridad"
+    },
+    {
+      "icono": "heart-pulse",
+      "titulo": "Por si hay heridos",
+      "texto": "Su equipo aprende qué hacer mientras llega la ayuda.",
+      "servicio": "primeros-auxilios"
+    },
+    {
+      "icono": "clipboard-check",
+      "titulo": "No sé qué me falta",
+      "texto": "Un técnico va a su local, revisa y le dice qué hace falta.",
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "imagen_alt": "Un técnico revisa el extintor de un pasillo y toma notas"
+    }
+  ],
+  "lista_titulo": "Nuestros servicios",
+  "lista_texto": "Vea qué incluye cada uno y agréguelo a su cotización.",
+  "cierre_titulo": "Visitamos su local",
+  "cierre_texto": "Elija el día y el horario. Un técnico revisa y le dice qué hace falta."
+}

@@ -40,6 +40,18 @@
       "transcripcion": "Alguien se desploma frente a usted. ¿Sabría qué hacer? Los primeros minutos son decisivos. Aprenda a actuar, paso a paso.\n\nPrimero, verifique que el lugar sea seguro. Compruebe si la persona responde y si respira con normalidad. Si no lo hace, pida ayuda y llame al 106, del SAMU, o al 116, de los bomberos.\n\nArrodíllese a su lado y empiece las compresiones en el centro del pecho.\n\nEn adultos, comprima de 5 a 6 centímetros, a un ritmo de 100 a 120 por minuto.\n\nPonga una mano sobre la otra y mantenga los brazos rectos. Deje que el pecho suba por completo después de cada compresión.\n\nSi está capacitado, dé 2 ventilaciones por cada 30 compresiones. Si no lo está, siga solo con las compresiones, hasta que llegue la ayuda o un desfibrilador.\n\nAnte una herida que sangra, use guantes y presione con una gasa limpia. Después, coloque un vendaje firme, sin cortar la circulación. Practicar estos pasos marca la diferencia. Solicite la capacitación para su personal."
     }
   ],
+  "fotos": [
+    {
+      "imagen": "/images/uploads/heroe-auxilios.jpg",
+      "rotulo": "RCP",
+      "alt": "Una persona practica RCP sobre un maniquí en un curso"
+    },
+    {
+      "imagen": "/images/uploads/ref/servicio-primeros-auxilios.jpg",
+      "rotulo": "Compresiones",
+      "alt": "Manos con guantes practicando compresiones sobre un maniquí"
+    }
+  ],
   "titulo": "Capacitación en primeros auxilios",
   "titulo_corto": "Primeros auxilios",
   "grupo": "Capacitaciones",

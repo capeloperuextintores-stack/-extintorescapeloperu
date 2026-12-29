@@ -1,25 +1,35 @@
 ---
-// «¿Qué necesita resolver?»: cuatro situaciones en letras gigantes; cada una muestra su foto, lo esencial y la guía.
-import type { CollectionEntry } from 'astro:content';
+// Situaciones en letras gigantes; cada una muestra su foto, lo esencial y adónde ir. La usan el Blog y Servicios.
+import type { ComponentProps } from 'astro/types';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import TituloFuego from '../inicio/TituloFuego.astro';
 import { estiloFoco } from '../../lib/blog';
 
+interface Enlace {
+  texto: string;
+  href: string;
+}
 interface Props {
   titulo: string;
-  accesos: CollectionEntry<'paginaBlog'>['data']['accesos'];
-  guias: Map<string, CollectionEntry<'blog'>>;
+  subtitulo?: string;
+  situaciones: {
+    icono: ComponentProps<typeof Icono>['name'];
+    titulo: string;
+    texto: string;
+    puntos: string[];
+    foto?: string;
+    alt?: string;
+    foco?: Parameters<typeof estiloFoco>[0];
+    enlace: Enlace;
+    otro?: Enlace;
+  }[];
 }
-const { titulo, accesos, guias } = Astro.props;
-const situaciones = accesos.map((a) => {
-  const guia = guias.get(a.guia.id)!;
-  return { ...a, id: guia.id, puntos: guia.data.puntos, foto: a.imagen ?? guia.data.imagen, alt: a.imagen ? a.imagen_alt : guia.data.imagen_alt, foco: a.imagen ? undefined : guia.data.imagen_foco };
-});
+const { titulo, subtitulo, situaciones } = Astro.props;
 ---
 
 <section aria-labelledby="titulo-accesos" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-  <TituloFuego id="titulo-accesos" {titulo} />
+  <TituloFuego id="titulo-accesos" {titulo} {subtitulo} />
   <div data-situaciones class="escena sobre-marca relative mt-6 grid overflow-clip rounded-2xl bg-noche text-white lg:mt-9 lg:min-h-136 lg:grid-cols-[1.08fr_1fr]">
     <div class="con-js relative z-10 flex flex-col px-5 pt-5 lg:justify-center lg:py-10 lg:pl-12">
       <div role="tablist" aria-label={titulo} aria-orientation="vertical" class="flex flex-col">
@@ -52,10 +62,17 @@ const situaciones = accesos.map((a) => {
                 ))}
               </ul>
             )}
-            <a href={`/blog/${s.id}/`} class="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">
-              Leer la guía<span class="sr-only">: {s.titulo}</span>
-              <Icono name="arrow-right" class="size-5" />
-            </a>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href={s.enlace.href} class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-5 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover sm:px-6">
+                {s.enlace.texto}<span class="sr-only">: {s.titulo}</span>
+                <Icono name="arrow-right" class="size-5" />
+              </a>
+              {s.otro && (
+                <a href={s.otro.href} class="inline-flex min-h-12 items-center rounded-full border border-white/60 px-5 font-semibold transition-colors duration-200 hover:bg-white hover:text-noche">
+                  {s.otro.texto}<span class="sr-only">: {s.titulo}</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       ))}
@@ -106,6 +123,16 @@ const situaciones = accesos.map((a) => {
   }
   .velo {
     background: linear-gradient(to top, rgb(11 12 58 / 0.97), rgb(11 12 58 / 0.88) 13rem, transparent 22rem);
+  }
+  /* En celular y tablet el fondo oscuro crece con el texto. */
+  @media (width < 64rem) and (scripting: enabled) {
+    .velo {
+      display: none;
+    }
+    .letras {
+      padding-top: 6rem;
+      background: linear-gradient(to top, rgb(11 12 58 / 0.97), rgb(11 12 58 / 0.86) calc(100% - 6rem), transparent);
+    }
   }
   .solo-sin-js,
   [data-detenido] :global(.de-pausa),

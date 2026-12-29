@@ -177,6 +177,19 @@ collections:
       - { name: pregunta, label: Pregunta para cotizar este servicio, widget: string, required: false, hint: "Sale en «Cotice o agende su visita». Ejemplo: ¿Qué señales busca?" }
       - { name: pregunta_opciones, label: Respuestas de esa pregunta, label_singular: Respuesta, widget: list, required: false, hint: "Una por respuesta. El cliente puede marcar varias" }
       - { name: imagen_vertical, label: Imagen vertical para la tarjeta del inicio, widget: image, required: false, hint: "Vertical 4:5, 1000×1250 px, con lo importante en la mitad de arriba: abajo va el título. Sin ella se recorta la imagen de arriba." }
+      - name: fotos
+        label: Fotos de la tarjeta en la página de Servicios
+        label_singular: Foto
+        widget: list
+        max: 3
+        collapsed: true
+        required: false
+        summary: '{{rotulo}}'
+        hint: "Hasta 3. La primera es la que se ve al entrar. Sin ellas sale la imagen de arriba."
+        fields:
+          - { name: imagen, label: Foto, widget: image, hint: "Horizontal 4:3, 1200×900 px" }
+          - { name: rotulo, label: Qué muestra, widget: string, pattern: ['^.{1,18}$', 'Máximo 18 caracteres'], hint: "Es el texto del botón. Ejemplo: Práctica" }
+          - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: videos
@@ -647,6 +660,39 @@ collections:
           - { name: cierre_titulo, label: Título del cierre, widget: string }
           - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
           - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string, hint: "Con esta frase empieza el mensaje; después van el pedido, el RUC y el rubro" }
+      - name: servicios
+        label: Página de servicios
+        file: src/content/paginas/servicios.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string, hint: "Las tarjetas y su contenido se cambian en «Servicios»" }
+          - { name: titulo_acento, label: Título (segunda línea), widget: string, required: false }
+          - { name: entradilla, label: Texto de presentación, widget: text }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha" }
+          - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+          - { name: situaciones_titulo, label: Título de las situaciones, widget: string }
+          - { name: situaciones_texto, label: Texto de las situaciones, widget: string, required: false }
+          - name: situaciones
+            label: Situaciones del cliente
+            label_singular: Situación
+            widget: list
+            max: 5
+            required: false
+            collapsed: true
+            summary: '{{titulo}}'
+            fields:
+              - { name: icono, label: Icono, widget: select, options: [gauge, flame, signpost, heart-pulse, clipboard-check, graduation-cap, wrench, shield-check, calendar, search] }
+              - { name: titulo, label: Título, widget: string, pattern: ['^.{1,28}$', 'Máximo 28 caracteres'] }
+              - { name: texto, label: Texto, widget: string, pattern: ['^.{1,120}$', 'Máximo 120 caracteres'] }
+              - { name: servicio, label: Servicio que resuelve, widget: relation, collection: servicios, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], required: false, hint: "Si lo deja vacío, lleva a agendar la visita técnica" }
+              - { name: imagen, label: Foto, widget: image, required: false, hint: "Si la deja vacía, sale la foto del servicio" }
+              - { name: imagen_alt, label: Descripción de la foto, widget: string, required: false }
+          - { name: lista_titulo, label: Título de las tarjetas, widget: string }
+          - { name: lista_texto, label: Texto de las tarjetas, widget: string, required: false }
+          - { name: cierre_titulo, label: Título del cierre, widget: string }
+          - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
+          - { name: seo_titulo, label: Título SEO, widget: string }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text }
       - name: nosotros
         label: Nosotros
         file: src/content/paginas/nosotros.json
