@@ -12,7 +12,7 @@ const opciones = [
   <div class="grid grid-cols-2 gap-2">
     {
       opciones.map((o, i) => (
-        <label class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border border-borde-campo bg-superficie px-3 py-2 transition-colors duration-300 hover:border-noche has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca sm:px-4">
+        <label class="group flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border border-borde-campo bg-superficie px-3 py-2 text-tinta transition-colors duration-300 hover:border-noche has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca sm:px-4">
           <input type="radio" name="entrega-ficha" value={o.valor} checked={i === 0} class="sr-only" />
           <Icono name={o.icono} class="size-6 shrink-0 text-marca group-has-checked:text-llama" />
           <span class="min-w-0 leading-tight">

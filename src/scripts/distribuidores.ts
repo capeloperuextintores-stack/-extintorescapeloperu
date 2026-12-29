@@ -1,4 +1,5 @@
 import { CLAVE, EVENTO, agregar, cambiarCantidad, cargar, crearId, guardar, limitar, quitar } from '../lib/carrito.ts';
+import { coincide, llano, palabrasDe } from '../lib/coincide.ts';
 import { latir, pintarFotos, volar } from './barra.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel)!;
@@ -89,17 +90,13 @@ window.addEventListener('pageshow', (e) => e.persisted && pintar());
 
 const caja = $<HTMLInputElement>('#mayor-buscar');
 $('[data-mayor-buscador]').hidden = false;
-const llano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f\u2060]/g, '').replace(/[\s\u00a0]+/g, ' ').toLowerCase();
 const textos = new Map(fichas.map((f) => [f, llano(`${f.dataset.nombre} ${f.dataset.titulo} ${f.closest('[data-grupo]')!.querySelector('h3')!.textContent}`)]));
 function buscar() {
-  const palabras = llano(caja.value).trim().split(' ').filter(Boolean)
-    // «valvulas» también encuentra «válvula».
-    .map((p) => (p.length > 4 ? p.replace(/e?s$/, '') : p));
+  const palabras = palabrasDe(caja.value);
   mayor.toggleAttribute('data-buscando', palabras.length > 0);
   let n = 0;
   for (const [f, t] of textos) {
-    // Un número se busca entero: «6» no trae «16».
-    const va = palabras.every((p) => (/^\d+$/.test(p) ? new RegExp(`(^|\\D)${p}(\\D|$)`).test(t) : t.includes(p)));
+    const va = coincide(t, palabras);
     f.hidden = !va;
     if (va) n++;
   }

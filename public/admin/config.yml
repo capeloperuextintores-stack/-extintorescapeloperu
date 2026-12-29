@@ -38,6 +38,8 @@ collections:
       - { name: descripcion, label: Descripción, widget: text, required: false }
       - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px" }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
+      - { name: portada, label: Foto de la portada, widget: image, required: false, hint: "La grande de su página. Horizontal, 1280×800 px o más; si la deja vacía, sale la imagen" }
+      - { name: portada_alt, label: Texto alternativo de la portada, widget: string, required: false }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - { name: orden, label: Orden, widget: number, value_type: int }
 
@@ -660,6 +662,23 @@ collections:
           - { name: cierre_titulo, label: Título del cierre, widget: string }
           - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
           - { name: saludo_whatsapp, label: Saludo de WhatsApp para distribuidores, widget: string, hint: "Con esta frase empieza el mensaje; después van el pedido, el RUC y el rubro" }
+      - name: productos
+        label: Página de productos
+        file: src/content/paginas/productos.json
+        format: json
+        fields:
+          - { name: titulo, label: Título, widget: string, hint: "Los productos se cambian en «Productos» y sus grupos, en «Categorías»" }
+          - { name: titulo_acento, label: Título (segunda línea), widget: string, required: false }
+          - { name: entradilla, label: Texto de presentación, widget: text }
+          - { name: imagen, label: Foto de la portada, widget: image, required: false, hint: "Horizontal, 1280×720 px o más, con lo importante a la derecha" }
+          - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+          - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - { name: lista_titulo, label: Título del catálogo, widget: string }
+          - { name: lista_texto, label: Texto del catálogo, widget: string, required: false }
+          - { name: cierre_titulo, label: Título del cierre, widget: string }
+          - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
+          - { name: seo_titulo, label: Título SEO, widget: string }
+          - { name: seo_descripcion, label: Descripción SEO, widget: text }
       - name: servicios
         label: Página de servicios
         file: src/content/paginas/servicios.json

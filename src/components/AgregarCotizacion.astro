@@ -74,7 +74,7 @@ const campo =
   }
   {
     !boton && opciones.length === 1 && (
-      <p class="text-base">
+      <p class={amplia ? 'sr-only' : 'text-base'}>
         <span class="font-semibold">Capacidad u opción: </span>
         <span data-opcion-texto>{opciones[0]}</span>
         <input type="hidden" name="opcion" value={opciones[0]} />
@@ -84,6 +84,13 @@ const campo =
   }
   {!boton && (
   <div class="flex flex-wrap items-end gap-3">
+    {amplia ? (
+      <div role="group" aria-label="Cantidad" class="cantidad flex min-h-12 items-center rounded-full bg-superficie p-0.5 text-tinta">
+        <button type="button" data-paso="-1" aria-label="Restar uno" class="paso-uno"><Icono name="minus" class="size-5" /></button>
+        <input type="number" name="cantidad" value="1" min="1" max="999" required inputmode="numeric" aria-label="Cantidad" class="cifras h-11 w-12 rounded-md text-center text-xl font-bold" />
+        <button type="button" data-paso="1" aria-label="Sumar uno" class="paso-uno"><Icono name="plus" class="size-5" /></button>
+      </div>
+    ) : (
     <label class="flex w-20 shrink-0 flex-col gap-1 text-base font-semibold">
       Cantidad
       <input
@@ -97,17 +104,44 @@ const campo =
         class={`${campo} font-normal tabular-nums`}
       />
     </label>
+    )}
     <button
       type="submit"
-      class={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accion px-4 font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 ${amplia ? 'min-h-12 text-lg' : 'min-h-11'}`}
+      class={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-accion px-4 font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 ${amplia ? 'min-h-12 max-w-72 rounded-full text-lg' : 'min-h-11 rounded-md'}`}
     >
       <Icono name="cart" class="size-5" />
-      Agregar a cotización<span class="sr-only"> {titulo}</span>
+      {amplia ? 'Agregar' : 'Agregar a cotización'}<span class="sr-only"> {titulo}</span>
     </button>
   </div>
   )}
-  <p role="status" data-cotizar-aviso class:list={tarjeta ? 'absolute inset-x-3 bottom-[calc(100%+0.75rem)] rounded-lg text-center font-medium text-tinta not-empty:bg-superficie not-empty:p-3 not-empty:shadow-elevada' : ['min-h-5', boton ? 'text-sm' : 'text-base']}></p>
+  <p role="status" data-cotizar-aviso class:list={tarjeta ? 'absolute inset-x-3 bottom-[calc(100%+0.75rem)] rounded-lg text-center font-medium text-tinta not-empty:bg-superficie not-empty:p-3 not-empty:shadow-elevada' : [!amplia && 'min-h-5', boton ? 'text-sm' : 'text-base', amplia && 'empty:hidden rounded-lg not-empty:bg-superficie not-empty:p-3 not-empty:text-tinta']}></p>
 </form>
+
+<style>
+  .paso-uno {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .paso-uno:hover {
+    background: var(--color-bruma);
+  }
+  .cantidad input {
+    appearance: textfield;
+  }
+  .cantidad input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  @media (scripting: none) {
+    .paso-uno {
+      display: none;
+    }
+  }
+</style>
 
 <script>
   import { agregar, cargar, guardar, limitar, MAX } from '../lib/carrito.ts';
@@ -140,8 +174,16 @@ const campo =
     if (form && el.matches('input[data-capacidad]')) componer(form);
   });
 
+  document.addEventListener('click', (e) => {
+    const boton = (e.target as Element).closest<HTMLButtonElement>('[data-paso]');
+    const campo = boton?.closest('form')?.querySelector<HTMLInputElement>('input[name="cantidad"]');
+    if (campo) campo.value = String(limitar(Number(campo.value) + Number(boton!.dataset.paso)));
+  });
+
   /** El producto viaja de la tarjeta al botón de cotización de la cabecera. */
   function volar(form: HTMLElement) {
+    // Donde hay barra del pedido, la foto vuela a la barra (src/scripts/barra-pedido.ts).
+    if (document.querySelector('[data-cot-barra]')) return;
     const foto = form.closest('[data-producto]')?.querySelector<HTMLImageElement>('img[data-vuela]');
     const cesta = [...document.querySelectorAll<HTMLElement>('header a[href="/cotizacion/"]')].find((a) => a.offsetWidth > 0);
     if (!foto || !cesta || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -192,6 +234,7 @@ const campo =
 
     const aviso = form.querySelector('[data-cotizar-aviso]');
     if (aviso && !guardado) {
+      aviso.classList.remove('sr-only');
       const pedido = `${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}`;
       const enlace = document.createElement('a');
       enlace.href = `https://wa.me/${form.dataset.numero}?text=${encodeURIComponent(`Hola, Extintores Capelo. Quisiera cotizar: ${pedido}`)}`;
@@ -207,14 +250,17 @@ const campo =
       enlace.className = 'font-semibold text-marca underline underline-offset-2';
       const detalle = `${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}`;
       const maximo = total === MAX ? `Cantidad máxima: ${MAX}. ` : '';
+      // La barra del pedido ya lo muestra: el aviso queda para los lectores de pantalla.
+      const barra = form.dataset.cotizar !== 'compacta' && !maximo && !!document.querySelector('[data-cot-barra]');
+      aviso.classList.toggle('sr-only', barra);
       if (form.dataset.cotizar === 'boton' || form.dataset.cotizar === 'tarjeta') {
         // En la tarjeta solo cabe una línea: el detalle queda para el lector de pantalla.
         const oculto = document.createElement('span');
         oculto.className = 'sr-only';
         oculto.textContent = `: ${detalle}`;
-        aviso.replaceChildren('Agregado', oculto, `. ${maximo}`, enlace);
+        aviso.replaceChildren('Agregado', oculto, `. ${maximo}`, ...(barra ? [] : [enlace]));
       } else {
-        aviso.replaceChildren(`Agregado: ${detalle}. ${maximo}`, enlace);
+        aviso.replaceChildren(`Agregado: ${detalle}. ${maximo}`, ...(barra ? [] : [enlace]));
       }
     }
     const campoCantidad = form.querySelector<HTMLInputElement>('input[name="cantidad"]');

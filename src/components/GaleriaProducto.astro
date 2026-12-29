@@ -1,6 +1,6 @@
 ---
 /**
- * Fotos de la ficha cuando el producto tiene galería (campo opcional del panel): la principal y las demás, en 4:5.
+ * Fotos de la portada de una ficha: la principal y las de la galería (campo opcional del panel). Llena su caja.
  * Se pasa deslizando, con las flechas o con las miniaturas. Sin JavaScript se desliza igual y cada miniatura abre su foto.
  */
 import Foto from './Foto.astro';
@@ -20,59 +20,59 @@ const lista = await Promise.all(
 const boton = 'inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-noche text-white hover:bg-accion disabled:invisible';
 ---
 
-<div data-galeria class="mx-auto flex max-w-xl flex-col gap-3 lg:max-w-none lg:flex-row-reverse lg:justify-end">
-  <div data-vitrina-ficha class="relative w-full overflow-clip rounded-xl border border-linea bg-superficie lg:max-w-[35rem]">
-    <div data-pista tabindex="0" role="group" aria-label={`Fotos de ${nombre}`} class="pista flex cursor-zoom-in snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
-      {lista.map((f, i) => (
-        <div class="aspect-[4/5] w-full shrink-0 snap-center">
-          <Foto
-            sizes="(min-width: 1024px) 560px, 100vw"
-            src={f.imagen}
-            alt={f.alt}
-            width="1000"
-            height="1250"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : undefined}
-            class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']}
-          />
-        </div>
-      ))}
-    </div>
-    <div data-controles hidden>
-      <button type="button" data-mover="-1" aria-label="Foto anterior" class:list={[boton, 'absolute top-1/2 left-3 -translate-y-1/2']}><Icono name="chevron-left" class="size-6" /></button>
-      <button type="button" data-mover="1" aria-label="Foto siguiente" class:list={[boton, 'absolute top-1/2 right-3 -translate-y-1/2']}><Icono name="chevron-right" class="size-6" /></button>
-      <p class="cifras absolute bottom-3 left-3 rounded-full bg-noche px-3 py-1.5 text-sm font-semibold text-white"><span class="sr-only">Foto </span><span data-numero>1</span> de {total}</p>
-      <button type="button" data-ampliar aria-haspopup="dialog" class="absolute right-3 bottom-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-noche px-4 font-semibold text-white hover:bg-accion">
-        <Icono name="search" class="size-5" />
-        Ampliar
-      </button>
-    </div>
+<div data-galeria data-vitrina-ficha class="galeria relative size-full overflow-clip bg-superficie">
+  <div data-pista tabindex="0" role="group" aria-label={`Fotos de ${nombre}`} class="pista flex size-full cursor-zoom-in snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
+    {lista.map((f, i) => (
+      <div class:list={['size-full shrink-0 snap-center', !f.llena && 'entera']}>
+        <Foto
+          sizes="(min-width: 1024px) 700px, 100vw"
+          src={f.imagen}
+          alt={f.alt}
+          width="1000"
+          height="1250"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : undefined}
+          class:list={['foto size-full', f.llena ? 'object-cover' : 'object-contain']}
+        />
+      </div>
+    ))}
+  </div>
+  <div data-controles hidden>
+    {total > 1 && (
+      <>
+        <button type="button" data-mover="-1" aria-label="Foto anterior" class:list={[boton, 'absolute top-1/2 left-3 -translate-y-1/2 lg:left-[16%]']}><Icono name="chevron-left" class="size-6" /></button>
+        <button type="button" data-mover="1" aria-label="Foto siguiente" class:list={[boton, 'absolute top-1/2 right-3 -translate-y-1/2']}><Icono name="chevron-right" class="size-6" /></button>
+      </>
+    )}
+    <button type="button" data-ampliar aria-label="Ampliar la foto" aria-haspopup="dialog" class:list={[boton, 'absolute right-3 bottom-3']}><Icono name="search" class="size-5" /></button>
   </div>
 
-  <div class="lg:relative lg:w-19 lg:shrink-0">
-    <ul data-miniaturas class="pista flex gap-2 overflow-x-auto p-0.5 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
-      {lista.map((f, i) => (
-        <li class="shrink-0">
-          <a
-            href={f.imagen}
-            data-ir={i}
-            data-alt={f.alt}
-            aria-label={`Ver foto ${i + 1} de ${total}: ${f.alt}`}
-            aria-current={i === 0 ? 'true' : undefined}
-            class="miniatura block aspect-[4/5] w-16 overflow-clip rounded-md border border-linea bg-superficie hover:border-noche lg:w-18"
-          >
-            <Foto sizes="72px" src={f.imagen} alt="" width="72" height="90" loading="lazy" class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ul data-miniaturas hidden={total < 2} class="pista absolute bottom-3 left-3 flex max-w-[calc(100%-5rem)] gap-2 overflow-x-auto p-0.5 lg:left-[16%] lg:max-w-[calc(84%-5rem)]">
+    {lista.map((f, i) => (
+      <li class="shrink-0">
+        <a
+          href={f.imagen}
+          data-ir={i}
+          data-alt={f.alt}
+          aria-label={`Ver foto ${i + 1} de ${total}: ${f.alt}`}
+          aria-current={i === 0 ? 'true' : undefined}
+          class="miniatura block size-14 overflow-clip rounded-lg border border-linea bg-superficie hover:border-noche"
+        >
+          <Foto sizes="72px" src={f.imagen} alt="" width="72" height="72" loading="lazy" class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']} />
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <dialog data-visor aria-label={`Fotos ampliadas: ${nombre}`} class="m-auto max-h-none max-w-none rounded-xl bg-superficie p-3 backdrop:bg-noche/85">
     <div class="mb-2 flex items-center gap-2">
-      <button type="button" data-mover="-1" aria-label="Foto anterior" class={boton}><Icono name="chevron-left" class="size-6" /></button>
-      <button type="button" data-mover="1" aria-label="Foto siguiente" class={boton}><Icono name="chevron-right" class="size-6" /></button>
-      <p aria-live="polite" class="cifras px-1 font-semibold"><span class="sr-only">Foto </span><span data-numero>1</span> de {total}</p>
+      {total > 1 && (
+        <>
+          <button type="button" data-mover="-1" aria-label="Foto anterior" class={boton}><Icono name="chevron-left" class="size-6" /></button>
+          <button type="button" data-mover="1" aria-label="Foto siguiente" class={boton}><Icono name="chevron-right" class="size-6" /></button>
+          <p aria-live="polite" class="cifras px-1 font-semibold"><span class="sr-only">Foto </span><span data-numero>1</span> de {total}</p>
+        </>
+      )}
       <form method="dialog" class="ml-auto">
         <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-4 font-semibold hover:border-noche">
           <Icono name="x" class="size-5" />
@@ -87,6 +87,26 @@ const boton = 'inline-flex size-11 cursor-pointer items-center justify-center ro
 <style>
   .pista {
     scrollbar-width: none;
+  }
+  /* El borde en diagonal de la portada no toca el producto; abajo queda sitio para los botones. */
+  .entera {
+    padding: 1.25rem 1.25rem 4.5rem;
+  }
+  @media (width >= 64rem) {
+    .entera {
+      padding: 1.75rem 4.5rem 1.75rem 18%;
+    }
+    .galeria:has([data-miniaturas]:not([hidden])) .entera {
+      padding-bottom: 5.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .foto {
+      transition: scale 0.6s var(--ease-salida);
+    }
+    [data-pista]:hover .foto {
+      scale: 1.05;
+    }
   }
   .miniatura[aria-current] {
     border-color: var(--color-noche);

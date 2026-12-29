@@ -65,6 +65,9 @@ const categorias = defineCollection({
       descripcion: opc(z.string()),
       imagen: opc(z.string()),
       imagen_alt: opc(z.string()),
+      // En la portada de su página; sin ella sale `imagen`.
+      portada: opc(z.string()),
+      portada_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       orden: z.number(),
     })
@@ -546,6 +549,24 @@ const paginaContacto = defineCollection({
   }),
 });
 
+const paginaProductos = defineCollection({
+  loader: paginaUnica('productos.json'),
+  schema: z.object({
+    seo_titulo: z.string(),
+    seo_descripcion: z.string(),
+    titulo: z.string(),
+    titulo_acento: opc(z.string()),
+    entradilla: z.string(),
+    imagen: opc(z.string()),
+    imagen_alt: opc(z.string()),
+    imagen_referencia: z.boolean().optional(),
+    lista_titulo: z.string(),
+    lista_texto: opc(z.string()),
+    cierre_titulo: z.string(),
+    cierre_texto: opc(z.string()),
+  }),
+});
+
 const paginaServicios = defineCollection({
   loader: paginaUnica('servicios.json'),
   schema: z.object({
@@ -702,4 +723,4 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto, paginaServicios };
+export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto, paginaServicios, paginaProductos };

@@ -1,55 +1,113 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import FiltroClases from '../components/FiltroClases.astro';
+import BuscadorProductos from '../components/BuscadorProductos.astro';
+import Icono from '../components/Icono.astro';
+import RejillaProductos from '../components/RejillaProductos.astro';
 import SelectorPublico from '../components/SelectorPublico.astro';
-import TarjetaProducto from '../components/TarjetaProducto.astro';
-import ImagenTarjeta from '../components/ImagenTarjeta.astro';
+import BarraPedido from '../components/cotizacion/BarraPedido.astro';
+import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { agruparPorCategoria, sinModelos } from '../lib/catalogo';
-import { contarPublico, PUBLICOS } from '../lib/publico';
-import { obtenerSitio } from '../lib/sitio';
+import { esRecorte } from '../lib/fotos';
+import { contarPublico, publicosDe, type Publico } from '../lib/publico';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 
+const d = (await getEntry('paginaProductos', 'productos'))!.data;
 const sitio = await obtenerSitio();
 const categorias = await getCollection('categorias');
 const productos = sinModelos(await getCollection('productos'));
 const grupos = agruparPorCategoria(categorias, productos);
 const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => productos.some((p) => p.data.clases_fuego?.includes(c as 'A')));
-const secciones = categorias
-  .map((c) => ({ c, lista: grupos.get(c.id)! }))
-  .filter((s) => s.lista.length > 0)
-  .sort((a, b) => a.c.data.orden - b.c.data.orden);
+const contar = (lista: typeof productos) => ({ final: contarPublico(lista, 'final'), distribuidor: contarPublico(lista, 'distribuidor') });
+const secciones = await Promise.all(
+  categorias
+    .map((c) => ({ c, lista: grupos.get(c.id)! }))
+    .filter((s) => s.lista.length > 0)
+    .sort((a, b) => a.c.data.orden - b.c.data.orden)
+    .map(async (s) => {
+      const cuenta = contar(s.lista);
+      const para: Publico | undefined = !cuenta.distribuidor ? 'final' : !cuenta.final ? 'distribuidor' : undefined;
+      // En el botón redondo va una foto recortada de algo que vean los dos públicos, si la hay.
+      const conFoto = s.lista.filter((p) => p.data.imagen);
+      const recortes = await Promise.all(conFoto.map((p) => esRecorte(p.data.imagen!)));
+      const candidatas = conFoto.filter((_, i) => recortes[i]);
+      const foto = (candidatas.find((p) => publicosDe(p.data).length === 2) ?? candidatas[0] ?? conFoto[0])?.id;
+      return { ...s, cuenta, para, foto };
+    }),
+);
+const tipos = [
+  { id: 'todo', nombre: 'Ver todo', cuenta: contar(productos) },
+  ...secciones.map((s) => ({ id: s.c.id, nombre: s.c.data.titulo.replace(/^Extintores (.)/, (_, l) => l.toUpperCase()).replace(/ y .*/, ''), foto: s.foto, para: s.para, cuenta: s.cuenta })),
+];
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base
-  titulo={`Productos | ${sitio.nombre_comercial}`}
-  descripcion="Extintores portátiles, rodantes y automáticos, certificados UL, accesorios y señalización. Cotice sin compromiso por WhatsApp."
->
-  <h1 class="tipo-titulo text-marca">Productos</h1>
-  <SelectorPublico nombre="publico-catalogo" class="mt-8 mx-0!" />
-  <div data-filtrable class="mt-8">
-    <FiltroClases clases={clases} total={productos.length} />
-    <div class="flex flex-col gap-14">
-      {
-        secciones.map(({ c, lista }) => (
-          <section data-seccion data-para={contarPublico(lista, 'distribuidor') === 0 ? 'final' : contarPublico(lista, 'final') === 0 ? 'distribuidor' : undefined} aria-labelledby={`cat-${c.id}`}>
-            <div class="group relative mb-6 flex items-center gap-3 rounded-lg border border-linea bg-superficie p-3 shadow-suave transition-colors hover:border-marca/30 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-marca sm:gap-5">
-              {c.data.imagen && (
-                <ImagenTarjeta imagen={c.data.imagen} alt={c.data.imagen_alt} titulo={c.data.titulo} proporcion="3/2" sizes="176px" class="w-20 shrink-0 rounded-md sm:w-44" />
-              )}
-              <div class="min-w-0 flex-1">
-                <h2 id={`cat-${c.id}`} class="tipo-seccion text-noche">
-                  <a href={`/productos/${c.id}/`} class="enlace-estirado">{c.data.titulo}</a>
-                </h2>
-                <p class="cifras mt-1 text-tinta-suave">{PUBLICOS.map((p) => { const n = contarPublico(lista, p); return <span data-para={p}>{n} {n === 1 ? 'producto' : 'productos'}</span>; })}</p>
-              </div>
-              <span aria-hidden="true" class="hidden shrink-0 pr-2 font-semibold text-marca group-hover:underline sm:block">Ver categoría →</span>
-            </div>
-            <div class="rejilla-productos">
-              {lista.map((p) => <TarjetaProducto producto={p} categoria={c.id} />)}
-            </div>
-          </section>
-        ))
-      }
+<Base titulo={`${d.seo_titulo} | ${sitio.nombre_comercial}`} descripcion={d.seo_descripcion} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+  <PortadaPedido
+    titulo={d.titulo}
+    acento={d.titulo_acento}
+    texto={d.entradilla}
+    imagen={d.imagen}
+    imagenAlt={d.imagen_alt}
+    miga={{ texto: 'Productos', href: '/productos/' }}
+    encuadre="object-position: right top"
+    pasos={[
+      { href: '#catalogo', icono: 'package', nombre: 'Elija' },
+      { href: '/cotizacion/#cot-lista', icono: 'clipboard-check', nombre: 'Revise' },
+      { href: '/cotizacion/#cot-envie', icono: 'whatsapp', nombre: 'Envíe' },
+    ]}
+    alta
+  >
+    <a href="#catalogo" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="package" class="size-5" />
+      Ver productos
+    </a>
+    <a href="/#plan" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+      <Icono name="shield-check" class="size-5" />
+      Ayúdeme a elegir
+    </a>
+  </PortadaPedido>
+
+  <section id="catalogo" aria-labelledby="catalogo-titulo" class="scroll-mt-16 py-9 lg:py-11">
+    <div data-catalogo class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <TituloFuego id="catalogo-titulo" titulo={d.lista_titulo} subtitulo={d.lista_texto} />
+      <SelectorPublico nombre="publico-catalogo" class="mt-6 text-center" />
+      <div class="mt-5"><BuscadorProductos {clases} {tipos} /></div>
+      {secciones.map(({ c, lista, para }) => (
+        <section id={c.id} data-seccion data-para={para} aria-labelledby={`cat-${c.id}`} class="mt-6 scroll-mt-20 not-first-of-type:mt-12">
+          <div class="mb-3 text-center">
+            <h3 id={`cat-${c.id}`} class="text-3xl leading-none font-extrabold text-noche uppercase [font-stretch:65%] lg:text-4xl">{c.data.titulo}</h3>
+            <a href={`/productos/${c.id}/`} class="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">
+              Ver solo estos<span class="sr-only">: {c.data.titulo}</span>
+              <Icono name="arrow-right" class="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+            </a>
+          </div>
+          <RejillaProductos productos={lista} categoria={c.id} />
+        </section>
+      ))}
     </div>
-  </div>
+  </section>
+
+  <section aria-labelledby="cierre-titulo" class="sobre-marca bg-marca px-4 py-10 text-center text-white lg:py-12">
+    <TituloFuego oscuro id="cierre-titulo" titulo={d.cierre_titulo} />
+    {d.cierre_texto && <p class="mx-auto mt-3 max-w-[56ch] text-lg text-balance text-white/85">{d.cierre_texto}</p>}
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <a href="/#plan" class={`${boton} bg-white text-noche hover:bg-papel`}>
+        <Icono name="shield-check" class="size-5" />
+        Arme su plan
+      </a>
+      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+        <Icono name="whatsapp" class="size-5" />
+        Consultar<span class="sr-only"> por WhatsApp (abre otra pestaña)</span>
+      </a>
+    </div>
+  </section>
+
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
 </Base>
+
+<script>
+  import { barraDePedido } from '../scripts/barra-pedido.ts';
+  barraDePedido();
+</script>

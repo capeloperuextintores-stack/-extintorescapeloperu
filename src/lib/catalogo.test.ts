@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   agruparEspecificaciones,
@@ -10,6 +10,8 @@ import {
   megaMenuProductos,
   megaMenuServicios,
   lineaTarjeta,
+  partesTitulo,
+  seccionesDescripcion,
   modelosPorFamilia,
   opcionesProducto,
   tallas,
@@ -249,4 +251,27 @@ test('partesServicio: no pierde nada de la descripción', () => {
   assert.deepEqual(g, { intro: 'Entrada.', foto: undefined, datos: [{ titulo: 'Costo', texto: 'Aparte.' }], sueltos: ['Vea [algo](/x/).', '**Nota** en negrita.'] });
   assert.deepEqual(partesServicio('Solo un párrafo.').sueltos, ['Solo un párrafo.']);
   assert.deepEqual(partesServicio(undefined), { intro: '', foto: undefined, datos: [], sueltos: [] });
+});
+
+test('partesTitulo: no pierde palabras y resalta cuál es', () => {
+  const p = (t: string) => Object.values(partesTitulo(t));
+  assert.deepEqual(p('Extintor Amerex de CO2 de 10 libras, con certificación UL'), ['Extintor Amerex de CO2', 'de 10 libras', 'con certificación UL']);
+  assert.deepEqual(p('Extintor portátil asiático cargado con polvo químico seco ABC'), ['Extintor portátil', 'asiático', 'cargado con polvo químico seco ABC']);
+  assert.deepEqual(p('Extintor portátil de acero inoxidable vacío, incluye accesorios'), ['Extintor portátil', 'de acero inoxidable', 'vacío, incluye accesorios']);
+  assert.deepEqual(p('Extintores PQS vacíos para distribuidores'), ['Extintores PQS vacíos', 'para distribuidores', '']);
+  assert.deepEqual(p('Extintor PQS vacío de 1 kg, con soporte de pared'), ['Extintor PQS vacío', 'de 1 kg', 'con soporte de pared']);
+  assert.deepEqual(p('Manta ignífuga'), ['Manta', 'ignífuga', '']);
+  for (const f of readdirSync('src/content/productos')) {
+    const d = json(`productos/${f.slice(0, -5)}`);
+    for (const t of [d.titulo, d.titulo_cliente, d.titulo_distribuidor].filter(Boolean)) {
+      const r = partesTitulo(t);
+      assert.equal(Object.values(r).filter(Boolean).join(' '), t.replace(', ' + r.cola, ' ' + r.cola), t);
+      assert.ok(r.inicio && r.acento, t);
+    }
+  }
+});
+
+test('seccionesDescripcion: separa la entrada de cada subtítulo', () => {
+  assert.deepEqual(seccionesDescripcion('Entrada.\n\n## Usos\n\n- Uno\n\n## Cuidado\n\nTexto.'), { intro: 'Entrada.', secciones: [{ titulo: 'Usos', texto: '- Uno' }, { titulo: 'Cuidado', texto: 'Texto.' }] });
+  assert.deepEqual(seccionesDescripcion(), { intro: '', secciones: [] });
 });

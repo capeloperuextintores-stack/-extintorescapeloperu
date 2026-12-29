@@ -1,57 +1,66 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import MigasDePan from '../../../components/MigasDePan.astro';
-import FiltroClases from '../../../components/FiltroClases.astro';
+import BuscadorProductos from '../../../components/BuscadorProductos.astro';
+import Icono from '../../../components/Icono.astro';
+import RejillaProductos from '../../../components/RejillaProductos.astro';
 import SelectorPublico from '../../../components/SelectorPublico.astro';
-import TarjetaProducto from '../../../components/TarjetaProducto.astro';
-import ImagenTarjeta from '../../../components/ImagenTarjeta.astro';
-import { agruparPorCategoria, sinModelos } from '../../../lib/catalogo';
-import { contarPublico, PUBLICOS, publicosDe } from '../../../lib/publico';
+import BarraPedido from '../../../components/cotizacion/BarraPedido.astro';
+import PortadaPedido from '../../../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../../../components/inicio/TituloFuego.astro';
+import { agruparPorCategoria, ordenar, partirNombre, sinModelos } from '../../../lib/catalogo';
+import { contarPublico, publicosDe } from '../../../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
   const grupos = agruparPorCategoria(categorias, sinModelos(await getCollection('productos')));
-  return categorias.map((c) => ({ params: { categoria: c.id }, props: { cat: c, lista: grupos.get(c.id)! } }));
+  return categorias.map((c) => ({ params: { categoria: c.id }, props: { cat: c, lista: grupos.get(c.id)!, otras: ordenar(categorias.filter((o) => o.id !== c.id && grupos.get(o.id)!.length > 0)).slice(0, 3) } }));
 }
 
-const { cat, lista } = Astro.props;
+const { cat, lista, otras } = Astro.props;
+const [inicio, acento] = partirNombre(cat.data.titulo);
+const ICONOS = { 'extintores-portatiles': 'flame', 'extintores-rodantes': 'truck', accesorios: 'wrench', 'senalizacion-y-emergencia': 'signpost' } as const;
+const iconoDe = (id: string) => ICONOS[id as keyof typeof ICONOS] ?? 'package';
+const corto = (t: string) => t.replace(/^Extintores (.)/, (_, l) => l.toUpperCase()).replace(/ y .*/, '');
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 const sitio = await obtenerSitio();
 const wa = enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp);
 const n = lista.length;
 const decir = (k: number) => `${k} ${k === 1 ? 'producto' : 'productos'}`;
-const cuenta = decir(n);
 const nFinal = contarPublico(lista, 'final');
 const nDist = contarPublico(lista, 'distribuidor');
 // Lo que el cliente final no ve aquí.
 const soloDist = lista.filter((p) => !publicosDe(p.data).includes('final')).length;
 const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => lista.some((p) => p.data.clases_fuego?.includes(c as 'A')));
 const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
-const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Cotice sin compromiso por WhatsApp.`;
+const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${decir(n)}. Cotice sin compromiso por WhatsApp.`;
 ---
 
-<Base titulo={`${cat.data.titulo} | ${sitio.nombre_comercial}`} descripcion={descripcion}>
-  <MigasDePan
-    items={[
-      { texto: 'Inicio', href: '/' },
-      { texto: 'Productos', href: '/productos/' },
-      { texto: cat.data.titulo, href: `/productos/${cat.id}/` },
-    ]}
-  />
-  <div class:list={[cat.data.imagen && 'grid items-center gap-x-10 md:grid-cols-[minmax(0,1fr)_20rem]']}>
-    <div>
-      <h1 class="tipo-titulo mt-4 text-marca">{cat.data.titulo}</h1>
-    {cat.data.descripcion && <p class="tipo-entradilla mt-4">{cat.data.descripcion}</p>}
-    {n > 0 && <p class="cifras mt-4 font-medium">{PUBLICOS.map((p) => <span data-para={p}>{decir(contarPublico(lista, p))}</span>)}</p>}
-    </div>
-    {cat.data.imagen && (
-      <ImagenTarjeta imagen={cat.data.imagen} alt={cat.data.imagen_alt} titulo={cat.data.titulo} proporcion="3/2" cargar="eager" class="mt-6 rounded-md md:mt-4" />
-    )}
-  </div>
+<Base titulo={`${cat.data.titulo} | ${sitio.nombre_comercial}`} descripcion={descripcion} imagen={cat.data.portada ?? cat.data.imagen} imagenAlt={cat.data.portada ? cat.data.portada_alt : cat.data.imagen_alt} completo>
+  <PortadaPedido
+    titulo={inicio}
+    {acento}
+    texto={cat.data.descripcion ?? 'Elija, agréguelos a su lista y cotice por WhatsApp.'}
+    imagen={cat.data.portada ?? cat.data.imagen}
+    imagenAlt={cat.data.portada ? cat.data.portada_alt : cat.data.imagen_alt}
+    miga={[{ texto: 'Productos', href: '/productos/' }, { texto: cat.data.titulo, href: `/productos/${cat.id}/` }]}
+    rotulo="Otras categorías"
+    pasos={otras.map((o) => ({ href: `/productos/${o.id}/`, icono: iconoDe(o.id), nombre: corto(o.data.titulo) }))}
+  >
+    <a href="#catalogo" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="package" class="size-5" />
+      Ver productos
+    </a>
+    <a href="/productos/" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>Todo el catálogo</a>
+  </PortadaPedido>
+
+  <section id="catalogo" aria-labelledby="catalogo-titulo" class="scroll-mt-16 py-9 lg:py-11">
+  <div data-catalogo class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <TituloFuego id="catalogo-titulo" titulo="Elija su equipo" />
   {
     n === 0 ? (
-      <div class="mt-10 max-w-xl rounded-md border border-linea bg-superficie p-6">
+      <div class="mx-auto mt-6 max-w-xl rounded-xl border border-linea bg-superficie p-6">
         <p class="font-semibold">Aún no hay productos en esta categoría.</p>
         <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
           <a href="/productos/" class="inline-flex min-h-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Ver todos los productos</a>
@@ -60,13 +69,10 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
       </div>
     ) : (
       <>
-      <SelectorPublico nombre="publico-categoria" class="mt-8 mx-0!" />
-      <div data-filtrable class="mt-8">
-        <h2 class="sr-only">Productos de la categoría</h2>
-        {clases.length >= 2 && <FiltroClases clases={clases} total={n} />}
-        <div class="rejilla-productos">
-          {lista.map((p) => <TarjetaProducto producto={p} categoria={cat.id} />)}
-        </div>
+      <SelectorPublico nombre="publico-categoria" class="mt-6 text-center" />
+      <div class="mt-5">
+        <BuscadorProductos {clases} buscador={n > 5} />
+        <div class="mt-4"><RejillaProductos productos={lista} categoria={cat.id} /></div>
         <div data-cambio-publico>
           {nDist === 0 && (
             <p data-para="distribuidor" class="rounded-xl border border-linea bg-superficie p-6 text-lg">
@@ -85,4 +91,12 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${cuenta}. Coti
       </>
     )
   }
+  </div>
+  </section>
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
 </Base>
+
+<script>
+  import { barraDePedido } from '../../../scripts/barra-pedido.ts';
+  barraDePedido();
+</script>

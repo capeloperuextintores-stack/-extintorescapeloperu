@@ -1,0 +1,96 @@
+---
+// Panel del catálogo: tipo con foto, buscador y clase de fuego. Filtra las tarjetas de su [data-catalogo] (src/scripts/catalogo.ts).
+import ClaseFuego from './ClaseFuego.astro';
+import Icono from './Icono.astro';
+import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+import type { Publico } from '../lib/publico';
+import '../styles/fichas.css';
+
+interface Props {
+  clases: string[];
+  tipos?: { id: string; nombre: string; foto?: string; para?: Publico; cuenta: Record<Publico, number> }[];
+  /** Con pocos productos no hace falta. */
+  buscador?: boolean;
+}
+const { clases, tipos = [], buscador = true } = Astro.props;
+const { whatsapp, saludo_whatsapp } = await obtenerSitio();
+const chip =
+  'inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-borde-campo bg-superficie px-3.5 font-semibold transition-colors hover:border-marca peer-checked:border-noche peer-checked:bg-noche peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca';
+const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+---
+
+<div data-filtro>
+  {(tipos.length > 1 || buscador || clases.length > 1) && (
+    <div class="rounded-2xl bg-superficie p-3 shadow-suave sm:p-4">
+      {tipos.length > 1 && (
+        <fieldset class="min-w-0">
+          <legend class="sr-only">Qué tipo de producto busca</legend>
+          <div class="tipos">
+            {tipos.map((t, i) => (
+              <label class="tipo" data-para={t.para}>
+                <input type="radio" name="tipo" value={i === 0 ? '' : t.id} checked={i === 0} class="sr-only" />
+                {t.foto ? <img src={`/mini/producto-${t.foto}.webp`} alt="" width="160" height="160" /> : <span class="tipo-icono"><Icono name="package" class="size-7" /></span>}
+                <span class="tipo-nombre">{t.nombre}</span>
+                <span class="cifras text-base">
+                  <span data-para="final">{t.cuenta.final}</span><span data-para="distribuidor">{t.cuenta.distribuidor}</span><span class="sr-only"> productos</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <div class:list={['flex flex-wrap items-center gap-3', tipos.length > 1 && 'mt-3']}>
+        {buscador && (
+          <div class="relative min-w-0 flex-1 basis-64">
+            <label for="buscar-producto" class="sr-only">Buscar un producto</label>
+            <Icono name="search" class="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-tinta-suave" />
+            <input id="buscar-producto" type="search" autocomplete="off" maxlength="60" placeholder="Busque: CO2, 6 kg…" class="min-h-12 w-full rounded-full border border-borde-campo bg-superficie pr-4 pl-13 text-tinta placeholder:text-tinta-suave hover:border-marca" />
+          </div>
+        )}
+        {clases.length > 1 && (
+          <fieldset class="min-w-0">
+            <legend class="sr-only">Clase de fuego</legend>
+            <div class="clases flex flex-wrap gap-2">
+              <label class="relative">
+                <input type="radio" name="clase" value="" checked class="peer sr-only" />
+                <span class={chip}>Todas</span>
+              </label>
+              {clases.map((c) => (
+                <label class="relative">
+                  <input type="radio" name="clase" value={c} class="peer sr-only" />
+                  <span class={chip}>
+                    <span aria-hidden="true" class="clase-dibujo inline-flex"><ClaseFuego clase={c as 'A'} tamano={30} /></span>
+                    <span class="max-sm:sr-only">Clase</span> {c}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
+    </div>
+  )}
+  <div class="mt-3 flex min-h-11 flex-wrap items-center justify-center gap-x-4">
+    <p role="status" data-conteo class="cifras text-tinta-suave"></p>
+    <button type="button" data-limpiar hidden class={enlace}>Quitar filtros</button>
+  </div>
+  <p data-vacio hidden class="mt-3 text-center text-lg">
+    No lo encontramos. <a href={enlaceWhatsApp(whatsapp, saludo_whatsapp)} target="_blank" rel="noopener" class="font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Consúltenos por WhatsApp</a>
+  </p>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .clase-dibujo {
+      transition: scale 0.35s var(--ease-salida), rotate 0.35s var(--ease-salida);
+    }
+    label:hover .clase-dibujo {
+      scale: 1.15;
+      rotate: -8deg;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/catalogo.ts';
+</script>

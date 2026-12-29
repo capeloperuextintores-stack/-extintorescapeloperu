@@ -297,3 +297,23 @@ export function partesServicio(md = '') {
   }
   return partes;
 }
+
+/** Ni la cifra y su unidad ni las siglas (PQS-ABC) se separan al saltar de línea. */
+export const sinPartir = (t: string) =>
+  t.replace(/(\d) (?=(?:kg|lb|L|gal|cm|mm|m|PSI|litros|libras|kilos|hilos)\b)/g, '$1\u00a0').replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0').replace(/([A-Z0-9]{2})-(?=[A-Z])/g, '$1-\u2060');
+
+/** El título de una ficha en piezas: qué es, cuál es (va resaltado) y lo que se agrega al final, en letra chica. */
+export function partesTitulo(titulo: string): { inicio: string; acento: string; cola: string } {
+  const t = titulo.trim();
+  const corte = /^(.{6,}?)(?:, | (?=(?:cargado|con certificación)\b|vacío, |\())(.+)$/.exec(t);
+  const [cabeza, cola] = corte ? [corte[1], corte[2]] : [t, ''];
+  const m = /^(.+?) ((?:de )?\d.*)$/.exec(cabeza) ?? /^(.+?) ((?:americano|asiático|para|contra|con)\b.*)$/.exec(cabeza) ?? /^(.+?) (de .+)$/.exec(cabeza);
+  const [inicio, acento] = m ? [m[1], m[2]] : partirNombre(cabeza);
+  return { inicio, acento, cola };
+}
+
+/** La descripción de un producto por subtítulos: la entrada y cada «## Título» con su texto. */
+export function seccionesDescripcion(md = ''): { intro: string; secciones: { titulo: string; texto: string }[] } {
+  const [intro, ...resto] = md.trim().split(/^## +/m);
+  return { intro: intro.trim(), secciones: resto.map((s) => ({ titulo: s.split(/\r?\n/, 1)[0].trim(), texto: s.replace(/^.*(?:\r?\n|$)/, '').trim() })) };
+}

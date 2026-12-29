@@ -1,1 +1,10 @@
-{"imagen": "/images/uploads/ref/categoria-senalizacion.jpg","imagen_alt": "Señal verde de salida de emergencia en una pared de azulejos blancos","imagen_referencia": true,"titulo":"Señalización y emergencia","orden":4}
+{
+  "titulo": "Señalización y emergencia",
+  "descripcion": "Señales de seguridad, conos, lámparas de emergencia, botiquines y camilla de rescate.",
+  "imagen": "/images/uploads/ref/categoria-senalizacion.jpg",
+  "imagen_alt": "Señal verde de salida de emergencia en una pared de azulejos blancos",
+  "portada": "/images/uploads/portada-senalizacion.jpg",
+  "portada_alt": "Señales de salida, riesgo eléctrico, extintor, aforo, pozo a tierra y botiquín sobre una mesa",
+  "imagen_referencia": true,
+  "orden": 4
+}

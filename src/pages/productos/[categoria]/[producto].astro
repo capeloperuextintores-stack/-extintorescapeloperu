@@ -1,18 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import MigasDePan from '../../../components/MigasDePan.astro';
 import Icono from '../../../components/Icono.astro';
 import Foto from '../../../components/Foto.astro';
+import RejillaProductos from '../../../components/RejillaProductos.astro';
+import BarraPedido from '../../../components/cotizacion/BarraPedido.astro';
+import TituloFuego from '../../../components/inicio/TituloFuego.astro';
 import GaleriaProducto from '../../../components/GaleriaProducto.astro';
 import ClaseFuego from '../../../components/ClaseFuego.astro';
 import AgregarCotizacion from '../../../components/AgregarCotizacion.astro';
 import SelectorEntrega from '../../../components/SelectorEntrega.astro';
 import TextoPublico from '../../../components/TextoPublico.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
-import { agruparPorCategoria, agruparEspecificaciones, detallesProducto, familiaDe, modelosPorFamilia, opcionesVendidas, relacionados, sinModelos } from '../../../lib/catalogo';
-import { contarPublico, opcionesDePublico, primerosPorPublico, PUBLICOS, publicosDe, type Publico } from '../../../lib/publico';
-import { esRecorte, razonFoto } from '../../../lib/fotos';
+import { agruparPorCategoria, agruparEspecificaciones, detallesProducto, familiaDe, modelosPorFamilia, opcionesVendidas, partesTitulo, relacionados, seccionesDescripcion, sinModelos, sinPartir } from '../../../lib/catalogo';
+import '../../../styles/fichas.css';
+import { CLASES_FUEGO } from '../../../lib/clases-fuego';
+import { contarPublico, opcionesDePublico, paraDe, primerosPorPublico, PUBLICOS, publicosDe, textosPublico, type Publico } from '../../../lib/publico';
 import { aHtml } from '../../../lib/markdown';
 import { enlaceWhatsApp, obtenerSitio } from '../../../lib/sitio';
 
@@ -27,16 +31,21 @@ export async function getStaticPaths() {
     return lista.map((m) => {
       const p = generales.find((x) => x.id === m.id) ?? m;
       const madre = generales.find((x) => x.id === familiaDe(m, productos));
-      const cercanos = [...(madre ? familias.get(madre.id)! : []), ...generales.filter((x) => x.id !== madre?.id)];
+      // Debajo de la ficha: una fila con los demás modelos de su familia y otra con otros productos, primero los del mismo agente (CO2 con CO2).
+      const hermanos = (madre ? familias.get(madre.id)! : []).filter((x) => x.id !== p.id);
+      const cercanos = generales.filter((x) => x.id !== madre?.id);
+      const otroAgente = (x: typeof p) => Number(x.data.agente !== p.data.agente);
+      const otros = relacionados(p, cercanos, cercanos.length).sort((a, b) => otroAgente(a) - otroAgente(b));
+      const rel = primerosPorPublico(otros, 4);
       return {
         params: { categoria: id, producto: p.id },
-        props: { producto: p, cat, madre, modelos: familias.get(p.id) ?? [], rel: primerosPorPublico(relacionados(p, cercanos, cercanos.length), 4) },
+        props: { producto: p, cat, madre, hermanos, modelos: familias.get(p.id) ?? [], rel },
       };
     });
   });
 }
 
-const { producto, cat, madre, modelos, rel } = Astro.props;
+const { producto, cat, madre, hermanos, modelos, rel } = Astro.props;
 const d = producto.data;
 const sitio = await obtenerSitio();
 const nombre = d.titulo_corto ?? d.titulo;
@@ -46,21 +55,22 @@ const clases = d.clases_fuego ?? [];
 const publicos = publicosDe(d);
 const entrega = (p: Publico) => opcionesDePublico(d.presentaciones ?? [], p)[0];
 const certificado = d.certificacion === 'Sin certificación' ? undefined : d.certificacion;
-const recorte = !!d.imagen && (await esRecorte(d.imagen));
-const apaisada = !!d.imagen && !recorte && (await razonFoto(d.imagen)) > 1.05;
 // Con galería (opcional), la foto principal va primero.
 const fotos = d.imagen ? [{ imagen: d.imagen, alt: d.imagen_alt ?? nombre }, ...(d.galeria ?? [])] : [];
 const eligeEntrega = publicos.length > 1 && entrega('final') !== entrega('distribuidor');
-// En una familia los detalles van en cada modelo. En los demás, los primeros van junto a la foto y el resto debajo.
-const propios = modelos.length > 0 ? [] : detallesProducto(d);
-const detalles = propios.slice(0, 9);
-// Una familia con pocos datos (qué modelo sirve para qué) los muestra junto a la foto; si son muchos, van abajo.
-const guia = modelos.length > 0 && (d.especificaciones ?? []).length <= 4 ? (d.especificaciones ?? []) : [];
-const tablas = modelos.length > 0
-  ? agruparEspecificaciones(guia.length > 0 ? [] : (d.especificaciones ?? []))
-  : agruparEspecificaciones([...propios.slice(9), ...(d.especificaciones ?? []).filter((f) => f.grupo)]);
+// En una familia los datos de tipo, agente y origen van en cada modelo.
+const tablas = agruparEspecificaciones(modelos.length > 0 ? (d.especificaciones ?? []) : [...detallesProducto(d), ...(d.especificaciones ?? []).filter((f) => f.grupo)]);
+const titulos = textosPublico(d, 'titulo').map((t) => ({ para: t.para, ...partesTitulo(t.texto) }));
 const preguntar = enlaceWhatsApp(sitio.whatsapp, `Hola, Extintores Capelo. Quisiera más detalles de: ${d.titulo}`);
-const html = d.descripcion ? await aHtml(d.descripcion) : '';
+const descripcion = seccionesDescripcion(d.descripcion);
+const intro = descripcion.intro && (await aHtml(descripcion.intro));
+const secciones = await Promise.all(descripcion.secciones.map(async (x) => ({ titulo: x.titulo, html: await aHtml(x.texto) })));
+// Con varias marcas en la familia, se elige por su logo.
+// Badger no está entre las marcas del inicio: su logo va aquí.
+const marcas = [...(await getEntry('inicio', 'inicio'))!.data.marcas.filter((m) => m.logo), { nombre: 'Badger', logo: '/images/uploads/marcas/badger.jpg' }];
+const marcaDe = (p: { data: { titulo: string } }) => marcas.find((m) => p.data.titulo.includes(m.nombre))?.nombre;
+const suyas = marcas.filter((m) => modelos.some((p) => marcaDe(p) === m.nombre));
+const filtrar = suyas.length > 1 && modelos.every(marcaDe);
 const origen = d.origen && d.origen !== 'No aplica' ? d.origen : undefined;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -71,207 +81,319 @@ const jsonld = {
   category: cat.data.titulo,
   url: new URL(`/productos/${cat.id}/${producto.id}/`, Astro.site).href,
 };
-const enlaceAccion =
-  'inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+const ancho = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const angosto = 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen}>
-  <MigasDePan
-    items={[
-      { texto: 'Inicio', href: '/' },
-      { texto: 'Productos', href: '/productos/' },
-      { texto: cat.data.titulo, href: `/productos/${cat.id}/` },
-      ...(madre ? [{ texto: madre.data.titulo_corto ?? madre.data.titulo, href: `/productos/${madre.data.categoria.id}/${madre.id}/` }] : []),
-      { texto: nombre, href: `/productos/${cat.id}/${producto.id}/` },
-    ]}
-  />
-
-  <div class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-12">
-    <div class="min-w-0 lg:col-span-7">
-      {
-        fotos.length > 1 ? (
-          <GaleriaProducto nombre={nombre} fotos={fotos} />
-        ) : d.imagen ? (
-          <>
-          <button type="button" data-ampliar data-vitrina-ficha aria-haspopup="dialog" class="group/foto relative mx-auto block w-full max-w-xl cursor-zoom-in overflow-clip rounded-xl border border-linea bg-superficie lg:max-w-none">
-            <Foto
-              sizes="(min-width: 1024px) 700px, 100vw"
-              src={d.imagen}
-              alt={d.imagen_alt}
-              width="1000"
-              height="1250"
-              loading="eager"
-              fetchpriority="high"
-              class:list={[apaisada ? 'aspect-[5/4]' : 'aspect-[4/5]', 'max-h-[44rem] w-full', recorte ? 'object-contain p-5' : 'object-cover']}
-            />
-            <span class="absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-noche px-4 font-semibold text-white group-hover/foto:bg-accion">
-              <Icono name="search" class="size-5" />
-              Ampliar
-            </span>
-          </button>
-          <dialog data-visor aria-label={`Foto ampliada: ${nombre}`} class="m-auto max-h-none max-w-none rounded-xl bg-superficie p-3 backdrop:bg-noche/85">
-            <form method="dialog" class="mb-2 flex justify-end">
-              <button class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-4 font-semibold hover:border-noche">
-                <Icono name="x" class="size-5" />
-                Cerrar
-              </button>
-            </form>
-            <Foto sizes="95vw" src={d.imagen} alt={d.imagen_alt} width="1000" height="1250" loading="lazy" class="h-auto max-h-[calc(100dvh-7rem)] w-auto max-w-[calc(100vw-3rem)] object-contain" />
-          </dialog>
-          </>
+<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} completo>
+  <div class={`${angosto} pt-3 lg:pt-5`}>
+      <MigasDePan
+        items={[
+          { texto: 'Inicio', href: '/' },
+          { texto: 'Productos', href: '/productos/' },
+          { texto: cat.data.titulo, href: `/productos/${cat.id}/` },
+          ...(madre ? [{ texto: madre.data.titulo_corto ?? madre.data.titulo, href: `/productos/${madre.data.categoria.id}/${madre.id}/` }] : []),
+          { texto: nombre, href: `/productos/${cat.id}/${producto.id}/` },
+        ]}
+      />
+  <article class="tarjeta-ficha sobre-marca relative mt-3 overflow-clip rounded-2xl bg-noche text-white">
+    <div class="relative lg:min-h-96">
+      <div class="recorte relative h-64 bg-superficie sm:h-88 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
+        {fotos.length > 0 ? (
+          <GaleriaProducto nombre={nombre} {fotos} />
         ) : (
-          <div aria-hidden="true" class="flex aspect-[4/3] flex-col justify-between rounded-md bg-papel p-8 ring-1 ring-linea">
-            <span class="tipo-display cifras text-marca">
-              {nombre}
-            </span>
-            {clases.length > 0 && (
-              <span class="flex flex-wrap gap-3">
-                {clases.map((c) => <ClaseFuego clase={c} tamano={76} />)}
-              </span>
-            )}
+          <div aria-hidden="true" class="grid size-full place-items-center text-marca"><Icono name="package" class="size-24" /></div>
+        )}
+        {clases.length > 0 && (
+          <div aria-hidden="true" class="absolute top-4 right-4 flex flex-col gap-1.5">
+            {clases.map((c) => <ClaseFuego clase={c} tamano={44} />)}
           </div>
-        )
-      }
+        )}
+      </div>
+      <div class="relative flex flex-col justify-center px-5 py-6 sm:px-8 lg:pointer-events-none lg:min-h-96 lg:py-7">
+        <div class="lg:pointer-events-auto lg:w-[43%]">
+          <h1 class="titulo">
+            {titulos.map((t) => (
+              <span data-para={t.para}>
+                {sinPartir(t.inicio)} <span class="acento">{sinPartir(t.acento)}</span>
+                {t.cola && <span class="cola">{sinPartir(t.cola)}</span>}
+              </span>
+            ))}
+          </h1>
+          {(certificado || origen) && (
+            <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
+              {certificado && (
+                <span class="inline-flex items-center gap-1.5 font-bold">
+                  <Icono name="badge-check" class="size-6 text-llama" />
+                  Certificación {certificado}
+                </span>
+              )}
+              {origen && <span class="text-white/85">Origen {origen.toLowerCase()}</span>}
+            </p>
+          )}
+          <p class="mt-3 max-w-[46ch] text-lg leading-relaxed text-white/85"><TextoPublico d={d} campo="resumen" /></p>
+          {!publicos.includes('final') && <p class="mt-2 text-white/85">Para distribuidores y talleres de recarga.</p>}
+          {eligeEntrega && <div class="entrega mt-5 max-w-md"><SelectorEntrega /></div>}
+          <div class="mt-5 flex flex-wrap items-start gap-3">
+            {modelos.length > 0 ? (
+              <a href="#modelos" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+                <span>Ver {PUBLICOS.map((p) => <span data-para={p}>{contarPublico(modelos, p) || modelos.length} </span>)}modelos</span>
+                <Icono name="arrow-right" class="size-5 rotate-90" />
+              </a>
+            ) : (
+              <div class="grow sm:grow-0"><AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesVendidas(d)} presentaciones={d.presentaciones} publicos={publicos} variante="amplia" /></div>
+            )}
+            <a href={preguntar} target="_blank" rel="noopener" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+              <Icono name="whatsapp" class="size-5" />
+              Preguntar<span class="sr-only"> por WhatsApp (abre otra pestaña)</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="flex flex-col gap-6 lg:col-span-5">
-      <h1 class="tipo-titulo text-marca"><TextoPublico d={d} campo="titulo" /></h1>
-      {
-        (certificado || origen) && (
-          <p class="flex flex-wrap items-center gap-3 font-medium">
-            {certificado && (
-              <span class="inline-flex items-center gap-1.5 rounded-lg bg-marca py-1.5 pr-3 pl-2 text-white">
-                <Icono name="badge-check" class="size-6 text-chispa" />
-                <span class="font-extrabold">Certificación {certificado}</span>
-              </span>
-            )}
-            {origen && <span class="text-tinta-suave">Origen {origen.toLowerCase()}</span>}
-          </p>
-        )
-      }
-      <p class="tipo-entradilla"><TextoPublico d={d} campo="resumen" /></p>
-      {eligeEntrega && <SelectorEntrega />}
-      {guia.length > 0 && (
-        <table class="tabla-control" aria-label="Datos principales">
-          <tbody>
-            {guia.map((f) => (
-              <tr>
-                <th scope="row" class="w-2/5">{f.nombre}</th>
-                <td>{f.valor}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {modelos.length > 0 ? (
-        <a href="#modelos" class="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-accion px-6 text-lg font-semibold text-white hover:bg-accion-hover">
-          <span>Ver {PUBLICOS.map((p) => <span data-para={p}>{contarPublico(modelos, p) || modelos.length} </span>)}modelos</span>
-          <Icono name="arrow-right" class="size-5 rotate-90" />
-        </a>
-      ) : (
-        <AgregarCotizacion tipo="producto" slug={producto.id} titulo={d.titulo} opciones={opcionesVendidas(d)} presentaciones={d.presentaciones} publicos={publicos} variante="amplia" />
-      )}
-      {
-        clases.length > 0 && (
-          <ul class="flex flex-col gap-3">
-            {clases.map((c) => (
-              <li>
-                <ClaseFuego clase={c} tamano={46} etiqueta />
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      {
-        !publicos.includes('final') && <p class="text-base text-tinta-suave">Producto para distribuidores y talleres de recarga.</p>
-      }
-      {
-        d.ficha_tecnica && (
-          <a href={d.ficha_tecnica} class={enlaceAccion} target="_blank" rel="noopener">
-            Descargar ficha técnica (PDF)
-          </a>
-        )
-      }
-      {
-        modelos.length === 0 && (
-          <section aria-labelledby="detalles">
-            <h2 id="detalles" class="tipo-seccion mb-3 text-2xl! text-noche">Detalles del producto</h2>
-            {detalles.length > 0 ? (
-              <table class="tabla-control">
-                <tbody>
-                  {detalles.map((f) => (
-                    <tr>
-                      <th scope="row" class="w-2/5">{f.nombre}</th>
-                      <td>{f.valor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <p>Pídanos por WhatsApp las medidas, el material y la compatibilidad de este producto.</p>
-            )}
-            <p class="mt-2 flex flex-wrap gap-x-6">
-              {tablas.length > 0 && <a href="#especificaciones" class={enlaceAccion}>Ver más especificaciones</a>}
-              <a href={preguntar} class={enlaceAccion} target="_blank" rel="noopener">{detalles.length > 0 ? '¿Necesita otro dato? Pregúntenos' : 'Preguntar por WhatsApp'}</a>
-            </p>
-          </section>
-        )
-      }
+  {clases.length > 0 && (
+    <div class="sobre-marca bg-marca text-white">
+      <ul role="list" class="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-3 px-4 py-4 max-sm:flex-col">
+        {clases.map((c) => <li class="flex items-center gap-2.5 leading-tight font-semibold [font-stretch:88%]"><ClaseFuego clase={c} tamano={38} />{CLASES_FUEGO[c]}</li>)}
+      </ul>
     </div>
+  )}
+  </article>
   </div>
 
-  {
-    modelos.length > 0 && (
-      <section id="modelos" class="mt-16 scroll-mt-24" aria-labelledby="modelos-titulo">
-        <h2 id="modelos-titulo" class="tipo-seccion mb-6 text-noche">Modelos</h2>
-        <div class="rejilla-productos justify-start!">
-          {modelos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} paraTodos={paraTodos} />)}
-        </div>
-      </section>
-    )
-  }
+  {modelos.length > 0 && (
+    <section id="modelos" aria-labelledby="modelos-titulo" class="scroll-mt-16 py-9 lg:py-11">
+      <div class={ancho}>
+        <TituloFuego id="modelos-titulo" titulo="Elija su modelo" />
+        {filtrar && (
+          <fieldset data-marcas class="marcas mt-5 min-w-0">
+            <legend class="sr-only">Marca</legend>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <label class="marca"><input type="radio" name="marca" value="" checked class="sr-only" />Todas</label>
+              {suyas.map((m) => (
+                <label class="marca">
+                  <input type="radio" name="marca" value={m.nombre} class="sr-only" />
+                  <Foto src={m.logo!} alt={m.nombre} sizes="110px" loading="lazy" class="h-9 w-24 object-contain" />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <div class="mt-6"><RejillaProductos productos={modelos} categoria={cat.id} {paraTodos} {marcaDe} /></div>
+      </div>
+    </section>
+  )}
 
-  {
-    tablas.length > 0 && (
-      <section class="mt-16" aria-labelledby="especificaciones">
-        <h2 id="especificaciones" class="tipo-seccion mb-6 scroll-mt-24 text-noche">{modelos.length > 0 ? 'Especificaciones' : 'Más especificaciones'}</h2>
-        <div class="flex flex-col gap-8 lg:max-w-4xl">
-          {tablas.map((t) => (
-            <table class="tabla-control">
-              {t.grupo && <caption>{t.grupo}</caption>}
-              <tbody>
-                {t.filas.map((f) => (
-                  <tr>
-                    <th scope="row" class="w-2/5">{f.nombre}</th>
-                    <td>{f.valor}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+  <section id="detalles" aria-labelledby="detalles-titulo" class="scroll-mt-16 pt-5 lg:pt-6">
+    <div class={angosto}>
+    <div class="tarjeta-ficha rounded-2xl bg-superficie px-5 py-6 sm:px-8 lg:py-7">
+      <TituloFuego id="detalles-titulo" titulo="Detalles del producto" />
+      {intro && <div class="prosa mx-auto mt-3 text-center text-lg text-pretty text-tinta-suave" set:html={intro} />}
+      {tablas.map((t) => (
+        <>
+          {t.grupo && <h3 class="subtitulo mt-8 text-center">{t.grupo}</h3>}
+          <dl class="datos mt-5 lg:mt-7">
+            {t.filas.map((f) => (
+              <div class:list={['dato', f.valor.length > 34 && 'largo']}>
+                <dt>{f.nombre}</dt>
+                <dd>{sinPartir(f.valor)}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ))}
+      {!tablas.length && !intro && <p class="mx-auto mt-4 max-w-[52ch] text-center text-lg text-pretty text-tinta-suave">{modelos.length > 0 ? 'Entre a cada modelo para ver sus medidas y detalles.' : 'Pídanos por WhatsApp las medidas, el material y la compatibilidad de este producto.'}</p>}
+      {secciones.length > 0 && (
+        <div class="mx-auto mt-9 flex max-w-6xl flex-wrap justify-center gap-x-12 gap-y-8 lg:mt-12">
+          {secciones.map((x) => (
+            <section class="max-w-md grow basis-72">
+              <h3 class="subtitulo">{x.titulo}</h3>
+              <div class="prosa usos mt-3 text-lg" set:html={x.html} />
+            </section>
           ))}
         </div>
-      </section>
-    )
-  }
+      )}
+      {d.ficha_tecnica && (
+        <p class="mt-8 text-center">
+          <a href={d.ficha_tecnica} target="_blank" rel="noopener" class={`${boton} bg-noche text-white hover:bg-marca`}>
+            <Icono name="file-text" class="size-5" />
+            Ficha técnica (PDF)
+          </a>
+        </p>
+      )}
+    </div>
+    </div>
+  </section>
 
-  {html && <section class="prosa mt-16" set:html={html} />}
+  {hermanos.length > 0 && (
+    <section id="relacionados" aria-labelledby="relacionados-titulo" data-para={paraDe(PUBLICOS.filter((p) => contarPublico(hermanos, p) > 0))} class="scroll-mt-16 pt-9 lg:pt-11">
+      <div class={ancho}>
+        <TituloFuego id="relacionados-titulo" titulo="Productos relacionados" />
+        <div class="mt-6"><RejillaProductos productos={hermanos} categoria={cat.id} /></div>
+      </div>
+    </section>
+  )}
 
-  {
-    rel.length > 0 && (
-      <section class="mt-16" aria-labelledby="relacionados">
-        <h2 id="relacionados" class="tipo-seccion mb-6 text-noche">Otros productos</h2>
-        <div class="rejilla-productos">
+  {rel.length > 0 && (
+    <section id="otros" aria-labelledby="otros-titulo" class:list={['scroll-mt-16 py-9 lg:py-11', hermanos.length > 0 && 'mt-9 bg-superficie lg:mt-11']}>
+      <div class={ancho}>
+        <TituloFuego id="otros-titulo" titulo="Otros productos" />
+        <div class="rejilla-productos mt-6">
           {rel.map(({ item: p, para }) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} para={para} />)}
         </div>
-      </section>
-    )
-  }
+      </div>
+    </section>
+  )}
 
-  <script>
-    const visor = document.querySelector<HTMLDialogElement>('[data-ampliar] + [data-visor]');
-    if (visor) document.querySelector('[data-ampliar]')?.addEventListener('click', () => visor.showModal());
-    // Un clic fuera de la foto también cierra.
-    visor?.addEventListener('click', (e) => e.target === visor && visor.close());
-  </script>
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\u003c')} />
 </Base>
+
+<script>
+  import { barraDePedido } from '../../../scripts/barra-pedido.ts';
+  barraDePedido();
+
+  document.querySelector('[data-marcas]')?.addEventListener('change', (e) => {
+    const marca = (e.target as HTMLInputElement).value;
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('#modelos [data-marca]').forEach((f) => {
+      f.hidden = !!marca && f.dataset.marca !== marca;
+      if (!f.hidden) f.style.setProperty('--n', String(n++ % 8));
+    });
+  });
+</script>
+
+<style>
+  .titulo {
+    font-size: clamp(2rem, 1.75rem + 1vw, 2.625rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .acento {
+    display: block;
+    color: #ff7043;
+  }
+  .cola {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 1.375rem;
+    font-stretch: 80%;
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: none;
+  }
+  .cola::first-letter {
+    text-transform: uppercase;
+  }
+  /* Sobre el azul oscuro, lo elegido se marca en azul de la marca. */
+  .entrega :global(label:has(:checked)) {
+    border-color: #fff;
+    background: var(--color-marca);
+  }
+  .tarjeta-ficha {
+    box-shadow: 0 1px 2px rgb(11 12 58 / 0.08), 0 14px 32px -16px rgb(11 12 58 / 0.28);
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-inline: 1.125rem;
+    border: 2px solid var(--color-linea);
+    border-radius: 2rem;
+    background: var(--color-superficie);
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .marca:hover,
+  .marca:has(:checked) {
+    border-color: var(--color-noche);
+  }
+  .marca:has(:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 2px;
+  }
+  @media (scripting: none) {
+    .marcas {
+      display: none;
+    }
+  }
+  .subtitulo {
+    font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+  .dato {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .dato dt {
+    color: var(--color-tinta-suave);
+  }
+  .dato dd {
+    margin-top: 0.125rem;
+    font-size: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
+    font-stretch: 75%;
+    font-weight: 750;
+    line-height: 1.15;
+    color: var(--color-noche);
+  }
+  .largo {
+    grid-column: 1 / -1;
+  }
+  @media (width >= 40rem) {
+    .datos {
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      column-gap: 2.5rem;
+    }
+    .largo {
+      grid-column: auto;
+    }
+  }
+  .largo dd {
+    font-size: 1.1875rem;
+    font-stretch: 90%;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .usos :global(ul) {
+    padding: 0;
+    list-style: none;
+  }
+  .usos :global(ul > li) {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .usos :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 0.25rem;
+    width: 0.875rem;
+    height: 0.5rem;
+    border: solid var(--color-accion);
+    border-width: 0 0 3px 3px;
+    rotate: -45deg;
+  }
+  @media (width >= 64rem) {
+    .recorte {
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+</style>

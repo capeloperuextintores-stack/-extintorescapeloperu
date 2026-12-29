@@ -1,1 +1,10 @@
-{"imagen": "/images/uploads/ref/categoria-accesorios.jpg","imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos","imagen_referencia": true,"titulo":"Accesorios","orden":3}
+{
+  "titulo": "Accesorios",
+  "descripcion": "Mangueras, pitones, válvulas, gabinetes, pedestales y mantas ignífugas.",
+  "imagen": "/images/uploads/ref/categoria-accesorios.jpg",
+  "imagen_alt": "Mangueras contra incendio enrolladas con acoples metálicos",
+  "portada": "/images/uploads/portada-accesorios.jpg",
+  "portada_alt": "Pedestales, gabinetes rojos, manguera, pitones, soportes y válvulas sobre una mesa de acero",
+  "imagen_referencia": true,
+  "orden": 3
+}

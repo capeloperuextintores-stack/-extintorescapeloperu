@@ -17,7 +17,8 @@ export function barraDePedido() {
   };
   // El formulario guarda primero; la foto sale cuando la barra ya está a la vista.
   document.addEventListener('submit', (e) => {
-    const foto = (e.target as Element).closest('article')?.querySelector<HTMLImageElement>('[data-activa] img, img');
+    const ficha = (e.target as Element).closest('article');
+    const foto = ficha?.querySelector<HTMLImageElement>('[data-activa] img, img[data-vuela]') ?? ficha?.querySelector('img');
     setTimeout(() => volar(foto, barra));
   });
   window.addEventListener(EVENTO, pintar);
