@@ -3,116 +3,167 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
+import BarraPedido from '../components/cotizacion/BarraPedido.astro';
+import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
 import TarjetaProducto from '../components/TarjetaProducto.astro';
-import { agruparEspecificaciones, agruparPorCategoria, modelosPorFamilia, sinModelos } from '../lib/catalogo';
-import { publicosDe } from '../lib/publico';
+import { agruparEspecificaciones, agruparPorCategoria, modelosPorFamilia, opcionesProducto, sinModelos } from '../lib/catalogo';
+import { opcionesDePublico, publicosDe } from '../lib/publico';
 import { obtenerSitio } from '../lib/sitio';
+import '../styles/fichas.css';
 
 const pagina = await getEntry('distribuidores', 'distribuidores');
 if (!pagina) throw new Error('Falta src/content/paginas/distribuidores.json');
 const d = pagina.data;
 const sitio = await obtenerSitio();
 const todos = await getCollection('productos');
+type Producto = (typeof todos)[number];
 const familias = modelosPorFamilia(todos);
-const paraDistribuidor = (lista: typeof todos) => lista.filter((p) => publicosDe(p.data).includes('distribuidor'));
+const paraDistribuidor = (lista: Producto[]) => lista.filter((p) => publicosDe(p.data).includes('distribuidor'));
 const generales = paraDistribuidor([...agruparPorCategoria(await getCollection('categorias'), sinModelos(todos)).values()].flat());
 // Un accesorio creado en el panel puede no llevar tipo: entonces decide la categoría.
-const esExtintor = ({ data }: (typeof todos)[number]) =>
+const esExtintor = ({ data }: Producto) =>
   data.tipo ? data.tipo !== 'Accesorio' && data.tipo !== 'Señalización' : data.categoria.id.startsWith('extintores');
-// Cada extintor sale con su propia tarjeta; los repuestos, por familia.
+// Cada extintor sale con su propia ficha; los repuestos, por familia.
 const extintores = generales
   .filter(esExtintor)
   .flatMap((p) => paraDistribuidor(familias.get(p.id) ?? [p]));
 const vacios = extintores.filter((p) => p.data.presentaciones?.includes('Vacío'));
-const cargados = extintores.filter((p) => !vacios.includes(p));
-const repuestos = generales.filter((p) => !esExtintor(p));
+const claseVacio = ({ data }: Producto) =>
+  data.tipo === 'Rodante' ? 'rodantes' : data.tipo === 'Automático' ? 'automaticos' : /inoxidable/i.test(data.titulo) ? 'inoxidables' : 'portatiles';
+const grupos = [
+  { id: 'portatiles', nombre: 'Portátiles', titulo: 'Portátiles vacíos', lista: vacios.filter((p) => claseVacio(p) === 'portatiles') },
+  { id: 'rodantes', nombre: 'Rodantes', titulo: 'Rodantes vacíos', lista: vacios.filter((p) => claseVacio(p) === 'rodantes') },
+  { id: 'automaticos', nombre: 'Automáticos', titulo: 'Automáticos vacíos', lista: vacios.filter((p) => claseVacio(p) === 'automaticos') },
+  { id: 'inoxidables', nombre: 'Inoxidables', titulo: 'Inoxidables vacíos', lista: vacios.filter((p) => claseVacio(p) === 'inoxidables') },
+  { id: 'cargados', nombre: 'CO2 y AFO', titulo: d.cargados_titulo ?? 'Extintores cargados', texto: d.cargados_texto, lista: extintores.filter((p) => !vacios.includes(p)) },
+  { id: 'repuestos', nombre: 'Repuestos', titulo: d.repuestos_titulo, texto: d.repuestos_texto, lista: generales.filter((p) => !esExtintor(p)) },
+].filter((g) => g.lista.length);
+/** Para los botones de cantidad y las medidas: el grupo ya dice que va vacío y con accesorios. */
+const nombreCorto = ({ data }: Producto) => {
+  let n = (data.titulo_tarjeta ?? data.titulo_distribuidor ?? data.titulo)
+    .replace(/^Extintor (de )?/, '')
+    .replace(/,? incluye accesorios|,? vacío|, cargado con CO2/g, '')
+    .replace(/(\d) (kg|lb|L)\b/g, '$1\u00a0$2')
+    .replace(/(\w)-(?=\w)/g, '$1-\u2060');
+  if (data.agente === 'CO2' && !/CO2|carbónico/.test(n)) n = `CO2 de ${n}`;
+  return n[0].toUpperCase() + n.slice(1);
+};
+// Con varias medidas se elige en la ficha o en la cotización.
+const opcionUnica = (p: Producto) => {
+  const opciones = opcionesDePublico(opcionesProducto(p.data.capacidades, p.data.presentaciones), 'distribuidor');
+  return opciones.length === 1 ? opciones[0] : '';
+};
+const total = grupos.reduce((n, g) => n + g.lista.length, 0);
 // Fichas por capacidad, sin los datos del extintor cargado.
 const medidas = vacios.flatMap((p) =>
   agruparEspecificaciones(p.data.especificaciones ?? [])
     .filter((t) => t.grupo)
-    .map((t) => ({ producto: p, grupo: t.grupo!, filas: t.filas.filter((f) => !/cargado/i.test(f.nombre)) })),
+    .map((t) => ({ producto: p, filas: t.filas.filter((f) => !/cargado/i.test(f.nombre)) })),
 );
+// Al entrar se ven todos; al elegir un tipo queda solo ese, también sin JavaScript. El buscador los abre todos.
+const reglas = grupos.map((g) => `.mayor:not([data-buscando]):has(#ver-${g.id}:checked) [data-grupo]:not([data-grupo="${g.id}"]){display:none}`).join('');
 const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors';
+const paso = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-accion';
 ---
 
 <Base titulo={`${d.titulo} ${d.titulo_acento ?? ''} | ${sitio.nombre_comercial}`} descripcion={d.seo_descripcion ?? d.entradilla} completo publico="distribuidor">
-  <section class="sobre-marca bg-noche text-white">
-    <div class:list={[contenedor, 'grid gap-10 py-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16']}>
-      <div>
-        <h1 class="dist-titulo">
-          {d.titulo}
-          {d.titulo_acento && <span class="block text-llama">{d.titulo_acento}</span>}
-        </h1>
-        <p class="medida mt-5 text-xl leading-relaxed text-white/85">{d.entradilla}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          {/* Pasa por la cotización, que pide el RUC y el rubro. */}
-          <a href="/cotizacion/" data-fijar-publico="distribuidor" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white hover:bg-accion-hover">
-            <Icono name="cart" class="size-5" />
-            Cotizar por mayor
-          </a>
-          <a href="#extintores" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">
-            Ver extintores
-          </a>
-          <a href="#repuestos" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">
-            Ver repuestos
-          </a>
+  <PortadaPedido
+    titulo={d.titulo}
+    acento={d.titulo_acento}
+    texto={d.entradilla}
+    imagen={d.imagen}
+    imagenAlt={d.imagen_alt}
+    encuadre="scale: 1.28; transform-origin: 100% 17%; object-position: 97% 0"
+    miga={{ texto: 'Distribuidores', href: '/distribuidores/' }}
+    pasos={d.puntos.map((p) => ({ icono: p.icono, nombre: p.titulo, texto: p.texto }))}
+  >
+    <a href="#pedido" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="cart" class="size-5" />
+      Armar mi pedido
+    </a>
+    <a href="#repuestos" class={`${boton} border border-white/50 text-white hover:bg-white/10`}>
+      <Icono name="wrench" class="size-5" />
+      Ver repuestos
+    </a>
+  </PortadaPedido>
+
+  <section id="pedido" aria-labelledby="pedido-titulo" class="mayor scroll-mt-16 pt-9 pb-12 lg:pt-11 lg:pb-14">
+    <div class={contenedor}>
+      <TituloFuego id="pedido-titulo" titulo={d.extintores_titulo} subtitulo={d.extintores_texto} />
+      <p role="status" data-mayor-estado class="sr-only"></p>
+
+      <div class="mt-6 rounded-2xl bg-superficie p-3 shadow-suave sm:p-4">
+        <fieldset class="min-w-0">
+          <legend class="sr-only">Qué tipo de producto busca</legend>
+          <div class="tipos">
+            {[{ id: 'todo', nombre: 'Ver todo', n: total, foto: undefined }, ...grupos.map((g) => ({ id: g.id, nombre: g.nombre, n: g.lista.length, foto: g.lista.find((p) => p.data.imagen)?.id }))].map((g, i) => (
+              <label class="tipo">
+                <input type="radio" name="tipo" id={`ver-${g.id}`} value={g.id} checked={i === 0} class="sr-only" />
+                {g.foto ? <img src={`/mini/producto-${g.foto}.webp`} alt="" width="160" height="160" /> : <span class="tipo-icono"><Icono name="package" class="size-7" /></span>}
+                <span class="tipo-nombre">{g.nombre}</span>
+                <span class="cifras text-base">{g.n}<span class="sr-only"> productos</span></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div data-mayor-buscador hidden class="relative mt-3">
+          <label for="mayor-buscar" class="sr-only">Busque en todo lo que vendemos por mayor</label>
+          <Icono name="search" class="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-tinta-suave" />
+          <input id="mayor-buscar" type="search" autocomplete="off" maxlength="60" placeholder="Busque: 6 kg, válvula…" class="min-h-13 w-full rounded-2xl border border-borde-campo bg-superficie pr-4 pl-13 text-tinta placeholder:text-tinta-suave hover:border-marca" />
         </div>
       </div>
-      {
-        d.imagen && (
-          <Foto src={d.imagen} alt={d.imagen_alt ?? ''} sizes="(min-width: 1024px) 600px, 100vw" width="1280" height="960" loading="eager" fetchpriority="high" class="aspect-[4/3] w-full rounded-2xl object-cover object-[88%_50%]" />
-        )
-      }
-    </div>
-  </section>
+      <p data-mayor-nada hidden class="mt-8 text-center text-lg">
+        No lo encontramos aquí. <a href="/cotizacion/#cot-envie" data-fijar-publico="distribuidor" class="font-semibold text-marca underline underline-offset-4">Escríbalo en su pedido</a> y le respondemos.
+      </p>
 
-  {
-    d.puntos.length > 0 && (
-      <section aria-label="Por qué comprarnos" class="border-b border-linea bg-superficie">
-        <ul role="list" class:list={[contenedor, 'grid gap-8 py-10 md:grid-cols-3']}>
-          {d.puntos.map((p) => (
-            <li class="flex gap-4">
-              <Icono name={p.icono} class="mt-1 size-7 shrink-0 text-accion" />
-              <div>
-                <h2 class="text-lg leading-tight font-bold text-noche">{p.titulo}</h2>
-                <p class="mt-1 text-tinta-suave">{p.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <section id="extintores" aria-labelledby="extintores-titulo" class="scroll-mt-20 py-14 md:py-20">
-    <div class={contenedor}>
-      <h2 id="extintores-titulo" class="dist-seccion">{d.extintores_titulo}</h2>
-      {d.extintores_texto && <p class="tipo-entradilla mt-3">{d.extintores_texto}</p>}
-      <div class="rejilla-productos mt-8">
-        {vacios.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
-      </div>
+      {grupos.map((g) => (
+        <section id={g.id} data-grupo={g.id} aria-labelledby={`${g.id}-titulo`} class="mt-8 scroll-mt-20">
+          <h3 id={`${g.id}-titulo`} class="text-center text-3xl leading-none font-extrabold text-noche uppercase [font-stretch:65%] lg:text-4xl">{g.titulo}</h3>
+          {g.texto && <p class="mx-auto mt-2 max-w-[60ch] text-center text-balance text-tinta-suave">{g.texto}</p>}
+          <ul role="list" class="rejilla-productos mt-5">
+            {g.lista.map((p, n) => {
+              const nombre = nombreCorto(p);
+              return (
+                <li class="mayor-caja ficha-caja" style={`--n:${n % 8}`} data-ficha={p.id} data-titulo={p.data.titulo} data-opcion={opcionUnica(p)} data-nombre={nombre}>
+                  <TarjetaProducto producto={p} categoria={p.data.categoria.id} />
+                  {/* Al cotizar, la cantidad ocupa el sitio de los botones de la tarjeta. */}
+                  <div data-cantidades hidden role="group" aria-label={`Cantidad de ${nombre}`} class="mayor-cantidad sobre-marca">
+                    <button type="button" data-menos aria-label={`Restar uno a ${nombre}`} class={paso}><Icono name="minus" class="size-5" /></button>
+                    <input type="number" data-cantidad inputmode="numeric" min="0" max="999" aria-label={`Cantidad de ${nombre}`} class="cifras min-h-11 w-full min-w-0 rounded-lg bg-white text-center text-lg font-bold text-noche" />
+                    <button type="button" data-mas aria-label={`Sumar uno a ${nombre}`} class={paso}><Icono name="plus" class="size-5" /></button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
   </section>
 
   {
     medidas.length > 0 && (
-      <section aria-labelledby="medidas-titulo" class="border-y border-linea bg-superficie py-14 md:py-20">
+      <section aria-labelledby="medidas-titulo" class="bg-bruma py-10 lg:py-12">
         <div class={contenedor}>
-          <h2 id="medidas-titulo" class="dist-seccion">{d.medidas_titulo}</h2>
-          {d.medidas_texto && <p class="tipo-entradilla mt-3">{d.medidas_texto}</p>}
-          <div class="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          <TituloFuego id="medidas-titulo" titulo={d.medidas_titulo} subtitulo={d.medidas_texto} />
+          <div class="mx-auto mt-6 grid max-w-5xl gap-4 md:grid-cols-2 lg:gap-6">
             {medidas.map((m) => (
-              <table class="tabla-control">
-                <caption>{m.producto.data.titulo}{!m.producto.data.titulo.includes(m.grupo) && `, ${m.grupo}`}</caption>
-                <tbody>
-                  {m.filas.map((f) => (
-                    <tr>
-                      <th scope="row" class="w-2/5">{f.nombre}</th>
-                      <td>{f.valor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <article class="medida-caja group">
+                {m.producto.data.imagen && <Foto src={m.producto.data.imagen} alt="" width="640" height="640" loading="lazy" sizes="180px" class="medida-foto" />}
+                <div class="min-w-0">
+                  <h3 class="text-2xl leading-none font-extrabold text-noche uppercase [font-stretch:68%]">{nombreCorto(m.producto)}</h3>
+                  <dl class="mt-3">
+                    {m.filas.map((f) => (
+                      <div class="flex items-baseline justify-between gap-3 border-t border-linea py-2">
+                        <dt class="text-tinta-suave">{f.nombre}</dt>
+                        <dd class="cifras text-right text-lg font-bold text-marca">{f.valor}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -120,63 +171,146 @@ const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
     )
   }
 
-  {
-    cargados.length > 0 && d.cargados_titulo && (
-      <section id="cargados" aria-labelledby="cargados-titulo" class="scroll-mt-20 border-b border-linea py-14 md:py-20">
-        <div class={contenedor}>
-          <h2 id="cargados-titulo" class="dist-seccion">{d.cargados_titulo}</h2>
-          {d.cargados_texto && <p class="tipo-entradilla mt-3">{d.cargados_texto}</p>}
-          <div class="rejilla-productos mt-8">
-            {cargados.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    repuestos.length > 0 && (
-      <section id="repuestos" aria-labelledby="repuestos-titulo" class="scroll-mt-20 py-14 md:py-20">
-        <div class={contenedor}>
-          <h2 id="repuestos-titulo" class="dist-seccion">{d.repuestos_titulo}</h2>
-          {d.repuestos_texto && <p class="tipo-entradilla mt-3">{d.repuestos_texto}</p>}
-          <div class="rejilla-productos mt-8">
-            {repuestos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  <section aria-labelledby="cierre-titulo" class="sobre-marca bg-marca py-14 text-white">
-    <div class:list={[contenedor, 'flex flex-col gap-6 md:flex-row md:items-center md:justify-between']}>
-      <div>
-        <h2 id="cierre-titulo" class="dist-seccion text-white">{d.cierre_titulo}</h2>
-        {d.cierre_texto && <p class="medida mt-2 text-lg text-white/85">{d.cierre_texto}</p>}
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="/cotizacion/" data-fijar-publico="distribuidor" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-noche hover:bg-papel">
-          <Icono name="cart" class="size-5" />
-          Cotizar por mayor
-        </a>
-      </div>
+  <section aria-labelledby="cierre-titulo" class="sobre-marca bg-marca py-10 text-center text-white lg:py-12">
+    <div class={contenedor}>
+      <TituloFuego oscuro id="cierre-titulo" titulo={d.cierre_titulo} />
+      {d.cierre_texto && <p class="mx-auto mt-3 max-w-[56ch] text-lg text-balance text-white/85">{d.cierre_texto}</p>}
+      <a href="/cotizacion/" data-fijar-publico="distribuidor" class={`${boton} mt-5 bg-white text-noche hover:bg-papel`}>
+        <Icono name="cart" class="size-5" />
+        <span data-mayor-cierre>Cotizar por mayor</span>
+      </a>
     </div>
   </section>
+
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" data-fijar-publico="distribuidor" />
+  <style is:inline set:html={reglas}></style>
+  <script>
+    import '../scripts/distribuidores.ts';
+  </script>
 </Base>
 
 <style>
-  .dist-titulo,
-  .dist-seccion {
-    font-stretch: 62%;
-    font-weight: 850;
-    line-height: 1;
-    text-transform: uppercase;
-    text-wrap: balance;
+  /* Los tipos: en celular y tablet se deslizan; en computadora caben todos. */
+  .tipos {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
   }
-  .dist-titulo {
-    font-size: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  .tipo {
+    position: relative;
+    display: flex;
+    flex: 1 0 6.75rem;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0.25rem;
+    border-radius: 1rem;
+    color: var(--color-noche);
+    text-align: center;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: background-color 0.25s, color 0.25s;
   }
-  .dist-seccion {
-    font-size: clamp(2.125rem, 1.75rem + 1.6vw, 3.25rem);
+  .tipo:hover {
+    background: var(--color-bruma);
+  }
+  .tipo:has(:checked) {
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .tipo:has(:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 1px;
+  }
+  .tipo img,
+  .tipo-icono {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-marca);
+    object-fit: contain;
+  }
+  .tipo-nombre {
+    margin-top: 0.375rem;
+    font-size: 1.25rem;
+    font-stretch: 70%;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .mayor-caja {
+    position: relative;
+    display: grid;
+  }
+  .mayor-caja[hidden],
+  .mayor-cantidad[hidden] {
+    display: none;
+  }
+  .mayor-cantidad {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  @media (width >= 80rem) {
+    .mayor-cantidad {
+      inset: auto 1.25rem 1.25rem;
+    }
+  }
+  .mayor-caja[data-puesta] :global(.producto-acciones) {
+    visibility: hidden;
+  }
+  .mayor-cantidad input {
+    appearance: textfield;
+  }
+  .mayor-cantidad input::-webkit-inner-spin-button {
+    display: none;
+  }
+  .medida-caja {
+    display: grid;
+    grid-template-columns: minmax(6rem, 2fr) 3fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    background: #fff;
+  }
+  .medida-foto {
+    width: 100%;
+    height: 13rem;
+    object-fit: contain;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tipo img {
+      transition: scale 0.4s var(--ease-salida), rotate 0.4s var(--ease-salida);
+    }
+    .tipo:hover img {
+      scale: 1.12;
+      rotate: -6deg;
+    }
+    .tipo:has(:checked) :is(img, .tipo-icono) {
+      animation: tipo-salta 0.5s var(--ease-salida);
+    }
+    .medida-foto {
+      transition: scale 0.5s var(--ease-salida), rotate 0.5s var(--ease-salida);
+    }
+    .medida-caja:hover .medida-foto {
+      scale: 1.06;
+      rotate: -3deg;
+    }
+  }
+  @keyframes tipo-salta {
+    40% {
+      translate: 0 -0.375rem;
+      scale: 1.18;
+    }
   }
 </style>

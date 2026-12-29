@@ -636,8 +636,8 @@ collections:
               - { name: icono, label: Icono, widget: select, options: [truck, flame, wrench, package, shield-check, badge-check, store, clock, users, message-circle] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: string }
-          - { name: extintores_titulo, label: Título de extintores, widget: string }
-          - { name: extintores_texto, label: Texto de extintores, widget: string, required: false }
+          - { name: extintores_titulo, label: Título del catálogo, widget: string }
+          - { name: extintores_texto, label: Texto del catálogo, widget: string, required: false }
           - { name: medidas_titulo, label: Título de medidas, widget: string }
           - { name: medidas_texto, label: Texto de medidas, widget: string, required: false }
           - { name: cargados_titulo, label: Título de extintores cargados, widget: string, required: false }

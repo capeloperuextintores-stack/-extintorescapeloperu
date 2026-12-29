@@ -11,8 +11,8 @@
     { "icono": "flame", "titulo": "Usted elige el polvo", "texto": "El extintor PQS va vacío y lo recarga con el que prefiera." },
     { "icono": "wrench", "titulo": "Repuestos para su taller", "texto": "Válvulas, manómetros, mangueras y polvo químico." }
   ],
-  "extintores_titulo": "Extintores vacíos",
-  "extintores_texto": "Portátiles y rodantes, con sus accesorios. Agréguelos a su cotización.",
+  "extintores_titulo": "Arme su pedido",
+  "extintores_texto": "Elija el tipo, toque «Cotizar» y ponga la cantidad. Los extintores vacíos van con sus accesorios.",
   "medidas_titulo": "Medidas y pesos",
   "medidas_texto": "Datos del extintor sin carga.",
   "cargados_titulo": "CO2 cargado y bola AFO",

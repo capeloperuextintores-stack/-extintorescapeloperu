@@ -1,53 +1,66 @@
 ---
-// Portada de Cotización: título gigante, foto cortada en diagonal y los tres pasos del pedido, que se encienden por turnos.
+// Portada de Cotización y Distribuidores: título gigante, foto cortada en diagonal y una franja de tres iconos que se encienden por turnos.
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import MigasDePan from '../MigasDePan.astro';
+import type { ComponentProps } from 'astro/types';
 
 interface Props {
   titulo: string;
   texto: string;
   imagen?: string;
   imagenAlt?: string;
+  /** Segunda línea del título, en naranja; si no viene, la última palabra. */
+  acento?: string;
+  miga?: { texto: string; href: string };
+  /** Acerca la foto a una parte: `scale` y `transform-origin`. */
+  encuadre?: string;
+  /** Tres iconos de la franja; sin `href` son solo informativos. */
+  pasos?: { href?: string; icono: ComponentProps<typeof Icono>['name']; nombre: string; texto?: string }[];
 }
-const { titulo, texto, imagen, imagenAlt = '' } = Astro.props;
-const palabras = titulo.trim().split(/\s+/);
-const ultima = palabras.pop();
-const pasos = [
+const PASOS: NonNullable<Props['pasos']> = [
   { href: '#cot-elija', icono: 'cart', nombre: 'Elija' },
   { href: '#cot-lista', icono: 'clipboard-check', nombre: 'Revise' },
   { href: '#cot-envie', icono: 'whatsapp', nombre: 'Envíe' },
-] as const;
+];
+const { titulo, texto, imagen, imagenAlt = '', acento, miga = { texto: 'Cotización', href: '/cotizacion/' }, encuadre, pasos = PASOS } = Astro.props;
+const palabras = titulo.trim().split(/\s+/);
+const ultima = acento ?? palabras.pop();
+const enlazados = pasos.some((p) => p.href);
+const Franja = enlazados ? 'nav' : 'div';
 ---
 
 <header class="sobre-marca overflow-clip bg-noche text-white">
   <div class="relative lg:min-h-104">
     {imagen && (
       <div class="recorte aspect-video overflow-clip lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%]">
-        <Foto src={imagen} alt={imagenAlt} width="1400" height="933" loading="eager" fetchpriority="high" sizes="(width >= 64rem) 58vw, 100vw" class="foto size-full object-cover object-top" />
+        <Foto src={imagen} alt={imagenAlt} width="1400" height="933" loading="eager" fetchpriority="high" sizes="(width >= 64rem) 58vw, 100vw" class="foto size-full object-cover object-top" style={encuadre} />
       </div>
     )}
     <div class="relative mx-auto max-w-7xl px-4 pt-3 pb-7 sm:px-6 lg:px-8 lg:pt-6 lg:pb-12">
       <div class:list={[imagen && 'lg:w-[42%]']}>
-        <MigasDePan claro items={[{ texto: 'Inicio', href: '/' }, { texto: 'Cotización', href: '/cotizacion/' }]} />
-        <h1 class="titulo mt-2 lg:mt-6">{palabras.join(' ')} <span>{ultima}</span></h1>
+        <MigasDePan claro items={[{ texto: 'Inicio', href: '/' }, miga]} />
+        <h1 class:list={["titulo", acento && "titulo-largo", "mt-2 lg:mt-6"]}>{palabras.join(' ')} <span>{ultima}</span></h1>
         <p class="mt-3 max-w-[32ch] text-lg leading-relaxed text-white/85 lg:mt-4 lg:text-xl">{texto}</p>
         <div class="mt-5 flex flex-wrap gap-3 lg:mt-6"><slot /></div>
       </div>
     </div>
   </div>
-  <nav aria-label="Pasos del pedido" class="bg-marca">
-    <ol role="list" class="mx-auto grid max-w-4xl grid-cols-3 px-2 py-3 lg:py-4">
-      {pasos.map((p, i) => (
-        <li>
-          <a href={p.href} class="paso" style={`--turno:${i * 1.5}s`}>
-            <span class="disco"><Icono name={p.icono} class="size-6 lg:size-7" />{p.nombre === 'Revise' && <span data-pasos-cuenta hidden class="cuenta cifras"></span>}</span>
-            {p.nombre}
-          </a>
-        </li>
-      ))}
+  <Franja aria-label={enlazados ? 'Pasos del pedido' : undefined} class="bg-marca">
+    <ol role="list" class:list={['mx-auto grid grid-cols-3 gap-x-2 px-2 py-3 lg:py-4', enlazados ? 'max-w-4xl' : 'max-w-7xl sm:px-6 lg:gap-x-8']}>
+      {pasos.map((p, i) => {
+        const Paso = p.href ? 'a' : 'div';
+        return (
+          <li>
+            <Paso href={p.href} class="paso" style={`--turno:${i * 1.5}s`}>
+              <span class="disco"><Icono name={p.icono} class="size-6 lg:size-7" />{p.nombre === 'Revise' && <span data-pasos-cuenta hidden class="cuenta cifras"></span>}</span>
+              {p.texto ? <span class="ventaja">{p.nombre}<span>{p.texto}</span></span> : p.nombre}
+            </Paso>
+          </li>
+        );
+      })}
     </ol>
-  </nav>
+  </Franja>
 </header>
 
 <style>
@@ -61,6 +74,31 @@ const pasos = [
   .titulo span {
     display: block;
     color: #ff7043;
+  }
+  .titulo-largo {
+    font-size: clamp(2.875rem, 2rem + 3.2vw, 4.75rem);
+  }
+  .ventaja {
+    font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.625rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .ventaja span {
+    display: none;
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    font-stretch: 100%;
+    font-weight: 400;
+    line-height: 1.35;
+    text-transform: none;
+  }
+  @media (width >= 64rem) {
+    .ventaja {
+      text-align: left;
+    }
+    .ventaja span {
+      display: block;
+    }
   }
   .paso {
     display: flex;
@@ -76,7 +114,7 @@ const pasos = [
     line-height: 1;
     text-transform: uppercase;
   }
-  .paso:hover {
+  a.paso:hover {
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 0.2em;
@@ -98,6 +136,7 @@ const pasos = [
   }
   .disco {
     position: relative;
+    flex: none;
     display: grid;
     place-items: center;
     width: 2.75rem;

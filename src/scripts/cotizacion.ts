@@ -2,6 +2,7 @@ import {
   EVENTO, CLAVE, agregar, cambiarCantidad, cambiarOpcion, cargar as leerGuardado, crearId, enlaceCotizacion, erroresCliente,
   guardar as guardarEnNavegador, limitar, quitar, vacio, type Cliente, type Estado, type Item, type Tipo,
 } from '../lib/carrito.ts';
+import { latir, pintarFotos, volar } from './barra.ts';
 import { preparar } from '../lib/busqueda.ts';
 import { ajustarLista, enlaceLista, leerEnlace, nuevoNumero, paraEnviar, revisar, type Indice, type Motivo, type Revisado } from '../lib/pedido.ts';
 import { EVENTO_PUBLICO, fijarPublico, publicoActual } from '../lib/publico.ts';
@@ -160,13 +161,6 @@ function pintarLista(estado: Estado) {
   if (posicion >= 0 && atributo) filas()[Math.min(posicion, filas().length - 1)]?.querySelector<HTMLElement>(`[${atributo}]`)?.focus();
 }
 
-/** Vuelve a dar el latido aunque ya lo tuviera. */
-function latir(x: HTMLElement) {
-  x.classList.remove('late');
-  void x.offsetWidth;
-  x.classList.add('late');
-}
-
 const NOMBRES: Partial<Record<keyof Cliente, string>> = {
   nombre: 'su nombre', telefono: 'corregir el teléfono', correo: 'corregir el correo', ruc: 'el RUC', empresa: 'la razón social',
   rubro: 'el rubro', distrito: 'la ciudad', comentario: 'elegir algo o escribir su pedido',
@@ -189,19 +183,7 @@ function pintarBarra(estado: Estado) {
   const items = paraEnviar(revisados(estado.items));
   const n = items.length;
   barra.hidden = !n || formVisible;
-  // Las últimas cinco fotos: la que ya estaba se conserva, y solo la nueva entra saltando.
-  const claves = [...new Set(items.filter((i) => datos.indice[`${i.tipo}:${i.slug}`]?.foto).map((i) => `${i.tipo}-${i.slug}`))].slice(-5);
-  const caja = $('[data-barra-fotos]');
-  const puestas = new Map([...caja.querySelectorAll('img')].map((f) => [f.dataset.clave, f]));
-  if (claves.join() !== [...puestas.keys()].join()) {
-    for (const [k, f] of puestas) if (!claves.includes(k!)) f.remove();
-    for (const k of claves) {
-      if (puestas.has(k)) continue;
-      const f = Object.assign(new Image(160, 160), { alt: '', src: `/mini/${k}.webp` });
-      f.dataset.clave = k;
-      caja.append(f);
-    }
-  }
+  pintarFotos($('[data-barra-fotos]'), items.filter((i) => datos.indice[`${i.tipo}:${i.slug}`]?.foto).map((i) => `${i.tipo}-${i.slug}`));
   $('[data-barra-texto]').textContent = `${n} en su lista`;
   const cuenta = $('[data-pasos-cuenta]');
   if (cuenta.textContent !== String(n)) for (const x of [cuenta, $('[data-barra-texto]')]) latir(x);
@@ -300,20 +282,6 @@ abrir.addEventListener('click', () => {
   [...sugeridos.querySelectorAll<HTMLElement>('[data-sugerido]')].find((b) => b.offsetHeight > 0)?.focus();
 });
 
-/** La foto de lo elegido vuela hasta la barra. */
-function volar(foto?: HTMLImageElement | null) {
-  if (!foto?.currentSrc || barra.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const a = foto.getBoundingClientRect();
-  const copia = Object.assign(new Image(), { src: foto.currentSrc, alt: '' });
-  copia.style.cssText = `position:fixed;z-index:50;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;object-fit:cover;border-radius:50%;background:#fff;pointer-events:none`;
-  document.body.append(copia);
-  const x = $('[data-barra-texto]').getBoundingClientRect().left - a.left - a.width / 2;
-  const y = innerHeight - 40 - a.top - a.height / 2;
-  copia
-    .animate([{ scale: 0.8 }, { translate: `${x * 0.35}px ${y * 0.2 - 40}px`, scale: 0.6, offset: 0.4 }, { translate: `${x}px ${y}px`, scale: 0.12, opacity: 0.4 }], { duration: 700, easing: 'ease-in-out' })
-    .finished.finally(() => copia.remove());
-}
-
 function elegir(e: Event) {
   const boton = (e.target as Element).closest<HTMLElement>('[data-sugerido]');
   const clave = boton?.dataset.sugerido;
@@ -333,7 +301,7 @@ function elegir(e: Event) {
   cambiar((x) => agregar(x, { tipo, slug, titulo: entrada.titulo, opcion: '', cantidad: 1 }));
   anunciar(`Agregado: ${entrada.titulo}.`);
   if (vacia.contains(boton)) filas()[0]?.querySelector<HTMLElement>('select, input')?.focus({ preventScroll: true });
-  else volar(boton!.querySelector('img'));
+  else volar(boton!.querySelector('img'), barra);
 }
 elegibles.addEventListener('click', elegir);
 // Con la lista vacía, lo más pedido se agrega desde ahí mismo.

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Foto from '../components/Foto.astro';
 import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
+import BarraPedido from '../components/cotizacion/BarraPedido.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { GRUPOS_SERVICIO, indiceCotizacion, ordenar } from '../lib/catalogo';
@@ -13,6 +14,7 @@ import { srcsetWebp } from '../lib/fotos';
 import { LADO_QR, trazoQr } from '../lib/qr';
 import { DISTRITOS } from '../lib/distritos';
 import type { Publico } from '../lib/publico';
+import '../styles/fichas.css';
 
 const sitio = await obtenerSitio();
 const servicios = await getCollection('servicios');
@@ -356,14 +358,7 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
       </div>
     </div>
 
-    {/* Lo elegido, siempre a la vista hasta llegar al formulario. */}
-    <div data-cot-barra hidden class="sobre-marca fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-noche text-white">
-      <div class:list={[contenedor, 'flex items-center gap-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]']}>
-        <div data-barra-fotos aria-hidden="true" class="hidden -space-x-2 sm:flex"></div>
-        <p class="cifras flex-1 text-xl leading-tight font-extrabold [font-stretch:75%]" data-barra-texto></p>
-        <a href="#cot-lista" data-barra-ir class={`inline-flex min-h-12 px-6 ${rojo}`}>Revisar y enviar</a>
-      </div>
-    </div>
+    <BarraPedido href="#cot-lista" texto="Revisar y enviar" data-barra-ir />
   </div>
 
   {/* Solo al imprimir o guardar en PDF. */}
@@ -479,95 +474,6 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
   [data-aviso-publico] {
     display: none;
   }
-  body:has([data-cot-barra]:not([hidden])) [data-flotante] {
-    display: none;
-  }
-  /* Con el teclado, lo enfocado no queda detrás de la barra. */
-  html:has([data-cot-barra]:not([hidden])) {
-    scroll-padding-bottom: 6rem;
-  }
-  .ficha {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: clip;
-    border: 1px solid var(--color-linea);
-    border-radius: 1rem;
-    background: #fff;
-    color: var(--color-noche);
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-  }
-  .ficha:hover {
-    border-color: var(--color-marca);
-  }
-  .ficha[aria-pressed='true'] {
-    border-color: var(--color-noche);
-    background: var(--color-noche);
-    color: #fff;
-  }
-  .ficha-foto {
-    position: relative;
-    display: block;
-    width: 100%;
-    overflow: clip;
-    background: #fff;
-  }
-  .ficha-nombre {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    min-height: 4rem;
-    padding: 0.625rem 0.875rem;
-    font-size: 1.25rem;
-    font-stretch: 72%;
-    font-weight: 800;
-    line-height: 1.1;
-    text-wrap: balance;
-  }
-  .ficha-chica .ficha-nombre {
-    min-height: 3.5rem;
-    padding: 0.5rem 0.625rem;
-    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-  }
-  .ficha-marca {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--color-bruma);
-    color: var(--color-marca);
-    transition: background-color 0.25s, color 0.25s;
-  }
-  @media (width < 40rem) {
-    .ficha-chica .ficha-marca {
-      top: 0.25rem;
-      right: 0.25rem;
-      width: 1.625rem;
-      height: 1.625rem;
-    }
-  }
-  .ficha:hover .ficha-marca {
-    background: var(--color-marca);
-    color: #fff;
-  }
-  .ficha[aria-pressed='true'] .ficha-marca {
-    background: var(--color-accion);
-    color: #fff;
-  }
-  [data-barra-fotos] img {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 2px solid var(--color-noche);
-    border-radius: 50%;
-    background: #fff;
-    object-fit: contain;
-  }
   /* Dato bien escrito: borde azul y un visto que aparece. */
   #cot-formulario input[data-bien] {
     padding-right: 2.75rem;
@@ -641,104 +547,5 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--color-marca);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    [data-cot-barra]:not([hidden]) {
-      animation: cot-sube 0.35s var(--ease-salida);
-    }
-    .ficha {
-      transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.3s, translate 0.3s var(--ease-salida), scale 0.15s;
-    }
-    .ficha:active {
-      scale: 0.96;
-    }
-    .ficha img {
-      transition: scale 0.5s var(--ease-salida), rotate 0.5s var(--ease-salida);
-    }
-    @media (hover: hover) {
-      .ficha:hover {
-        translate: 0 -0.25rem;
-        box-shadow: 0 10px 24px rgb(11 12 58 / 0.16);
-      }
-      .ficha:hover img {
-        scale: 1.08;
-      }
-      .ficha-chica:hover img {
-        rotate: -5deg;
-      }
-      .ficha:hover .ficha-marca {
-        rotate: 90deg;
-      }
-      .ficha[aria-pressed='true']:hover .ficha-marca {
-        rotate: none;
-      }
-    }
-    .ficha-marca {
-      transition: background-color 0.25s, color 0.25s, rotate 0.35s var(--ease-salida);
-    }
-    .ficha[aria-pressed='true'] img {
-      animation: cot-brinca 0.5s var(--ease-salida);
-    }
-    /* Las que aparecen con «Ver más» o al cambiar quién compra entran en fila. */
-    .ficha-caja {
-      animation: cot-llega 0.45s var(--ease-salida) calc(var(--n) * 45ms) backwards;
-    }
-    .fila-nueva {
-      animation: cot-fila 0.9s var(--ease-salida);
-    }
-    .cantidad-nueva {
-      animation: cot-late 0.35s var(--ease-salida);
-    }
-    [data-pasos-cuenta].late,
-    [data-barra-texto].late,
-    .falta[data-listo] {
-      animation: cot-late 0.4s var(--ease-salida);
-    }
-    .ficha[aria-pressed='true'] .ficha-marca,
-    [data-barra-fotos] img {
-      animation: cot-salta 0.45s var(--ease-salida);
-    }
-  }
-  @keyframes cot-brinca {
-    40% {
-      translate: 0 -8%;
-      scale: 1.16;
-    }
-  }
-  @keyframes cot-llega {
-    from {
-      opacity: 0;
-      translate: 0 1.25rem;
-    }
-  }
-  @keyframes cot-fila {
-    from {
-      opacity: 0;
-      translate: -1.5rem 0;
-      background: #ffe3b8;
-    }
-    45% {
-      opacity: 1;
-      translate: 0 0;
-      background: #ffe3b8;
-    }
-  }
-  @keyframes cot-late {
-    45% {
-      scale: 1.12;
-    }
-  }
-  @keyframes cot-salta {
-    from {
-      scale: 0.3;
-    }
-    55% {
-      scale: 1.2;
-    }
-  }
-  @keyframes cot-sube {
-    from {
-      translate: 0 100%;
-    }
   }
 </style>
