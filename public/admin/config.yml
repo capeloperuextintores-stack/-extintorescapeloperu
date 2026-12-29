@@ -723,7 +723,17 @@ collections:
               - { name: imagen_alt, label: Texto alternativo, widget: string }
               - { name: encuadre, label: Parte de la foto que no debe cortarse, widget: select, required: false, hint: Vacío para el centro, options: [{ label: Arriba, value: arriba }] }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-          - { name: atendemos_titulo, label: "A quién atendemos: título", widget: string, hint: "La lista es la misma del inicio" }
+          - { name: atendemos_titulo, label: "A quién atendemos: título", widget: string }
+          - name: atendemos
+            label: "A quién atendemos: lugares"
+            label_singular: Lugar
+            widget: list
+            min: 1
+            hint: "La foto, el ícono y los extintores salen de la guía «¿Qué extintor le conviene?» del inicio"
+            fields:
+              - { name: lugar, label: Lugar de la guía, widget: select, options: [{ label: Hogar, value: hogar }, { label: Oficina, value: oficina }, { label: Tienda, value: tienda }, { label: Restaurante, value: restaurante }, { label: Taller o fábrica, value: taller }, { label: Almacén, value: industria }, { label: Vehículo, value: vehiculo }] }
+              - { name: frase, label: Frase grande, widget: string, hint: "Completa la palabra Protegemos, por ejemplo: su hogar" }
+              - { name: texto, label: Texto, widget: string }
           - { name: marcas_titulo, label: "Marcas: título", widget: string, hint: "Los logos son los mismos del inicio" }
           - { name: clientes_titulo, label: "Clientes: título", widget: string }
           - name: clientes

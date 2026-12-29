@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
+import Atendemos from '../components/nosotros/Atendemos.astro';
 import Hacemos from '../components/nosotros/Hacemos.astro';
 import Quienes from '../components/nosotros/Quienes.astro';
 import Trabajo from '../components/nosotros/Trabajo.astro';
@@ -76,24 +77,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
 
     {d.hacemos.length > 0 && <Hacemos titulo={d.hacemos_titulo} servicios={d.hacemos} />}
 
-    <section aria-labelledby="atendemos" class="bg-superficie py-12 lg:py-16">
-      <div class={contenedor}>
-        <TituloFuego id="atendemos" titulo={d.atendemos_titulo} />
-        <ul role="list" class="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 lg:mt-10 lg:grid-cols-4 lg:gap-x-8">
-          {inicio.perfiles.map((p) => (
-            <li class="text-center">
-              <Icono name={p.icono} class="mx-auto size-10 text-marca" />
-              <h3 class="mt-2 text-lg leading-snug font-bold text-noche">{p.titulo}</h3>
-              <p class="mx-auto mt-1 max-w-64 text-pretty text-tinta-suave">{p.texto}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-6 text-center lg:mt-8" data-para="final">
-          ¿Compra para revender?{' '}
-          <a href="/distribuidores/" class="inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">Vea la venta a distribuidores</a>
-        </p>
-      </div>
-    </section>
+    <Atendemos titulo={d.atendemos_titulo} atendemos={d.atendemos} {inicio} />
 
     <section aria-labelledby="marcas" class:list={[contenedor, 'py-12 lg:py-16']}>
       <TituloFuego id="marcas" titulo={d.marcas_titulo} />

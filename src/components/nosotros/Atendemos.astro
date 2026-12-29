@@ -1,0 +1,265 @@
+---
+// «A quién atendemos»: la foto de cada lugar con una frase grande que cambia y el extintor que le conviene.
+// Las fotos, los íconos y las recomendaciones son los de la guía del inicio.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+import { pesosPara, recomendar } from '../../lib/plan';
+
+interface Props {
+  titulo: string;
+  atendemos: CollectionEntry<'nosotros'>['data']['atendemos'];
+  inicio: CollectionEntry<'inicio'>['data'];
+}
+const { titulo, atendemos, inicio } = Astro.props;
+const productos = await getCollection('productos');
+const lugares = atendemos.map((a) => {
+  const l = inicio.plan_lugares.find((x) => x.id === a.lugar);
+  if (!l) throw new Error(`A quién atendemos: no existe el lugar "${a.lugar}" en la guía del inicio`);
+  const clases = l.puntos.map((p) => inicio.plan_riesgos.find((r) => r.id === p.riesgo)?.clase ?? '');
+  // Solo se muestran los tipos: el peso depende del área y se elige en la guía.
+  const tipos = recomendar(clases, pesosPara(inicio.plan_kilos, l.id, l.area) ?? { general: '' }, '').map(({ papel }) => {
+    const p = productos.find((x) => x.id === inicio.plan_productos[papel].id)!;
+    return { nombre: p.data.titulo_corto ?? p.data.titulo, imagen: p.data.imagen ?? '', ruta: `/productos/${p.data.categoria.id}/${p.id}/` };
+  });
+  return { ...a, l, foto: l.imagen ?? '', tipos };
+});
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover';
+---
+
+<section aria-labelledby="atendemos" class="bg-superficie py-12 lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="atendemos" {titulo} />
+    <div data-atendemos class="mt-6 flex flex-col-reverse gap-4 lg:mt-10 lg:flex-col lg:gap-0">
+      <div class="escena sobre-marca relative grid overflow-clip rounded-2xl bg-noche text-white">
+        <button type="button" data-pausa class="pausa con-js absolute top-4 right-4 z-10 inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-noche/80 text-white transition-colors duration-200 hover:bg-white hover:text-noche lg:top-6 lg:right-6">
+          <Icono name="pause" class="de-pausa size-5" />
+          <Icono name="play" class="de-seguir size-5" />
+          <span data-pausa-texto class="sr-only">Pausar</span>
+        </button>
+        {lugares.map(({ frase, texto, l, foto, tipos }, i) => (
+          <div role="tabpanel" id={`atiende-${l.id}`} aria-labelledby={`atiende-boton-${l.id}`} data-activo={i === 0 ? '' : undefined} class="lugar relative flex min-h-124 flex-col justify-end lg:min-h-140">
+            <Foto src={foto} alt={l.imagen_alt ?? ''} width="1600" height="1067" sizes="(width >= 80rem) 1216px, 100vw" loading="lazy" class="foto absolute inset-0 size-full object-cover" />
+            <div class="velo absolute inset-0" aria-hidden="true"></div>
+            <div class="letras relative flex flex-col items-center px-5 pt-44 pb-7 text-center lg:pb-16">
+              <h3 class="frase">
+                <span class="frase-antes">Protegemos</span>
+                <span class="frase-lugar"><span>{frase}</span></span>
+              </h3>
+              <p class="mt-3 max-w-xl text-lg text-pretty lg:text-xl">{texto}</p>
+              <div data-para="final" class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <ul role="list" class="flex flex-wrap justify-center gap-2.5" aria-label="Extintores que le convienen">
+                  {tipos.map((t) => (
+                    <li>
+                      <a href={t.ruta} class="tipo inline-flex min-h-13 items-center gap-2.5 rounded-full bg-white py-1 pr-5 pl-1.5 text-left leading-tight font-semibold text-noche">
+                        <span class="grid size-11 shrink-0 place-items-center overflow-clip rounded-full bg-bruma"><Foto src={t.imagen} alt="" width="88" height="88" sizes="44px" loading="lazy" class="size-10 object-contain mix-blend-multiply" /></span>
+                        {t.nombre}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href={`/?lugar=${l.id}#plan`} class={`${boton} max-sm:mt-2.5`}>Ver qué necesito<span class="sr-only"> para {frase}</span><Icono name="arrow-right" class="size-5" /></a>
+              </div>
+              <a data-para="distribuidor" href="/distribuidores/" class={`${boton} mt-5`}>Ver venta por mayor<Icono name="arrow-right" class="size-5" /></a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div role="tablist" aria-label="Tipo de lugar" class="con-js relative z-10 mx-auto flex max-lg:w-full flex-wrap justify-center gap-y-2 sm:flex-nowrap lg:-mt-9 lg:w-fit lg:rounded-2xl lg:border lg:border-linea lg:bg-superficie lg:p-2">
+        {lugares.map(({ l }, i) => (
+          <button type="button" role="tab" id={`atiende-boton-${l.id}`} aria-controls={`atiende-${l.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="opcion relative flex min-h-19 w-1/4 cursor-pointer flex-col items-center gap-1.5 overflow-clip rounded-xl px-1 pt-3 pb-3.5 text-center text-base leading-tight font-semibold text-noche sm:w-auto sm:flex-1 lg:min-w-34">
+            <Icono name={l.icono} class="opcion-icono size-7" />
+            {l.nombre}
+            <span class="barra" aria-hidden="true"><span class="avance"></span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <p class="mt-5 text-center" data-para="final">
+      ¿Compra para revender?{' '}
+      <a href="/distribuidores/" class="inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro">Vea la venta a distribuidores</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .lugar {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .lugar[data-activo] {
+    z-index: 1;
+    visibility: visible;
+  }
+  /* Oscurece solo detrás del texto; el resto de la foto queda a la vista. */
+  .velo {
+    background: linear-gradient(to top, rgb(11 12 58 / 0.96), rgb(11 12 58 / 0.84) 13rem, rgb(11 12 58 / 0.66) 19rem, transparent 27rem);
+  }
+  @media (width >= 64rem) {
+    .velo {
+      background:
+        radial-gradient(54% 78% at 50% 72%, rgb(11 12 58 / 0.92), rgb(11 12 58 / 0.8) 50%, transparent),
+        linear-gradient(to top, rgb(11 12 58 / 0.7), transparent 45%);
+    }
+  }
+  .frase {
+    font-stretch: 62%;
+    font-weight: 850;
+    text-transform: uppercase;
+  }
+  .frase-antes {
+    display: block;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.1;
+  }
+  .frase-lugar {
+    display: block;
+    overflow: clip;
+    padding-top: 0.08em;
+    font-size: clamp(3.25rem, 2rem + 5.4vw, 6rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .frase-lugar > span {
+    display: block;
+  }
+  .opcion {
+    font-stretch: 85%;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .opcion:hover {
+    background: var(--color-bruma);
+  }
+  .opcion[aria-selected='true'] {
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .barra {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.375rem;
+    left: 0.75rem;
+    height: 0.25rem;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.25);
+    opacity: 0;
+    overflow: clip;
+  }
+  .opcion[aria-selected='true'] .barra {
+    opacity: 1;
+  }
+  .avance {
+    display: block;
+    height: 100%;
+    background: var(--color-llama);
+    transform-origin: left;
+  }
+  [data-detenido] :global(.de-pausa),
+  :not([data-detenido]) > .escena :global(.de-seguir) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lugar[data-activo] .foto {
+      animation: alejar 6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+    }
+    [data-movido] .lugar[data-activo] {
+      animation: abrir 0.8s var(--ease-salida);
+    }
+    /* La foto anterior queda debajo mientras la nueva se abre. */
+    .lugar[data-sale] {
+      animation: quedarse 0.8s;
+    }
+    [data-movido] .lugar[data-activo] .frase-lugar > span {
+      animation: subir 0.7s 0.2s var(--ease-salida) backwards;
+    }
+    [data-movido] .lugar[data-activo] .letras > :not(.frase) {
+      animation: llegar 0.6s 0.35s var(--ease-salida) backwards;
+    }
+    .opcion[aria-selected='true'] :global(.opcion-icono) {
+      animation: saltar 0.6s var(--ease-salida);
+    }
+    [data-corre] .opcion[aria-selected='true'] .avance {
+      animation: llenar 5s linear;
+    }
+    [data-detenido] .avance,
+    [data-corre]:has(:focus-visible) .avance {
+      animation-play-state: paused !important;
+    }
+    .tipo {
+      transition: translate 0.3s var(--ease-salida);
+    }
+    .tipo:hover {
+      translate: 0 -3px;
+    }
+  }
+  @media (hover: hover) {
+    [data-corre]:has(.letras:hover) .avance {
+      animation-play-state: paused !important;
+    }
+  }
+  /* Quien pide menos movimiento avanza a mano. */
+  @media (prefers-reduced-motion: reduce) {
+    .pausa,
+    .barra {
+      display: none;
+    }
+  }
+  /* Sin JavaScript se ven todos los lugares, uno debajo de otro. */
+  @media (scripting: none) {
+    .lugar {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+  @keyframes alejar {
+    from {
+      scale: 1.12;
+    }
+  }
+  @keyframes abrir {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes quedarse {
+    from,
+    to {
+      visibility: visible;
+    }
+  }
+  @keyframes subir {
+    from {
+      translate: 0 105%;
+    }
+  }
+  @keyframes llegar {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  @keyframes saltar {
+    40% {
+      translate: 0 -5px;
+      scale: 1.18;
+    }
+  }
+  @keyframes llenar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>
+
+<script>
+  import { iniciarParadas } from '../../scripts/paradas';
+  document.querySelectorAll<HTMLElement>('[data-atendemos]').forEach(iniciarParadas);
+</script>

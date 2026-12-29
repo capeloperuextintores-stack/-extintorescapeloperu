@@ -416,6 +416,8 @@ const nosotros = defineCollection({
         )
         .default([]),
       atendemos_titulo: z.string(),
+      /** `lugar` es el id de un lugar de la guía del inicio. */
+      atendemos: z.array(z.object({ lugar: z.string(), frase: z.string(), texto: z.string() })).min(1),
       marcas_titulo: z.string(),
       clientes_titulo: z.string(),
       clientes: z.array(z.object({ nombre: z.string(), logo: z.string() })).default([]),

@@ -220,6 +220,43 @@
     }
   ],
   "atendemos_titulo": "A quién atendemos",
+  "atendemos": [
+    {
+      "lugar": "hogar",
+      "frase": "su hogar",
+      "texto": "Un extintor a la mano en la cocina, la sala o la cochera, para actuar en los primeros segundos."
+    },
+    {
+      "lugar": "oficina",
+      "frase": "su oficina",
+      "texto": "Computadoras, cables y archivos necesitan extintores distintos. Le decimos cuál va en cada zona."
+    },
+    {
+      "lugar": "tienda",
+      "frase": "su tienda",
+      "texto": "Cuidamos su mercadería y a sus clientes, con extintores y señales a la vista."
+    },
+    {
+      "lugar": "restaurante",
+      "frase": "su restaurante",
+      "texto": "El aceite caliente pide un extintor especial para la cocina, y otro para el salón."
+    },
+    {
+      "lugar": "taller",
+      "frase": "su taller",
+      "texto": "Protección para tableros eléctricos, herramientas y zonas de trabajo."
+    },
+    {
+      "lugar": "industria",
+      "frase": "su almacén",
+      "texto": "Extintores para cajas, madera y tableros eléctricos, en almacenes, plantas y fábricas."
+    },
+    {
+      "lugar": "vehiculo",
+      "frase": "su vehículo",
+      "texto": "Extintores para autos, combis, camionetas, buses y camiones."
+    }
+  ],
   "marcas_titulo": "Marcas que vendemos",
   "clientes_titulo": "Confían en nosotros",
   "clientes": [],
