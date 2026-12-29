@@ -2,13 +2,13 @@
 import { getCollection, getEntries, getEntry } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import MigasDePan from '../../components/MigasDePan.astro';
+import PortadaGuia from '../../components/blog/PortadaGuia.astro';
+import TituloFuego from '../../components/inicio/TituloFuego.astro';
 import PasosFoto from '../../components/PasosFoto.astro';
-import Foto from '../../components/Foto.astro';
 import Icono from '../../components/Icono.astro';
 import VideoPasos from '../../components/VideoPasos.astro';
 import TarjetaGuia from '../../components/TarjetaGuia.astro';
-import { conMarcas, indexar, minutosLectura, partirCuerpo, publicado, recientes, relacionadas, rutaTema, tituloPagina } from '../../lib/blog';
+import { conMarcas, indexar, partirCuerpo, publicado, recientes, relacionadas, tituloPagina } from '../../lib/blog';
 import IndiceGuia from '../../components/IndiceGuia.astro';
 import LeSirvio from '../../components/LeSirvio.astro';
 import ListaRevision from '../../components/ListaRevision.astro';
@@ -17,7 +17,6 @@ import PreguntasGuia from '../../components/PreguntasGuia.astro';
 import CotizarGuia from '../../components/CotizarGuia.astro';
 import Compartir from '../../components/Compartir.astro';
 import { aHtml } from '../../lib/markdown';
-import { fechaLarga } from '../../lib/fecha';
 import { paraDe, publicosDe } from '../../lib/publico';
 import { jsonLd } from '../../lib/seo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
@@ -82,58 +81,19 @@ const articulo = {
 };
 ---
 
-<Base titulo={tituloPagina(d.titulo, sitio.nombre_comercial)} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} tipo="article" fechas={{ publicado: iso, actualizado: isoActualizado }}>
+<Base titulo={tituloPagina(d.titulo, sitio.nombre_comercial)} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} tipo="article" fechas={{ publicado: iso, actualizado: isoActualizado }} completo>
   {/* Solo en papel: el resto de la web (menú, pie y botones) no se imprime. */}
   <div class="hidden items-center justify-between gap-6 border-b border-linea pb-3 print:flex">
     <p class="tipo-tarjeta whitespace-nowrap text-noche">{sitio.nombre_comercial}</p>
     <p class="text-right">Tel. {sitio.telefonos[0]}<br />{url.replace(/^https:\/\/(www\.)?/, '')}</p>
   </div>
-  <div class="print:hidden"><MigasDePan
-    items={[
-      { texto: 'Inicio', href: '/' },
-      { texto: 'Blog', href: '/blog/' },
-      { texto: d.titulo, href: `/blog/${post.id}/` },
-    ]}
-  /></div>
-  <div class="mt-6 lg:grid lg:grid-cols-[minmax(0,48rem)_minmax(16rem,1fr)] lg:gap-x-12 print:block">
-    <article class="min-w-0">
-      <h1 class="tipo-titulo max-w-[24ch] text-marca">{d.titulo}</h1>
-      <p class="cifras mt-3 flex flex-wrap gap-x-4 gap-y-1 text-tinta-suave">
-        {d.tema && <a href={rutaTema(d.tema)} class="-my-2.5 inline-flex min-h-11 min-w-11 items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">{d.tema}</a>}
-        <time datetime={iso}>{fechaLarga(d.fecha)}</time>
-        {corregido && <span>Actualizado el <time datetime={isoActualizado}>{fechaLarga(corregido)}</time></span>}
-        {d.autor && <span>{d.autor}</span>}
-        <span class="inline-flex items-center gap-1.5"><Icono name="clock" class="size-4" />{minutosLectura(d.cuerpo)} min de lectura</span>
-      </p>
-      {
-        d.imagen && (
-          <Foto
-            src={d.imagen}
-            alt={d.imagen_alt ?? ''}
-            width="1200"
-            height="675"
-            loading="eager"
-            fetchpriority="high"
-            sizes="(min-width: 64rem) 768px, 100vw"
-            class="mt-6 aspect-video w-full rounded-md object-cover print:hidden"
-          />
-        )
-      }
-      {
-        d.puntos.length > 0 && (
-          <section aria-labelledby="lo-esencial" class="esencial mt-6 rounded-lg bg-bruma p-5 sm:p-6">
-            <h2 id="lo-esencial" class="tipo-tarjeta text-noche">Lo esencial</h2>
-            <ul role="list" class="mt-3 grid gap-2.5">
-              {d.puntos.map((p) => (
-                <li class="flex items-start gap-3 text-tinta"><Icono name="check" class="mt-0.5 size-5 shrink-0 text-marca" />{p}</li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
+  <PortadaGuia {post} {corregido} />
+  <div class:list={['lectura mx-auto max-w-7xl px-6 pt-8 pb-12 lg:grid lg:gap-x-10 lg:pt-12 lg:pb-16 print:block print:p-0', indice.length > 2 ? 'lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_15rem]' : 'lg:grid-cols-[minmax(0,44rem)] lg:justify-center']}>
+    <div class="progreso print:hidden" aria-hidden="true"></div>
+    <article class="min-w-0 lg:order-2">
       {
         indice.length > 2 && (
-          <details class="group mt-6 rounded-md border border-linea bg-superficie lg:hidden print:hidden">
+          <details class="group rounded-lg border border-linea bg-superficie lg:hidden print:hidden">
             <summary class="flex min-h-12 cursor-pointer items-center justify-between px-4 font-semibold text-tinta marker:content-none">
               En esta guía
               <Icono name="chevron-down" class="size-5 transition-transform duration-200 group-open:rotate-180" />
@@ -144,11 +104,11 @@ const articulo = {
       }
       {partes.map((p) => (
         <>
-          {p.html && <div class="prosa prosa-guia medida mt-8" set:html={p.html} />}
-          {p.bloque === 'lista' && <div class="medida mt-6"><ListaRevision id={post.id} titulo={d.lista_titulo ?? 'Lista de revisión'} puntos={d.lista} /></div>}
-          {p.bloque === 'preguntas' && <PreguntasGuia preguntas={d.preguntas} />}
-          {/* Con el índice al costado, el botón ya está siempre a la vista. */}
-          {p.bloque === 'cotizar' && <CotizarGuia {...cotizar} class:list={['medida mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between', indice.length > 2 && 'lg:hidden']} />}
+          {p.html && <div class="prosa prosa-guia mt-8 first:mt-0" set:html={p.html} />}
+          {p.bloque === 'lista' && <div class="mt-6"><ListaRevision id={post.id} titulo={d.lista_titulo ?? 'Lista de revisión'} puntos={d.lista} /></div>}
+          {p.bloque === 'preguntas' && <PreguntasGuia preguntas={d.preguntas} class="mt-12 max-w-none!" />}
+          {/* En pantalla ancha el botón está siempre a la vista, al costado. */}
+          {p.bloque === 'cotizar' && <CotizarGuia {...cotizar} class:list={['mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between', indice.length > 2 && 'xl:hidden']} />}
           {p.bloque === 'pasos' && (
             <>
               {pasos.length > 0 && <div class="mt-6"><PasosFoto pasos={pasos} /></div>}
@@ -164,47 +124,41 @@ const articulo = {
       ))}
       <LeSirvio titulo={d.titulo} />
       <Compartir titulo={d.titulo} {url} />
-
-      <section class="mt-8 rounded-lg bg-noche p-6 print:hidden text-white sm:p-8">
-        <h2 class="titulo-guia">{cierre.titulo}</h2>
-        {cierre.texto && <p class="mt-2 max-w-[52ch]">{cierre.texto}</p>}
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href={cierre.href} class="sobre-marca inline-flex min-h-12 items-center rounded-md bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">
-            {cierre.boton}
-          </a>
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener"
-            class="sobre-marca inline-flex min-h-12 items-center rounded-md border-2 border-white px-6 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche"
-          >
-            Escribir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
-          </a>
-        </div>
-      </section>
     </article>
 
     {
       indice.length > 2 && (
-        <aside class="hidden lg:block print:hidden">
-          {/* Termina antes del botón flotante de WhatsApp. */}
-          <div class="sticky top-28 flex max-h-[calc(100svh-12.5rem)] flex-col gap-4">
-            <nav aria-labelledby="titulo-indice" class="relative min-h-0 overflow-y-auto rounded-lg border border-linea bg-superficie p-5">
-              <h2 id="titulo-indice" class="tipo-tarjeta text-tinta">En esta guía</h2>
-              <div class="mt-2 -mx-2.5"><IndiceGuia {indice} /></div>
+        <>
+          <aside class="hidden lg:order-1 lg:block print:hidden">
+            <nav aria-labelledby="titulo-indice" class="sticky top-28 -ml-2.5 max-h-[calc(100svh-8rem)] overflow-y-auto">
+              <h2 id="titulo-indice" class="px-2.5 text-2xl font-extrabold text-noche [font-stretch:72%]">En esta guía</h2>
+              <div class="mt-2"><IndiceGuia {indice} /></div>
             </nav>
-            <CotizarGuia {...cotizar} class="grid shrink-0 gap-3 [@media(height<40rem)]:hidden" />
+          </aside>
+          <div class="hidden xl:order-3 xl:block print:hidden">
+            <CotizarGuia {...cotizar} class="sticky top-28 grid gap-4 px-3! text-center text-balance [&_a]:gap-1.5 [&_a]:px-2" />
           </div>
-        </aside>
+        </>
       )
     }
   </div>
 
+  <section class="sobre-marca bg-noche px-6 py-12 text-center text-white lg:py-16 print:hidden">
+    <TituloFuego id="cierre" titulo={cierre.titulo} subtitulo={cierre.texto} oscuro />
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href={cierre.href} class="inline-flex min-h-13 items-center rounded-full bg-accion px-7 text-lg font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">{cierre.boton}</a>
+      <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-13 items-center gap-2 rounded-full border border-white/60 px-7 text-lg font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche">
+        <Icono name="whatsapp" class="size-5" />
+        Escribir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+      </a>
+    </div>
+  </section>
+
   {
     productos.length > 0 && (
-      <section data-para={paraProductos} aria-labelledby="productos-guia" class="mt-14 print:hidden">
-        <h2 id="productos-guia" class="titulo-guia text-noche">{d.productos_titulo ?? 'Productos para esta guía'}</h2>
-        <div class="rejilla-productos mt-5 justify-start!">
+      <section data-para={paraProductos} aria-labelledby="productos-guia" class="mx-auto max-w-7xl px-6 pt-12 lg:pt-16 print:hidden">
+        <TituloFuego id="productos-guia" titulo={d.productos_titulo ?? 'Productos para esta guía'} />
+        <div class="rejilla-productos mt-7">
           {productos.map((p) => <TarjetaProducto producto={p} categoria={p.data.categoria.id} />)}
         </div>
       </section>
@@ -213,11 +167,11 @@ const articulo = {
 
   {
     otros.length > 0 && (
-      <section class="mt-14 print:hidden">
-        <h2 class="titulo-guia text-noche">Otras guías</h2>
-        <ul role="list" class:list={['mt-5 grid gap-6 sm:grid-cols-2', otros.length > 2 && 'lg:grid-cols-3']}>
-          {otros.map((p) => (
-            <li><TarjetaGuia post={p} titulo="h3" /></li>
+      <section aria-labelledby="otras-guias" class="mx-auto max-w-7xl px-6 py-12 lg:py-16 print:hidden">
+        <TituloFuego id="otras-guias" titulo="Siga con estas guías" />
+        <ul role="list" class:list={['mt-7 grid gap-3 sm:grid-cols-2 sm:gap-6', otros.length > 2 && 'lg:grid-cols-3']}>
+          {otros.map((p, i) => (
+            <li class:list={[i === 2 && 'sm:max-lg:hidden']}><TarjetaGuia post={p} titulo="h3" /></li>
           ))}
         </ul>
       </section>
@@ -225,3 +179,39 @@ const articulo = {
   }
   <script type="application/ld+json" is:inline set:html={jsonLd(articulo)} />
 </Base>
+
+<style>
+  /* Raya que se llena mientras se lee el artículo. */
+  .progreso {
+    display: none;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .lectura {
+        timeline-scope: --lectura;
+      }
+      article {
+        view-timeline: --lectura;
+      }
+      .progreso {
+        position: fixed;
+        z-index: 60;
+        inset: 0 0 auto;
+        display: block;
+        height: 5px;
+        background: var(--color-llama);
+        transform-origin: left;
+        animation: leer linear both;
+        /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+        --linea-tiempo: --lectura;
+        animation-timeline: var(--linea-tiempo);
+        animation-range: contain;
+      }
+    }
+  }
+  @keyframes leer {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>
