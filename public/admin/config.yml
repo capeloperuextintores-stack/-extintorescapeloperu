@@ -670,7 +670,7 @@ collections:
               - { name: texto, label: Texto, widget: text, hint: "Dos frases cortas" }
               - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 1280×720 px o más, con lo importante al centro" }
               - { name: imagen_alt, label: Texto alternativo, widget: string }
-              - { name: encuadre, label: Lado de la foto que no debe cortarse, widget: select, required: false, hint: Vacío para el centro, options: [{ label: Izquierda, value: izquierda }, { label: Derecha, value: derecha }] }
+              - { name: encuadre, label: Lado de la foto que no debe cortarse, widget: select, required: false, hint: Vacío para el centro, options: [{ label: Izquierda, value: izquierda }, { label: Derecha, value: derecha }, { label: Arriba, value: arriba }] }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: trabajo_titulo, label: "Cómo trabajamos: título", widget: string }
           - name: trabajo

@@ -11,8 +11,8 @@ interface Props {
   quienes: CollectionEntry<'nosotros'>['data']['quienes'];
 }
 const { titulo, texto, quienes } = Astro.props;
-/** Qué lado de la foto se conserva cuando el marco es más angosto que ella. */
-const ENCUADRE = { izquierda: '12%', derecha: '80%' };
+/** Qué parte de la foto se conserva cuando el marco no tiene su misma forma. */
+const ENCUADRE = { izquierda: '12%', derecha: '80%', arriba: '50% 18%' };
 ---
 
 <section aria-labelledby="quienes-somos" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
@@ -44,7 +44,18 @@ const ENCUADRE = { izquierda: '12%', derecha: '80%' };
     height: 5.25rem;
   }
   .panel[data-activa] {
-    height: 21rem;
+    height: 26rem;
+  }
+  /* En celular y tablet la foto queda arriba, a la vista, y el texto debajo. */
+  @media (width < 64rem) {
+    .panel[data-activa] .panel-foto {
+      top: 0;
+      height: 18rem;
+      translate: 0 0;
+    }
+    .panel[data-activa] .panel-velo {
+      background: linear-gradient(to top, rgb(11 12 58), rgb(11 12 58) 8rem, rgb(11 12 58 / 0.75) 11.5rem, transparent 15.5rem);
+    }
   }
   /* El velo mide lo mismo que el texto, para que siempre se lea sobre la foto. */
   .panel-velo {

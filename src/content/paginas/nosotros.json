@@ -10,24 +10,26 @@
   "quienes": [
     {
       "palabra": "Prevenimos",
-      "texto": "Le explicamos qué necesita su local y por qué, para que decida con tranquilidad.",
-      "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
-      "imagen_alt": "Instructores de Capelo Perú con extintores rodantes, frente a un grupo de trabajadores",
-      "encuadre": "izquierda"
+      "texto": "Le decimos qué extintores y señales necesita su local y dónde van, para evitar que un descuido termine en incendio.",
+      "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+      "imagen_alt": "Técnico de Capelo Perú coloca la señal de extintor encima de un extintor",
+      "encuadre": "arriba",
+      "imagen_referencia": true
     },
     {
       "palabra": "Importamos",
       "texto": "Traemos extintores y accesorios, entre ellos los de nuestra marca Capelo Perú. Vendemos a hogares, negocios, empresas y distribuidores.",
-      "imagen": "/images/uploads/nosotros-repuestos.jpg",
-      "imagen_alt": "Extintores en pedestal, gabinetes, manguera, pitones, soportes y válvulas",
+      "imagen": "/images/uploads/nosotros-contenedor.jpg",
+      "imagen_alt": "Dos trabajadores descargan de un contenedor una carga de extintores nuevos",
       "imagen_referencia": true
     },
     {
       "palabra": "Recargamos",
-      "texto": "Revisamos, recargamos y damos mantenimiento a su extintor. También instalamos las señales de seguridad de su local.",
-      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-      "imagen_alt": "Técnico anota la prueba de presión de un extintor en el taller",
-      "imagen_referencia": true
+      "texto": "Revisamos, recargamos y damos mantenimiento a su extintor en nuestro taller, y se lo devolvemos listo para usar.",
+      "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+      "imagen_alt": "Técnico de Capelo Perú recarga un extintor en el taller, junto a otros en espera",
+      "imagen_referencia": true,
+      "encuadre": "arriba"
     },
     {
       "palabra": "Enseñamos",

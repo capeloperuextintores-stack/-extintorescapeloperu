@@ -386,7 +386,7 @@ const nosotros = defineCollection({
       quienes_titulo: z.string(),
       quienes_texto: z.string(),
       quienes: z
-        .array(z.object({ palabra: z.string(), texto: z.string(), imagen: z.string(), imagen_alt: z.string(), encuadre: opc(z.enum(['izquierda', 'derecha'])), imagen_referencia: z.boolean().optional() }))
+        .array(z.object({ palabra: z.string(), texto: z.string(), imagen: z.string(), imagen_alt: z.string(), encuadre: opc(z.enum(['izquierda', 'derecha', 'arriba'])), imagen_referencia: z.boolean().optional() }))
         .min(1),
       trabajo_titulo: z.string(),
       trabajo: z
