@@ -536,6 +536,7 @@ const paginaContacto = defineCollection({
     imagen_alt: opc(z.string()),
     formulario_titulo: z.string(),
     formulario_texto: opc(z.string()),
+    fotos: opc(z.object({ comprar: opc(z.string()), distribuidor: opc(z.string()), otra: opc(z.string()) })),
     datos_titulo: z.string(),
     rotulos: z.object({ horario: z.string(), telefonos: z.string(), direcciones: z.string(), correos: z.string(), mapa: z.string(), mapa_texto: opc(z.string()), mapa_boton: z.string() }),
     preguntas_titulo: opc(z.string()),

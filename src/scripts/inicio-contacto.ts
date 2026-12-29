@@ -30,7 +30,11 @@ const mensaje = (form: HTMLFormElement) =>
     [['Cliente', publicoActual() === 'distribuidor' ? 'Distribuidor' : ''], ...bloques(form).map((b): [string, string] => [b.dataset.etiqueta!, valor(b)])],
     datos.urlWeb,
   );
-const pintarMensaje = () => (vista.textContent = mensaje(forms.find((f) => !f.closest('[hidden]'))!));
+const pintarMensaje = () => {
+  const form = forms.find((f) => !f.closest('[hidden]'))!;
+  vista.textContent = mensaje(form);
+  pintarAvance(form);
+};
 
 iniciarPestanas(raiz);
 const pestanas = $('[data-pestanas]');
@@ -105,6 +109,17 @@ const marcar = (b: HTMLElement, si: boolean) => {
   e.hidden = !si;
   b.querySelector('input:not([type=radio], [type=checkbox]), select, textarea')?.setAttribute('aria-invalid', String(si));
 };
+
+const NOMBRES: Record<string, string> = { Servicio: 'qué quiere cotizar', Motivo: 'el motivo', Nombre: 'su nombre', Teléfono: 'corregir el teléfono', Distrito: 'el distrito', Detalle: 'su consulta', Día: 'el día', Horario: 'el horario' };
+/** En /contacto/: qué falta para enviar, mientras se llena. */
+function pintarAvance(form: HTMLElement) {
+  const p = form.querySelector<HTMLElement>('[data-falta]');
+  if (!p) return;
+  for (const c of $$<HTMLInputElement>('input:is([type=text], [type=tel])', form)) c.toggleAttribute('data-bien', !!c.value.trim() && !mal(c.closest('[data-etiqueta]')!));
+  const faltan = bloques(form).filter(mal).map((b) => NOMBRES[b.dataset.etiqueta!] ?? b.dataset.etiqueta!);
+  p.textContent = faltan.length ? `Falta: ${new Intl.ListFormat('es').format(faltan)}.` : 'Todo listo: ya puede enviarlo.';
+  p.toggleAttribute('data-listo', !faltan.length);
+}
 
 const rotuloDetalle = $('[data-rotulo-detalle]');
 const rotuloNormal = rotuloDetalle.textContent;

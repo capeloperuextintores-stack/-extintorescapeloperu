@@ -5,6 +5,11 @@
   "imagen_alt": "Una asesora de Capelo Perú explica una cotización a un cliente en la oficina",
   "formulario_titulo": "Envíe su consulta",
   "formulario_texto": "Elija qué necesita y su mensaje se arma solo.",
+  "fotos": {
+    "comprar": "/images/uploads/contacto-comprar.jpg",
+    "distribuidor": "/images/uploads/equipo-almacen.jpg",
+    "otra": "/images/uploads/contacto-otra.jpg"
+  },
   "datos_titulo": "Visítenos o llámenos",
   "rotulos": {
     "horario": "Horario de atención",

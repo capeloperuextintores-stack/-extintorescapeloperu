@@ -2,13 +2,14 @@
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import PortadaFoto from '../components/PortadaFoto.astro';
+import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
 import Contacto from '../components/inicio/Contacto.astro';
 import PreguntasGuia from '../components/PreguntasGuia.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { horasTexto } from '../lib/horario';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { localBusiness, jsonLd } from '../lib/seo';
+import '../styles/fichas.css';
 
 const sitio = await obtenerSitio();
 const pagina = (await getEntry('paginaContacto', 'contacto'))!.data;
@@ -31,21 +32,26 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href, pagina.imagen));
 const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const botonPortada = 'inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 const copiar = '-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-tinta-suave transition-colors duration-200 hover:bg-bruma hover:text-marca';
-const panel = 'flex flex-col rounded-xl border border-linea bg-superficie p-5 sm:p-7';
+const panel = 'panel-contacto flex flex-col rounded-2xl bg-superficie p-5 shadow-suave sm:p-6';
 const boton = 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-4 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white';
-const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
+const titulo = 'titulo-dato text-noche';
 ---
 
 <Base titulo={`${pagina.seo_titulo} | Capelo Perú`} descripcion={pagina.seo_descripcion} imagen={pagina.imagen} imagenAlt={pagina.imagen_alt} completo>
-  <PortadaFoto
+  <PortadaPedido
     titulo={pagina.titulo}
     texto={pagina.entradilla}
     imagen={pagina.imagen}
     imagenAlt={pagina.imagen_alt}
-    migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Contacto', href: '/contacto/' }]}
-    {contenedor}
-    encuadre="50% 4%"
-    fundidoCorto
+    miga={{ texto: 'Contacto', href: '/contacto/' }}
+    encuadre="object-position: 50% 4%"
+    corteAbajo
+    rotulo="Formas de contacto"
+    pasos={[
+      { href: '#contacto', icono: 'message-circle', nombre: pagina.rotulos.correos, texto: 'Arme su mensaje de WhatsApp' },
+      { href: '#llamenos', icono: 'phone', nombre: pagina.rotulos.telefonos, texto: sitio.telefonos.slice(0, 2).join(' · ') },
+      { href: '#visitenos', icono: 'map-pin', nombre: pagina.rotulos.direcciones, texto: (local ?? sitio.direcciones[0]).direccion.split(',')[0] },
+    ]}
   >
     <a href={wa} target="_blank" rel="noopener" class={`${botonPortada} bg-whatsapp text-noche hover:bg-white`}>
       <Icono name="whatsapp" class="size-5" />
@@ -55,15 +61,20 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
       <Icono name="phone" class="size-5" />
       <span class="cifras"><span class="sr-only">Llamar al </span>{sitio.telefonos[0]}</span>
     </a>
-  </PortadaFoto>
+    {/* Guarda su sitio: al aparecer no empuja nada. */}
+    <p data-portada-estado class="group flex min-h-7 w-full items-center gap-2.5 text-lg font-semibold">
+      <span aria-hidden="true" class="punto-estado size-3 shrink-0 rounded-full bg-llama opacity-0 group-data-listo:opacity-100 group-data-abierto:bg-whatsapp"></span>
+      <span data-portada-estado-texto></span>
+    </p>
+  </PortadaPedido>
 
-  <Contacto titulo={pagina.formulario_titulo} subtitulo={pagina.formulario_texto} {servicios} visitaTexto={inicio.contacto_visita_texto} motivos={inicio.contacto_visita_motivos} enPagina />
+  <Contacto titulo={pagina.formulario_titulo} subtitulo={pagina.formulario_texto} {servicios} visitaTexto={inicio.contacto_visita_texto} motivos={inicio.contacto_visita_motivos} fotos={pagina.fotos} enPagina />
 
-  <section aria-labelledby="titulo-datos" data-datos-contacto data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class:list={[contenedor, 'pt-10 pb-16 lg:pt-14 lg:pb-20']}>
+  <section aria-labelledby="titulo-datos" data-datos-contacto data-horario={JSON.stringify(sitio.horario)} data-feriados={JSON.stringify(sitio.feriados)} class:list={[contenedor, 'pt-10 pb-12 lg:pt-12 lg:pb-14']}>
     <TituloFuego id="titulo-datos" titulo={pagina.datos_titulo} />
-    <div class="mt-7 grid gap-4 lg:mt-9 lg:grid-cols-[1.2fr_1fr] lg:gap-5">
-      <div class="sobre-marca flex flex-col rounded-xl bg-noche p-4 text-white sm:p-7">
-        <h3 class="tipo-tarjeta flex items-center gap-2.5"><Icono name="clock" class="size-6 text-llama" />{pagina.rotulos.horario}</h3>
+    <div class="mt-7 grid gap-4 lg:mt-9 lg:grid-cols-3 lg:gap-5">
+      <div class="panel-contacto sobre-marca lg:col-span-2 flex flex-col rounded-2xl bg-noche p-4 text-white sm:p-6">
+        <h3 class="titulo-dato"><span class="disco-dato bg-white text-noche"><Icono name="clock" class="size-6" /></span>{pagina.rotulos.horario}</h3>
         <p data-estado hidden class="group mt-4 flex items-baseline gap-3 text-[clamp(1.625rem,1.3rem+1.4vw,2.375rem)] leading-tight font-extrabold text-balance [font-stretch:78%]">
           <span aria-hidden="true" class="size-3.5 shrink-0 rounded-full bg-llama group-data-abierto:bg-whatsapp"></span>
           <span data-estado-texto></span>
@@ -80,14 +91,14 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
         </dl>
       </div>
 
-      <div class={panel}>
-        <h3 class={titulo}><Icono name="phone" class="size-6 text-accion" />{pagina.rotulos.telefonos}</h3>
+      <div id="llamenos" class={panel}>
+        <h3 class={titulo}><span class="disco-dato bg-marca text-white"><Icono name="phone" class="size-6" /></span>{pagina.rotulos.telefonos}</h3>
         <ul role="list" class="mt-2 divide-y divide-linea">
           {sitio.telefonos.map((t) => (
             <li>
               <a href={tel(t)} class="group flex items-center justify-between gap-4 py-3.5">
                 <span class="cifras text-[clamp(1.75rem,1.5rem+1vw,2.25rem)] leading-none font-extrabold text-noche transition-colors duration-200 [font-stretch:78%] group-hover:text-accion"><span class="sr-only">Llamar al </span>{t}</span>
-                <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full bg-accion text-white transition-colors duration-200 group-hover:bg-accion-hover"><Icono name="phone" class="size-5" /></span>
+                <span aria-hidden="true" class="timbre grid size-12 shrink-0 place-items-center rounded-full bg-accion text-white transition-colors duration-200 group-hover:bg-accion-hover"><Icono name="phone" class="size-5" /></span>
               </a>
             </li>
           ))}
@@ -95,8 +106,8 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
         <a href="/extintores-capelo.vcf" download class={`${boton} mt-4 w-fit`}><Icono name="plus" class="size-5" />Guardar contacto</a>
       </div>
 
-      <div class={panel}>
-        <h3 class={titulo}><Icono name="map-pin" class="size-6 text-accion" />{pagina.rotulos.direcciones}</h3>
+      <div id="visitenos" class:list={[panel, 'lg:col-span-2']}>
+        <h3 class={titulo}><span class="disco-dato bg-marca text-white"><Icono name="map-pin" class="size-6" /></span>{pagina.rotulos.direcciones}</h3>
         <div class="mt-2 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {sitio.direcciones.map((d) => (
             <div class="flex flex-col">
@@ -120,10 +131,21 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
             </div>
           ))}
         </div>
+        {local && (
+          <div data-mapa={mapa} hidden class="mt-5 overflow-hidden rounded-xl lg:mt-auto lg:pt-5">
+            <div class="flex flex-col gap-3 border-t border-linea pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <p class="text-pretty text-tinta-suave">
+                <strong class="block text-lg text-noche">{pagina.rotulos.mapa}</strong>
+                {pagina.rotulos.mapa_texto}
+              </p>
+              <button type="button" class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover"><Icono name="map-pin" class="size-5" />{pagina.rotulos.mapa_boton}</button>
+            </div>
+          </div>
+        )}
       </div>
 
       <div class={panel}>
-        <h3 class={titulo}><Icono name="mail" class="size-6 text-accion" />{pagina.rotulos.correos}</h3>
+        <h3 class={titulo}><span class="disco-dato bg-marca text-white"><Icono name="mail" class="size-6" /></span>{pagina.rotulos.correos}</h3>
         <ul role="list" class="mt-2">
           {sitio.correos.map((c) => {
             const [usuario, dominio] = c.split('@');
@@ -147,18 +169,6 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
         </ul>
       </div>
     </div>
-    {local && (
-      <div data-mapa={mapa} hidden class="mt-4 overflow-hidden rounded-xl border border-linea bg-bruma lg:mt-5">
-        <div class="flex flex-col items-center gap-4 px-5 py-8 text-center sm:flex-row sm:px-7 sm:py-6 sm:text-left">
-          <Icono name="map-pin" class="size-10 shrink-0 text-accion" />
-          <p class="grow text-pretty">
-            <strong class="tipo-tarjeta block text-noche">{pagina.rotulos.mapa}</strong>
-            {pagina.rotulos.mapa_texto}
-          </p>
-          <button type="button" class="inline-flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-noche px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca">{pagina.rotulos.mapa_boton}</button>
-        </div>
-      </div>
-    )}
     {sitio.ruc && (
       <dl class="mt-6 flex flex-col gap-x-10 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
         <div class="sm:flex sm:items-baseline sm:gap-2">
@@ -190,6 +200,137 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
 </script>
 
 <style is:global>
+  .ficha-tema:has(:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 2px;
+  }
+  /* La foto llena la ficha y el nombre va encima, sobre azul. */
+  .ficha-tema {
+    justify-content: flex-end;
+    aspect-ratio: 1;
+    border: 0;
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .ficha-tema .ficha-nombre {
+    position: relative;
+    flex: none;
+    align-items: flex-end;
+    min-height: 0;
+    padding: 1.75rem 0.75rem 0.625rem;
+    background: linear-gradient(transparent, rgb(11 12 58 / 0.86) 1.5rem);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    transition: background-color 0.25s;
+  }
+  @media (width >= 40rem) {
+    .ficha-tema {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  .ficha-tema:has(:checked) {
+    box-shadow: 0 0 0 4px var(--color-accion);
+  }
+  .ficha-tema:has(:checked) .ficha-nombre {
+    background: var(--color-accion);
+    padding-top: 0.625rem;
+  }
+  .titulo-dato {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .disco-dato {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+  }
+  [data-vista] {
+    transform-origin: top right;
+  }
+  .panel-contacto {
+    scroll-margin-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-vista].late {
+      animation: con-mensaje 0.4s var(--ease-salida);
+    }
+    .panel-contacto {
+      transition: translate 0.3s var(--ease-salida), box-shadow 0.3s;
+    }
+    .panel-contacto h3 svg {
+      transition: scale 0.35s var(--ease-salida), rotate 0.35s var(--ease-salida);
+    }
+    /* Al llegar desde la franja de la portada, el recuadro se señala solo. */
+    .panel-contacto:target {
+      animation: con-senala 0.7s var(--ease-salida) 0.35s;
+    }
+    .panel-contacto:target .timbre svg {
+      animation: con-timbre 0.7s ease-in-out 0.8s 2;
+    }
+    @media (hover: hover) {
+      .panel-contacto:hover {
+        translate: 0 -0.25rem;
+        box-shadow: 0 10px 24px rgb(11 12 58 / 0.14);
+      }
+      .panel-contacto:hover .disco-dato svg {
+        scale: 1.25;
+        rotate: -10deg;
+      }
+      a:hover > .timbre svg {
+        animation: con-timbre 0.7s ease-in-out;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-abierto] .punto-estado {
+      animation: con-late 1.6s ease-out 6;
+    }
+    .dia-atencion {
+      animation: con-dia 0.45s var(--ease-salida) calc(var(--n, 0) * 60ms) backwards;
+    }
+  }
+  @keyframes con-late {
+    to {
+      box-shadow: 0 0 0 0.75rem rgb(37 211 102 / 0);
+    }
+    from {
+      box-shadow: 0 0 0 0 rgb(37 211 102 / 0.7);
+    }
+  }
+  @keyframes con-dia {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @keyframes con-mensaje {
+    40% {
+      scale: 1.04;
+    }
+  }
+  @keyframes con-senala {
+    40% {
+      scale: 1.035;
+    }
+  }
+  @keyframes con-timbre {
+    20%,
+    60% {
+      rotate: -18deg;
+    }
+    40%,
+    80% {
+      rotate: 18deg;
+    }
+  }
   .dia-atencion {
     display: flex;
     flex-direction: column;
@@ -208,7 +349,7 @@ const titulo = 'tipo-tarjeta flex items-center gap-2.5 text-noche';
   .dia-atencion[data-cerrado] .numero { text-decoration: line-through; text-decoration-thickness: 2px; }
   .dia-atencion[data-hoy] { border: 1px solid #fff; background: #fff; color: var(--color-noche); }
   /* Con menos ancho no cabe la hora: queda el horario escrito debajo. */
-  @media (width >= 80rem) {
+  @media (width >= 48rem) {
     .dia-atencion .hora { display: block; }
   }
 </style>

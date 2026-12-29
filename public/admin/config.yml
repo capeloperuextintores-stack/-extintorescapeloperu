@@ -867,6 +867,15 @@ collections:
           - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
           - { name: formulario_titulo, label: Título del formulario, widget: string }
           - { name: formulario_texto, label: Texto del formulario, widget: string, required: false, hint: "Los motivos de la visita se cambian en «Inicio»" }
+          - name: fotos
+            label: Fotos para elegir
+            widget: object
+            collapsed: true
+            hint: "Las de recarga, capacitaciones y señales se cambian en cada servicio"
+            fields:
+              - { name: comprar, label: Comprar extintores, widget: image, required: false }
+              - { name: distribuidor, label: Comprar para mi negocio, widget: image, required: false }
+              - { name: otra, label: Otra consulta, widget: image, required: false }
           - { name: datos_titulo, label: Título de los datos, widget: string }
           - name: rotulos
             label: Títulos de los recuadros

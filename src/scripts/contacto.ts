@@ -1,3 +1,4 @@
+import { latir } from './barra.ts';
 import { prepararLocal } from './local.ts';
 import { avisoFeriado, estadoAtencion, horaCorta, horasTexto, semana, type Tramo } from '../lib/horario.ts';
 
@@ -14,6 +15,10 @@ function pintar() {
   estado.toggleAttribute('data-abierto', abierto);
   $('[data-estado-texto]').textContent = texto;
   estado.hidden = false;
+  const portada = document.querySelector<HTMLElement>('[data-portada-estado]')!;
+  portada.toggleAttribute('data-abierto', abierto);
+  portada.toggleAttribute('data-listo', true);
+  portada.querySelector('[data-portada-estado-texto]')!.textContent = texto;
   const aviso = avisoFeriado(horario, feriados, ahora);
   $('[data-feriado]').hidden = !aviso;
   $('[data-feriado]').textContent = aviso ?? '';
@@ -33,6 +38,7 @@ function pintarSemana(ahora: Date) {
     ...semana(horario, ahora, feriados.map((f) => f.fecha)).map(({ fecha, tramo }, i) => {
       const li = document.createElement('li');
       li.className = 'dia-atencion';
+      li.style.setProperty('--n', String(i));
       li.toggleAttribute('data-hoy', i === 0);
       li.toggleAttribute('data-cerrado', !tramo);
       li.append(
@@ -51,3 +57,6 @@ prepararLocal(raiz);
 
 pintar();
 setInterval(pintar, 60_000);
+
+// Cada respuesta se nota en el mensaje que se va armando.
+document.querySelector('[data-contacto-inicio]')!.addEventListener('change', () => latir(document.querySelector<HTMLElement>('[data-vista]')!));
