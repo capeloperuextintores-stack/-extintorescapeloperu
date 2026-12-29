@@ -752,6 +752,7 @@ collections:
               - { name: frase, label: Frase grande, widget: string, hint: "Completa la palabra Protegemos, por ejemplo: su hogar" }
               - { name: texto, label: Texto, widget: string }
           - { name: marcas_titulo, label: "Marcas: título", widget: string, hint: "Los logos son los mismos del inicio" }
+          - { name: marcas_texto, label: "Marcas: texto", widget: string, required: false, hint: "Las marcas, sus fotos y los datos de Capelo Perú se cambian en la página de inicio" }
           - { name: clientes_titulo, label: "Clientes: título", widget: string }
           - name: clientes
             label: Clientes

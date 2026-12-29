@@ -6,6 +6,7 @@ import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Atendemos from '../components/nosotros/Atendemos.astro';
 import Hacemos from '../components/nosotros/Hacemos.astro';
+import Marcas from '../components/nosotros/Marcas.astro';
 import Principios from '../components/nosotros/Principios.astro';
 import Quienes from '../components/nosotros/Quienes.astro';
 import Respaldo from '../components/nosotros/Respaldo.astro';
@@ -18,8 +19,6 @@ import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 const d = (await getEntry('nosotros', 'nosotros'))!.data;
 const sitio = await obtenerSitio();
 const inicio = (await getEntry('inicio', 'inicio'))!.data;
-// Al distribuidor no se le venden extintores americanos ni lámparas.
-const soloFinal = (m: (typeof inicio.marcas)[number]) => m.pais === 'Estados Unidos' || /lámpara/i.test(m.rubro ?? '');
 const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
 
 const local = sitio.direcciones[0];
@@ -81,23 +80,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
 
     <Atendemos titulo={d.atendemos_titulo} atendemos={d.atendemos} {inicio} />
 
-    <section aria-labelledby="marcas" class:list={[contenedor, 'py-12 lg:py-16']}>
-      <TituloFuego id="marcas" titulo={d.marcas_titulo} />
-      <ul role="list" class="mt-7 flex flex-wrap justify-center gap-3 lg:mt-10 lg:gap-4">
-        {inicio.marcas.map((m) => (
-          <li data-para={soloFinal(m) ? 'final' : undefined} class="w-[calc(50%-0.375rem)] sm:w-44">
-            <a href={m.enlace ?? '/productos/'} class="grid h-22 place-items-center rounded-lg border border-linea bg-superficie px-4 py-3 transition-colors duration-200 hover:border-noche">
-              {m.logo ? (
-                <Foto src={m.logo} alt={m.nombre} sizes="144px" loading="lazy" class="h-12 w-full max-w-36 object-contain mix-blend-multiply" />
-              ) : (
-                <span class="text-2xl leading-none font-extrabold text-noche uppercase [font-stretch:62%]">{m.nombre}</span>
-              )}
-              <span class="sr-only">: ver {(m.rubro ?? 'productos').toLowerCase()}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Marcas titulo={d.marcas_titulo} texto={d.marcas_texto} marcas={inicio.marcas} />
 
     {d.clientes.length > 0 && (
       <section aria-labelledby="clientes" class:list={[contenedor, 'pb-12 lg:pb-16']}>

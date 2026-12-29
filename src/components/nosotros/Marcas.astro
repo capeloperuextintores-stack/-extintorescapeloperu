@@ -1,0 +1,236 @@
+---
+// «Marcas que vendemos»: la marca propia al centro y, debajo, una faja en movimiento con los productos de las demás.
+// Las marcas son las del inicio.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  marcas: CollectionEntry<'inicio'>['data']['marcas'];
+}
+const { titulo, texto, marcas } = Astro.props;
+const propia = marcas.find((m) => /capelo/i.test(m.nombre));
+const otras = marcas.filter((m) => m !== propia);
+const [palabra1, ...resto] = propia?.nombre.split(' ') ?? [''];
+const puntos = propia?.puntos ?? [];
+const mitad = Math.ceil(puntos.length / 2);
+// Al distribuidor no se le venden extintores americanos ni lámparas.
+const soloFinal = (m: (typeof marcas)[number]) => m.pais === 'Estados Unidos' || /lámpara/i.test(m.rubro ?? '');
+---
+
+<section aria-labelledby="marcas" class="overflow-x-clip py-12 lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="marcas" {titulo} subtitulo={texto} />
+
+    {propia && (
+      <div class="propia mt-6 grid items-center gap-x-4 lg:mt-8 lg:grid-cols-[1fr_24rem_1fr] lg:gap-x-8">
+        <h3 class="nombre flex justify-center gap-[0.22em] lg:contents">
+          <span class="izq lg:col-start-1 lg:row-start-1 lg:self-end lg:text-right">{palabra1}</span>{' '}
+          <span class="der lg:col-start-3 lg:row-start-1 lg:self-end">{resto.join(' ')}</span>
+        </h3>
+        {propia.imagen && (
+          <div class="producto mt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+            <Foto src={propia.imagen} alt={propia.imagen_alt ?? ''} width="994" height="1040" sizes="(width >= 64rem) 384px, 288px" loading="lazy" class="mx-auto h-72 w-auto object-contain mix-blend-multiply lg:h-100" />
+          </div>
+        )}
+        {[puntos.slice(0, mitad), puntos.slice(mitad)].map((lista, lado) => (
+          <ul role="list" class:list={['puntos mx-auto w-72 space-y-2 text-lg text-noche max-lg:mt-2 lg:mx-0 lg:row-start-2 lg:mt-4 lg:w-auto lg:self-start lg:text-xl', lado ? 'der lg:col-start-3' : 'izq max-lg:mt-5 lg:col-start-1']}>
+            {lista.map((t) => (
+              <li class:list={['flex items-start gap-2.5', !lado && 'lg:flex-row-reverse lg:text-right']}>
+                <Icono name="check" class="mt-1 size-5 shrink-0 text-accion" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        ))}
+        {propia.enlace && (
+          <p class="mt-6 text-center lg:col-span-full lg:mt-4">
+            <a href={propia.enlace} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">
+              {propia.enlace_texto ?? 'Ver productos'}
+              <Icono name="arrow-right" class="size-5" />
+            </a>
+          </p>
+        )}
+      </div>
+    )}
+  </div>
+
+  {otras.length > 0 && (
+    <div data-faja class="mt-10 lg:mt-14">
+      <div data-riel class="riel mx-auto flex max-w-[120rem] overflow-x-auto">
+        {/* Tres vueltas iguales para que la faja no tenga fin; solo la primera se lee y se recorre con el teclado. */}
+        {[0, 1, 2].map((vuelta) => (
+          <ul role="list" class="tramo flex shrink-0" aria-hidden={vuelta ? 'true' : undefined} aria-label={vuelta ? undefined : 'Otras marcas'}>
+            {otras.map((m) => (
+              <li data-para={soloFinal(m) ? 'final' : undefined} class="w-48 shrink-0 lg:w-60">
+                <a href={m.enlace ?? '/productos/'} tabindex={vuelta ? -1 : undefined} class="pieza flex h-full flex-col text-center">
+                  <span class="flex h-48 items-end justify-center px-4 pt-3 lg:h-60 lg:px-5">
+                    {m.imagen && <Foto src={m.imagen} alt="" sizes="200px" loading="lazy" draggable="false" class="articulo max-h-full max-w-full object-contain mix-blend-multiply" />}
+                  </span>
+                  <span class="faja block h-7" aria-hidden="true"></span>
+                  <span class="mt-4 grid h-14 place-items-center px-5">
+                    {m.logo ? (
+                      <Foto src={m.logo} alt={m.nombre} sizes="150px" loading="lazy" draggable="false" class="h-12 w-full max-w-36 object-contain mix-blend-multiply" />
+                    ) : (
+                      <span class="text-3xl leading-none font-extrabold text-noche uppercase [font-stretch:62%]">{m.nombre}</span>
+                    )}
+                  </span>
+                  <span class="mt-1.5 block px-3 leading-snug">
+                    <span class="block font-semibold text-noche">{m.rubro}</span>
+                    {m.pais && <span class="block text-tinta-suave">{m.pais}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div class="pausa-fila con-js mt-6 flex justify-center">
+        <button type="button" data-pausa class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-5 font-semibold text-noche transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+          <Icono name="pause" class="de-pausa size-4" />
+          <Icono name="play" class="de-seguir size-4" />
+          <span data-pausa-texto>Pausar</span>
+        </button>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .nombre {
+    color: var(--color-marca);
+    font-size: clamp(3.5rem, 1rem + 11vw, 5.5rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  @media (width >= 64rem) {
+    .nombre {
+      font-size: clamp(5.5rem, 9vw, 8.5rem);
+    }
+  }
+  .riel {
+    /* Con el mismo fondo de la página, el blanco de las fotos se funde. */
+    background: var(--color-papel);
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  }
+  /* La faja: goma oscura con marcas que avanzan junto con los productos. */
+  .faja {
+    background:
+      repeating-linear-gradient(115deg, transparent 0 1.375rem, rgb(255 255 255 / 0.16) 1.375rem 1.625rem) 0 0 / 100% 100%,
+      linear-gradient(#24265c, var(--color-noche) 35%);
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-faja]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pieza :global(.articulo) {
+      transform-origin: bottom;
+      transition: transform 0.45s var(--ease-salida);
+    }
+    .pieza:is(:hover, :focus-visible) :global(.articulo) {
+      transform: translateY(-0.75rem) scale(1.06);
+    }
+    /* Al bajar por la página el nombre se abre y el producto aparece al medio. */
+    @supports (animation-timeline: view()) {
+      @media (width >= 64rem) {
+        .propia > .izq,
+        .nombre > .izq {
+          --desde: 30%;
+        }
+        .propia > .der,
+        .nombre > .der {
+          --desde: -30%;
+        }
+        .nombre > span,
+        .puntos {
+          animation: abrir linear both;
+          animation-range: entry 0% cover 40%;
+          animation-timeline: view();
+        }
+        .producto {
+          animation: crecer linear both;
+          animation-range: entry 0% cover 40%;
+          animation-timeline: view();
+        }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa-fila {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .pausa-fila,
+    .tramo[aria-hidden] {
+      display: none;
+    }
+  }
+  @keyframes abrir {
+    from {
+      opacity: 0;
+      translate: var(--desde) 0;
+    }
+  }
+  @keyframes crecer {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+</style>
+
+<script>
+  const faja = document.querySelector<HTMLElement>('[data-faja]');
+  if (faja) {
+    const riel = faja.querySelector<HTMLElement>('[data-riel]')!;
+    const tramo = riel.querySelector<HTMLElement>('.tramo')!;
+    const pausa = faja.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const VELOCIDAD = 45; // píxeles por segundo
+    let visible = false;
+    let encima = false;
+    let x = 0;
+    let antes = 0;
+    let cuadro = 0;
+
+    const mover = (t: number) => {
+      const paso = Math.min(t - antes, 50);
+      antes = t;
+      // Si la persona la movió con el dedo o el teclado, sigue desde ahí.
+      if (Math.abs(riel.scrollLeft - x) > 2) x = riel.scrollLeft;
+      x = (x + (VELOCIDAD * paso) / 1000) % tramo.offsetWidth;
+      riel.scrollLeft = x;
+      cuadro = requestAnimationFrame(mover);
+    };
+    const revisar = () => {
+      cancelAnimationFrame(cuadro);
+      if (!visible || encima || quieto.matches || faja.hasAttribute('data-detenido') || riel.contains(document.activeElement)) return;
+      antes = performance.now();
+      cuadro = requestAnimationFrame(mover);
+    };
+    new IntersectionObserver(([e]) => ((visible = e.isIntersecting), revisar())).observe(riel);
+    riel.addEventListener('pointerenter', (e) => ((encima = e.pointerType === 'mouse'), revisar()));
+    riel.addEventListener('pointerleave', () => ((encima = false), revisar()));
+    // Mientras se desliza con el dedo no compite con la persona; sigue un momento después.
+    let espera = 0;
+    riel.addEventListener('touchstart', () => (clearTimeout(espera), (encima = true), revisar()), { passive: true });
+    for (const fin of ['touchend', 'touchcancel']) riel.addEventListener(fin, () => (espera = window.setTimeout(() => ((encima = false), revisar()), 2500)));
+    riel.addEventListener('focusin', revisar);
+    riel.addEventListener('focusout', () => setTimeout(revisar));
+    quieto.addEventListener('change', revisar);
+    pausa.addEventListener('click', () => {
+      const si = faja.toggleAttribute('data-detenido');
+      pausa.querySelector('[data-pausa-texto]')!.textContent = si ? 'Seguir' : 'Pausar';
+      revisar();
+    });
+  }
+</script>
