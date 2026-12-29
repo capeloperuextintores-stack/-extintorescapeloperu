@@ -585,7 +585,7 @@
   "plan_banda_imagen_alt": "Válvula de extintor con manómetro y manguera sobre una mesa de trabajo",
   "plan_banda_imagen_referencia": true,
   "plan_titulo": "¿Qué extintor le conviene?",
-  "plan_subtitulo": "Toque en la foto lo que hay en su lugar y vea qué extintor va en cada zona, con su peso.",
+  "plan_subtitulo": "Marque lo que hay en su lugar y vea qué extintor va en cada zona, con su peso.",
   "plan_lugares": [
     {
       "id": "hogar",
@@ -599,20 +599,23 @@
         {
           "riesgo": "combustibles",
           "nombre": "Cocina a gas",
-          "x": 22,
-          "y": 50
+          "imagen": "/images/uploads/ref/plan-hornilla.jpg",
+          "imagen_alt": "Hornilla a gas encendida",
+          "imagen_referencia": true
         },
         {
           "riesgo": "electricos",
           "nombre": "Electrodomésticos",
-          "x": 52,
-          "y": 30
+          "imagen": "/images/uploads/ref/plan-electrodomesticos.jpg",
+          "imagen_alt": "Cocina con refrigeradora, microondas y horno",
+          "imagen_referencia": true
         },
         {
           "riesgo": "papel",
           "nombre": "Muebles de madera",
-          "x": 66,
-          "y": 80
+          "imagen": "/images/uploads/ref/plan-muebles.jpg",
+          "imagen_alt": "Sala con sofá y mesa de madera",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para la casa"
@@ -629,14 +632,16 @@
         {
           "riesgo": "electricos",
           "nombre": "Computadoras",
-          "x": 76,
-          "y": 34
+          "imagen": "/images/uploads/ref/plan-computadoras.jpg",
+          "imagen_alt": "Computadora sobre un escritorio",
+          "imagen_referencia": true
         },
         {
           "riesgo": "papel",
           "nombre": "Archivos y papeles",
-          "x": 38,
-          "y": 10
+          "imagen": "/images/uploads/ref/plan-archivos.jpg",
+          "imagen_alt": "Archivadores y papeles apilados",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para la oficina"
@@ -653,14 +658,16 @@
         {
           "riesgo": "papel",
           "nombre": "Ropa y cajas",
-          "x": 16,
-          "y": 58
+          "imagen": "/images/uploads/ref/plan-ropa.jpg",
+          "imagen_alt": "Ropa colgada y bolsos en estantes",
+          "imagen_referencia": true
         },
         {
           "riesgo": "electricos",
           "nombre": "Vitrina y caja",
-          "x": 80,
-          "y": 34
+          "imagen": "/images/uploads/ref/plan-vitrina.jpg",
+          "imagen_alt": "Mostrador con caja y vitrina refrigerada",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para la tienda"
@@ -677,20 +684,23 @@
         {
           "riesgo": "cocina",
           "nombre": "Cocina industrial",
-          "x": 56,
-          "y": 26
+          "imagen": "/images/uploads/ref/plan-freidora.jpg",
+          "imagen_alt": "Freidora industrial con canastilla",
+          "imagen_referencia": true
         },
         {
           "riesgo": "electricos",
           "nombre": "Equipos eléctricos",
-          "x": 14,
-          "y": 48
+          "imagen": "/images/uploads/ref/plan-equipos-cocina.jpg",
+          "imagen_alt": "Wafleras eléctricas en una cocina",
+          "imagen_referencia": true
         },
         {
           "riesgo": "papel",
           "nombre": "Mesas y sillas",
-          "x": 52,
-          "y": 72
+          "imagen": "/images/uploads/ref/plan-mesas.jpg",
+          "imagen_alt": "Mesa y silla de madera",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para los comensales"
@@ -707,14 +717,16 @@
         {
           "riesgo": "electricos",
           "nombre": "Tablero eléctrico",
-          "x": 38,
-          "y": 24
+          "imagen": "/images/uploads/ref/plan-tablero.jpg",
+          "imagen_alt": "Tablero eléctrico con llaves térmicas",
+          "imagen_referencia": true
         },
         {
           "riesgo": "metales",
           "nombre": "Viruta de metal",
-          "x": 22,
-          "y": 60
+          "imagen": "/images/uploads/ref/plan-viruta.jpg",
+          "imagen_alt": "Viruta de metal junto a una perforación",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para el área de trabajo"
@@ -731,14 +743,16 @@
         {
           "riesgo": "papel",
           "nombre": "Cajas y madera",
-          "x": 20,
-          "y": 56
+          "imagen": "/images/uploads/ref/plan-cajas.jpg",
+          "imagen_alt": "Cajas de cartón apiladas en un almacén",
+          "imagen_referencia": true
         },
         {
           "riesgo": "electricos",
           "nombre": "Tableros y luces",
-          "x": 50,
-          "y": 12
+          "imagen": "/images/uploads/ref/plan-tableros-almacen.jpg",
+          "imagen_alt": "Fila de tableros eléctricos con luces en el techo",
+          "imagen_referencia": true
         }
       ],
       "zona": "Para el almacén"
@@ -761,35 +775,50 @@
       "nombre": "Cocina industrial",
       "clase": "K",
       "icono": "cooking-pot",
-      "evitar": "Con aceite encendido no eche agua: salpica y propaga el fuego."
+      "evitar": "Con aceite encendido no eche agua: salpica y propaga el fuego.",
+      "imagen": "/images/uploads/ref/plan-freidora.jpg",
+      "imagen_alt": "Freidora industrial con canastilla",
+      "imagen_referencia": true
     },
     {
       "id": "electricos",
       "nombre": "Equipos eléctricos",
       "clase": "C",
       "icono": "zap",
-      "evitar": "Con equipos conectados no eche agua: puede conducir la corriente."
+      "evitar": "Con equipos conectados no eche agua: puede conducir la corriente.",
+      "imagen": "/images/uploads/ref/plan-tablero.jpg",
+      "imagen_alt": "Tablero eléctrico con llaves térmicas",
+      "imagen_referencia": true
     },
     {
       "id": "combustibles",
       "nombre": "Combustibles",
       "clase": "B",
       "icono": "fuel",
-      "evitar": "Con líquidos encendidos no eche agua a chorro: puede extender el fuego."
+      "evitar": "Con líquidos encendidos no eche agua a chorro: puede extender el fuego.",
+      "imagen": "/images/uploads/ref/plan-bidones.jpg",
+      "imagen_alt": "Bidones de combustible",
+      "imagen_referencia": true
     },
     {
       "id": "papel",
       "nombre": "Papel, madera y tela",
       "clase": "A",
       "icono": "file-text",
-      "evitar": "Revise que no queden brasas: el papel y la madera pueden volver a encenderse."
+      "evitar": "Revise que no queden brasas: el papel y la madera pueden volver a encenderse.",
+      "imagen": "/images/uploads/ref/plan-cajas.jpg",
+      "imagen_alt": "Cajas de cartón apiladas",
+      "imagen_referencia": true
     },
     {
       "id": "metales",
       "nombre": "Metales combustibles",
       "icono": "bolt",
       "evitar": "Los metales encendidos piden un agente específico, no un extintor común.",
-      "clase": "D"
+      "clase": "D",
+      "imagen": "/images/uploads/ref/plan-viruta.jpg",
+      "imagen_alt": "Viruta de metal",
+      "imagen_referencia": true
     }
   ],
   "plan_productos": {
@@ -882,23 +911,38 @@
   "plan_vehiculos": [
     {
       "nombre": "Auto",
-      "kilos": "2 kg"
+      "kilos": "2 kg",
+      "imagen": "/images/uploads/ref/plan-auto.jpg",
+      "imagen_alt": "Auto plateado estacionado",
+      "imagen_referencia": true
     },
     {
       "nombre": "Combi",
-      "kilos": "4 kg"
+      "kilos": "4 kg",
+      "imagen": "/images/uploads/ref/plan-combi.jpg",
+      "imagen_alt": "Combi blanca vista de lado",
+      "imagen_referencia": true
     },
     {
       "nombre": "Camioneta",
-      "kilos": "6 kg"
+      "kilos": "6 kg",
+      "imagen": "/images/uploads/ref/plan-camioneta.jpg",
+      "imagen_alt": "Camioneta blanca con tolva",
+      "imagen_referencia": true
     },
     {
       "nombre": "Bus",
-      "kilos": "6 kg"
+      "kilos": "6 kg",
+      "imagen": "/images/uploads/ref/plan-bus.jpg",
+      "imagen_alt": "Bus blanco de pasajeros",
+      "imagen_referencia": true
     },
     {
       "nombre": "Camión",
-      "kilos": "9 kg"
+      "kilos": "9 kg",
+      "imagen": "/images/uploads/ref/plan-camion.jpg",
+      "imagen_alt": "Camión blanco con furgón de carga",
+      "imagen_referencia": true
     }
   ],
   "plan_aviso": "Peso orientativo de cada extintor. La cantidad y la ubicación se definen en la visita técnica.",

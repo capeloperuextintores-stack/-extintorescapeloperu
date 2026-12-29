@@ -42,11 +42,28 @@ const datos = {
   roles: roles.map(({ rol, slug, titulo, nombre, opciones }) => ({ rol, slug, titulo, nombre, opciones })),
 };
 const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 font-semibold transition-colors';
-const ficha =
-  'group/r inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-superficie bg-superficie py-1 pr-4 pl-1.5 text-left text-base leading-tight font-semibold text-noche transition-[background-color,border-color,color] aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white';
 const pildora =
   'inline-flex min-h-12 items-center rounded-full border-2 border-linea px-5 font-semibold transition-colors peer-checked:border-marca peer-checked:bg-marca peer-checked:text-white peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-marca hover:border-marca';
-const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma text-marca group-aria-pressed/r:bg-white group-aria-pressed/r:text-marca';
+// Todo lo que se puede marcar en cada lugar: lo suyo primero y luego los demás riesgos.
+// Los metales solo se preguntan donde el lugar los señala; en una casa no hay cocina industrial.
+const lugares = inicio.plan_lugares.map((l) => ({
+  ...l,
+  cosas:
+    l.id === 'vehiculo'
+      ? []
+      : [
+          ...l.puntos.flatMap((p) => {
+            const r = riesgos.find((x) => x.id === p.riesgo);
+            return r ? [{ ...r, ...p, id: r.id }] : [];
+          }),
+          ...riesgos.filter((r) => r.clase !== 'D' && !(r.clase === 'K' && l.id === 'hogar') && !l.puntos.some((p) => p.riesgo === r.id)),
+        ],
+}));
+/** Fotos de la escena: la del lugar (clave vacía) y una por cada cosa o vehículo que se elige. */
+const tomas = (l: (typeof lugares)[number]) => [
+  { clave: '', nombre: '', imagen: l.imagen, imagen_alt: l.imagen_alt },
+  ...(l.id === 'vehiculo' ? inicio.plan_vehiculos.map((v) => ({ ...v, clave: v.nombre })) : l.cosas.map((c) => ({ ...c, clave: c.id }))),
+];
 ---
 
 <section id="plan" aria-labelledby="plan-titulo" class="bg-noche py-10 lg:py-12 text-white">
@@ -89,28 +106,18 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
       <div class="grid lg:grid-cols-[minmax(0,1fr)_25rem]">
         <div class="relative min-w-0">
           {
-            inicio.plan_lugares.map((l) => (
-              <div data-escena={l.id} hidden role="group" aria-label={`Qué hay en ${l.nombre.toLowerCase()}`} class="relative aspect-4/3 overflow-hidden bg-bruma sm:aspect-video">
-                {l.imagen && <Foto src={l.imagen} alt={l.imagen_alt ?? ''} sizes="(min-width: 1024px) 820px, 100vw" width="1030" height="687" loading="lazy" class="absolute inset-0 size-full object-cover" />}
-                {l.puntos.length > 0 && <span class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-noche/80 to-noche/0" />}
-                {l.puntos.map((p) => {
-                  const r = riesgos.find((x) => x.id === p.riesgo);
-                  return (
-                    r && (
-                      <button type="button" aria-pressed="false" data-riesgo={r.id} class={`punto absolute -translate-1/2 whitespace-nowrap shadow-elevada ${ficha}`} style={`--x:${p.x}%;--y:${p.y}`}>
-                        <span class={redondel}>
-                          <Icono name={r.icono} class="size-5 group-aria-pressed/r:hidden" />
-                          <Icono name="check" class="hidden size-5 group-aria-pressed/r:block" />
-                        </span>
-                        {p.nombre}
-                      </button>
-                    )
-                  );
-                })}
-                {l.puntos.length > 0 && (
-                  <p data-pista class="absolute inset-x-4 bottom-3 text-base font-semibold text-white">
-                    Toque lo que tenga en su lugar
-                  </p>
+            lugares.map((l) => (
+              <div data-escena={l.id} hidden class="relative aspect-3/2 overflow-hidden bg-bruma sm:aspect-2/1">
+                {tomas(l).map(
+                  (t) =>
+                    t.imagen && (
+                      <figure data-toma={t.clave} aria-hidden="true" class="toma absolute inset-0">
+                        <Foto src={t.imagen} alt={t.imagen_alt ?? ''} sizes="(min-width: 1024px) 820px, 100vw" width="1440" height="960" loading="lazy" class="size-full object-cover" />
+                        {t.nombre && (
+                          <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-noche/85 to-noche/0 px-4 pt-14 pb-3 text-xl font-bold text-white sm:px-6">{t.nombre}</figcaption>
+                        )}
+                      </figure>
+                    ),
                 )}
               </div>
             ))
@@ -118,28 +125,52 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
 
           <div class="flex flex-col gap-4 p-4 sm:px-6">
             {
-              inicio.plan_lugares.map((l) => {
-                // Los metales solo se preguntan donde el lugar los señala en su foto; en una casa no hay cocina industrial.
-                const otros = riesgos.filter((r) => r.clase !== 'D' && !(r.clase === 'K' && l.id === 'hogar') && !l.puntos.some((p) => p.riesgo === r.id));
-                return (
-                  l.id !== 'vehiculo' &&
-                  otros.length > 0 && (
-                    <div data-otros={l.id} hidden role="group" aria-label="¿Hay algo más?" class="flex flex-wrap items-center gap-2">
-                      <span class="mr-1 font-semibold">¿Hay algo más?</span>
-                      {otros.map((r) => (
-                        <button type="button" aria-pressed="false" data-riesgo={r.id} class={`${ficha} border-linea! hover:border-marca! aria-pressed:border-marca!`}>
-                          <span class={redondel}>
-                            <Icono name={r.icono} class="size-5 group-aria-pressed/r:hidden" />
-                            <Icono name="check" class="hidden size-5 group-aria-pressed/r:block" />
-                          </span>
-                          {r.nombre}
-                        </button>
-                      ))}
+              lugares.map(
+                (l) =>
+                  l.cosas.length > 0 && (
+                    <div data-cosas={l.id} hidden role="group" aria-labelledby={`plan-cosas-${l.id}`}>
+                      <p id={`plan-cosas-${l.id}`}>
+                        <strong class="font-semibold">¿Qué hay en su lugar?</strong> <span class="text-tinta-suave">Marque todo lo que tenga.</span>
+                      </p>
+                      <div class="mt-2 grid grid-cols-2 gap-2 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none">
+                        {l.cosas.map((c) => (
+                          <button type="button" aria-pressed="false" data-riesgo={c.id} class="teja max-sm:last:odd:col-span-2">
+                            <span class="teja-foto">
+                              {c.imagen ? <Foto src={c.imagen} alt="" sizes="180px" width="360" height="240" loading="lazy" class="size-full object-cover" /> : <Icono name={c.icono} class="size-8 text-marca" />}
+                              <span class="visto">
+                                <Icono name="check" class="size-5" />
+                              </span>
+                            </span>
+                            <span class="teja-nombre">{c.nombre}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  )
-                );
-              })
+                  ),
+              )
             }
+
+            <fieldset data-zona-vehiculo hidden class="min-w-0">
+              <legend class="font-semibold">¿Qué vehículo es?</legend>
+              <div class="vehiculos mt-2 grid grid-cols-6 gap-2 *:col-span-2 max-sm:[&>:nth-child(3n+1):nth-last-child(2)]:col-start-2 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none sm:*:col-span-1">
+                {
+                  inicio.plan_vehiculos.map((v, i) => (
+                    <label class="relative grid">
+                      <input type="radio" name="plan-vehiculo" value={v.nombre} data-peso={v.kilos} checked={i === 0} class="sr-only" />
+                      <span class="teja">
+                        <span class="teja-foto">
+                          {v.imagen ? <Foto src={v.imagen} alt="" sizes="180px" width="360" height="240" loading="lazy" class="size-full object-cover" /> : <Icono name="truck" class="size-8 text-marca" />}
+                          <span class="visto">
+                            <Icono name="check" class="size-5" />
+                          </span>
+                        </span>
+                        <span class="teja-nombre">{v.nombre}</span>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
 
             <fieldset data-zona-cocina hidden>
               <legend class="font-semibold">¿Cómo es la cocina?</legend>
@@ -166,20 +197,6 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
                 <span>1000 m² o más</span>
               </div>
             </div>
-
-            <fieldset data-zona-vehiculo hidden>
-              <legend class="font-semibold">¿Qué vehículo es?</legend>
-              <div class="mt-3 flex flex-wrap gap-2">
-                {
-                  inicio.plan_vehiculos.map((v, i) => (
-                    <label class="cursor-pointer">
-                      <input type="radio" name="plan-vehiculo" value={v.nombre} data-peso={v.kilos} checked={i === 0} class="peer sr-only" />
-                      <span class={pildora}>{v.nombre}</span>
-                    </label>
-                  ))
-                }
-              </div>
-            </fieldset>
 
             <p data-evitar hidden class="flex gap-3 text-base leading-snug">
               <Icono name="alert" class="size-6 shrink-0 text-accion" />
@@ -223,7 +240,7 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
                     <p data-lugar-zona class="leading-snug font-semibold text-marca">{ZONAS[r.rol]}</p>
                     <p>
                       <strong data-kilos class="cifras block text-4xl leading-tight font-extrabold text-noche"></strong>
-                      <a href={r.ruta} class="leading-snug font-bold text-noche underline-offset-4 hover:underline">
+                      <a href={r.ruta} class="-mt-3 -mb-2.5 inline-block py-3 leading-snug font-bold text-noche underline-offset-4 hover:underline">
                         {r.nombre}
                       </a>
                     </p>
@@ -273,14 +290,88 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
 </section>
 
 <style>
-  /* El botón nunca se sale de la foto, esté donde esté el punto. */
-  .punto {
-    left: clamp(7.25rem, var(--x), 100% - 7.25rem);
-    top: calc(var(--y) * 1%);
-    /* Los puntos se marcan sobre la foto 3:2; en 16:9 se recorta arriba y abajo. */
+  /* Las fotos van apiladas: al elegir, la suya aparece encima sin saltos. */
+  .toma {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .toma[data-activa] {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+  .teja {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid var(--color-linea);
+    border-radius: 0.5rem;
+    background: var(--color-superficie);
+    color: var(--color-noche);
+    text-align: center;
+  }
+  .teja:hover {
+    border-color: var(--color-marca);
+  }
+  .teja-foto {
+    position: relative;
+    display: grid;
+    height: 5rem;
+    overflow: hidden;
+    place-items: center;
+    background: var(--color-bruma);
     @media (width >= 40rem) {
-      top: clamp(9%, 50% + (var(--y) - 50) * 1.185%, 86%);
+      height: 6rem;
     }
+  }
+  .teja-nombre {
+    display: grid;
+    flex: 1;
+    min-height: 2.75rem;
+    place-items: center;
+    padding: 0.375rem 0.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  /* En el celular el vehículo se ve entero, sin recortes. */
+  @media (width < 40rem) {
+    .vehiculos .teja-foto {
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+    .vehiculos .teja-nombre {
+      padding-inline: 0;
+      letter-spacing: -0.02em;
+    }
+  }
+  .visto {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-marca);
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  .teja[aria-pressed='true'],
+  input:checked + .teja {
+    border-color: var(--color-marca);
+    background: var(--color-marca);
+    color: #fff;
+    .visto {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  input:focus-visible + .teja {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 2px;
   }
   .extintor {
     transform: scale(var(--talla, 1));
@@ -293,31 +384,43 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
     .extintor {
       transition: transform 0.45s var(--ease-salida);
     }
-    /* Invita a tocar hasta que se elige algo. */
-    [data-escena]:not([data-tocada]) .punto::after {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: inherit;
-      border: 2px solid var(--color-superficie);
-      pointer-events: none;
-      animation: invitar 2s var(--ease-salida) 4;
+    .toma {
+      transition:
+        opacity 0.45s var(--ease-salida),
+        visibility 0s 0.45s;
     }
-  }
-  @keyframes invitar {
-    from {
-      opacity: 0.9;
-      transform: scale(1);
+    .toma[data-activa] {
+      transition:
+        opacity 0.45s var(--ease-salida),
+        visibility 0s;
     }
-    to {
-      opacity: 0;
-      transform: scale(1.12, 1.4);
+    .toma :global(img) {
+      transform: scale(1.06);
+      transition: transform 0.9s var(--ease-salida);
+    }
+    .toma[data-activa] :global(img) {
+      transform: none;
+    }
+    .teja,
+    .visto {
+      transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        color 0.2s,
+        opacity 0.2s,
+        transform 0.25s var(--ease-salida);
+    }
+    .teja-foto :global(img) {
+      transition: transform 0.4s var(--ease-salida);
+    }
+    .teja:hover .teja-foto :global(img) {
+      transform: scale(1.06);
     }
   }
 </style>
 
 <script>
-  import { cargar, guardar } from '../../lib/carrito.ts';
+  import { avisarAgregado, cargar, crearId, guardar } from '../../lib/carrito.ts';
   import { mensajeFormulario } from '../../lib/contacto.ts';
   import { pesosPara, recomendar, type Papel, type Pesos } from '../../lib/plan.ts';
   import { agregarSugeridos } from '../../lib/plan-envio.ts';
@@ -334,7 +437,7 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
     const lugares = qq<HTMLInputElement>('input[name="plan-lugar"]');
     const barra = q<HTMLInputElement>('#plan-area');
     const elegidos = new Set<string>();
-    let ultimo = ''; // último riesgo tocado: su consejo es el que se muestra
+    let ultimo = ''; // último riesgo marcado: se ven su foto y su consejo
     const aMano = new Map<Papel, string>(); // pesos cambiados por la persona
     const CORTO: Record<Papel, string> = { general: 'PQS', electrico: 'CO2', cocina: 'Clase K' };
 
@@ -360,12 +463,19 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
     function pintar() {
       const lista = calcular();
 
+      const toma = vehiculo() ? marcada('plan-vehiculo').value : ultimo;
       qq('[data-escena]').forEach((e) => {
         e.hidden = e.dataset.escena !== lugar().value;
-        e.toggleAttribute('data-tocada', elegidos.size > 0);
+        if (e.hidden) return;
+        const fotos = [...e.querySelectorAll<HTMLElement>('[data-toma]')];
+        // Si a algo le falta su foto, queda la del lugar.
+        const activa = fotos.find((f) => f.dataset.toma === toma) ?? fotos.find((f) => !f.dataset.toma);
+        fotos.forEach((f) => {
+          f.toggleAttribute('data-activa', f === activa);
+          f.setAttribute('aria-hidden', String(f !== activa));
+        });
       });
-      qq('[data-pista]').forEach((p) => (p.hidden = elegidos.size > 0));
-      qq('[data-otros]').forEach((o) => (o.hidden = o.dataset.otros !== lugar().value));
+      qq('[data-cosas]').forEach((o) => (o.hidden = o.dataset.cosas !== lugar().value));
       qq('[data-riesgo]').forEach((b) => b.setAttribute('aria-pressed', String(elegidos.has(b.dataset.riesgo!))));
       q('[data-zona-cocina]').hidden = !clases().includes('K');
       q('[data-zona-area]').hidden = vehiculo();
@@ -453,11 +563,8 @@ const redondel = 'grid size-8 shrink-0 place-items-center rounded-full bg-bruma 
         aviso.textContent = 'No se pudo guardar en este navegador. Consulte por WhatsApp.';
         return;
       }
-      const enlace = document.createElement('a');
-      enlace.href = '/cotizacion/';
-      enlace.textContent = 'Ver cotización';
-      enlace.className = 'font-semibold text-marca underline underline-offset-4';
-      aviso.replaceChildren(nuevo ? 'Agregado a su cotización. ' : 'Ya estaba en su cotización. ', enlace);
+      aviso.textContent = '';
+      avisarAgregado(crearId('producto', lista[0].slug, lista[0].opcion));
     });
 
     // Tarjetas de perfil: marcan el lugar sin recargar, para no perder lo ya escrito.

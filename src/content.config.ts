@@ -272,8 +272,8 @@ const inicio = defineCollection({
               imagen_referencia: z.boolean().optional(),
               zona: z.string(),
               area: z.number().min(0).default(100),
-              // Botones sobre la foto; x e y en % desde la esquina superior izquierda.
-              puntos: z.array(z.object({ riesgo: z.string(), nombre: z.string(), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).default([]),
+              // Lo que hay en el lugar: cada cosa se marca con su propia foto.
+              puntos: z.array(z.object({ riesgo: z.string(), nombre: z.string(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }).superRefine(conAlt)).default([]),
             })
             .superRefine(conAlt),
         )
@@ -286,13 +286,14 @@ const inicio = defineCollection({
             icono: icono.default('flame'),
             evitar: opc(z.string()),
             clase: z.enum(['A', 'B', 'C', 'D', 'K']),
-          }),
+            imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional(),
+          }).superRefine(conAlt),
         )
         .min(1),
       plan_productos: z.object({ general: reference('productos'), electrico: reference('productos'), cocina: reference('productos') }),
       plan_kilos: z.array(z.object({ lugar, desde: z.number().min(0), general: z.string(), electrico: opc(z.string()) })).min(1),
       plan_cocinas: z.array(z.object({ nombre: z.string(), peso: z.string() })).min(1),
-      plan_vehiculos: z.array(z.object({ nombre: z.string(), kilos: z.string() })).min(1),
+      plan_vehiculos: z.array(z.object({ nombre: z.string(), kilos: z.string(), imagen: opc(z.string()), imagen_alt: opc(z.string()), imagen_referencia: z.boolean().optional() }).superRefine(conAlt)).min(1),
       plan_aviso: z.string(),
       proceso_titulo: z.string(),
       proceso_subtitulo: opc(z.string()),
