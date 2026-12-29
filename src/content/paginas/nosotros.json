@@ -105,40 +105,60 @@
     }
   ],
   "respaldo_titulo": "Certificaciones y homologaciones",
-  "respaldo_texto": "Somos una empresa formal, homologada por SGS, inscrita en registros del Estado y afiliada a gremios.",
+  "respaldo_texto": "Somos una empresa formal, homologada por SGS. Toque cada credencial y vea qué significa para usted.",
   "respaldo": [
     {
       "sigla": "PRODUCE",
       "logo": "/images/uploads/registros/produce.png",
       "titulo": "Ministerio de la Producción",
-      "texto": "Somos una empresa inscrita en el ministerio."
+      "texto": "Estamos inscritos en el ministerio encargado de la industria.",
+      "beneficio": "Usted compra a una empresa formal."
     },
     {
       "sigla": "SGS",
       "logo": "/images/uploads/registros/sgs.png",
       "titulo": "Homologación de proveedores",
-      "texto": "SGS evaluó nuestra empresa y la homologó como proveedor."
+      "texto": "Esta empresa internacional nos evaluó y nos homologó como proveedor.",
+      "beneficio": "Trabaja con un proveedor ya evaluado."
     },
     {
       "sigla": "ASNEEX",
       "logo": "/images/uploads/registros/asneex.png",
       "titulo": "Asociación de Empresas de Extintores",
-      "texto": "Somos socios del gremio nacional de empresas de extintores."
+      "texto": "Somos socios del gremio nacional de empresas de extintores.",
+      "beneficio": "Trata con una empresa del rubro."
     },
     {
       "sigla": "RNP",
       "logo": "/images/uploads/registros/rnp.png",
       "titulo": "Registro Nacional de Proveedores",
-      "texto": "Tenemos constancia RNP, el requisito para ser proveedor del Estado."
+      "texto": "Tenemos la constancia que pide el Estado a sus proveedores.",
+      "beneficio": "Las entidades públicas pueden contratarnos."
     },
     {
       "sigla": "CCL",
       "logo": "/images/uploads/registros/camara-comercio-lima.png",
       "titulo": "Cámara de Comercio de Lima",
-      "texto": "Somos una empresa afiliada."
+      "texto": "Estamos afiliados al gremio que reúne a las empresas de Lima.",
+      "beneficio": "Una referencia más antes de comprar."
     }
   ],
-  "normas": "En la recarga y el mantenimiento seguimos la norma técnica peruana NTP 350.043-1 y la NFPA 10.",
+  "normas": {
+    "titulo": "Recargamos y damos mantenimiento según la norma",
+    "imagen": "/images/uploads/taller-revision.jpg",
+    "imagen_alt": "Técnico con lentes y guantes revisa un extintor con su lista en el taller",
+    "imagen_referencia": true,
+    "lista": [
+      {
+        "nombre": "NTP 350.043-1",
+        "texto": "La norma peruana que indica cómo revisar, mantener y recargar un extintor."
+      },
+      {
+        "nombre": "NFPA 10",
+        "texto": "La norma internacional para elegir, revisar y mantener extintores portátiles."
+      }
+    ]
+  },
   "hacemos_titulo": "Qué hacemos",
   "hacemos": [
     {

@@ -396,9 +396,17 @@ const nosotros = defineCollection({
       respaldo_texto: opc(z.string()),
       // Con logo se muestra el logo; sin él, la sigla rotulada.
       respaldo: z
-        .array(z.object({ sigla: z.string(), logo: opc(z.string()), titulo: z.string(), texto: z.string(), documento: opc(z.string()) }))
+        .array(z.object({ sigla: z.string(), logo: opc(z.string()), titulo: z.string(), texto: z.string(), beneficio: opc(z.string()), documento: opc(z.string()) }))
         .default([]),
-      normas: opc(z.string()),
+      normas: opc(
+        z.object({
+          titulo: z.string(),
+          imagen: z.string(),
+          imagen_alt: z.string(),
+          imagen_referencia: z.boolean().default(false),
+          lista: z.array(z.object({ nombre: z.string(), texto: z.string() })).default([]),
+        }),
+      ),
       hacemos_titulo: z.string(),
       hacemos: z
         .array(

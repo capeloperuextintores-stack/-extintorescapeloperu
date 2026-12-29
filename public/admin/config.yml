@@ -703,8 +703,25 @@ collections:
               - { name: logo, label: Logo, widget: image, required: false, hint: "Con permiso de la entidad, sobre fondo blanco o transparente" }
               - { name: titulo, label: Nombre completo, widget: string }
               - { name: texto, label: Qué significa, widget: string }
+              - { name: beneficio, label: En qué le ayuda al cliente, widget: string, required: false }
               - { name: documento, label: Constancia (PDF), widget: file, required: false, hint: "Si la sube, aparece «Ver constancia». Cualquiera podrá verla" }
-          - { name: normas, label: Normas que siguen, widget: string, required: false }
+          - name: normas
+            label: Normas que siguen
+            widget: object
+            required: false
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, con la persona a la derecha: el texto va a la izquierda" }
+              - { name: imagen_alt, label: Descripción de la foto, widget: string }
+              - { name: imagen_referencia, label: Es foto de referencia, widget: boolean, required: false, default: false }
+              - name: lista
+                label: Normas
+                label_singular: Norma
+                widget: list
+                required: false
+                fields:
+                  - { name: nombre, label: Nombre, widget: string, hint: "Por ejemplo NFPA 10" }
+                  - { name: texto, label: De qué trata, widget: string }
           - { name: hacemos_titulo, label: "Qué hacemos: título", widget: string }
           - name: hacemos
             label: Qué hacemos

@@ -1,0 +1,308 @@
+---
+// «Certificaciones y homologaciones»: credenciales colgadas que se balancean y se dan vuelta solas.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+type Datos = CollectionEntry<'nosotros'>['data'];
+interface Props {
+  titulo: string;
+  texto?: string;
+  respaldo: Datos['respaldo'];
+  normas?: Datos['normas'];
+}
+const { titulo, texto, respaldo, normas } = Astro.props;
+const id = (i: number) => `credencial-${i + 1}`;
+---
+
+<section aria-labelledby="respaldo" class="bg-superficie py-12 lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="respaldo" {titulo} subtitulo={texto} />
+
+    <div data-respaldo class="sobre-marca relative mt-8 overflow-clip rounded-2xl bg-marca lg:mt-10">
+      <ul role="list" class="fila flex px-5 pb-6 lg:justify-center lg:px-4">
+        {respaldo.map((r, i) => (
+          <li class="credencial relative shrink-0 pt-16 lg:pt-20" style={`--i:${i}`}>
+            <span class="cinta absolute top-0 left-1/2 h-16 w-7 -translate-x-1/2 bg-accion lg:h-20" aria-hidden="true"></span>
+            <div class="tarjeta relative h-84">
+              <div class="cara frente flex flex-col items-center rounded-2xl bg-white px-4 pt-10 pb-5 text-center">
+                <span class="ranura" aria-hidden="true"></span>
+                <span class="grid w-full flex-1 place-items-center">
+                  {r.logo ? (
+                    <Foto src={r.logo} alt="" sizes="200px" loading="lazy" class="max-h-32 w-full object-contain" />
+                  ) : (
+                    <span class="text-5xl leading-none font-extrabold text-marca [font-stretch:70%]">{r.sigla}</span>
+                  )}
+                </span>
+                <h3 class="grid min-h-18 place-items-center text-xl leading-tight font-extrabold text-balance text-noche [font-stretch:80%]">{r.titulo}</h3>
+                <span class="con-js mt-2 inline-flex items-center gap-1.5 font-semibold whitespace-nowrap text-marca" aria-hidden="true">Qué significa<Icono name="arrow-right" class="size-4" /></span>
+              </div>
+              <div id={id(i)} class="cara reverso flex flex-col rounded-2xl bg-white px-5 pt-11 pb-5 text-noche lg:px-4 xl:px-5">
+                <span class="ranura" aria-hidden="true"></span>
+                <p class="text-3xl leading-none font-extrabold text-marca [font-stretch:70%]">{r.sigla}</p>
+                <p class="mt-3 leading-snug text-pretty">{r.texto}</p>
+                {r.beneficio && (
+                  <p class="mt-auto pt-2 text-lg leading-snug font-bold text-pretty lg:text-base xl:text-lg">
+                    <Icono name="check" class="mb-1.5 size-8 rounded-full bg-marca p-1.5 text-white" />
+                    {r.beneficio}
+                  </p>
+                )}
+                {r.documento && (
+                  <a href={r.documento} target="_blank" rel="noopener" class="relative z-10 inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4">
+                    Ver constancia<span class="sr-only"> de {r.titulo} (PDF, abre otra pestaña)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+            <button type="button" class="con-js absolute inset-x-0 top-16 h-84 cursor-pointer rounded-2xl lg:top-20" aria-expanded="false" aria-controls={id(i)} aria-label={`Qué significa ${r.sigla}`}></button>
+          </li>
+        ))}
+      </ul>
+      <div class="pausa-fila con-js flex justify-center pb-6">
+        <button type="button" data-pausa class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/60 px-5 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche">
+          <Icono name="pause" class="de-pausa size-4" />
+          <Icono name="play" class="de-seguir size-4" />
+          <span data-pausa-texto>Pausar</span>
+        </button>
+      </div>
+    </div>
+
+    {normas && (
+      <div class="normas relative mt-6 overflow-clip rounded-2xl bg-noche text-white lg:mt-8">
+        <Foto src={normas.imagen} alt={normas.imagen_alt} width="1672" height="941" sizes="(width >= 80rem) 632px, (width >= 64rem) 52vw, 100vw" loading="lazy" class="normas-foto h-56 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[52%]" />
+        <div class="relative px-5 py-7 sm:px-8 lg:w-[60%] lg:py-12 lg:pr-10 lg:pl-12">
+          <h3 class="text-[1.75rem] leading-tight font-extrabold text-balance [font-stretch:75%] lg:text-4xl">{normas.titulo}</h3>
+          <dl class="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-8">
+            {normas.lista.map((n) => (
+              <div>
+                <dt class="text-2xl leading-none font-extrabold text-llama [font-stretch:75%] lg:text-3xl">{n.nombre}</dt>
+                <dd class="mt-2 text-pretty">{n.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .fila {
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: clip;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .credencial {
+    width: 15rem;
+    scroll-snap-align: center;
+    transform-origin: 50% 0;
+    perspective: 60rem;
+  }
+  .cinta {
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 25% 75%, rgb(0 0 0 / 0.18));
+  }
+  .tarjeta {
+    transform-style: preserve-3d;
+  }
+  .cara {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    box-shadow: 0 1rem 1.75rem -0.75rem rgb(0 0 0 / 0.5);
+  }
+  .reverso {
+    transform: rotateY(180deg);
+    visibility: hidden;
+  }
+  /* La ranura por donde pasa la cinta, con su broche. */
+  .ranura {
+    position: absolute;
+    top: 0.875rem;
+    left: 50%;
+    width: 3rem;
+    height: 0.625rem;
+    translate: -50% 0;
+    border-radius: 1rem;
+    background: var(--color-marca);
+  }
+  .ranura::before {
+    position: absolute;
+    bottom: 0.1875rem;
+    left: 50%;
+    width: 1.75rem;
+    height: 1.375rem;
+    translate: -50% 0;
+    border-radius: 0 0 0.25rem 0.25rem;
+    background: linear-gradient(#c9ccd8, #f4f5fa 45%, #a4a8ba);
+    content: '';
+  }
+  .credencial[data-vuelta] .tarjeta {
+    transform: rotateY(180deg);
+  }
+  .credencial[data-vuelta] .reverso {
+    visibility: visible;
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-respaldo]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .fila {
+      overflow-x: visible;
+    }
+    .credencial {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      max-width: 15rem;
+    }
+    .normas-foto {
+      object-position: 100% 20%;
+      mask-image: linear-gradient(90deg, transparent, #000 45%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reverso {
+      transition: visibility 0s 0.4s;
+    }
+    .credencial[data-vuelta] .reverso {
+      transition-delay: 0s;
+    }
+    /* Al llegar a la sección caen y quedan meciéndose. */
+    @media (scripting: enabled) {
+      [data-respaldo]:not([data-visto]) .credencial {
+        translate: 0 -110%;
+      }
+    }
+    [data-visto] .credencial {
+      animation:
+        caer 0.7s calc(var(--i) * 0.12s) var(--ease-salida) backwards,
+        mecer 1.6s calc(0.5s + var(--i) * 0.12s) ease-out,
+        flotar 5s calc(2.2s + var(--i) * -0.9s + 3.6s) ease-in-out infinite alternate;
+    }
+    .credencial:hover .tarjeta {
+      scale: 1.03;
+    }
+    .tarjeta {
+      transition:
+        transform 0.8s var(--ease-salida),
+        scale 0.3s var(--ease-salida);
+    }
+    [data-visto]:not([data-corre]) .credencial,
+    [data-detenido] .credencial {
+      animation-play-state: running, running, paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa-fila {
+      display: none;
+    }
+  }
+  /* Sin JavaScript no se pueden girar: el reverso va debajo del frente. */
+  @media (scripting: none) {
+    .pausa-fila,
+    .frente .con-js {
+      display: none;
+    }
+    .tarjeta {
+      height: auto;
+      transform-style: flat;
+    }
+    .cara {
+      position: relative;
+      transform: none;
+      visibility: visible;
+    }
+    .frente {
+      height: 18rem;
+    }
+    .reverso {
+      margin-top: 0.75rem;
+    }
+  }
+  @keyframes caer {
+    from {
+      translate: 0 -110%;
+    }
+  }
+  @keyframes mecer {
+    0% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 5deg;
+    }
+    45% {
+      rotate: -3.5deg;
+    }
+    70% {
+      rotate: 1.8deg;
+    }
+    88% {
+      rotate: -0.7deg;
+    }
+  }
+  @keyframes flotar {
+    from {
+      rotate: -0.9deg;
+    }
+    to {
+      rotate: 0.9deg;
+    }
+  }
+</style>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-respaldo]');
+  if (raiz) {
+    const fila = raiz.querySelector<HTMLElement>('.fila')!;
+    const credenciales = [...raiz.querySelectorAll<HTMLElement>('.credencial')];
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    let abierta = -1;
+    const abrir = (n: number) => {
+      credenciales.forEach((c, i) => {
+        c.toggleAttribute('data-vuelta', i === n);
+        c.querySelector('button')!.setAttribute('aria-expanded', String(i === n));
+      });
+      abierta = n;
+      const c = credenciales[n];
+      // En pantallas angostas la fila se desplaza: la que se abre queda al centro.
+      if (c && fila.scrollWidth > fila.clientWidth) fila.scrollTo({ left: c.offsetLeft - (fila.clientWidth - c.offsetWidth) / 2, behavior: quieto.matches ? 'auto' : 'smooth' });
+    };
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const detener = (si: boolean) => {
+      raiz.toggleAttribute('data-detenido', si);
+      pausa.querySelector('[data-pausa-texto]')!.textContent = si ? 'Seguir' : 'Pausar';
+    };
+    pausa.addEventListener('click', () => detener(!raiz.hasAttribute('data-detenido')));
+    // Si la persona toca una credencial o desliza la fila, ya no se mueven solas.
+    credenciales.forEach((c, i) =>
+      c.querySelector('button')!.addEventListener('click', () => {
+        detener(true);
+        abrir(abierta === i ? -1 : i);
+      }),
+    );
+    fila.addEventListener('touchmove', () => detener(true), { passive: true });
+
+    new IntersectionObserver(
+      ([e]) => {
+        raiz.toggleAttribute('data-corre', e.isIntersecting);
+        if (e.isIntersecting) raiz.setAttribute('data-visto', '');
+      },
+      { threshold: 0.35 },
+    ).observe(raiz);
+
+    // Cada 5 segundos se da vuelta la siguiente.
+    let falta = 2;
+    setInterval(() => {
+      if (quieto.matches || !raiz.hasAttribute('data-corre') || raiz.hasAttribute('data-detenido') || raiz.matches(':has(:focus-visible)') || fila.matches(':hover')) return;
+      if (--falta > 0) return;
+      falta = 5;
+      abrir((abierta + 1) % credenciales.length);
+    }, 1000);
+  }
+</script>
