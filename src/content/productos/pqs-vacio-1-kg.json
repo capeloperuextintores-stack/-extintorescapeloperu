@@ -61,6 +61,16 @@
     },
     {
       "grupo": "",
+      "nombre": "Cuerpo de la válvula",
+      "valor": "Aleación de bronce"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Fierro pintado de negro"
+    },
+    {
+      "grupo": "",
       "nombre": "Rango de temperatura",
       "valor": "-20 ºC a +60 ºC"
     }

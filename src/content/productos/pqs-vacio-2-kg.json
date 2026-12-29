@@ -61,13 +61,23 @@
     },
     {
       "grupo": "",
+      "nombre": "Cuerpo de la válvula",
+      "valor": "Aleación de bronce"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Fierro pintado de negro"
+    },
+    {
+      "grupo": "",
       "nombre": "Rango de temperatura",
       "valor": "-20 ºC a +60 ºC"
     },
     {
       "grupo": "2 kg",
-      "nombre": "Válvula",
-      "valor": "Aluminio, rosca M30-5"
+      "nombre": "Rosca de la válvula",
+      "valor": "M30-5"
     },
     {
       "grupo": "2 kg",

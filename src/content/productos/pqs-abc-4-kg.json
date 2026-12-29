@@ -9,8 +9,8 @@
   ],
   "resumen": "Extintor portátil asiático de polvo químico seco ABC de 4 kg, con sus accesorios.",
   "resumen_cliente": "Extintor portátil asiático de 4 kg, cargado con polvo químico seco ABC. Con certificación ISO.",
-  "imagen": "/images/uploads/pareja-pqs.jpg",
-  "imagen_alt": "Extintor rojo portátil de polvo químico seco con manguera y manómetro",
+  "imagen": "/images/uploads/pqs-cargado-4-kg.jpg",
+  "imagen_alt": "Extintor rojo de polvo químico seco de 4 kg con manija negra y etiqueta de Extintores Capelo Perú",
   "imagen_referencia": true,
   "clases_fuego": [
     "A",
@@ -62,6 +62,16 @@
     },
     {
       "grupo": "",
+      "nombre": "Cuerpo de la válvula",
+      "valor": "Aleación de bronce"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Fierro pintado de negro"
+    },
+    {
+      "grupo": "",
       "nombre": "Descarga",
       "valor": "25 s"
     },
@@ -72,8 +82,8 @@
     },
     {
       "grupo": "4 kg",
-      "nombre": "Válvula",
-      "valor": "Aluminio, rosca M30-8"
+      "nombre": "Rosca de la válvula",
+      "valor": "M30-8"
     },
     {
       "grupo": "4 kg",

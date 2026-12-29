@@ -62,6 +62,16 @@
     },
     {
       "grupo": "",
+      "nombre": "Cuerpo de la válvula",
+      "valor": "Aleación de bronce"
+    },
+    {
+      "grupo": "",
+      "nombre": "Manija",
+      "valor": "Fierro pintado de negro"
+    },
+    {
+      "grupo": "",
       "nombre": "Alcance",
       "valor": "3 a 4 m"
     },
