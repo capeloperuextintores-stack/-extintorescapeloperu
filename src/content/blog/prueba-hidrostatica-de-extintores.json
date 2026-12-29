@@ -34,7 +34,7 @@
   "cotizar_texto": "¿Le toca la prueba? Le cotizamos",
   "cierre_titulo": "¿No sabe si le toca la prueba?",
   "cierre_texto": "Envíenos una foto de la etiqueta y del año del cilindro. Se lo decimos.",
-  "cierre_boton": "Ver el servicio de recarga",
-  "cierre_enlace": "/servicios/recarga-de-extintores/",
+  "cierre_boton": "Ver el servicio",
+  "cierre_enlace": "/servicios/prueba-hidrostatica/",
   "borrador": false
 }

@@ -50,10 +50,10 @@
     }
   ],
   "cotizar_texto": "¿Faltan extintores o señales? Cotice",
-  "cierre_titulo": "Complete su seguridad",
-  "cierre_texto": "Le cotizamos los extintores, las luces de emergencia y las señales de su local.",
-  "cierre_boton": "Pedir cotización",
-  "cierre_enlace": "/cotizacion/",
+  "cierre_titulo": "¿Necesita detectores?",
+  "cierre_texto": "Los instalamos y les damos mantenimiento. Cuéntenos cómo es su local.",
+  "cierre_boton": "Ver el servicio",
+  "cierre_enlace": "/servicios/detectores-y-alarmas/",
   "destacado": false,
   "borrador": false
 }

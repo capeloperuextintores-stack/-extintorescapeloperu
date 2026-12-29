@@ -12,7 +12,8 @@ import { GRUPOS_SERVICIO, ordenar, puntosIncluye } from '../lib/catalogo';
 import '../styles/fichas.css';
 
 const d = (await getEntry('paginaServicios', 'servicios'))!.data;
-const servicios = ordenar(await getCollection('servicios'));
+const todos = ordenar(await getCollection('servicios'));
+const servicios = GRUPOS_SERVICIO.flatMap((g) => todos.filter((s) => s.data.grupo === g));
 const porId = new Map(servicios.map((s) => [s.id, s]));
 const visita = { texto: 'Agendar visita', href: '/contacto/?pedido=visita' };
 const situaciones = d.situaciones.flatMap((x): ComponentProps<typeof Situaciones>['situaciones'] => {
@@ -32,7 +33,7 @@ const situaciones = d.situaciones.flatMap((x): ComponentProps<typeof Situaciones
 const iconoGrupo = { Mantenimiento: 'wrench', Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const;
 const grupos = GRUPOS_SERVICIO.flatMap((g) => {
   const suyos = servicios.filter((s) => s.data.grupo === g);
-  return suyos.length ? [{ href: `#${suyos[0].id}`, icono: iconoGrupo[g as keyof typeof iconoGrupo], nombre: g, texto: suyos.map((s) => s.data.titulo_corto ?? s.data.titulo).join(', ') }] : [];
+  return suyos.length ? [{ href: `#${suyos[0].id}`, icono: iconoGrupo[g as keyof typeof iconoGrupo], nombre: g, texto: `${suyos.length} ${suyos.length === 1 ? 'servicio' : 'servicios'}` }] : [];
 });
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
@@ -64,7 +65,8 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
   <section id="servicios" aria-labelledby="servicios-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <TituloFuego id="servicios-titulo" titulo={d.lista_titulo} subtitulo={d.lista_texto} />
-      <div class="rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:2rem]">
+      {/* En celular, una fila que se desliza con el dedo. */}
+      <div class="fila-servicios rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:1.5rem] xl:[--columnas:3]">
         {servicios.map((s, n) => <div id={s.id} class="servicio-caja ficha-caja grid" style={`--n:${n}`}><FichaServicio servicio={s} /></div>)}
       </div>
     </div>
@@ -88,6 +90,24 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
 </script>
 
 <style>
+  @media (width < 48rem) {
+    .fila-servicios {
+      position: relative;
+      margin-inline: -1rem;
+      padding: 0.25rem 1rem 1rem;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1rem;
+      scrollbar-width: none;
+    }
+    .fila-servicios > .servicio-caja {
+      width: 86%;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
   .servicio-caja {
     scroll-margin-top: 6rem;
   }

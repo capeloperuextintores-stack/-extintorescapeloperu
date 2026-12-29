@@ -51,8 +51,8 @@
   "cotizar_texto": "¿Se los instalamos? Pida su precio",
   "cierre_titulo": "¿Los quiere instalados?",
   "cierre_texto": "Le llevamos el extintor, el soporte y la señal, y los dejamos en su lugar.",
-  "cierre_boton": "Pedir cotización",
-  "cierre_enlace": "/cotizacion/",
+  "cierre_boton": "Ver la instalación",
+  "cierre_enlace": "/servicios/instalacion-de-extintores/",
   "destacado": false,
   "borrador": false
 }

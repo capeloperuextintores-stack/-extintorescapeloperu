@@ -1,0 +1,26 @@
+{
+  "imagen": "/images/uploads/servicio-detector.jpg",
+  "imagen_alt": "Detector de humo blanco instalado en un techo",
+  "imagen_referencia": true,
+  "fotos": [
+    {
+      "imagen": "/images/uploads/servicio-detector.jpg",
+      "rotulo": "Detector",
+      "alt": "Detector de humo blanco instalado en un techo"
+    }
+  ],
+  "titulo": "Detectores de humo y alarmas contra incendio",
+  "titulo_corto": "Detectores y alarmas",
+  "grupo": "Instalaciones",
+  "resumen": "Instalación y mantenimiento de detectores de humo y alarmas contra incendio para su local.",
+  "dato": "Avisan a tiempo para salir. Instalación y mantenimiento.",
+  "pregunta": "¿Qué necesita?",
+  "pregunta_opciones": [
+    "Instalación",
+    "Mantenimiento",
+    "No sé qué me falta"
+  ],
+  "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Alarmas contra incendio.\n- Mantenimiento de los que ya tiene.\n\nCuéntenos qué tipo de local tiene y cuántos metros mide: de eso depende lo que pide la norma.\n\nVea [en qué locales son obligatorios](/blog/detectores-de-humo-y-alarmas/).",
+  "en_menu": true,
+  "orden": 5
+}

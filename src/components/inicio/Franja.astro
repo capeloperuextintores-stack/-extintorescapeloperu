@@ -61,13 +61,13 @@ const cifras: Cifra[] = [
     icono: 'wrench',
     valor: servicios.length,
     texto: 'servicios',
-    fichas: servicios.map((s) => ({
+    fichas: servicios.slice(0, 6).map((s) => ({
       titulo: s.data.titulo_corto ?? s.data.titulo,
       dato: s.data.grupo,
       href: `/servicios/${s.id}/`,
       imagen: s.data.imagen,
     })),
-    enlace: { texto: 'Ver los servicios', href: '/servicios/' },
+    enlace: { texto: `Ver los ${servicios.length} servicios`, href: '/servicios/' },
   },
   {
     id: 'anios',

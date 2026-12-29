@@ -18,22 +18,22 @@ const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim()
 ---
 
 <article data-ficha-servicio class="ficha-servicio group flex w-full flex-col overflow-clip rounded-2xl border border-linea bg-superficie shadow-suave">
-  <div class="escenario sobre-marca relative isolate aspect-square overflow-clip bg-noche text-white sm:aspect-[4/3] xl:aspect-[3/2]">
+  <div class="escenario sobre-marca relative isolate aspect-square overflow-clip bg-noche text-white sm:aspect-[4/3]">
     {fotos.map((f, i) => (
       <div class="toma absolute inset-0 -z-10" data-toma data-activa={i === 0 ? '' : undefined}>
-        <Foto src={f.imagen} alt={f.alt} width="1200" height="900" loading="lazy" sizes="(width >= 80rem) 620px, (width >= 48rem) 50vw, 100vw" class="size-full object-cover" />
+        <Foto src={f.imagen} alt={f.alt} width="1200" height="900" loading="lazy" sizes="(width >= 80rem) 400px, (width >= 48rem) 50vw, 100vw" class="size-full object-cover" />
       </div>
     ))}
     <div class="velo-servicio absolute inset-0 -z-10" aria-hidden="true"></div>
-    <h3 class="nombre absolute inset-x-5 bottom-10 lg:inset-x-7 lg:bottom-14">
+    <h3 class="nombre absolute inset-x-5 bottom-10 lg:inset-x-6 lg:bottom-12">
       <a href={href} class="enlace-foto">{d.titulo_corto ?? d.titulo}</a>
     </h3>
   </div>
-  <div class="flex flex-1 flex-col gap-4 px-5 pt-1 pb-3 lg:px-7">
+  <div class="flex flex-1 flex-col gap-4 px-5 pt-1 pb-3 lg:px-6">
     {fotos.length > 1 && (
       <div role="group" aria-label={`Fotos: ${d.titulo}`} class="tomas flex flex-wrap gap-1.5 sm:gap-2">
         {fotos.map((f, i) => (
-          <button type="button" data-elegir={i} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 cursor-pointer rounded-full border border-borde-campo px-2 font-semibold sm:px-3 transition-colors duration-200 max-sm:flex-1 lg:px-4 hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white">
+          <button type="button" data-elegir={i} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 cursor-pointer rounded-full border border-borde-campo px-2 font-semibold sm:px-3 transition-colors duration-200 max-sm:flex-1 hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-white">
             {f.rotulo}
           </button>
         ))}
@@ -57,18 +57,14 @@ const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim()
 <style>
   /* El mismo corte en diagonal de la portada. */
   .escenario {
+    container-type: inline-size;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.25rem), 0 100%);
   }
   .velo-servicio {
     background: linear-gradient(to top, rgb(11 12 58 / 0.95), rgb(11 12 58 / 0.72) 6rem, transparent 10.5rem);
   }
-  @media (width >= 64rem) {
-    .velo-servicio {
-      background: linear-gradient(to top, rgb(11 12 58 / 0.95), rgb(11 12 58 / 0.72) 8rem, transparent 14rem);
-    }
-  }
   .nombre {
-    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    font-size: clamp(1.75rem, 11cqi, 3rem);
     font-stretch: 62%;
     font-weight: 850;
     line-height: 0.95;

@@ -1,0 +1,38 @@
+{
+  "imagen": "/images/uploads/servicio-gabinete.jpg",
+  "imagen_vertical": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+  "imagen_alt": "Un técnico coloca un extintor dentro de un gabinete metálico rojo",
+  "imagen_referencia": true,
+  "fotos": [
+    {
+      "imagen": "/images/uploads/servicio-gabinete.jpg",
+      "rotulo": "Metálico",
+      "alt": "Un técnico coloca un extintor dentro de un gabinete metálico rojo"
+    },
+    {
+      "imagen": "/images/uploads/gabinete-manguera-contra-incendio.jpg",
+      "rotulo": "Manguera",
+      "alt": "Gabinete metálico rojo para manguera contra incendio"
+    },
+    {
+      "imagen": "/images/uploads/pareja-gabinetes.jpg",
+      "rotulo": "Policarbonato",
+      "alt": "Gabinetes de policarbonato rojos y negros, uno abierto con un extintor"
+    }
+  ],
+  "titulo": "Instalación de gabinetes",
+  "titulo_corto": "Instalación de gabinetes",
+  "grupo": "Instalaciones",
+  "resumen": "Instalamos en su local gabinetes metálicos o de policarbonato, para extintores y para manguera contra incendio.",
+  "dato": "La instalación se cotiza aparte.",
+  "pregunta": "¿Qué gabinetes busca?",
+  "pregunta_opciones": [
+    "Metálico",
+    "Policarbonato",
+    "Para manguera",
+    "No sé cuál"
+  ],
+  "descripcion": "Instalamos los gabinetes en su local, para que el equipo quede protegido y a la mano.\n\n**Tipos de gabinetes**\n\n- Metálicos para extintor.\n- De policarbonato para extintor.\n- Metálicos para manguera contra incendio.\n\n**Costo:** la instalación se cotiza aparte del gabinete. Díganos cuántos son y dónde irán.\n\nVea los [gabinetes para extintores](/productos/accesorios/gabinetes/).",
+  "en_menu": true,
+  "orden": 3
+}

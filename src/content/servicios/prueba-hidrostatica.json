@@ -1,0 +1,21 @@
+{
+  "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-hidrostatica.jpg",
+  "imagen_alt": "Técnico anota datos junto a un extintor dentro de una cabina de prueba",
+  "imagen_referencia": true,
+  "fotos": [
+    {
+      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "rotulo": "Prueba",
+      "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba"
+    }
+  ],
+  "titulo": "Prueba hidrostática de extintores",
+  "titulo_corto": "Prueba hidrostática",
+  "grupo": "Mantenimiento",
+  "resumen": "Comprobamos con agua a presión si el cilindro de su extintor todavía resiste.",
+  "dato": "Cada 5 años como máximo, según la NTP 350.043-1.",
+  "descripcion": "La prueba hidrostática comprueba si el cilindro todavía resiste la presión. Se hace con agua, en un taller.\n\n**Qué incluye**\n\n- Vaciado y desmontaje de la válvula.\n- Revisión del cilindro por dentro y por fuera.\n- Prueba con agua a presión.\n- Secado antes de volver a llenarlo.\n- Fecha de la prueba en la etiqueta.\n\n**Frecuencia, según la NTP 350.043-1:** como máximo cada 5 años. Si está vencida, se hace antes de recargar.\n\nSi el cilindro no la pasa, se retira y no se vuelve a llenar. La recarga posterior es un trabajo distinto.\n\nVea [cómo se hace y cuándo le toca](/blog/prueba-hidrostatica-de-extintores/).",
+  "en_menu": true,
+  "orden": 2
+}

@@ -1,0 +1,32 @@
+{
+  "imagen": "/images/uploads/proceso-inspeccion.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-extintor.jpg",
+  "imagen_alt": "Un técnico revisa un extintor colgado en la pared de un pasillo",
+  "imagen_referencia": true,
+  "fotos": [
+    {
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "rotulo": "Montaje",
+      "alt": "Un técnico acomoda un extintor en la pared de un pasillo"
+    },
+    {
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "rotulo": "Instalado",
+      "alt": "Extintor colgado en la pared de una oficina, con su señal encima"
+    }
+  ],
+  "titulo": "Instalación de extintores",
+  "titulo_corto": "Instalación de extintores",
+  "grupo": "Instalaciones",
+  "resumen": "Fijamos el soporte en la pared, ubicamos el extintor donde corresponde y lo dejamos montado.",
+  "dato": "La instalación se cotiza aparte.",
+  "pregunta": "¿Qué quiere instalar?",
+  "pregunta_opciones": [
+    "Extintores que ya tengo",
+    "Extintores nuevos",
+    "También las señales"
+  ],
+  "descripcion": "Los extintores vienen con su soporte, pero hay que fijarlo en la pared. Nosotros lo hacemos en su local.\n\n**Qué incluye**\n\n- Ubicación del extintor, a la vista y al alcance.\n- Soporte fijado en la pared.\n- Montaje del extintor a la altura correcta.\n\n**Altura:** en los extintores de hasta 18 kg, la parte más alta no debe pasar de 1.50 m desde el piso.\n\n**Costo:** la instalación se cotiza aparte del extintor. Díganos cuántos son y cómo son sus paredes.\n\n¿Le falta la señal? También la colocamos. Vea [dónde colocar los extintores](/blog/donde-colocar-los-extintores/).",
+  "en_menu": true,
+  "orden": 2
+}
