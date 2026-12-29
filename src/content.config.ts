@@ -442,6 +442,8 @@ const nosotros = defineCollection({
       equipo_titulo: z.string(),
       equipo: z.array(z.object({ nombre: z.string(), cargo: z.string(), foto: z.string() })).default([]),
       local_titulo: z.string(),
+      local_imagen: opc(z.string()),
+      local_imagen_alt: opc(z.string()),
     })
     .superRefine(conAlt),
 });

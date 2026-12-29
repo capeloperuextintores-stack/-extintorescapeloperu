@@ -322,5 +322,7 @@
   "historia": [],
   "equipo_titulo": "Nuestro equipo",
   "equipo": [],
-  "local_titulo": "Visite nuestro local"
+  "local_titulo": "Visite nuestro local",
+  "local_imagen": "/images/uploads/local-vitrina.jpg",
+  "local_imagen_alt": "Extintores portátiles, de CO2 y uno rodante en fila"
 }

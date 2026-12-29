@@ -6,24 +6,19 @@ import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Atendemos from '../components/nosotros/Atendemos.astro';
 import Hacemos from '../components/nosotros/Hacemos.astro';
+import Local from '../components/nosotros/Local.astro';
 import Marcas from '../components/nosotros/Marcas.astro';
 import Principios from '../components/nosotros/Principios.astro';
 import Quienes from '../components/nosotros/Quienes.astro';
 import Respaldo from '../components/nosotros/Respaldo.astro';
 import Trabajo from '../components/nosotros/Trabajo.astro';
 import TituloFuego from '../components/inicio/TituloFuego.astro';
-import { horasTexto } from '../lib/horario';
 import { jsonLd, localBusiness } from '../lib/seo';
-import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
+import { obtenerSitio } from '../lib/sitio';
 
 const d = (await getEntry('nosotros', 'nosotros'))!.data;
 const sitio = await obtenerSitio();
 const inicio = (await getEntry('inicio', 'inicio'))!.data;
-const tel = (t: string) => `tel:+51${t.replace(/\s/g, '')}`;
-
-const local = sitio.direcciones[0];
-const cid = local.maps_url?.match(/[?&]cid=(\d+)/)?.[1];
-const mapa = local.coordenadas && `https://www.google.com/maps?${cid ? `cid=${cid}` : `q=${encodeURIComponent(local.coordenadas)}&z=17`}&hl=es&output=embed`;
 
 const { '@context': contexto, ...negocio } = localBusiness(sitio, Astro.site!.href, d.imagen);
 const ld = jsonLd({ '@context': contexto, '@type': 'AboutPage', name: d.seo_titulo, url: new URL('/nosotros/', Astro.site).href, inLanguage: 'es-PE', mainEntity: negocio });
@@ -133,57 +128,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
       </section>
     )}
 
-    <section id="local" aria-labelledby="titulo-local" class:list={[contenedor, 'scroll-mt-24 py-12 lg:py-16']}>
-      <TituloFuego id="titulo-local" titulo={d.local_titulo} />
-      <div class="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-10">
-        <div>
-          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="map-pin" class="size-6 text-accion" />Dirección</h3>
-          <p class="mt-2 text-pretty">{local.direccion}</p>
-        </div>
-        <div>
-          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="clock" class="size-6 text-accion" />Horario</h3>
-          <dl class="mt-2">
-            {sitio.horario.map((h) => (
-              <div class="flex flex-wrap gap-x-2">
-                <dt class="text-tinta-suave">{h.dias}:</dt>
-                <dd class="cifras font-semibold">{horasTexto(h)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div>
-          <h3 class="tipo-tarjeta flex items-center gap-2.5 text-noche"><Icono name="phone" class="size-6 text-accion" />Teléfonos</h3>
-          <ul role="list" class="mt-1">
-            {sitio.telefonos.map((t) => (
-              <li><a href={tel(t)} class="cifras inline-flex min-h-11 items-center font-semibold text-marca underline decoration-2 underline-offset-4 hover:text-marca-oscuro"><span class="sr-only">Llamar al </span>{t}</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      {mapa && (
-        <div data-mapa={mapa} hidden class="mt-7 overflow-hidden rounded-lg bg-bruma">
-          <div class="flex flex-col items-center gap-4 px-5 py-6 text-center sm:flex-row sm:px-7 sm:text-left">
-            <Icono name="map-pin" class="size-9 shrink-0 text-accion" />
-            <p class="grow text-pretty">El mapa es de Google y se carga cuando usted lo abre.</p>
-            <button type="button" class={`${boton} shrink-0 cursor-pointer bg-noche text-white hover:bg-marca`}>Ver el mapa</button>
-          </div>
-        </div>
-      )}
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-noche hover:bg-noche hover:text-white`}>
-          <Icono name="whatsapp" class="size-5" />
-          WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
-        </a>
-        {local.maps_url && (
-          <a href={local.maps_url} target="_blank" rel="noopener" class={botonClaro}>
-            <Icono name="navigation" class="size-5" />
-            Cómo llegar<span class="sr-only"> en Google Maps (abre otra pestaña)</span>
-          </a>
-        )}
-        <a href="/contacto/" class={botonClaro}>Contacto</a>
-        <a href="/galeria/" class={botonClaro}>Ver la galería</a>
-      </div>
-    </section>
+    <Local titulo={d.local_titulo} imagen={d.local_imagen} imagenAlt={d.local_imagen_alt} {sitio} />
     <p data-copiado role="status" class="pointer-events-none fixed inset-x-4 bottom-20 z-40 mx-auto w-fit rounded-full bg-noche px-5 py-3 font-semibold text-white shadow-elevada empty:hidden"></p>
   </div>
 

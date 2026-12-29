@@ -814,6 +814,8 @@ collections:
               - { name: cargo, label: Cargo, widget: string }
               - { name: foto, label: Foto, widget: image, hint: "Vertical, con la cara completa" }
           - { name: local_titulo, label: "Local: título", widget: string }
+          - { name: local_imagen, label: "Local: foto de los productos", widget: image, required: false, hint: "Apaisada, con fondo blanco. La dirección, el horario y los teléfonos se cambian en Ajustes" }
+          - { name: local_imagen_alt, label: "Local: descripción de la foto", widget: string, required: false }
           - { name: seo_titulo, label: Título para Google, widget: string }
           - { name: seo_descripcion, label: Descripción para Google, widget: text }
       - name: cotizacion
