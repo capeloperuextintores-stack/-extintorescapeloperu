@@ -264,3 +264,36 @@ export function rotuloIncluye(md = ''): string {
   const rotulo = /(?:^|\n)(?:\*\*|#{2,4} )([^\n]*)$/.exec(antes)?.[1].replaceAll('*', '').replace(/[:.]$/, '').trim();
   return !rotulo || rotulo === 'Qué incluye' ? 'Incluye' : rotulo;
 }
+
+/** Parte el nombre en dos renglones: «Luces de emergencia» → «Luces» y «de emergencia». */
+export function partirNombre(nombre: string): [string, string] {
+  const m = /^(.+?)\s+((?:de |y |en )?\S+)$/.exec(nombre.trim());
+  return m ? [m[1], m[2]] : ['', nombre.trim()];
+}
+
+/** La descripción de un servicio en piezas: entrada, foto, datos con título («**Costo:** …») y párrafos sueltos. La primera lista sale aparte, con puntosIncluye. */
+export function partesServicio(md = '') {
+  const bloques = md.trim().split(/(?:\r?\n){2,}/).filter(Boolean);
+  const lista = bloques.findIndex((b) => /^[-*] /.test(b));
+  const conRotulo = lista > 0 && /^(?:\*\*[^*]+\*\*|#{2,4} .+)$/.test(bloques[lista - 1]);
+  const partes = {
+    intro: bloques.slice(0, Math.max(conRotulo ? lista - 1 : lista, 0)).join('\n\n'),
+    foto: undefined as { imagen: string; alt: string } | undefined,
+    datos: [] as { titulo: string; texto: string }[],
+    sueltos: [] as string[],
+  };
+  let abierto: { titulo: string; texto: string } | undefined;
+  for (const b of bloques.slice(lista + 1)) {
+    const foto = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(b);
+    const dato = /^(?:\*\*([^*]+)\*\*|#{2,4} (.+))\s*([\s\S]*)$/.exec(b);
+    if (foto && !partes.foto) partes.foto = { alt: foto[1], imagen: foto[2] };
+    else if (dato && (!dato[3] || /:$/.test(dato[1] ?? ''))) {
+      const texto = dato[3].replace(/^\p{Ll}/u, (l) => l.toUpperCase());
+      partes.datos.push((abierto = { titulo: (dato[1] ?? dato[2]).replace(/:$/, ''), texto }));
+      continue;
+    } else if (abierto && !abierto.texto) abierto.texto = b;
+    else partes.sueltos.push(b);
+    abierto = undefined;
+  }
+  return partes;
+}

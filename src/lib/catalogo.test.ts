@@ -15,6 +15,8 @@ import {
   tallas,
   ordenar,
   productosPortada,
+  partesServicio,
+  partirNombre,
   puntosIncluye,
   rotuloIncluye,
   relacionados,
@@ -227,4 +229,24 @@ test('familias: una elección equivocada en el panel no detiene la web', () => {
   const lista = [f('a'), f('b', 'a'), f('nieto', 'b'), f('huerfano', 'borrado'), f('solo', 'solo'), f('c1', 'c2'), f('c2', 'c1')];
   assert.deepEqual(modelosPorFamilia(lista).get('a')!.map((p) => p.id), ['b', 'nieto']);
   assert.deepEqual(sinModelos(lista).map((p) => p.id), ['a', 'huerfano', 'solo', 'c1', 'c2']);
+});
+
+test('partirNombre: el último nombre lleva su enlace', () => {
+  assert.deepEqual(partirNombre('Luces de emergencia'), ['Luces', 'de emergencia']);
+  assert.deepEqual(partirNombre('Mantenimiento y recarga'), ['Mantenimiento', 'y recarga']);
+  assert.deepEqual(partirNombre('Uso y manejo de extintores'), ['Uso y manejo', 'de extintores']);
+  assert.deepEqual(partirNombre('Recarga'), ['', 'Recarga']);
+});
+
+test('partesServicio: no pierde nada de la descripción', () => {
+  const r = partesServicio(json('servicios/recarga-de-extintores').descripcion);
+  assert.deepEqual(r.datos.map((d) => d.titulo), ['Frecuencia, según la NTP 350.043-1', 'Duración']);
+  assert.match(r.datos[0].texto, /^- Recarga:/);
+  assert.equal(r.datos[1].texto, 'De 30 min a 1 h por extintor.');
+  assert.ok(r.foto?.imagen);
+  assert.deepEqual(r.sueltos, []);
+  const g = partesServicio('Entrada.\n\n**Tipos**\n\n- Uno\n\n**Costo:** aparte.\n\nVea [algo](/x/).\n\n**Nota** en negrita.');
+  assert.deepEqual(g, { intro: 'Entrada.', foto: undefined, datos: [{ titulo: 'Costo', texto: 'Aparte.' }], sueltos: ['Vea [algo](/x/).', '**Nota** en negrita.'] });
+  assert.deepEqual(partesServicio('Solo un párrafo.').sueltos, ['Solo un párrafo.']);
+  assert.deepEqual(partesServicio(undefined), { intro: '', foto: undefined, datos: [], sueltos: [] });
 });

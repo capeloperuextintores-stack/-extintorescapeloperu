@@ -1,14 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
 import Base from '../../layouts/Base.astro';
-import MigasDePan from '../../components/MigasDePan.astro';
-import Foto from '../../components/Foto.astro';
+import Icono from '../../components/Icono.astro';
 import AgregarCotizacion from '../../components/AgregarCotizacion.astro';
-import TarjetaServicio from '../../components/TarjetaServicio.astro';
+import FilaServicios from '../../components/FilaServicios.astro';
+import FotosServicio from '../../components/FotosServicio.astro';
 import PasosFoto from '../../components/PasosFoto.astro';
 import SelectorVideos from '../../components/SelectorVideos.astro';
-import { relacionados } from '../../lib/catalogo';
+import VisorFotos from '../../components/VisorFotos.astro';
+import BarraPedido from '../../components/cotizacion/BarraPedido.astro';
+import PortadaPedido from '../../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../../components/inicio/TituloFuego.astro';
+import { partesServicio, partirNombre, puntosIncluye, relacionados, rotuloIncluye } from '../../lib/catalogo';
 import { aHtml } from '../../lib/markdown';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
@@ -27,8 +32,28 @@ interface Props {
 const { servicio, relacionados: otros } = Astro.props;
 const d = servicio.data;
 const sitio = await obtenerSitio();
-const html = d.descripcion ? await aHtml(d.descripcion) : '';
-const wa = enlaceWhatsApp(sitio.whatsapp, `Hola, tengo una consulta sobre el servicio: ${d.titulo}`);
+const escribir = (detalle = '') => enlaceWhatsApp(sitio.whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}.${detalle && `\n${d.pregunta} ${detalle}`}`);
+const corto = d.titulo_corto ?? d.titulo;
+const [inicio, acento] = partirNombre(corto);
+const partes = partesServicio(d.descripcion);
+const puntos = puntosIncluye(d.descripcion, Infinity).map((p) => {
+  const [, nombre, detalle] = /^([^:]+):\s*(.+)$/.exec(p) ?? [, p, ''];
+  return { nombre, detalle: detalle!.replace(/^\p{Ll}/u, (l) => l.toUpperCase()) };
+});
+const rotulo = rotuloIncluye(d.descripcion);
+// La foto de la portada ya se vio: va al final. Si es la única, no se repite.
+const fotos = d.fotos.length > 1 ? [...d.fotos.filter((f) => f.imagen !== d.imagen), ...d.fotos.filter((f) => f.imagen === d.imagen)] : [];
+const datos = await Promise.all([...(d.norma ? [{ titulo: 'Norma', texto: d.norma }] : []), ...partes.datos].map(async (x) => ({ titulo: x.titulo, html: await aHtml(x.texto) })));
+// Pasa por aHtml: sale con sus medidas y copias livianas.
+const foto = partes.foto && (await aHtml(`![${partes.foto.alt}](${partes.foto.imagen})`));
+const sueltos = partes.sueltos.length ? await aHtml(partes.sueltos.join('\n\n')) : '';
+const pasos: ComponentProps<typeof PortadaPedido>['pasos'] = [
+  { href: '#incluye', icono: 'clipboard-check', nombre: rotulo.split(' ')[0] },
+  d.videos.length ? { href: '#video', icono: 'play', nombre: 'Video' } : datos.length ? { href: '#datos', icono: 'file-text', nombre: 'Detalles' } : { href: '#otros', icono: 'wrench', nombre: 'Otros' },
+  { href: '#cotizar', icono: 'whatsapp', nombre: 'Cotizar' },
+];
+const ancho = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const boton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors duration-200';
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -41,74 +66,192 @@ const jsonld = {
 };
 ---
 
-<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen}>
-  <MigasDePan
-    items={[
-      { texto: 'Inicio', href: '/' },
-      { texto: 'Servicios', href: '/servicios/' },
-      { texto: d.titulo_corto ?? d.titulo, href: `/servicios/${servicio.id}/` },
-    ]}
-  />
-  <div class="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
-    <div class="lg:col-span-7">
-      <h1 class="tipo-titulo text-marca">{d.titulo}</h1>
-      <p class="tipo-entradilla mt-3">{d.resumen}</p>
-      {
-        d.videos.length > 0 ? (
-          <SelectorVideos videos={d.videos} />
-        ) : d.imagen && (
-          <Foto
-            sizes="(min-width: 1024px) 700px, 100vw"
-            src={d.imagen}
-            alt={d.imagen_alt ?? ''}
-            width="800"
-            height="600"
-            loading="eager"
-            fetchpriority="high"
-            class="mt-6 aspect-[4/3] w-full rounded-md object-cover"
-          />
-        )
-      }
-      {html && <div class="prosa mt-8" set:html={html} />}
-    </div>
-    <aside class="lg:col-span-5">
-      <div class="flex flex-col gap-5 rounded-md border border-linea bg-superficie p-5 shadow-suave lg:sticky lg:top-24">
-        {
-          d.norma && (
-            <dl class="grid grid-cols-[auto_1fr] border border-linea">
-              <dt class="border-r border-linea px-3 py-2 tipo-etiqueta text-marca">Norma</dt>
-              <dd class="cifras px-3 py-2">{d.norma}</dd>
-            </dl>
-          )
-        }
-        <AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="amplia" />
-        <p class="text-tinta-suave">
-          ¿Dudas? <a href={wa} class="font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Escríbanos por WhatsApp</a>
-        </p>
-      </div>
-    </aside>
-  </div>
-  {
-    d.pasos.length > 0 && (
-      <section class="mt-16">
-        <h2 class="tipo-seccion text-noche">{d.pasos_titulo ?? 'Paso a paso'}</h2>
-        <div class="mt-6">
-          <PasosFoto pasos={d.pasos} ancho />
-        </div>
-      </section>
-    )
-  }
-  {
-    otros.length > 0 && (
-      <section class="mt-16">
-        <h2 class="tipo-seccion text-noche">Otros servicios</h2>
-        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {otros.map((s) => (
-            <TarjetaServicio servicio={s} />
+<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+  <PortadaPedido
+    titulo={inicio}
+    {acento}
+    texto={d.resumen}
+    imagen={d.imagen}
+    imagenAlt={d.imagen_alt}
+    miga={[{ texto: 'Servicios', href: '/servicios/' }, { texto: corto, href: `/servicios/${servicio.id}/` }]}
+    rotulo="En esta página"
+    {pasos}
+    alta
+  >
+    <div class="cotizar"><AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" /></div>
+    <a href={escribir()} target="_blank" rel="noopener" class={`${boton} self-start border border-white/60 text-white hover:bg-white hover:text-noche`}>
+      <Icono name="whatsapp" class="size-5" />
+      Escribir<span class="sr-only"> por WhatsApp (abre otra pestaña)</span>
+    </a>
+  </PortadaPedido>
+
+  <section id="incluye" aria-labelledby="incluye-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
+    <div class={ancho}>
+      <TituloFuego id="incluye-titulo" titulo={puntos.length ? (rotulo === 'Incluye' ? 'Qué incluye' : rotulo) : 'El servicio'} />
+      {partes.intro && <div class="prosa mx-auto mt-3 text-center text-lg text-pretty text-tinta-suave" set:html={await aHtml(partes.intro)} />}
+      <div class:list={['mt-6 lg:mt-9', fotos.length > 0 && 'grid items-center gap-8 lg:grid-cols-2 lg:gap-12']}>
+        {fotos.length > 0 && <FotosServicio {fotos} titulo={d.titulo} />}
+        <ul role="list" class:list={['puntos', !fotos.length && 'puntos-solos', puntos.length > 5 && 'puntos-muchos']}>
+          {puntos.map((p) => (
+            <li class="flex gap-3 py-3 lg:gap-4">
+              <Icono name="check" class="mt-0.5 size-6 shrink-0 text-accion" />
+              <div>
+                <span class="punto">{p.nombre}</span>
+                {p.detalle && <p class="mt-1 text-tinta-suave">{p.detalle}</p>}
+              </div>
+            </li>
           ))}
-        </div>
-      </section>
-    )
-  }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {d.videos.length > 0 && (
+    <section id="video" aria-labelledby="video-titulo" class="scroll-mt-16 py-10 lg:py-14">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <TituloFuego id="video-titulo" titulo={d.videos.length > 1 ? 'Véalo en videos' : 'Véalo en video'} />
+        <SelectorVideos videos={d.videos} />
+      </div>
+    </section>
+  )}
+
+  {d.pasos.length > 0 && (
+    <section aria-labelledby="pasos-titulo" class="bg-superficie py-10 lg:py-14">
+      <div class={ancho}>
+        <TituloFuego id="pasos-titulo" titulo={d.pasos_titulo ?? 'Paso a paso'} />
+        <div class="mt-6 lg:mt-9"><PasosFoto pasos={d.pasos} ancho /></div>
+      </div>
+    </section>
+  )}
+
+  {datos.length > 0 && (
+    <section id="datos" aria-labelledby="datos-titulo" class="scroll-mt-16 py-10 lg:py-14">
+      <div class={ancho}>
+        <TituloFuego id="datos-titulo" titulo="Lo que debe saber" />
+        {foto && <div class="foto-datos mt-6 lg:mt-9" set:html={foto} />}
+        <dl class="mx-auto mt-4 max-w-4xl divide-y divide-linea lg:mt-6">
+          {datos.map((x) => (
+            <div class="grid gap-x-10 gap-y-2 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+              <dt class="dato">{x.titulo}</dt>
+              <dd class="prosa text-lg" set:html={x.html} />
+            </div>
+          ))}
+        </dl>
+        {sueltos && <div class="prosa mx-auto mt-4 text-center text-lg text-pretty" set:html={sueltos} />}
+      </div>
+    </section>
+  )}
+
+  <section id="cotizar" aria-labelledby="cotizar-titulo" class="sobre-marca scroll-mt-16 bg-marca px-4 py-10 text-center text-white lg:py-12">
+    <TituloFuego oscuro id="cotizar-titulo" titulo="Pida su cotización" />
+    {!datos.length && sueltos && <div class="prosa claro mx-auto mt-3 text-lg text-pretty text-white/90" set:html={sueltos} />}
+    {d.pregunta && d.pregunta_opciones.length > 0 ? (
+      <>
+        <p class="mt-5 text-xl font-semibold">{d.pregunta}</p>
+        <p class="mt-1 text-white/85">Toque una opción para escribirnos por WhatsApp.</p>
+        <ul role="list" class="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2.5">
+          {d.pregunta_opciones.map((o) => (
+            <li>
+              <a href={escribir(o)} target="_blank" rel="noopener" class={`${boton} opcion bg-white text-noche hover:bg-noche hover:text-white`}>
+                <Icono name="whatsapp" class="size-5" />
+                {o}<span class="sr-only"> (abre otra pestaña)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <>
+        <p class="mt-3 text-lg text-white/90">Cuéntenos qué necesita y le respondemos por WhatsApp.</p>
+        <a href={escribir()} target="_blank" rel="noopener" class={`${boton} opcion mt-5 bg-white text-noche hover:bg-noche hover:text-white`}>
+          <Icono name="whatsapp" class="size-5" />
+          Escribir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+        </a>
+      </>
+    )}
+  </section>
+
+  {otros.length > 0 && (
+    <section id="otros" aria-labelledby="otros-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
+      <div class={ancho}>
+        <TituloFuego id="otros-titulo" titulo="Otros servicios" />
+        <FilaServicios servicios={otros} />
+      </div>
+    </section>
+  )}
+
+  <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
+  {fotos.length > 0 && <VisorFotos />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />
 </Base>
+
+<script>
+  import { barraDePedido } from '../../scripts/barra-pedido.ts';
+  barraDePedido();
+</script>
+
+<style>
+  /* La barra de abajo ya lo muestra: el aviso queda para los lectores de pantalla. */
+  .cotizar :global([data-cotizar-aviso]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .punto,
+  .dato {
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .puntos > li + li {
+    border-top: 1px solid var(--color-linea);
+  }
+  .puntos-muchos .punto {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  }
+  .puntos-muchos > li {
+    padding-block: 0.5rem;
+  }
+  .puntos-solos {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+  .foto-datos :global(img) {
+    width: auto;
+    max-height: 26rem;
+    margin-inline: auto;
+    border-radius: 1rem;
+  }
+  .claro :global(a) {
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opcion {
+      transition: background-color 0.2s, color 0.2s, translate 0.3s var(--ease-salida);
+    }
+    .opcion:hover {
+      translate: 0 -0.25rem;
+    }
+    @supports (animation-timeline: view()) {
+      /* Los vistos se dibujan al bajar. En variable: el compactador uniría animation y animation-timeline. */
+      .puntos :global(svg) {
+        --sv-ver: view();
+        animation: sv-marcar linear both;
+        animation-timeline: var(--sv-ver);
+        animation-range: entry 40% cover 22%;
+      }
+    }
+  }
+  @keyframes sv-marcar {
+    from {
+      scale: 0.3;
+      rotate: -60deg;
+    }
+  }
+</style>

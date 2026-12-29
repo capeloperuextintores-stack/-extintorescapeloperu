@@ -1,0 +1,50 @@
+---
+// Tarjetas grandes de servicios: rejilla en computadora y, en celular, una fila que se desliza con el dedo.
+import type { CollectionEntry } from 'astro:content';
+import FichaServicio from './FichaServicio.astro';
+import '../styles/fichas.css';
+
+interface Props {
+  servicios: CollectionEntry<'servicios'>[];
+}
+const { servicios } = Astro.props;
+---
+
+<div class="fila-servicios rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:1.5rem] xl:[--columnas:3]">
+  {servicios.map((s, n) => <div id={s.id} class="servicio-caja ficha-caja grid" style={`--n:${n}`}><FichaServicio servicio={s} /></div>)}
+</div>
+
+<style>
+  @media (width < 48rem) {
+    .fila-servicios {
+      position: relative;
+      margin-inline: -1rem;
+      padding: 0.25rem 1rem 1rem;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1rem;
+      scrollbar-width: none;
+    }
+    .fila-servicios > .servicio-caja {
+      width: 86%;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
+  .servicio-caja {
+    scroll-margin-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Al llegar desde la franja de la portada, la tarjeta se señala sola. */
+    .servicio-caja:target {
+      animation: ser-senala 0.7s var(--ease-salida) 0.35s;
+    }
+  }
+  @keyframes ser-senala {
+    40% {
+      scale: 1.04;
+    }
+  }
+</style>

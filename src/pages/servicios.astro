@@ -3,7 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import type { ComponentProps } from 'astro/types';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import FichaServicio from '../components/FichaServicio.astro';
+import FilaServicios from '../components/FilaServicios.astro';
 import Situaciones from '../components/blog/Situaciones.astro';
 import BarraPedido from '../components/cotizacion/BarraPedido.astro';
 import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
@@ -65,10 +65,7 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
   <section id="servicios" aria-labelledby="servicios-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <TituloFuego id="servicios-titulo" titulo={d.lista_titulo} subtitulo={d.lista_texto} />
-      {/* En celular, una fila que se desliza con el dedo. */}
-      <div class="fila-servicios rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:1.5rem] xl:[--columnas:3]">
-        {servicios.map((s, n) => <div id={s.id} class="servicio-caja ficha-caja grid" style={`--n:${n}`}><FichaServicio servicio={s} /></div>)}
-      </div>
+      <FilaServicios {servicios} />
     </div>
   </section>
 
@@ -88,38 +85,3 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
   import { barraDePedido } from '../scripts/barra-pedido.ts';
   barraDePedido();
 </script>
-
-<style>
-  @media (width < 48rem) {
-    .fila-servicios {
-      position: relative;
-      margin-inline: -1rem;
-      padding: 0.25rem 1rem 1rem;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 1rem;
-      scrollbar-width: none;
-    }
-    .fila-servicios > .servicio-caja {
-      width: 86%;
-      flex-shrink: 0;
-      scroll-snap-align: start;
-    }
-  }
-  .servicio-caja {
-    scroll-margin-top: 6rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    /* Al llegar desde la franja de la portada, la tarjeta se señala sola. */
-    .servicio-caja:target {
-      animation: ser-senala 0.7s var(--ease-salida) 0.35s;
-    }
-  }
-  @keyframes ser-senala {
-    40% {
-      scale: 1.04;
-    }
-  }
-</style>

@@ -1,0 +1,153 @@
+---
+// Fotos de un servicio: una grande que cambia sola cada 5 s, sus botones y la pausa. Al tocarla se amplía en VisorFotos.
+// Sin JavaScript salen todas, una debajo de otra.
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+
+interface Props {
+  fotos: { imagen: string; rotulo: string; alt: string }[];
+  titulo: string;
+}
+const { fotos, titulo } = Astro.props;
+/** Nombre de la foto en la dirección: #foto-capacitacion-teoria */
+const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$/, '');
+const varias = fotos.length > 1;
+---
+
+<div data-fotos-servicio>
+  <div data-album class="pantalla">
+    {fotos.map((f, i) => (
+      <div role={varias ? 'tabpanel' : undefined} id={`toma-${i + 1}`} aria-labelledby={varias ? `toma-boton-${i + 1}` : undefined} data-activo={i === 0 ? '' : undefined} class="panel">
+        <a href={f.imagen} data-foto={nombre(f.imagen)} data-pie={f.rotulo} class="group relative block aspect-[4/3] overflow-clip rounded-2xl border border-linea bg-superficie focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-marca">
+          <Foto src={f.imagen} alt={f.alt} width="1200" height="900" sizes="(width >= 80rem) 620px, (width >= 64rem) 50vw, 100vw" loading="lazy" class="foto size-full object-cover" />
+          <span class="lupa absolute top-3 right-3 grid size-12 place-items-center rounded-full bg-noche text-white transition-colors duration-200 group-hover:bg-accion"><Icono name="zoom" class="size-6" /></span>
+          <span class="sr-only"> (ampliar)</span>
+        </a>
+      </div>
+    ))}
+  </div>
+  {varias && (
+    <div class="con-js mt-4 flex items-center gap-2">
+      <div role="tablist" aria-label={`Fotos: ${titulo}`} class="flex min-w-0 flex-1 flex-wrap gap-2">
+        {fotos.map((f, i) => (
+          <button type="button" role="tab" id={`toma-boton-${i + 1}`} aria-controls={`toma-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="toma-boton relative min-h-11 cursor-pointer overflow-clip rounded-full border border-borde-campo bg-superficie px-3 font-semibold transition-colors duration-200 hover:border-marca aria-selected:border-noche aria-selected:bg-noche aria-selected:text-white sm:px-4">
+            {f.rotulo}
+            <span class="barra" aria-hidden="true"><span class="avance"></span></span>
+          </button>
+        ))}
+      </div>
+      <button type="button" data-pausa class="pausa grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-borde-campo transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+        <Icono name="pause" class="de-pausa size-4" />
+        <Icono name="play" class="de-seguir size-4" />
+        <span data-pausa-texto class="sr-only">Pausar</span>
+      </button>
+    </div>
+  )}
+</div>
+
+<style>
+  .pantalla {
+    display: grid;
+  }
+  /* Las que no se ven no se descargan todavía. */
+  .panel {
+    display: none;
+    grid-area: 1 / 1;
+  }
+  .panel:is([data-activo], [data-sale]) {
+    display: block;
+  }
+  .panel[data-activo] {
+    z-index: 1;
+  }
+  .barra {
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+  }
+  .avance {
+    display: none;
+    height: 100%;
+    background: var(--color-llama);
+    transform-origin: left;
+  }
+  [aria-selected='true'] .avance {
+    display: block;
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-fotos-servicio]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [aria-selected='true'] .avance {
+      animation: sf-llenar 5s linear;
+    }
+    [data-fotos-servicio]:is([data-detenido], :not([data-corre]), :has(.pantalla:hover), :has(:focus-visible)) .avance,
+    :global(html:has(.visor[open])) .avance {
+      animation-play-state: paused;
+    }
+    [data-movido] .panel[data-activo] > a {
+      animation: sf-cortar 0.9s var(--ease-salida);
+    }
+    .panel[data-activo] .foto {
+      animation: sf-acercar 6s var(--ease-salida) both;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa,
+    .barra {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .con-js,
+    .lupa {
+      display: none;
+    }
+    .pantalla {
+      gap: 1rem;
+    }
+    .panel {
+      display: block;
+      grid-area: auto;
+    }
+  }
+  @keyframes sf-llenar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes sf-cortar {
+    from {
+      clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes sf-acercar {
+    from {
+      scale: 1.1;
+    }
+  }
+</style>
+
+<script>
+  import { iniciarParadas } from '../scripts/paradas';
+  const raiz = document.querySelector<HTMLElement>('[data-fotos-servicio]:has([role="tab"])');
+  if (raiz) {
+    const paneles = [...raiz.querySelectorAll<HTMLElement>('.panel')];
+    const botones = [...raiz.querySelectorAll<HTMLElement>('[role="tab"]')];
+    // La siguiente se descarga antes de que le toque.
+    const adelantar = (n: number) => (paneles[(n + 1) % paneles.length].querySelector('img')!.loading = 'eager');
+    raiz.addEventListener('parada', (e) => adelantar((e as CustomEvent<number>).detail));
+    iniciarParadas(raiz);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      adelantar(0);
+      o.disconnect();
+    }).observe(raiz);
+    // El visor avisa qué foto se vio: queda esa.
+    raiz.addEventListener('vista', (e) => botones[paneles.findIndex((p) => p.contains(e.target as Node))]?.click());
+  }
+</script>
