@@ -1,0 +1,262 @@
+---
+// Fotos de capacitaciones: una foto grande que cambia sola y, al costado, los álbumes con sus miniaturas.
+// Tocar la foto grande la abre en VisorFotos. Sin JavaScript salen todas en cuadrícula.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  albumes: CollectionEntry<'galeria'>[];
+}
+const { titulo, albumes } = Astro.props;
+/** Nombre de la foto en la dirección: #foto-capacitacion-teoria */
+const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$/, '');
+let n = 0;
+const grupos = albumes.map(({ id, data }) => ({
+  id,
+  corto: data.titulo_corto ?? data.titulo,
+  descripcion: data.descripcion,
+  primera: n,
+  fotos: data.fotos.map((f) => ({ ...f, n: n++ })),
+}));
+const total = n;
+---
+
+<section id="fotos" aria-labelledby="titulo-fotos" class="sobre-marca scroll-mt-16 bg-noche py-12 text-white lg:py-16">
+  <div class="mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-fotos" {titulo} oscuro />
+    <div data-escena-fotos class="escena mt-6 lg:mt-9 lg:grid lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)] lg:gap-x-8">
+      <div data-album class="pantalla relative">
+        {grupos.flatMap((g) => g.fotos.map((f) => (
+          <div role="tabpanel" id={`foto-panel-${f.n + 1}`} aria-labelledby={`foto-boton-${f.n + 1}`} data-activo={f.n === 0 ? '' : undefined} class="panel">
+            <a href={f.imagen} data-foto={nombre(f.imagen)} data-pie={f.pie} class="group relative block aspect-video overflow-clip rounded-2xl bg-noche focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-llama">
+              <Foto src={f.imagen} alt={f.alt} width="1280" height="720" sizes="(width >= 88rem) 920px, (width >= 64rem) 66vw, 100vw" loading="lazy" class="foto absolute inset-0 size-full object-cover" />
+              <span class="lupa absolute top-3 right-3 grid size-12 place-items-center rounded-full bg-noche/85 text-white transition-colors duration-200 group-hover:bg-accion lg:top-5 lg:right-5"><Icono name="zoom" class="size-6" /></span>
+              <span class="sr-only"> (ampliar)</span>
+            </a>
+            <p class="pie flex items-end justify-between gap-6 pt-3 lg:pt-4" aria-hidden="true">
+              <span class="rotulo">{f.pie ?? g.corto}</span>
+              <span class="cifras shrink-0 text-lg lg:text-xl">{f.n + 1} de {total}</span>
+            </p>
+          </div>
+        )))}
+      </div>
+
+      <div class="con-js mt-4 flex flex-col lg:mt-0">
+        {grupos.map((g, i) => (
+          <div data-grupo class="grupo border-b border-white/20">
+            <h3>
+              <button type="button" data-siguiente={g.primera} aria-expanded={i === 0 ? 'true' : 'false'} class="nombre flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-2 text-left">
+                {g.corto}
+                <span class="cifras text-lg font-semibold [font-stretch:100%]">{g.fotos.length}<span class="sr-only"> fotos</span></span>
+              </button>
+            </h3>
+            <div class="abierto pb-4">
+              {g.descripcion && <p class="text-pretty text-white/85">{g.descripcion}</p>}
+              <div role="tablist" aria-label={g.corto} class="minis mt-3 grid grid-cols-3 content-start gap-2">
+                {g.fotos.map((f) => (
+                  <button type="button" role="tab" id={`foto-boton-${f.n + 1}`} aria-controls={`foto-panel-${f.n + 1}`} aria-selected={f.n === 0 ? 'true' : 'false'} tabindex={f.n === 0 ? 0 : -1} aria-label={f.pie ?? f.alt} class="mini relative block aspect-video min-h-11 cursor-pointer overflow-clip rounded-md">
+                    <Foto src={f.imagen} alt="" width="320" height="180" sizes="140px" loading="lazy" class="size-full object-cover" />
+                    <span class="barra" aria-hidden="true"><span class="avance"></span></span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+        <button type="button" data-pausa class="pausa mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 self-center rounded-full border border-white/60 px-5 font-semibold transition-colors duration-200 hover:bg-white hover:text-noche lg:self-start">
+          <Icono name="pause" class="de-pausa size-4" />
+          <Icono name="play" class="de-seguir size-4" />
+          <span data-pausa-texto>Pausar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pantalla {
+    display: grid;
+    align-content: start;
+  }
+  /* Las que no se ven no se descargan todavía. */
+  .panel {
+    display: none;
+    grid-area: 1 / 1;
+  }
+  .panel:is([data-activo], [data-sale]) {
+    display: block;
+  }
+  .panel[data-activo] {
+    z-index: 1;
+  }
+  .panel[data-sale] .pie {
+    visibility: hidden;
+  }
+  .rotulo {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.98;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .nombre {
+    color: rgb(255 255 255 / 0.65);
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nombre:hover,
+  .grupo:has([aria-selected='true']) .nombre {
+    color: #fff;
+  }
+  .grupo:has([aria-selected='true']) .nombre > span {
+    color: var(--color-llama);
+  }
+  .grupo:not(:has([aria-selected='true'])) .abierto {
+    display: none;
+  }
+  /* Uno o dos renglones, tres o seis miniaturas: la altura no cambia y la página no salta. */
+  @media (width < 64rem) {
+    .rotulo {
+      min-height: 1.96em;
+    }
+    .minis {
+      aspect-ratio: 8 / 3;
+    }
+  }
+  .mini {
+    outline-offset: 2px;
+  }
+  .mini[aria-selected='true'] {
+    outline: 3px solid var(--color-llama);
+  }
+  .mini:not([aria-selected='true'], :hover) :global(img) {
+    opacity: 0.6;
+  }
+  .barra {
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+  }
+  .avance {
+    display: none;
+    height: 100%;
+    background: var(--color-llama);
+    transform-origin: left;
+  }
+  .mini[aria-selected='true'] .avance {
+    display: block;
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-escena-fotos]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mini :global(img) {
+      transition: opacity 0.3s, scale 0.5s var(--ease-salida);
+    }
+    .mini:hover :global(img) {
+      scale: 1.1;
+    }
+    .mini[aria-selected='true'] .avance {
+      animation: llenar 5s linear;
+    }
+    [data-escena-fotos]:is([data-detenido], :not([data-corre]), :has(.pantalla:hover), :has(:focus-visible)) .avance,
+    :global(html:has(.visor[open])) .avance {
+      animation-play-state: paused;
+    }
+    /* La foto nueva entra en diagonal y se acerca despacio. */
+    [data-movido] .panel[data-activo] > a {
+      animation: cortar 0.9s var(--ease-salida);
+    }
+    .panel[data-activo] .foto {
+      animation: acercar 6s var(--ease-salida) both;
+    }
+    [data-movido] .panel[data-activo] .rotulo {
+      animation: subir 0.6s 0.15s var(--ease-salida) backwards;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa,
+    .barra {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .con-js,
+    .lupa {
+      display: none;
+    }
+    .escena {
+      display: block;
+    }
+    .pantalla {
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+      gap: 1.5rem;
+    }
+    .panel {
+      display: block;
+      grid-area: auto;
+    }
+    .rotulo {
+      font-size: 1.5rem;
+    }
+  }
+  @keyframes llenar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes cortar {
+    from {
+      clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes acercar {
+    from {
+      scale: 1.1;
+    }
+  }
+  @keyframes subir {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  import { iniciarParadas } from '../../scripts/paradas';
+  const raiz = document.querySelector<HTMLElement>('[data-escena-fotos]');
+  if (raiz) {
+    const fotos = [...raiz.querySelectorAll<HTMLElement>('.panel')];
+    const minis = [...raiz.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const grupos = [...raiz.querySelectorAll('[data-grupo]')];
+    // La siguiente se descarga antes de que le toque.
+    const adelantar = (n: number) => (fotos[(n + 1) % fotos.length].querySelector('img')!.loading = 'eager');
+    raiz.addEventListener('parada', (e) => {
+      const n = (e as CustomEvent<number>).detail;
+      adelantar(n);
+      for (const g of grupos) g.querySelector('[data-siguiente]')!.setAttribute('aria-expanded', String(g.contains(minis[n])));
+    });
+    iniciarParadas(raiz);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      adelantar(0);
+      o.disconnect();
+    }).observe(raiz);
+    // El visor avisa qué foto se vio: la escena se queda en ella.
+    raiz.addEventListener('vista', (e) => minis[fotos.findIndex((f) => f.contains(e.target as Node))]?.click());
+  }
+</script>

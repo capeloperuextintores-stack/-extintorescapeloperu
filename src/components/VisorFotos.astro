@@ -195,6 +195,8 @@ const boton =
   };
 
   const albumes = [...document.querySelectorAll('[data-album]')].map((album) => [...album.querySelectorAll('a')]);
+  /** Una escena que muestra las fotos de a una (EscenaFotos) pasa a esta. */
+  const avisar = (a: HTMLElement) => a.dispatchEvent(new Event('vista', { bubbles: true }));
   /** Abre la foto que pide la dirección. */
   const abrirPedida = (nueva: boolean) => {
     for (const enlaces of albumes) {
@@ -202,6 +204,7 @@ const boton =
       if (n < 0) continue;
       // Enlace compartido: la página queda detrás del visor.
       if (nueva) history.replaceState(null, '', location.pathname + location.search);
+      avisar(enlaces[n]);
       enlaces[n].scrollIntoView({ block: 'center' });
       return abrir(enlaces, n, nueva);
     }
@@ -243,6 +246,7 @@ const boton =
     const a = fotos[actual];
     if (!a) return;
     a.closest('[data-plegado]')?.removeAttribute('data-plegado');
+    avisar(a);
     a.focus();
   });
   addEventListener('popstate', () => {

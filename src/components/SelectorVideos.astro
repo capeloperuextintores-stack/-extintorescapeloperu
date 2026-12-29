@@ -22,7 +22,7 @@ const compartir = (titulo: string) => `https://wa.me/?text=${encodeURIComponent(
 const foco = 'cursor-pointer rounded-md border font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca';
 ---
 
-<div data-videos class:list={['mt-6', lista && varios && 'gap-x-8 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start']}>
+<div data-videos class:list={['mt-6', lista && 'videos-lista']}>
   {
     varios && (
       <div
@@ -32,7 +32,7 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
         class:list={[
           'hidden gap-2',
           lista
-            ? '-mx-1 snap-x overflow-x-auto p-1 data-listo:flex lg:max-h-[36rem] lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto'
+            ? '-mx-1 snap-x overflow-x-auto p-1 [justify-content:safe_center] data-listo:flex lg:gap-4'
             : 'grid-cols-2 data-listo:grid sm:flex-wrap sm:data-listo:flex',
         ]}
       >
@@ -41,13 +41,13 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
             <button
               type="button"
               aria-pressed={i === 0 ? 'true' : 'false'}
-              class:list={[foco, 'group w-44 shrink-0 snap-start border-linea bg-superficie p-2 text-left text-tinta hover:border-marca aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white lg:flex lg:w-full lg:items-center lg:gap-3']}
+              class:list={[foco, 'group w-44 shrink-0 snap-start rounded-xl! border-linea bg-superficie p-2 text-left text-tinta hover:border-marca aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white lg:flex lg:w-auto lg:min-w-72 lg:flex-1 lg:items-center lg:gap-4']}
             >
-              <span class="relative block aspect-video overflow-hidden rounded-sm bg-noche lg:w-32 lg:shrink-0">
+              <span class="relative block aspect-video overflow-hidden rounded-md bg-noche lg:w-36 lg:shrink-0">
                 <Foto src={v.portada} alt="" width="320" height="180" sizes="176px" class="size-full object-cover" />
                 {duraciones[i] && <span class="cifras absolute right-1 bottom-1 rounded-sm bg-noche px-1.5 text-base leading-6 text-white">{duraciones[i]}</span>}
               </span>
-              <span class="mt-2 block leading-snug lg:mt-0">{v.titulo}</span>
+              <span class="mt-2 block text-xl leading-tight font-extrabold [font-stretch:72%] lg:mt-0 lg:text-2xl">{v.titulo}</span>
             </button>
           ) : (
             <button
@@ -62,21 +62,21 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
       </div>
     )
   }
-  <div class:list={['min-w-0', lista && varios && 'max-lg:mt-4']}>
+  <div class:list={['min-w-0', lista && varios && 'mt-4 lg:mt-6']}>
     {
       videos.map((v, i) => (
         <div data-panel id={id(v.titulo)} class="scroll-mt-24 not-first:mt-10 data-listo:mt-0">
-          {lista && <h3 class="tipo-tarjeta">{v.titulo}</h3>}
+          {lista && <h3 class:list={[varios ? 'sr-only' : 'tipo-tarjeta']}>{v.titulo}</h3>}
           <VideoPasos titulo={v.titulo} video={v.video} portada={v.portada} movil={v.movil} portadaMovil={v.portada_movil} texto={v.texto} pasos={v.pasos} transcripcion={v.transcripcion} primero={i === 0 && !lista} />
-          <div class="mt-4 flex flex-wrap gap-3 empty:hidden">
+          <div class:list={['mt-5 flex flex-wrap gap-3 empty:hidden', lista && 'justify-center']}>
           {v.enlace && (
-            <a href={v.enlace.href} class="inline-flex min-h-11 items-center gap-2 rounded-md bg-accion px-5 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
+            <a href={v.enlace.href} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
               {v.enlace.texto}
               <Icono name="arrow-right" class="size-5" />
             </a>
           )}
           {lista && (
-            <a href={compartir(v.titulo)} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
+            <a href={compartir(v.titulo)} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">
               <Icono name="whatsapp" class="size-5" />
               Compartir<span class="sr-only"> este video por WhatsApp (abre otra pestaña)</span>
             </a>
@@ -126,3 +126,22 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
     </script>
   )}
 </div>
+
+<style>
+  /* En la Galería los pasos van al costado del video. */
+  @media (width >= 64rem) {
+    .videos-lista :global([data-video-pasos]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 0;
+    }
+    .videos-lista :global([data-video-pasos] ol) {
+      grid-template-columns: 1fr;
+    }
+    .videos-lista :global([data-video-pasos] figcaption > p:first-child) {
+      margin-top: 0;
+    }
+  }
+</style>

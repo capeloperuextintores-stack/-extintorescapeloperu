@@ -1,4 +1,4 @@
-// Pestañas de Nosotros y del Blog que avanzan solas: al llenarse el indicador `.avance` pasan a la siguiente.
+// Pestañas de Nosotros, el Blog y la Galería que avanzan solas: al llenarse el indicador `.avance` pasan a la siguiente.
 // El CSS de cada sección pone la duración y decide cuándo se detiene.
 export function iniciarParadas(raiz: HTMLElement) {
   const paradas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -19,6 +19,7 @@ export function iniciarParadas(raiz: HTMLElement) {
       d.toggleAttribute('data-activo', i === n);
     });
     actual = n;
+    raiz.dispatchEvent(new CustomEvent('parada', { detail: n }));
     // El botón «Siguiente» desaparece al pulsarlo: el foco pasa a la parada para no perderse.
     if (enfocar) paradas[n].focus({ preventScroll: true });
   };

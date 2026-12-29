@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Icono from '../components/Icono.astro';
 import SelectorVideos from '../components/SelectorVideos.astro';
-import AlbumFotos from '../components/AlbumFotos.astro';
+import EscenaFotos from '../components/galeria/EscenaFotos.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
 import Plegado from '../components/Plegado.astro';
 import VisorFotos from '../components/VisorFotos.astro';
 import VideoYouTube from '../components/VideoYouTube.astro';
@@ -64,8 +65,6 @@ const redes = Object.entries({
   TikTok: sitio.redes.tiktok,
 }).filter((r): r is [string, string] => !!r[1]);
 const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
-const enlace =
-  'inline-flex min-h-11 items-center gap-2 rounded-md border border-marca px-4 font-semibold text-marca transition-colors duration-200 hover:bg-marca hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca';
 ---
 
 <Base titulo={d.seo_titulo} descripcion={d.seo_descripcion} imagen={d.seo_imagen} completo>
@@ -79,10 +78,19 @@ const enlace =
   >
     {
       secciones.length > 0 ? (
+        <>
         <a href={cotizar} class="inline-flex min-h-12 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">
           <Icono name="cart" class="size-5" />
           {d.cierre_boton}
         </a>
+        {secciones.length > 1 && secciones.map((s) => (
+          <a href={`#${s.id}`} class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-5 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche">
+            <Icono name={s.icono} class="size-5" />
+            {s.texto}
+            <span class="cifras font-medium">{s.total}</span>
+          </a>
+        ))}
+        </>
       ) : (
         redes.map(([nombre, href]) => (
           <a href={href} rel="noopener" class="inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 font-semibold text-white hover:bg-white hover:text-noche">{nombre}</a>
@@ -91,97 +99,23 @@ const enlace =
     }
   </PortadaFoto>
 
-  <div class:list={[contenedor, 'pt-8 pb-16']}>
-  {
-    secciones.length > 1 && (
-      <nav aria-label="Secciones de la galería">
-        <ul class="flex flex-wrap gap-2">
-          {secciones.map((s) => (
-            <li>
-              <a href={`#${s.id}`} class={enlace}>
-                <Icono name={s.icono} class="size-5" />
-                {s.texto}
-                <span class="cifras font-medium">{s.total}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
-
   {
     propios.length > 0 && (
-      <section id="videos" aria-labelledby="titulo-videos" class="mt-10 scroll-mt-24">
-        <h2 id="titulo-videos" class="tipo-seccion text-noche">{d.videos_titulo}</h2>
+      <section id="videos" aria-labelledby="titulo-videos" class:list={[contenedor, 'scroll-mt-16 py-12 lg:py-16']}>
+        <TituloFuego id="titulo-videos" titulo={d.videos_titulo} />
         <SelectorVideos videos={propios} lista />
       </section>
     )
   }
 
-  {
-    conFotos.length > 0 && (
-      <section id="fotos" aria-labelledby="titulo-fotos" class="mt-16 scroll-mt-24 lg:mt-20">
-        <h2 id="titulo-fotos" class="tipo-seccion text-noche">{d.fotos_titulo}</h2>
-        {conFotos.length > 1 && (
-          <div role="group" aria-label="Filtrar las fotos" data-filtrar class="mt-4 hidden flex-wrap gap-2 data-listo:flex">
-            {[{ id: '', texto: 'Todas', n: total }, ...conFotos.map((a) => ({ id: a.id, texto: a.data.titulo_corto ?? a.data.titulo, n: a.data.fotos.length }))].map((f) => (
-              <button
-                type="button"
-                data-album-id={f.id}
-                aria-pressed={f.id ? 'false' : 'true'}
-                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-borde-campo bg-superficie px-4 font-semibold text-tinta transition-colors duration-200 hover:border-noche focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca aria-pressed:border-noche aria-pressed:bg-noche aria-pressed:text-white"
-              >
-                {f.texto}
-                <span class="cifras font-medium">{f.n}</span>
-              </button>
-            ))}
-          </div>
-        )}
-        <div class="mt-8 grid grid-cols-1 gap-12">
-          {conFotos.map((a) => (
-            <div id={`album-${a.id}`} class="scroll-mt-24">
-              <h3 class="tipo-tarjeta">{a.data.titulo}</h3>
-              {a.data.descripcion && <p class="medida mt-1 text-tinta-suave">{a.data.descripcion}</p>}
-              <AlbumFotos fotos={a.data.fotos} />
-            </div>
-          ))}
-        </div>
-        {conFotos.length > 1 && (
-          <script is:inline>
-            {
-              const seccion = document.currentScript.parentElement;
-              const grupo = seccion.querySelector('[data-filtrar]');
-              grupo.toggleAttribute('data-listo', true);
-              grupo.addEventListener('click', (e) => {
-                const elegido = e.target.closest('button');
-                if (!elegido) return;
-                for (const b of grupo.children) b.setAttribute('aria-pressed', b === elegido);
-                const id = elegido.dataset.albumId;
-                for (const a of seccion.querySelectorAll('[id^="album-"]')) a.hidden = !!id && a.id !== `album-${id}`;
-              });
-            }
-          </script>
-        )}
-      </section>
-    )
-  }
+  {conFotos.length > 0 && <EscenaFotos titulo={d.fotos_titulo} albumes={conFotos} />}
 
   {
     youtube.length > 0 && (
-      <section id="youtube" aria-labelledby="titulo-youtube" class="mt-16 scroll-mt-24 lg:mt-20">
-        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <h2 id="titulo-youtube" class="tipo-seccion text-noche">{d.youtube_titulo}</h2>
-          {canal && (
-            <a href={canal} rel="noopener" class={enlace}>
-              <Icono name="youtube" class="size-5" />
-              Ver el canal
-            </a>
-          )}
-        </div>
-        {albumes.filter((a) => a.data.videos.length > 0 && a.data.descripcion).map((a) => <p class="medida mt-1 text-tinta-suave">{a.data.descripcion}</p>)}
+      <section id="youtube" aria-labelledby="titulo-youtube" class:list={[contenedor, 'scroll-mt-16 py-12 lg:py-16']}>
+        <TituloFuego id="titulo-youtube" titulo={d.youtube_titulo} subtitulo={albumes.find((a) => a.data.videos.length > 0)?.data.descripcion} />
         <Plegado boton={youtube.length > 3 ? `Ver los ${youtube.length} videos` : undefined}>
-          <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {youtube.map((v, i) => (
               <li data-resto={(youtube.length > 3 && i > 1) || undefined} class:list={[youtube.length > 3 && i > 1 && 'group-data-plegado/plegado:max-sm:hidden']}>
                 <VideoYouTube id={idYouTube(v.url)!} titulo={v.titulo} miniatura={v.miniatura} />
@@ -189,23 +123,28 @@ const enlace =
             ))}
           </ul>
         </Plegado>
+        {canal && (
+          <p class="mt-8 text-center">
+            <a href={canal} rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full border border-marca px-6 font-semibold text-marca transition-colors duration-200 hover:bg-marca hover:text-white">
+              <Icono name="youtube" class="size-5" />
+              Ver el canal
+            </a>
+          </p>
+        )}
       </section>
     )
   }
 
   {
     d.cierre_titulo && (
-      <section aria-labelledby="titulo-cierre" class="sobre-marca mt-16 flex flex-col gap-6 rounded-md bg-marca p-6 text-white sm:p-8 lg:mt-20 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 id="titulo-cierre" class="tipo-seccion text-white">{d.cierre_titulo}</h2>
-          {d.cierre_texto && <p class="medida mt-2 text-lg text-white/85">{d.cierre_texto}</p>}
-        </div>
-        <div class="flex flex-wrap gap-3 lg:shrink-0">
-          <a href={cotizar} class="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-6 font-semibold text-noche transition-colors duration-200 hover:bg-papel">
+      <section class="sobre-marca bg-marca px-6 py-12 text-center text-white lg:py-16">
+        <TituloFuego id="titulo-cierre" titulo={d.cierre_titulo} subtitulo={d.cierre_texto} oscuro />
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href={cotizar} class="inline-flex min-h-13 items-center gap-2 rounded-full bg-accion px-7 text-lg font-semibold text-white transition-colors duration-200 hover:bg-accion-hover">
             <Icono name="cart" class="size-5" />
             {d.cierre_boton}
           </a>
-          <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola, vi su galería y quisiera información sobre una capacitación.')} class="inline-flex min-h-12 items-center gap-2 rounded-md border border-white px-6 font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche">
+          <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola, vi su galería y quisiera información sobre una capacitación.')} class="inline-flex min-h-13 items-center gap-2 rounded-full border border-white/60 px-7 text-lg font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-noche">
             <Icono name="whatsapp" class="size-5" />
             Preguntar
           </a>
@@ -213,7 +152,6 @@ const enlace =
       </section>
     )
   }
-  </div>
 
   {conFotos.length > 0 && <VisorFotos />}
   {paraGoogle.length > 0 && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}

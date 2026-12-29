@@ -16,11 +16,11 @@ const { id, titulo, miniatura } = Astro.props;
     data-video={id}
     data-titulo={titulo}
     aria-label={`Reproducir video: ${titulo}`}
-    class="group relative block aspect-video w-full overflow-hidden rounded-md bg-noche focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
+    class="group relative block aspect-video w-full overflow-hidden rounded-xl bg-noche focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
   >
     {
       miniatura ? (
-        <Foto src={miniatura} alt="" width="1280" height="720" loading="lazy" sizes="(width >= 64rem) 400px, (width >= 40rem) 50vw, 100vw" class="size-full object-cover" />
+        <Foto src={miniatura} alt="" width="1280" height="720" loading="lazy" sizes="(width >= 64rem) 400px, (width >= 40rem) 50vw, 100vw" class="size-full object-cover duration-500 ease-salida motion-safe:transition-transform motion-safe:group-hover:scale-105" />
       ) : (
         <span class="flex size-full items-center bg-marca p-6 text-xl font-bold leading-tight text-white sobre-marca">
           <span class="line-clamp-4">{titulo}</span>
@@ -29,13 +29,13 @@ const { id, titulo, miniatura } = Astro.props;
     }
     <span class="absolute inset-0 flex items-center justify-center">
       <span
-        class="flex size-16 items-center justify-center rounded-full bg-accion text-white shadow-lg transition-colors duration-200 group-hover:bg-accion-hover"
+        class="flex size-16 items-center justify-center rounded-full bg-accion text-white shadow-lg transition duration-300 group-hover:bg-accion-hover motion-safe:group-hover:scale-115"
       >
         <Icono name="play" class="size-7 fill-current" />
       </span>
     </span>
   </a>
-  <figcaption class="mt-2 text-base font-medium text-tinta">{titulo}</figcaption>
+  <figcaption class="mt-2.5 text-xl leading-tight font-extrabold text-balance text-noche [font-stretch:75%]">{titulo}</figcaption>
 </figure>
 
 <script>
