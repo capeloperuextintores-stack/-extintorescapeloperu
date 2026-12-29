@@ -403,12 +403,14 @@ const nosotros = defineCollection({
       hacemos: z
         .array(
           z.object({
-            titulo: z.string(),
-            texto: z.string(),
+            ...tarjeta,
+            puntos: opc(z.array(z.string())),
             enlace: z.string(),
+            boton: z.string(),
             para: opc(z.enum(['final', 'distribuidor'])),
             imagen: z.string(),
             imagen_alt: z.string(),
+            encuadre: opc(z.enum(['arriba'])),
             imagen_referencia: z.boolean().optional(),
           }),
         )

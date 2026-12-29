@@ -141,42 +141,78 @@
   "hacemos": [
     {
       "titulo": "Venta de extintores",
-      "texto": "Extintores, accesorios y equipos de seguridad.",
+      "texto": "Extintores y equipos para su hogar, negocio o empresa.",
       "enlace": "/productos/",
       "para": "final",
+      "icono": "flame",
+      "puntos": [
+        "Extintores portátiles y rodantes",
+        "Gabinetes, señales y botiquines",
+        "Le decimos cuál le conviene"
+      ],
+      "boton": "Ver productos",
       "imagen": "/images/uploads/nosotros-productos.jpg",
       "imagen_alt": "Extintores de varios tipos en una mesa, junto a un trabajador que los revisa",
       "imagen_referencia": true
     },
     {
       "titulo": "Venta por mayor",
-      "texto": "Extintores vacíos, repuestos y accesorios.",
+      "texto": "Para distribuidores y empresas de recarga.",
       "enlace": "/distribuidores/",
       "para": "distribuidor",
-      "imagen": "/images/uploads/nosotros-repuestos.jpg",
-      "imagen_alt": "Mangueras, pitones, válvulas, soportes y gabinetes para extintores",
-      "imagen_referencia": true
+      "icono": "package",
+      "puntos": [
+        "Extintores vacíos de todos los tipos",
+        "Válvulas, mangueras y soportes",
+        "Gabinetes, señales y botiquines"
+      ],
+      "boton": "Ver venta por mayor",
+      "imagen": "/images/uploads/equipo-almacen.jpg",
+      "imagen_alt": "Equipo de Capelo Perú en el almacén, detrás de decenas de extintores de CO2",
+      "encuadre": "arriba"
     },
     {
       "titulo": "Recarga y mantenimiento",
-      "texto": "Revisión, limpieza, llenado y prueba de presión.",
+      "texto": "Dejamos su extintor listo para usar.",
       "enlace": "/servicios/recarga-de-extintores/",
+      "icono": "gauge",
+      "puntos": [
+        "Limpieza y revisión por dentro",
+        "Llenado con el agente correcto",
+        "Prueba de presión y etiqueta nueva"
+      ],
+      "boton": "Ver la recarga",
       "imagen": "/images/uploads/proceso-servicio.jpg",
       "imagen_alt": "Técnico de Capelo Perú carga un extintor en el taller",
+      "encuadre": "arriba",
       "imagen_referencia": true
     },
     {
       "titulo": "Señales de seguridad",
-      "texto": "Las suministramos y las instalamos en su local.",
+      "texto": "Le indicamos qué señales colocar y dónde.",
       "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+      "icono": "signpost",
+      "puntos": [
+        "Extintores y equipos",
+        "Salida y evacuación",
+        "Advertencia y prohibición"
+      ],
+      "boton": "Ver las señales",
       "imagen": "/images/uploads/letreros-seguridad.jpg",
       "imagen_alt": "Señales de salida, riesgo eléctrico, extintor, aforo y botiquín",
       "imagen_referencia": true
     },
     {
       "titulo": "Capacitación",
-      "texto": "Teoría y práctica con fuego real.",
+      "texto": "Su personal aprende a actuar ante un incendio.",
       "enlace": "/servicios/uso-y-manejo-de-extintores/",
+      "icono": "graduation-cap",
+      "puntos": [
+        "Teoría y práctica con fuego real",
+        "Extintores portátiles y rodantes",
+        "También primeros auxilios"
+      ],
+      "boton": "Ver el curso",
       "imagen": "/images/uploads/capacitacion-rodante-fuego.jpg",
       "imagen_alt": "Un trabajador apaga una fogata de práctica con un extintor rodante"
     }

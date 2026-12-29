@@ -1,0 +1,138 @@
+---
+// «Qué hacemos»: tarjetas anchas y angostas que se alternan. Toda la tarjeta lleva a la página del servicio.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import IconoAnimado from './IconoAnimado.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  servicios: CollectionEntry<'nosotros'>['data']['hacemos'];
+}
+const { titulo, servicios } = Astro.props;
+// Cada público ve solo sus tarjetas: el lugar se cuenta sin las del otro, para que las filas queden completas.
+const lugar = (i: number) => servicios.slice(0, i).filter((s) => s.para !== (servicios[i].para === 'distribuidor' ? 'final' : 'distribuidor')).length % 4;
+const ancha = (i: number) => lugar(i) === 0 || lugar(i) === 3;
+---
+
+<section aria-labelledby="que-hacemos" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+  <TituloFuego id="que-hacemos" {titulo} />
+  <ul role="list" class="mt-7 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-12 lg:gap-6">
+    {servicios.map((s, i) => (
+      <li data-para={s.para} data-servicio class:list={['servicio group relative flex flex-col overflow-clip rounded-2xl border border-linea bg-superficie', ancha(i) ? 'lg:col-span-7' : 'lg:col-span-5']}>
+        <div class="h-52 overflow-clip bg-bruma sm:h-60">
+          <Foto src={s.imagen} alt="" width="1280" height="720" sizes="(width >= 64rem) 700px, (width >= 48rem) 50vw, 100vw" loading="lazy" class:list={['foto size-full object-cover', s.encuadre === 'arriba' && 'origin-top object-top']} />
+        </div>
+        <div class="disco absolute top-52 left-5 grid size-20 -translate-y-1/2 place-items-center rounded-full border-4 border-superficie bg-noche p-3 sm:top-60 lg:left-7 lg:size-24 lg:p-3.5">
+          <IconoAnimado name={s.icono} />
+        </div>
+        <div class="flex grow flex-col px-5 pt-12 pb-5 lg:px-7 lg:pt-14 lg:pb-6">
+          <h3 class="nombre">
+            <a href={s.enlace} class="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">{s.titulo}</a>
+          </h3>
+          <p class="mt-2 text-pretty text-tinta-suave lg:text-lg">{s.texto}</p>
+          {s.puntos && (
+            <ul role="list" class:list={['mt-4 grid gap-x-6 gap-y-2', ancha(i) && 'lg:grid-cols-2']}>
+              {s.puntos.map((p) => (
+                <li class="flex gap-2.5"><Icono name="check" class="mt-0.5 size-5 shrink-0 text-accion" /><span>{p}</span></li>
+              ))}
+            </ul>
+          )}
+          <span aria-hidden="true" class="mt-auto pt-5">
+            <span class="inline-flex min-h-12 items-center gap-2 rounded-full bg-noche px-6 font-semibold text-white transition-colors duration-200 group-hover:bg-accion">
+              {s.boton}
+              <Icono name="arrow-right" class="flecha size-5" />
+            </span>
+          </span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .nombre {
+    color: var(--color-noche);
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+    font-stretch: 68%;
+    font-weight: 850;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .servicio:has(a:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .servicio {
+      transition:
+        translate 0.45s var(--ease-salida),
+        box-shadow 0.45s var(--ease-salida);
+    }
+    .foto {
+      transition: transform 0.9s var(--ease-salida);
+    }
+    .disco {
+      transition: scale 0.45s var(--ease-salida);
+    }
+    .servicio :global(.flecha) {
+      transition: translate 0.35s var(--ease-salida);
+    }
+    .servicio:hover {
+      box-shadow: 0 24px 40px -22px rgb(11 12 58 / 0.4);
+      translate: 0 -6px;
+    }
+    .servicio:hover .foto {
+      transform: scale(1.09);
+    }
+    .servicio:hover .disco {
+      scale: 1.1;
+    }
+    .servicio:hover :global(.flecha) {
+      translate: 5px 0;
+    }
+    /* Al bajar por la página, la foto se asienta. Donde no existe esta función, queda quieta. */
+    @supports (animation-timeline: view()) {
+      .foto {
+        animation: asentar linear both;
+        animation-range: entry 0% cover 45%;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes asentar {
+    from {
+      scale: 1.22;
+    }
+    to {
+      scale: 1.02;
+    }
+  }
+</style>
+
+<script>
+  // El ícono se mueve al aparecer la tarjeta y cada vez que el mouse entra en ella.
+  const animar = (t: Element) => {
+    t.removeAttribute('data-anima');
+    void (t as HTMLElement).offsetWidth;
+    t.setAttribute('data-anima', '');
+  };
+  const alVer = new IntersectionObserver(
+    (l) => {
+      for (const e of l) {
+        if (!e.isIntersecting) continue;
+        alVer.unobserve(e.target);
+        animar(e.target);
+      }
+    },
+    { threshold: 0.45 },
+  );
+  for (const t of document.querySelectorAll('[data-servicio]')) {
+    alVer.observe(t);
+    t.addEventListener('pointerenter', (e) => {
+      if ((e as PointerEvent).pointerType === 'mouse') animar(t);
+    });
+  }
+</script>

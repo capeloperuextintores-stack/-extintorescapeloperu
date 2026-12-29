@@ -6,7 +6,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
-import IconoParada from './IconoParada.astro';
+import IconoAnimado from './IconoAnimado.astro';
 import TituloFuego from '../inicio/TituloFuego.astro';
 
 interface Props {
@@ -29,7 +29,7 @@ const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center g
           <button type="button" role="tab" id={`parada-${i}`} aria-controls={`parada-detalle-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="parada relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-2 rounded-lg">
             <span class="punto relative grid size-15 place-items-center rounded-full bg-noche p-3 sm:size-20 sm:p-3.5 lg:size-24 lg:p-4">
               <svg viewBox="0 0 100 100" aria-hidden="true" class="anillo absolute -inset-1.5 -rotate-90"><circle class="pista" cx="50" cy="50" r="48" /><circle class="avance" cx="50" cy="50" r="48" pathLength="1" /></svg>
-              <IconoParada name={p.icono} />
+              <IconoAnimado name={p.icono} />
             </span>
             <span class="nombre font-bold text-noche sm:text-lg lg:text-xl">{p.corto}</span>
           </button>
