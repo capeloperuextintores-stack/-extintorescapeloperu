@@ -118,7 +118,7 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
               <fieldset data-selector-publico class="min-w-0">
                 <legend class="mb-2 text-base font-semibold">¿Para quién es la compra?</legend>
                 <div class="grid grid-cols-2 gap-1 rounded-2xl bg-bruma p-1">
-                  {([['final', 'home', 'Para mi local', ', empresa u hogar'], ['distribuidor', 'store', 'Soy distribuidor', ' o recargo']] as const).map(([valor, icono, texto, resto]) => (
+                  {([['final', 'home', 'Para mi local', ', empresa u hogar'], ['distribuidor', 'store', 'Para vender', ' o recargar']] as const).map(([valor, icono, texto, resto]) => (
                     <label class="relative flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 py-2 leading-tight font-semibold text-tinta transition-colors duration-300 hover:bg-white has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
                       <input type="radio" name="publico" value={valor} checked={valor === 'final'} class="sr-only" />
                       <Icono name={icono} class="size-5 shrink-0" />
@@ -192,6 +192,17 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
         <div class="bg-bruma py-10 lg:py-12">
           <div class={contenedor}>
           <TituloFuego id="cot-pedido" titulo="Revise y envíe su pedido" />
+          <div data-cambio-publico role="status" class="mt-4 text-lg">
+            {([
+              ['final', 'home', 'Compra para su local', ', empresa u hogar', 'distribuidor', 'Es para vender o recargar'],
+              ['distribuidor', 'store', 'Compra como distribuidor', '', 'final', 'Es para mi local'],
+            ] as const).map(([para, icono, texto, resto, otro, cambiar]) => (
+              <p data-para={para} class="flex flex-wrap items-center justify-center gap-x-4 text-center">
+                <span class="inline-flex items-center gap-2 font-bold text-noche"><Icono name={icono} class="size-5 shrink-0 text-marca" /><span>{texto}<span class="max-sm:sr-only">{resto}</span></span></span>
+                <button type="button" data-fijar-publico={otro} class={textoBoton}>{cambiar}</button>
+              </p>
+            ))}
+          </div>
           <div class="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-12 lg:gap-6">
             <section aria-labelledby="cot-lista" class:list={['flex min-w-0 scroll-mt-24 flex-col lg:col-span-7', panel]} data-cot-seccion>
               <h3 id="cot-lista" tabindex="-1" class={tituloPanel}>Su lista</h3>
@@ -469,10 +480,6 @@ const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [
     [data-flotante] {
       display: none;
     }
-  }
-  /* Esta página ya hace la misma pregunta: el aviso de arriba sobra. */
-  [data-aviso-publico] {
-    display: none;
   }
   @media print {
     @page {

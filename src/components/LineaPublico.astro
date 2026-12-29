@@ -1,0 +1,28 @@
+---
+// Qué catálogo se está viendo (cliente final o distribuidor) y cómo pasar al otro (src/scripts/publico.ts).
+import Icono from './Icono.astro';
+interface Props {
+  class?: string;
+}
+const { class: clase } = Astro.props;
+const lineas = [
+  { para: 'final', icono: 'home', texto: 'para mi local', otro: 'distribuidor', cambiar: 'Cambiar a vacíos y repuestos' },
+  { para: 'distribuidor', icono: 'store', texto: 'para vender o recargar', otro: 'final', cambiar: 'Cambiar a extintores cargados' },
+] as const;
+---
+
+<div data-selector-publico data-cambio-publico role="status" class:list={['text-lg', clase]}>
+  {
+    lineas.map((l) => (
+      <p data-para={l.para} class="flex flex-wrap items-center justify-center gap-x-4 text-center">
+        <span class="inline-flex items-center gap-2">
+          <Icono name={l.icono} class="size-5 shrink-0 text-marca" />
+          <span>Está viendo: <strong class="font-bold text-noche">{l.texto}</strong></span>
+        </span>
+        <button type="button" data-fijar-publico={l.otro} class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">
+          {l.cambiar}
+        </button>
+      </p>
+    ))
+  }
+</div>

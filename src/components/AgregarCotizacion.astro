@@ -1,7 +1,7 @@
 ---
 import Icono from './Icono.astro';
 import { obtenerSitio } from '../lib/sitio';
-import { opcionesDePublico, PUBLICOS, type Publico } from '../lib/publico';
+import { opcionesDePublico, paraDe, PUBLICOS, type Publico } from '../lib/publico';
 
 interface Props {
   tipo: 'producto' | 'servicio';
@@ -35,6 +35,7 @@ const campo =
   action="/cotizacion/"
   data-cotizar={variante}
   data-numero={whatsapp}
+  data-solo={paraDe(publicos)}
   data-entrega-final={entrega('final')}
   data-entrega-distribuidor={entrega('distribuidor')}
   class:list={['flex flex-col', tarjeta ? 'z-10 flex-1' : boton ? 'relative z-10 flex-1 gap-1' : 'gap-3']}
@@ -107,10 +108,10 @@ const campo =
     )}
     <button
       type="submit"
-      class={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-accion px-4 font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 ${amplia ? 'min-h-12 max-w-72 rounded-full text-lg' : 'min-h-11 rounded-md'}`}
+      class={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-accion px-4 font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover disabled:cursor-not-allowed disabled:opacity-60 ${amplia ? 'min-h-12 max-w-80 rounded-full' : 'min-h-11 rounded-md'}`}
     >
       <Icono name="cart" class="size-5" />
-      {amplia ? 'Agregar' : 'Agregar a cotización'}<span class="sr-only"> {titulo}</span>
+      Agregar a cotización<span class="sr-only"> {titulo}</span>
     </button>
   </div>
   )}
@@ -145,7 +146,7 @@ const campo =
 
 <script>
   import { agregar, cargar, guardar, limitar, MAX } from '../lib/carrito.ts';
-  import { EVENTO_PUBLICO, publicoActual, unirOpcion } from '../lib/publico.ts';
+  import { EVENTO_PUBLICO, fijarPublico, publicoActual, publicoElegido, unirOpcion } from '../lib/publico.ts';
 
   // La opción se arma con la capacidad elegida y lo que compra cada público: "4 kg" y "Vacío" dan "4 kg · Vacío".
   function componer(form: HTMLFormElement) {
@@ -230,6 +231,8 @@ const campo =
     const items = agregar(estado.items, { tipo, slug, titulo, opcion, cantidad });
     const guardado = guardar({ ...estado, items });
     if (guardado) volar(form);
+    // Quien aún no eligió y agrega algo que solo se vende por mayor, compra como distribuidor.
+    if (guardado && form.dataset.solo === 'distribuidor' && !publicoElegido()) fijarPublico('distribuidor');
     const total = items.find((i) => i.tipo === tipo && i.slug === slug && i.opcion === opcion)?.cantidad;
 
     const aviso = form.querySelector('[data-cotizar-aviso]');

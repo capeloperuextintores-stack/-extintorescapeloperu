@@ -4,12 +4,12 @@ import Base from '../../../layouts/Base.astro';
 import BuscadorProductos from '../../../components/BuscadorProductos.astro';
 import Icono from '../../../components/Icono.astro';
 import RejillaProductos from '../../../components/RejillaProductos.astro';
-import SelectorPublico from '../../../components/SelectorPublico.astro';
+import LineaPublico from '../../../components/LineaPublico.astro';
 import BarraPedido from '../../../components/cotizacion/BarraPedido.astro';
 import PortadaPedido from '../../../components/cotizacion/PortadaPedido.astro';
 import TituloFuego from '../../../components/inicio/TituloFuego.astro';
 import { agruparPorCategoria, ordenar, partirNombre, sinModelos } from '../../../lib/catalogo';
-import { contarPublico, publicosDe } from '../../../lib/publico';
+import { contarPublico } from '../../../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -30,8 +30,6 @@ const n = lista.length;
 const decir = (k: number) => `${k} ${k === 1 ? 'producto' : 'productos'}`;
 const nFinal = contarPublico(lista, 'final');
 const nDist = contarPublico(lista, 'distribuidor');
-// Lo que el cliente final no ve aquí.
-const soloDist = lista.filter((p) => !publicosDe(p.data).includes('final')).length;
 const clases = ['A', 'B', 'C', 'D', 'K'].filter((c) => lista.some((p) => p.data.clases_fuego?.includes(c as 'A')));
 const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
 const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${decir(n)}. Cotice sin compromiso por WhatsApp.`;
@@ -69,7 +67,7 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${decir(n)}. Co
       </div>
     ) : (
       <>
-      <SelectorPublico nombre="publico-categoria" class="mt-6 text-center" />
+      <LineaPublico class="mt-4" />
       <div class="mt-5">
         <BuscadorProductos {clases} buscador={n > 5} />
         <div class="mt-4"><RejillaProductos productos={lista} categoria={cat.id} /></div>
@@ -78,12 +76,6 @@ const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${decir(n)}. Co
             <p data-para="distribuidor" class="rounded-xl border border-linea bg-superficie p-6 text-lg">
               Esta categoría es para el cliente final.{' '}
               <button type="button" data-fijar-publico="final" class={enlace}>Ver {nFinal === 1 ? 'su producto' : `sus ${nFinal} productos`}</button>
-            </p>
-          )}
-          {soloDist > 0 && (
-            <p data-para="final" class="mt-8 rounded-xl border border-linea bg-superficie p-6 text-lg">
-              ¿Tiene un taller o revende? Hay {decir(soloDist)} más para distribuidores.{' '}
-              <button type="button" data-fijar-publico="distribuidor" class={enlace}>Verlos</button>
             </p>
           )}
         </div>

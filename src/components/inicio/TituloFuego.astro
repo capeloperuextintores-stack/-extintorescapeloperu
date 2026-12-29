@@ -178,7 +178,8 @@ const paso = Math.min(35, Math.round(560 / titulo.length));
         raiz.removeAttribute('data-espera');
         raiz.setAttribute('data-entra', '');
       },
-      { rootMargin: '0px 0px -12% 0px' },
+      // Lo que quedó por encima cuenta como visto: si se salta la sección (enlace, volver atrás), no se queda oculta.
+      { rootMargin: '1000000px 0px -12% 0px' },
     ).observe(titulo);
   }
 </script>

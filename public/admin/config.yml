@@ -675,6 +675,30 @@ collections:
           - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: lista_titulo, label: Título del catálogo, widget: string }
           - { name: lista_texto, label: Texto del catálogo, widget: string, required: false }
+          - name: puerta_local
+            label: "Puerta para el cliente final"
+            widget: object
+            collapsed: true
+            hint: "Sale en la sección de productos del inicio y en la página Productos"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Qué encuentra ahí, widget: string }
+              - { name: boton, label: Texto del botón, widget: string }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 1280×850 px o más, con lo importante arriba y al centro" }
+              - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+          - name: puerta_mayor
+            label: "Puerta para distribuidores"
+            widget: object
+            collapsed: true
+            hint: "Sale en la sección de productos del inicio y en la página Productos; lleva a la página Distribuidores"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Qué encuentra ahí, widget: string }
+              - { name: boton, label: Texto del botón, widget: string }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 1280×850 px o más, con lo importante arriba y al centro" }
+              - { name: imagen_alt, label: Texto alternativo de la foto, widget: string, required: false, hint: Describa la foto para quien no la ve }
+              - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
           - { name: cierre_titulo, label: Título del cierre, widget: string }
           - { name: cierre_texto, label: Texto del cierre, widget: string, required: false }
           - { name: seo_titulo, label: Título SEO, widget: string }

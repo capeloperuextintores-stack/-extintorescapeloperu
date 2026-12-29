@@ -4,7 +4,7 @@
 
 export type Publico = 'final' | 'distribuidor';
 export const PUBLICOS: Publico[] = ['final', 'distribuidor'];
-export const CLAVE_PUBLICO = 'capelo-publico';
+export const CLAVE_PUBLICO = 'capelo-compra';
 export const EVENTO_PUBLICO = 'publico:cambio';
 
 const NOMBRES: Record<string, Publico> = { 'Cliente final': 'final', Distribuidor: 'distribuidor' };
@@ -69,6 +69,8 @@ export function pintarPublico(publico: Publico): void {
   else delete document.documentElement.dataset.publico;
   window.dispatchEvent(new CustomEvent(EVENTO_PUBLICO));
 }
+
+export const publicoElegido = (): boolean => 'publicoElegido' in document.documentElement.dataset;
 
 export function fijarPublico(publico: Publico): void {
   try {

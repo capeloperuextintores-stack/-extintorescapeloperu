@@ -5,7 +5,7 @@ import {
 import { latir, pintarFotos, volar } from './barra.ts';
 import { preparar } from '../lib/busqueda.ts';
 import { ajustarLista, enlaceLista, leerEnlace, nuevoNumero, paraEnviar, revisar, type Indice, type Motivo, type Revisado } from '../lib/pedido.ts';
-import { EVENTO_PUBLICO, fijarPublico, publicoActual } from '../lib/publico.ts';
+import { EVENTO_PUBLICO, fijarPublico, NOMBRE_PUBLICO, publicoActual } from '../lib/publico.ts';
 
 const datos: { whatsapp: string; saludoDistribuidor?: string; urlWeb: string; indice: Indice } = JSON.parse(document.getElementById('cot-datos')!.textContent!);
 
@@ -439,6 +439,7 @@ function prepararHoja() {
   $('[data-hoja-numero]').textContent = `N.º ${numero}`;
   $('[data-hoja-fecha]').textContent = new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
   const filasCliente: [string, string][] = [
+    ['Compra como', NOMBRE_PUBLICO[publicoActual()]],
     ['Nombre', cliente.nombre],
     ['Teléfono', cliente.telefono],
     ['Correo', cliente.correo],

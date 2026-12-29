@@ -1,5 +1,6 @@
 import { CLAVE, EVENTO, agregar, cambiarCantidad, cargar, crearId, guardar, limitar, quitar } from '../lib/carrito.ts';
 import { coincide, llano, palabrasDe } from '../lib/coincide.ts';
+import { fijarPublico } from '../lib/publico.ts';
 import { latir, pintarFotos, volar } from './barra.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel)!;
@@ -49,6 +50,8 @@ function poner(f: HTMLElement, cantidad: number) {
     location.href = `/cotizacion/?${new URLSearchParams({ tipo: 'producto', slug, opcion, cantidad: String(cantidad) })}`;
     return;
   }
+  // Pedir por mayor sí es elegir; solo mirar esta página, no.
+  if (!esta) fijarPublico('distribuidor');
   estadoVivo.textContent = cantidad < 1 ? `Quitado: ${nombre}.` : `${nombre}: ${limitar(cantidad)} en su pedido.`;
   // Los botones se cambian por la cantidad, y al revés: el foco pasa a lo que queda a la vista.
   if (cantidad < 1) f.querySelector<HTMLElement>('form [type=submit]')?.focus({ preventScroll: true });

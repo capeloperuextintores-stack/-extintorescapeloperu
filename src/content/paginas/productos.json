@@ -9,6 +9,22 @@
   "imagen_referencia": true,
   "lista_titulo": "Elija su equipo",
   "lista_texto": "Busque por nombre, tipo o clase de fuego.",
+  "puerta_local": {
+    "titulo": "Para mi local, empresa u hogar",
+    "texto": "Extintores cargados y recarga",
+    "boton": "Ver extintores cargados",
+    "imagen": "/images/uploads/categoria-extintores-portatiles.jpg",
+    "imagen_alt": "Extintores rojos cargados, vistos de cerca, con su manómetro y sus instrucciones",
+    "imagen_referencia": true
+  },
+  "puerta_mayor": {
+    "titulo": "Para vender o recargar",
+    "texto": "Extintores vacíos y repuestos, por mayor",
+    "boton": "Ver catálogo por mayor",
+    "imagen": "/images/uploads/valvula-y-manguera.jpg",
+    "imagen_alt": "Válvula con manómetro y manguera sobre una mesa de taller; detrás, dos extintores",
+    "imagen_referencia": true
+  },
   "cierre_titulo": "¿No sabe cuál elegir?",
   "cierre_texto": "Díganos cómo es su local y le mostramos qué extintores necesita."
 }

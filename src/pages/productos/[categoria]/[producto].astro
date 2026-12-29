@@ -105,7 +105,8 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
         ) : (
           <div aria-hidden="true" class="grid size-full place-items-center text-marca"><Icono name="package" class="size-24" /></div>
         )}
-        {clases.length > 0 && (
+        {/* Con varias fotos, las flechas ocupan ese lado; las clases salen igual en la franja azul. */}
+        {clases.length > 0 && fotos.length < 2 && (
           <div aria-hidden="true" class="absolute top-4 right-4 flex flex-col gap-1.5">
             {clases.map((c) => <ClaseFuego clase={c} tamano={44} />)}
           </div>

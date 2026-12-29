@@ -549,6 +549,15 @@ const paginaContacto = defineCollection({
   }),
 });
 
+const puerta = z.object({
+  titulo: z.string(),
+  texto: z.string(),
+  boton: z.string(),
+  imagen: z.string(),
+  imagen_alt: opc(z.string()),
+  imagen_referencia: z.boolean().optional(),
+});
+
 const paginaProductos = defineCollection({
   loader: paginaUnica('productos.json'),
   schema: z.object({
@@ -562,6 +571,8 @@ const paginaProductos = defineCollection({
     imagen_referencia: z.boolean().optional(),
     lista_titulo: z.string(),
     lista_texto: opc(z.string()),
+    puerta_local: puerta,
+    puerta_mayor: puerta,
     cierre_titulo: z.string(),
     cierre_texto: opc(z.string()),
   }),

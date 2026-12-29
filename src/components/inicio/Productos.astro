@@ -3,7 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Icono from '../Icono.astro';
 import Foto from '../Foto.astro';
 import TituloFuego from './TituloFuego.astro';
-import SelectorPublico from '../SelectorPublico.astro';
+import LineaPublico from '../LineaPublico.astro';
+import PuertasPublico from '../PuertasPublico.astro';
 import TarjetaProducto from '../TarjetaProducto.astro';
 import { agruparPorCategoria, ordenar, productosPortada, sinModelos } from '../../lib/catalogo';
 import { contarPublico, primerosPorPublico, PUBLICOS, publicosDe } from '../../lib/publico';
@@ -42,8 +43,9 @@ const grupos = [
 
 <section id="productos" aria-labelledby="productos-titulo" class="bg-papel py-10 lg:py-12">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-productos>
-    <TituloFuego id="productos-titulo" titulo={inicio.productos_titulo} subtitulo={inicio.productos_subtitulo}>
-    <SelectorPublico nombre="publico-inicio" class="mb-3" />
+    <TituloFuego id="productos-titulo" titulo={inicio.productos_titulo} subtitulo={inicio.productos_subtitulo} />
+    <PuertasPublico fijas lista="#productos-lista" class="mt-6 mb-5" />
+    <div id="productos-lista" class="scroll-mt-24"><LineaPublico class="mb-3" /></div>
     <div
       data-pestanas
       aria-label="Filtrar productos"
@@ -63,7 +65,6 @@ const grupos = [
         ))
       }
     </div>
-    </TituloFuego>
 
     {
       grupos.map((g) => (

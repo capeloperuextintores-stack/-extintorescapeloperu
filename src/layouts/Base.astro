@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import BarraSuperior from '../components/BarraSuperior.astro';
-import AvisoPublico from '../components/AvisoPublico.astro';
 import Cabecera from '../components/Cabecera.astro';
 import PiePagina from '../components/PiePagina.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
@@ -40,12 +39,11 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0004A8" />
-    <!-- Antes de pintar: qué catálogo eligió (cliente final o distribuidor). La clave es la de lib/publico.ts. -->
+    <!-- Antes de pintar: qué catálogo eligió (cliente final o distribuidor). Mirar la página de distribuidores no cuenta como elegir. La clave es la de lib/publico.ts. -->
     <script is:inline>
       try {
         const r = document.documentElement;
-        if (r.hasAttribute('data-publico-fijo')) localStorage.setItem('capelo-publico', r.dataset.publico);
-        const elegido = localStorage.getItem('capelo-publico');
+        const elegido = localStorage.getItem('capelo-compra');
         if (elegido) r.dataset.publicoElegido = '';
         if (elegido === 'distribuidor') r.dataset.publico = elegido;
       } catch {}
@@ -101,7 +99,6 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     </a>
     <BarraSuperior />
     <Cabecera />
-    <AvisoPublico />
     <main
       id="contenido"
       tabindex="-1"

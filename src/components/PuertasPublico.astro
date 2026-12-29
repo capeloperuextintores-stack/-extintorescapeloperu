@@ -1,0 +1,89 @@
+---
+// Dos puertas con foto: lo cargado, para quien lo usa; lo vacío y los repuestos, para quien vende o recarga.
+// Al elegir una queda la línea de LineaPublico, salvo con `fijas`. Fotos y textos: página de productos, en el panel.
+import { getEntry } from 'astro:content';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import LineaPublico from './LineaPublico.astro';
+
+interface Props {
+  class?: string;
+  /** Nivel del título de cada puerta. */
+  nivel?: 'h2' | 'h3';
+  /** Se quedan a la vista aunque ya se haya elegido (inicio). */
+  fijas?: boolean;
+  /** Dónde está la lista de productos cargados. */
+  lista?: string;
+}
+const { class: clase, nivel: Titulo = 'h3', fijas = false, lista = '/productos/#lista' } = Astro.props;
+const { puerta_local, puerta_mayor } = (await getEntry('paginaProductos', 'productos'))!.data;
+const puertas = [
+  { ...puerta_local, publico: 'final', href: lista, icono: 'home', color: 'bg-accion group-hover:bg-accion-hover text-white' },
+  { ...puerta_mayor, publico: 'distribuidor', href: '/distribuidores/', icono: 'store', color: 'bg-white group-hover:bg-papel text-noche' },
+] as const;
+---
+
+<div class:list={[clase]}>
+  <div class:list={['mx-auto grid max-w-6xl gap-3 lg:grid-cols-2 lg:gap-0', !fijas && 'puertas']}>
+    {
+      puertas.map((p) => (
+        <a href={p.href} data-fijar-publico={p.publico} class="puerta sobre-marca group relative isolate flex flex-col text-white max-lg:overflow-clip max-lg:rounded-2xl">
+          <span class="hoja absolute inset-0 -z-10 flex flex-col overflow-clip bg-noche">
+            <Foto src={p.imagen} alt={p.imagen_alt ?? ''} width="1280" height="857" loading="lazy" sizes="(width >= 72rem) 620px, (width >= 64rem) 52vw, 100vw" class="foto w-full object-cover" />
+          </span>
+          <span class="letrero relative flex flex-1 flex-col items-start gap-1 bg-noche px-5 py-4 sm:px-6 lg:bg-transparent">
+            <Titulo class="flex items-center gap-3 text-3xl leading-none font-extrabold uppercase [font-stretch:65%] sm:text-4xl">
+              <Icono name={p.icono} class="size-8 shrink-0 text-llama" />
+              {p.titulo}
+            </Titulo>
+            <span class="mb-3 text-lg leading-snug">{p.texto}</span>
+            <span class:list={['mt-auto inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200', p.color]}>
+              {p.boton}
+              <Icono name="arrow-right" class="size-5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1" />
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+  {!fijas && <LineaPublico class="linea-puertas" />}
+</div>
+
+<style>
+  /* La foto queda libre arriba y el texto va debajo, sobre el azul. */
+  .puerta {
+    --alto: clamp(8.5rem, 6rem + 9vw, 14rem);
+    padding-top: var(--alto);
+  }
+  .puerta :global(.foto) {
+    height: var(--alto);
+  }
+  /* El corte en diagonal de las portadas separa una puerta de la otra. */
+  @media (width >= 64rem) {
+    .puerta:first-child .hoja {
+      right: -1.75rem;
+      border-radius: 1rem 0 0 1rem;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 4rem) 100%, 0 100%);
+    }
+    .puerta:last-child .hoja {
+      left: -1.75rem;
+      border-radius: 0 1rem 1rem 0;
+      clip-path: polygon(4rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .puerta:first-child .letrero {
+      padding-right: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .puerta :global(.foto) {
+      transition: scale 0.7s var(--ease-salida);
+    }
+    .puerta:is(:hover, :focus-visible) :global(.foto) {
+      scale: 1.05;
+    }
+  }
+  :global(:root[data-publico-elegido]) .puertas,
+  :global(:root:not([data-publico-elegido]) .linea-puertas) {
+    display: none;
+  }
+</style>

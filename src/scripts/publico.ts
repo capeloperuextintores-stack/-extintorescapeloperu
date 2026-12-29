@@ -40,7 +40,9 @@ document.addEventListener('click', (e) => {
 function releer() {
   if (document.documentElement.hasAttribute('data-publico-fijo')) return;
   try {
-    pintarPublico(localStorage.getItem(CLAVE_PUBLICO) === 'distribuidor' ? 'distribuidor' : 'final');
+    const elegido = localStorage.getItem(CLAVE_PUBLICO);
+    document.documentElement.toggleAttribute('data-publico-elegido', !!elegido);
+    pintarPublico(elegido === 'distribuidor' ? 'distribuidor' : 'final');
   } catch {
     // Sin almacenamiento no hay nada que releer.
   }
