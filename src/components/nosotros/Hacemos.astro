@@ -101,7 +101,9 @@ const ancha = (i: number) => lugar(i) === 0 || lugar(i) === 3;
       .foto {
         animation: asentar linear both;
         animation-range: entry 0% cover 45%;
-        animation-timeline: view();
+        /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+        --al-ver: view();
+        animation-timeline: var(--al-ver);
       }
     }
   }

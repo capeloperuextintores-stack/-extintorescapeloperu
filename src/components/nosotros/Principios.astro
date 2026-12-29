@@ -206,7 +206,9 @@ const { titulo, mision, vision, valores } = Astro.props;
         .mitad {
           animation: juntar linear both;
           animation-range: entry 10% cover 38%;
-          animation-timeline: view();
+          /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+          --al-ver: view();
+          animation-timeline: var(--al-ver);
         }
         .mision {
           --desde: -18%;

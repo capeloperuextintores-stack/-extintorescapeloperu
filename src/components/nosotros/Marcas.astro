@@ -32,7 +32,7 @@ const soloFinal = (m: (typeof marcas)[number]) => m.pais === 'Estados Unidos' ||
           <span class="der lg:col-start-3 lg:row-start-1 lg:self-end">{resto.join(' ')}</span>
         </h3>
         {propia.imagen && (
-          <div class="producto mt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+          <div class="producto mt-2 bg-papel lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
             <Foto src={propia.imagen} alt={propia.imagen_alt ?? ''} width="994" height="1040" sizes="(width >= 64rem) 384px, 288px" loading="lazy" class="mx-auto h-72 w-auto object-contain mix-blend-multiply lg:h-100" />
           </div>
         )}
@@ -153,12 +153,16 @@ const soloFinal = (m: (typeof marcas)[number]) => m.pais === 'Estados Unidos' ||
         .puntos {
           animation: abrir linear both;
           animation-range: entry 0% cover 40%;
-          animation-timeline: view();
+          /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+          --al-ver: view();
+          animation-timeline: var(--al-ver);
         }
         .producto {
           animation: crecer linear both;
           animation-range: entry 0% cover 40%;
-          animation-timeline: view();
+          /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+          --al-ver: view();
+          animation-timeline: var(--al-ver);
         }
       }
     }

@@ -90,13 +90,15 @@ const { titulo, texto, final, guias } = Astro.props;
     }
     @supports (animation-timeline: view()) {
       .parada {
-        animation: aparecer linear both;
+        animation: llegar-parada linear both;
         animation-range: entry 0% cover 30%;
-        animation-timeline: view();
+        /* Con var() el optimizador no la junta con «animation», que así dejaría de valer. */
+        --al-ver: view();
+        animation-timeline: var(--al-ver);
       }
     }
   }
-  @keyframes aparecer {
+  @keyframes llegar-parada {
     from {
       opacity: 0;
       translate: 0 3rem;
