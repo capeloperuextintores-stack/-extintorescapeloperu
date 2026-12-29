@@ -145,7 +145,7 @@ const campo =
 </style>
 
 <script>
-  import { agregar, cargar, guardar, limitar, MAX } from '../lib/carrito.ts';
+  import { agregar, avisarAgregado, cargar, crearId, guardar, limitar, MAX } from '../lib/carrito.ts';
   import { EVENTO_PUBLICO, fijarPublico, publicoActual, publicoElegido, unirOpcion } from '../lib/publico.ts';
 
   // La opción se arma con la capacidad elegida y lo que compra cada público: "4 kg" y "Vacío" dan "4 kg · Vacío".
@@ -181,41 +181,6 @@ const campo =
     if (campo) campo.value = String(limitar(Number(campo.value) + Number(boton!.dataset.paso)));
   });
 
-  /** El producto viaja de la tarjeta al botón de cotización de la cabecera. */
-  function volar(form: HTMLElement) {
-    // Donde hay barra del pedido, la foto vuela a la barra (src/scripts/barra-pedido.ts).
-    if (document.querySelector('[data-cot-barra]')) return;
-    const foto = form.closest('[data-producto]')?.querySelector<HTMLImageElement>('img[data-vuela]');
-    const cesta = [...document.querySelectorAll<HTMLElement>('header a[href="/cotizacion/"]')].find((a) => a.offsetWidth > 0);
-    if (!foto || !cesta || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const de = foto.getBoundingClientRect();
-    const a = cesta.getBoundingClientRect();
-    const copia = new Image();
-    copia.src = foto.currentSrc;
-    copia.alt = '';
-    copia.setAttribute('aria-hidden', 'true');
-    const lado = Math.min(de.width, 160);
-    Object.assign(copia.style, { position: 'fixed', zIndex: '60', pointerEvents: 'none', width: `${lado}px`, height: `${lado}px`, objectFit: 'cover', borderRadius: '50%', background: '#fff', boxShadow: '0 12px 32px rgb(11 12 58 / .35)', left: `${de.x + (de.width - lado) / 2}px`, top: `${de.y + (de.height - lado) / 2}px` });
-    document.body.append(copia);
-    const x = a.x + a.width / 2 - (de.x + de.width / 2);
-    const y = a.y + a.height / 2 - (de.y + de.height / 2);
-    copia
-      .animate(
-        [
-          { transform: 'scale(0.6)', opacity: 0 },
-          { transform: 'scale(1)', opacity: 1, offset: 0.2 },
-          { transform: `translate(${x * 0.55}px, ${y * 0.75}px) scale(0.6)`, opacity: 1, offset: 0.65 },
-          { transform: `translate(${x}px, ${y}px) scale(0.12)`, opacity: 0.4 },
-        ],
-        { duration: 850, easing: 'cubic-bezier(0.45, 0, 0.3, 1)' },
-      )
-      .finished.catch(() => {})
-      .finally(() => {
-        copia.remove();
-        cesta.animate({ scale: [1, 1.12, 1] }, { duration: 350, easing: 'ease-out' });
-      });
-  }
-
   // Un solo listener delegado: el componente se repite muchas veces por página.
   document.addEventListener('submit', (e) => {
     const form = e.target;
@@ -230,7 +195,6 @@ const campo =
     const estado = cargar();
     const items = agregar(estado.items, { tipo, slug, titulo, opcion, cantidad });
     const guardado = guardar({ ...estado, items });
-    if (guardado) volar(form);
     // Quien aún no eligió y agrega algo que solo se vende por mayor, compra como distribuidor.
     if (guardado && form.dataset.solo === 'distribuidor' && !publicoElegido()) fijarPublico('distribuidor');
     const total = items.find((i) => i.tipo === tipo && i.slug === slug && i.opcion === opcion)?.cantidad;
@@ -253,8 +217,8 @@ const campo =
       enlace.className = 'font-semibold text-marca underline underline-offset-2';
       const detalle = `${cantidad} × ${titulo}${opcion ? ` (${opcion})` : ''}`;
       const maximo = total === MAX ? `Cantidad máxima: ${MAX}. ` : '';
-      // La barra del pedido ya lo muestra: el aviso queda para los lectores de pantalla.
-      const barra = form.dataset.cotizar !== 'compacta' && !maximo && !!document.querySelector('[data-cot-barra]');
+      // La barra lateral ya lo muestra: el aviso queda para los lectores de pantalla.
+      const barra = !maximo;
       aviso.classList.toggle('sr-only', barra);
       if (form.dataset.cotizar === 'boton' || form.dataset.cotizar === 'tarjeta') {
         // En la tarjeta solo cabe una línea: el detalle queda para el lector de pantalla.
@@ -268,5 +232,6 @@ const campo =
     }
     const campoCantidad = form.querySelector<HTMLInputElement>('input[name="cantidad"]');
     if (campoCantidad && guardado) campoCantidad.value = '1';
+    if (guardado) avisarAgregado(crearId(tipo, slug, opcion));
   });
 </script>

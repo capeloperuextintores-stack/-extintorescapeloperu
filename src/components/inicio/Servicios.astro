@@ -11,161 +11,113 @@ interface Props {
   servicios: CollectionEntry<'servicios'>[];
 }
 const { titulo, subtitulo } = Astro.props;
+const servicios = ordenar(Astro.props.servicios);
 // Por grupo: primero mantenimiento (la recarga).
-const servicios = GRUPOS_SERVICIO.flatMap((g) => ordenar(Astro.props.servicios).filter((s) => s.data.grupo === g));
+const grupos = GRUPOS_SERVICIO.map((nombre) => ({ nombre, servicios: servicios.filter((s) => s.data.grupo === nombre) })).filter((g) => g.servicios.length > 0);
+const primero = grupos[0]?.servicios[0]?.id;
 const iconos = { Mantenimiento: 'wrench', Capacitaciones: 'graduation-cap', Instalaciones: 'signpost' } as const;
-const filtros = [
-  { nombre: 'Todos', total: servicios.length },
-  ...GRUPOS_SERVICIO.map((g) => ({ nombre: g as string, total: servicios.filter((s) => s.data.grupo === g).length })).filter((f) => f.total > 0),
-];
 const enlace =
   'inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-semibold transition-colors';
-const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:text-base xl:text-sm';
+const accion = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold whitespace-nowrap transition-colors';
 ---
 
 <section id="servicios" class="overflow-x-clip bg-superficie py-10 lg:py-12" aria-labelledby="titulo-servicios">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-servicios>
-    <TituloFuego id="titulo-servicios" titulo={titulo} subtitulo={subtitulo}>
-    <div class="flex items-center justify-center gap-2">
-    <div data-filtros role="group" aria-label="Filtrar servicios por grupo" hidden class="flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-full bg-papel p-1">
-      {
-        filtros.map((f, i) => (
-          <button
-            type="button"
-            data-filtro={i === 0 ? '' : f.nombre}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 font-semibold -outline-offset-4 text-tinta-suave transition-colors hover:bg-linea aria-pressed:bg-noche aria-pressed:text-white aria-pressed:outline-white"
-          >
-            {f.nombre}
-            <span class="rounded-full bg-superficie px-2 text-sm text-tinta tabular-nums">{f.total}</span>
-          </button>
-        ))
-      }
-    </div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-servicios" titulo={titulo} subtitulo={subtitulo} />
 
-    <button
-      type="button"
-      data-movimiento
-      aria-pressed="false"
-      aria-label="Pausar el movimiento de las fotos"
-      hidden
-      class="group/mov flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-borde-campo text-noche transition-colors hover:border-noche hover:bg-papel motion-reduce:hidden"
-    >
-      <Icono name="pause" class="size-5 group-aria-pressed/mov:hidden" />
-      <Icono name="play" class="hidden size-5 group-aria-pressed/mov:block" />
-    </button>
-    {[
-      { paso: -1, icono: 'chevron-left' as const, texto: 'Servicios anteriores' },
-      { paso: 1, icono: 'chevron-right' as const, texto: 'Más servicios' },
-    ].map((f) => (
-      <button type="button" data-paso={f.paso} aria-label={f.texto} hidden class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-noche text-white transition-[background-color,opacity] hover:bg-marca disabled:cursor-default disabled:opacity-35 max-sm:hidden">
-        <Icono name={f.icono} class="size-5" />
-      </button>
-    ))}
-    </div>
-    </TituloFuego>
-
-    {/* Una sola fila que se desliza, con el dedo o con las flechas: así caben todos sin alargar el inicio. */}
-    <ul
-      role="list"
-      data-lista
-      class="-mx-4 mt-1 relative flex snap-x snap-mandatory scroll-px-4 [justify-content:safe_center] gap-4 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:gap-5"
-    >
-      {
-        servicios.map((s, i) => {
-          const d = s.data;
-          const href = `/servicios/${s.id}/`;
-          const corto = d.titulo_corto ?? d.titulo;
-          const foto = d.imagen_vertical ?? d.imagen;
-          // Solo el nombre de cada punto: "Prueba de presión", sin su explicación.
-          const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim());
-          return (
-            <li data-grupo={d.grupo} class="servicio w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[31%] xl:w-[calc((100%-3.75rem)/4.12)]" style={`--i:${i}`}>
-              <article class="servicio-tarjeta sobre-marca group relative isolate flex aspect-[4/5] flex-col justify-between overflow-clip rounded-xl bg-noche p-4 text-white shadow-suave has-[[data-estirado]:focus-visible]:outline-3 has-[[data-estirado]:focus-visible]:outline-offset-2 has-[[data-estirado]:focus-visible]:outline-marca sm:p-5">
-                <div class="servicio-foto absolute inset-0 -z-10">
-                  {foto ? (
-                    <Foto
-                      src={foto}
-                      alt=""
-                      sizes="(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 80vw"
-                      width="800"
-                      height="1000"
-                      loading="lazy"
-                      class="size-full object-cover"
-                    />
-                  ) : (
-                    <span aria-hidden="true" class="flex size-full items-center justify-center bg-marca text-white/20">
-                      <Icono name={iconos[d.grupo]} class="size-28" />
-                    </span>
-                  )}
-                </div>
-                <div aria-hidden="true" class="servicio-velo absolute inset-0 -z-10" />
-
-                <div class="flex items-start justify-between gap-2">
-                  <span class="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-noche/80 px-3 text-sm font-semibold">
-                    <Icono name={iconos[d.grupo]} class="size-4 text-llama" />
-                    {d.grupo}
-                  </span>
-                  {/* Sin ratón, este botón abre el detalle; con ratón basta pasar por encima. */}
-                  <button
-                    type="button"
-                    data-detalle
-                    aria-expanded="false"
-                    aria-controls={`detalle-${s.id}`}
-                    class="relative z-10 -mt-1.5 -mr-1.5 flex size-11 shrink-0 cursor-pointer items-center justify-center [@media(hover:hover)]:hidden [@media(scripting:none)]:hidden"
-                  >
-                    <span class="servicio-mas flex"><Icono name="plus" class="size-5" /></span>
-                    <span class="sr-only">Qué incluye: {corto}</span>
-                  </button>
-                  <span aria-hidden="true" class="servicio-mas flex [@media(hover:none)]:hidden"><Icono name="plus" class="size-5" /></span>
-                </div>
-
-                <div>
-                  <h3 class="servicio-titulo">
-                    <a href={href} data-estirado class="enlace-estirado">{corto}</a>
-                  </h3>
-                  {/* Al abrir la tarjeta, el dato deja su lugar al detalle. */}
-                  {d.dato && (
-                    <div class="servicio-dato">
-                      <p class="min-h-0 overflow-hidden text-pretty leading-snug font-medium text-white sm:max-xl:text-lg xl:text-base"><span class="block pt-2">{d.dato}</span></p>
-                    </div>
-                  )}
-                  <div id={`detalle-${s.id}`} class="servicio-detalle">
-                    <div class="min-h-0 overflow-hidden">
-                      {puntos.length > 0 ? (
-                        <>
-                          <p class="pt-3 text-sm font-semibold text-white/85 max-sm:sr-only sm:max-xl:text-base">{rotuloIncluye(d.descripcion)}</p>
-                          <ul role="list" class="mt-1.5 flex flex-col max-sm:mt-3 gap-1 leading-snug xl:text-base">
-                            {puntos.map((p, k) => (
-                              <li class="servicio-punto flex gap-2" style={`--k:${k}`}>
-                                <Icono name="check" class="mt-0.5 size-4 shrink-0 text-llama" />
-                                <span class="line-clamp-2">{p}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      ) : (
-                        <p class="servicio-punto pt-3">{d.resumen}</p>
-                      )}
-                      <div class="servicio-punto relative z-10 mt-4 flex gap-2 p-0.5" style="--k:3">
-                        <a href={`/cotizacion/?tipo=servicio&slug=${s.id}`} class={`${accion} bg-accion text-white hover:bg-accion-hover active:bg-accion-hover`}>
-                          Cotizar<span class="sr-only"> {corto}</span>
-                        </a>
-                        <a href={href} class={`${accion} border border-white/60 hover:bg-white hover:text-noche active:bg-white active:text-noche`}>
-                          Ver servicio<span class="sr-only">: {corto}</span>
-                        </a>
+    {/* Todos los nombres a la vista. En escritorio el detalle del elegido sale al lado; en móvil, debajo de su nombre. */}
+    <div data-servicios class="servicios mt-5">
+      <div class="servicios-lista">
+        {
+          grupos.map((g) => (
+            <div>
+              <h3 class="servicios-grupo">{g.nombre}</h3>
+              {g.servicios.map((s) => {
+                const d = s.data;
+                const corto = d.titulo_corto ?? d.titulo;
+                // Solo el nombre de cada punto: "Prueba de presión", sin su explicación.
+                const puntos = puntosIncluye(d.descripcion, 4).map((p) => p.split(/[:(]/)[0].trim());
+                return (
+                  <details name="servicio-inicio" class="servicio" open={s.id === primero}>
+                    <summary class="servicio-nombre">
+                      <span class="servicio-mini" aria-hidden="true">
+                        {d.imagen ? (
+                          <Foto src={d.imagen} alt="" sizes="56px" width="56" height="44" loading="lazy" class="size-full object-cover" />
+                        ) : (
+                          <Icono name={iconos[d.grupo]} class="size-5" />
+                        )}
+                      </span>
+                      <span class="min-w-0 flex-1">{corto}</span>
+                      <Icono name="chevron-right" class="servicio-flecha size-5 shrink-0" />
+                    </summary>
+                    <div class="servicio-panel sobre-marca">
+                      <div class="servicio-foto">
+                        {d.imagen ? (
+                          <Foto
+                            src={d.imagen_vertical ?? d.imagen}
+                            movil={d.imagen}
+                            alt={d.imagen_alt ?? ''}
+                            sizes="460px"
+                            width="800"
+                            height="1000"
+                            loading="lazy"
+                            class="size-full object-cover"
+                          />
+                        ) : (
+                          <span aria-hidden="true" class="flex size-full items-center justify-center bg-marca text-white/20">
+                            <Icono name={iconos[d.grupo]} class="size-28" />
+                          </span>
+                        )}
+                      </div>
+                      <div class="servicio-texto">
+                        <h4 class="servicio-titulo max-lg:sr-only">{corto}</h4>
+                        <p class="text-pretty lg:mt-3">{d.resumen}</p>
+                        {puntos.length > 0 && (
+                          <>
+                            <p class="mt-4 font-semibold">{rotuloIncluye(d.descripcion)}</p>
+                            <ul role="list" class="mt-2 flex flex-col gap-1.5 leading-snug">
+                              {puntos.map((p) => (
+                                <li class="flex gap-2">
+                                  <Icono name="check" class="mt-0.5 size-5 shrink-0 text-llama" />
+                                  <span>{p}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        {/* En las capacitaciones, el dato repite los temas. */}
+                        {d.dato && d.grupo !== 'Capacitaciones' && <p class="mt-4 text-pretty font-semibold">{d.dato}</p>}
+                        <div class="mt-5 flex flex-wrap gap-2">
+                          <a href={`/cotizacion/?tipo=servicio&slug=${s.id}`} class={`${accion} bg-accion text-white hover:bg-accion-hover active:bg-accion-hover`}>
+                            Cotizar<span class="sr-only"> {corto}</span>
+                          </a>
+                          <a href={`/servicios/${s.id}/`} class={`${accion} border border-white/60 hover:bg-white hover:text-noche active:bg-white active:text-noche`}>
+                            Ver servicio<span class="sr-only">: {corto}</span>
+                          </a>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              </article>
-            </li>
-          );
-        })
-      }
-    </ul>
+                  </details>
+                );
+              })}
+            </div>
+          ))
+        }
+      </div>
+      <button
+        type="button"
+        data-pausa
+        aria-pressed="false"
+        aria-label="Pausar el cambio de servicios"
+        hidden
+        class="servicios-pausa group/pausa"
+      >
+        <Icono name="pause" class="size-5 group-aria-pressed/pausa:hidden" />
+        <Icono name="play" class="hidden size-5 group-aria-pressed/pausa:block" />
+      </button>
+    </div>
 
-    <div class="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-md border border-linea bg-papel p-3">
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-md border border-linea bg-papel p-3">
       <p><strong>¿No sabe cuál necesita?</strong> <span class="text-tinta-suave">Le ayudamos a elegir.</span></p>
       <div class="flex flex-wrap gap-2">
         <a href="#plan" class={`${enlace} border-borde-campo bg-superficie hover:border-marca`}>
@@ -173,7 +125,7 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
           Arme su plan de protección
         </a>
         <a href="/servicios/" class={`${enlace} border-accion-hover text-accion-hover hover:bg-accion-hover hover:text-white`}>
-          Ver los {servicios.length} servicios
+          Ver la página de servicios
           <Icono name="arrow-right" class="size-5" />
         </a>
       </div>
@@ -182,299 +134,301 @@ const accion = 'inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 
 </section>
 
 <style>
-  .servicio-dato {
+  .servicios {
+    position: relative;
+  }
+  .servicios-lista {
     display: grid;
-    grid-template-rows: 1fr;
+    gap: 1.25rem;
+  }
+  .servicios-grupo {
+    margin-bottom: 0.25rem;
+    padding-inline: 0.375rem;
+    color: var(--color-tinta-suave);
+    font-weight: 600;
+  }
+  .servicio-nombre {
+    position: relative;
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+    border-radius: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    list-style: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      background: var(--color-bruma);
+    }
+  }
+  .servicio[open] > .servicio-nombre {
+    background: var(--color-noche);
+    color: white;
+  }
+  .servicio-mini {
+    display: flex;
+    width: 3.5rem;
+    height: 2.75rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--color-bruma);
+    color: var(--color-marca);
+  }
+  .servicio :global(.servicio-flecha) {
+    color: var(--color-tinta-suave);
+  }
+  .servicio[open] :global(.servicio-flecha) {
+    color: var(--color-llama);
+  }
+  .servicio-panel {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--color-noche);
+    color: white;
+  }
+  .servicio-texto {
+    padding: 1rem;
   }
   .servicio-titulo {
-    font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);
+    font-size: clamp(2.125rem, 1rem + 1.8vw, 2.875rem);
     font-stretch: 62%;
     font-weight: 850;
     line-height: 0.95;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     text-wrap: balance;
-    @media (width >= 80rem) {
-      font-size: 2.125rem;
-    }
   }
-  .servicio-mas {
-    width: 2rem;
-    height: 2rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 99px;
-    background: var(--color-accion);
-  }
-  /* Dos velos: el de reposo solo cubre el título; al abrir, el segundo sube desde abajo. */
-  .servicio-velo {
-    background-image: linear-gradient(to top, color-mix(in srgb, var(--color-noche) 92%, transparent), color-mix(in srgb, var(--color-noche) 72%, transparent) 30%, transparent 60%);
-  }
-  .servicio-velo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-noche) 84%, transparent);
-    clip-path: inset(100% 0 0);
-  }
-  .servicio-detalle {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-  }
-  .servicio-punto {
-    opacity: 0;
-    translate: 0 0.75rem;
+  .servicios-pausa {
+    display: none;
   }
 
-  /* Abierta: con el ratón encima, con el teclado dentro o con el botón +. */
-  .servicio-tarjeta[data-abierta],
-  .servicio-tarjeta[data-raton]:hover {
-    & .servicio-detalle {
-      grid-template-rows: 1fr;
-      visibility: visible;
+  @media (width < 64rem) {
+    .servicio-panel {
+      margin-block: 0.375rem 0.75rem;
     }
-    & .servicio-dato {
-      grid-template-rows: 0fr;
-      opacity: 0;
+    .servicio-foto {
+      aspect-ratio: 16 / 9;
     }
-    & .servicio-velo::after {
-      clip-path: inset(0);
-    }
-    & .servicio-punto {
-      opacity: 1;
-      translate: 0 0;
-    }
-    & .servicio-mas {
-      rotate: 135deg;
-      background: var(--color-superficie);
-      color: var(--color-accion);
-    }
-    & .servicio-foto {
-      scale: 1.08;
+    .servicio[open] :global(.servicio-flecha) {
+      rotate: 90deg;
     }
   }
-  @media (scripting: none) {
-    .servicio-detalle {
-      grid-template-rows: 1fr;
-      visibility: visible;
+  @media (40rem <= width < 64rem) {
+    .servicio-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
-    .servicio-punto {
-      opacity: 1;
-      translate: 0 0;
+    .servicio-foto {
+      aspect-ratio: auto;
+      position: relative;
+      & :global(img) {
+        position: absolute;
+        inset: 0;
+      }
     }
-    .servicio-velo::after {
-      clip-path: inset(0);
+  }
+  @media (width >= 64rem) {
+    .servicios {
+      --lista: 20.5rem;
+      min-height: 36rem;
+      /* El mismo fondo del panel: al cambiar de servicio no hay destello blanco. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 calc(var(--lista) + 1.5rem);
+        border-radius: 1rem;
+        background: var(--color-noche);
+      }
+    }
+    .servicios-lista {
+      width: var(--lista);
+      min-height: 36rem;
+      align-content: space-between;
+      gap: 0.75rem;
+    }
+    .servicio-panel {
+      position: absolute;
+      inset: 0 0 0 calc(var(--lista) + 1.5rem);
+      border-radius: 1rem;
+    }
+    .servicio-foto {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 54%;
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    }
+    .servicio-texto {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      margin-left: 54%;
+      padding: 1.5rem 1.5rem 1.5rem 0.75rem;
+    }
+    .servicios-pausa:not([hidden]) {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      width: 2.75rem;
+      height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgb(255 255 255 / 0.6);
+      border-radius: 99px;
+      color: white;
+      cursor: pointer;
+      transition:
+        background-color 0.2s,
+        color 0.2s;
+      &:hover {
+        background: white;
+        color: var(--color-noche);
+      }
+    }
+  }
+  @media (width >= 80rem) {
+    .servicios {
+      --lista: 24rem;
+    }
+    .servicio-texto {
+      padding-right: 2.5rem;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .servicio {
-      perspective: 60rem;
-    }
-    .servicio-tarjeta {
-      rotate: var(--giro, 0 0 1 0deg);
+    .servicio :global(.servicio-flecha) {
       transition:
-        rotate 0.35s ease-out,
-        box-shadow 0.35s ease-out;
+        translate 0.3s var(--ease-salida),
+        rotate 0.3s var(--ease-salida);
     }
-    .servicio-dato {
-      transition:
-        grid-template-rows 0.45s var(--ease-salida),
-        opacity 0.2s;
+    .servicio-nombre:hover :global(.servicio-flecha) {
+      translate: 0.25rem 0;
     }
-    /* La cámara se acerca y se aleja; una tarjeta sí y otra no, en sentido contrario. */
     .servicio-foto :global(img) {
-      transform-origin: 50% 42%;
-      animation: respirar 7s ease-in-out infinite alternate;
-      animation-play-state: var(--respira, paused);
+      animation: servicio-acerca 7s ease-out both;
     }
-    .servicio:nth-child(even) .servicio-foto :global(img) {
-      animation-direction: normal, alternate-reverse;
-    }
-    [data-servicios][data-mueve] {
-      --respira: running;
-    }
-    .servicio-foto {
-      transition: scale 0.7s var(--ease-salida);
-    }
-    .servicio-mas {
-      transition:
-        rotate 0.45s var(--ease-salida),
-        background-color 0.2s,
-        color 0.2s;
-    }
-    .servicio-velo::after {
-      transition: clip-path 0.45s var(--ease-salida);
-    }
-    .servicio-detalle {
-      transition:
-        grid-template-rows 0.45s var(--ease-salida),
-        visibility 0.45s;
-    }
-    /* Salen juntos y rápido; entran por turnos. */
-    .servicio-punto {
-      transition:
-        opacity 0.12s,
-        translate 0.12s;
-    }
-    .servicio-tarjeta:is([data-abierta], :hover) .servicio-punto {
-      transition:
-        opacity 0.3s ease-out calc(90ms + var(--k) * 55ms),
-        translate 0.5s var(--ease-salida) calc(90ms + var(--k) * 55ms);
-    }
-
-    /* La tarjeta usa overflow: clip; con hidden, ella misma sería la zona de desplazamiento. */
-    @supports (animation-timeline: view()) {
-      /* Al deslizar la fila, la foto se mueve dentro de su tarjeta.
-         En variable: el compactador uniría animation y animation-timeline en una regla que el navegador descarta. */
-      .servicio {
-        --al-lado: view(inline);
+    @media (width >= 64rem) {
+      /* Cuánto falta para el siguiente. */
+      .servicios[data-corre] .servicio[open] > .servicio-nombre::after {
+        content: '';
+        position: absolute;
+        inset: auto 0.75rem 0 4.625rem;
+        height: 2px;
+        background: var(--color-llama);
+        transform-origin: left;
+        animation: servicio-avanza 5s linear both;
       }
-      .servicio-foto :global(img) {
-        animation:
-          asentar-lado linear both,
-          respirar 7s ease-in-out infinite alternate;
-        animation-timeline: var(--al-lado), auto;
-        animation-play-state: running, var(--respira, paused);
+      .servicio-foto {
+        animation: servicio-destapa 0.7s var(--ease-salida) both;
       }
-      @media (width < 40rem) {
-        /* La tarjeta del centro queda en primer plano. */
-        .servicio-tarjeta {
-          animation: enfocar linear both;
-          animation-timeline: var(--al-lado);
-        }
+      .servicio-texto > * {
+        animation: servicio-llega 0.5s var(--ease-salida) both;
       }
     }
   }
-  @keyframes respirar {
+  @keyframes servicio-avanza {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes servicio-destapa {
+    from {
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    }
+  }
+  @keyframes servicio-acerca {
     from {
       scale: 1;
     }
     to {
-      scale: 1.2;
+      scale: 1.08;
     }
   }
-  @keyframes asentar-lado {
+  @keyframes servicio-llega {
     from {
-      transform: scale(1.08) translateX(-3%);
-    }
-    to {
-      transform: scale(1.08) translateX(3%);
-    }
-  }
-  @keyframes enfocar {
-    0%,
-    100% {
-      scale: 0.9;
-    }
-    40%,
-    60% {
-      scale: 1;
+      opacity: 0.3;
+      translate: 0.75rem 0;
     }
   }
 </style>
 
 <script>
+  const ancho = matchMedia('(width >= 64rem)');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const CADA = 5000;
 
   for (const raiz of document.querySelectorAll<HTMLElement>('[data-servicios]')) {
-    const lista = raiz.querySelector<HTMLElement>('[data-lista]')!;
-    const items = [...lista.querySelectorAll<HTMLElement>('[data-grupo]')];
-    const filtros = raiz.querySelector<HTMLElement>('[data-filtros]')!;
-    const botones = [...filtros.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
-
-    // Flechas: solo si no caben todos.
-    const flechas = [...raiz.querySelectorAll<HTMLButtonElement>('[data-paso]')];
-    const medir = () => {
-      const resto = lista.scrollWidth - lista.clientWidth;
-      flechas.forEach((f) => {
-        f.hidden = resto < 8;
-        f.disabled = Number(f.dataset.paso) < 0 ? lista.scrollLeft < 8 : lista.scrollLeft > resto - 8;
-      });
-    };
-    flechas.forEach((f) =>
-      f.addEventListener('click', () => lista.scrollBy({ left: Number(f.dataset.paso) * lista.clientWidth * 0.8, behavior: quieto.matches ? 'auto' : 'smooth' })),
-    );
-    lista.addEventListener('scroll', medir, { passive: true });
-    new ResizeObserver(medir).observe(lista);
-
-    // Filtro: las que quedan viajan a su nuevo lugar y las que vuelven aparecen.
-    const filtrar = (boton: HTMLButtonElement) => {
-      const antes = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
-      botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
-      items.forEach((li) => {
-        li.hidden = !!boton.dataset.filtro && li.dataset.grupo !== boton.dataset.filtro;
-      });
-      lista.scrollLeft = 0;
-      medir();
-      if (quieto.matches) return;
-      const t = { duration: 500, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' };
-      for (const li of items.filter((li) => !li.hidden)) {
-        const a = antes.get(li);
-        const b = li.getBoundingClientRect();
-        li.animate(a ? { transform: [`translate(${a.x - b.x}px, ${a.y - b.y}px)`, 'none'] } : { opacity: [0, 1], transform: ['scale(0.92)', 'none'] }, t);
-      }
-    };
-    botones.forEach((b) => b.addEventListener('click', () => filtrar(b)));
-    filtros.hidden = false;
-
-    // Las fotos se mueven solo a la vista, y la persona puede pararlas.
-    const movimiento = raiz.querySelector<HTMLButtonElement>('[data-movimiento]')!;
+    const items = [...raiz.querySelectorAll('details')];
+    const pausa = raiz.querySelector<HTMLButtonElement>('[data-pausa]')!;
     let visible = false;
-    const mover = () => raiz.toggleAttribute('data-mueve', visible && movimiento.getAttribute('aria-pressed') === 'false');
-    movimiento.addEventListener('click', () => {
-      movimiento.setAttribute('aria-pressed', String(movimiento.getAttribute('aria-pressed') === 'false'));
-      mover();
-    });
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      mover();
-    }).observe(lista);
-    movimiento.hidden = false;
-    for (const li of items) {
-      const tarjeta = li.querySelector<HTMLElement>('.servicio-tarjeta')!;
-      const boton = tarjeta.querySelector<HTMLButtonElement>('[data-detalle]')!;
-      const abrir = (si: boolean) => {
-        tarjeta.toggleAttribute('data-abierta', si);
-        boton.setAttribute('aria-expanded', String(si));
-      };
-      boton.addEventListener('click', () => {
-        const si = !tarjeta.hasAttribute('data-abierta');
-        // Una abierta a la vez.
-        items.forEach((otro) => otro !== li && otro.querySelector<HTMLElement>('[data-abierta] [data-detalle]')?.click());
-        abrir(si);
+    let reloj: number | undefined;
+
+    const sigue = () => items[(items.findIndex((d) => d.open) + 1) % items.length];
+    // La foto que viene se pide antes, para que no aparezca en blanco.
+    const pedirFoto = (d: HTMLDetailsElement) => {
+      const foto = d.querySelector<HTMLImageElement>('.servicio-foto img');
+      if (foto) foto.loading = 'eager';
+    };
+    // Avanza solo en escritorio: en móvil, abrir y cerrar movería la página bajo el dedo.
+    const programar = () => {
+      clearTimeout(reloj);
+      raiz.removeAttribute('data-corre');
+      const puede = ancho.matches && !quieto.matches;
+      pausa.hidden = !puede;
+      if (!puede || !visible) return;
+      pedirFoto(sigue());
+      // Espera si la persona usa el teclado, va a tocar un botón o tiene abierta su cotización.
+      if (pausa.getAttribute('aria-pressed') === 'true' || raiz.querySelector(':focus-visible, .servicio-texto a:hover') || document.querySelector('dialog[open]')) return;
+      void raiz.offsetWidth; // reinicia la línea de avance
+      raiz.setAttribute('data-corre', '');
+      reloj = window.setTimeout(() => (sigue().open = true), CADA);
+    };
+
+    for (const d of items) {
+      const nombre = d.querySelector('summary')!;
+      nombre.addEventListener('pointerenter', () => ancho.matches && pedirFoto(d));
+      nombre.addEventListener('click', (e) => {
+        // En escritorio siempre queda uno elegido.
+        if (ancho.matches && d.open) e.preventDefault();
       });
-      // Con teclado se abre al llegar y sigue abierta mientras el foco esté dentro. No se hace con :has():
-      // al pasar de un enlace a otro hay un instante sin foco y el detalle se ocultaría.
-      const titulo = tarjeta.querySelector<HTMLElement>('[data-estirado]')!;
-      let porTeclado = false;
-      tarjeta.addEventListener('focusin', (e) => {
-        if (e.target === boton || !(e.target as HTMLElement).matches(':focus-visible')) return;
-        porTeclado = true;
-        abrir(true);
+      d.addEventListener('toggle', () => {
+        if (!d.open) return;
+        // Al cerrarse el de arriba, el nombre elegido puede quedar fuera de la pantalla.
+        if (!ancho.matches && nombre.getBoundingClientRect().top < 130) nombre.scrollIntoView({ block: 'start' });
+        programar();
       });
-      tarjeta.addEventListener('focusout', (e) => {
-        if (!porTeclado || tarjeta.contains(e.relatedTarget as Node | null)) return;
-        porTeclado = false;
-        abrir(false);
-      });
-      tarjeta.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape' || !tarjeta.hasAttribute('data-abierta')) return;
-        if (document.activeElement !== boton) titulo.focus();
-        abrir(false);
-      });
-      // Con el dedo, el navegador también simula "encima": solo cuenta el ratón de verdad.
-      tarjeta.addEventListener('pointerenter', (e) => tarjeta.toggleAttribute('data-raton', e.pointerType === 'mouse'));
-      li.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || quieto.matches) return;
-        // Se mide el <li>, que no gira: así la inclinación no vibra.
-        const r = li.getBoundingClientRect();
-        const x = (e.clientX - r.x) / r.width - 0.5;
-        const y = (e.clientY - r.y) / r.height - 0.5;
-        tarjeta.style.setProperty('--giro', `${(-y).toFixed(3)} ${(x || 0.001).toFixed(3)} 0 ${(Math.hypot(x, y) * 9).toFixed(2)}deg`);
-      });
-      li.addEventListener('pointerleave', () => tarjeta.style.removeProperty('--giro'));
     }
+    ancho.addEventListener('change', () => {
+      if (ancho.matches && !items.some((d) => d.open)) items[0].open = true;
+      programar();
+    });
+    quieto.addEventListener('change', programar);
+    pausa.addEventListener('click', () => {
+      pausa.setAttribute('aria-pressed', String(pausa.getAttribute('aria-pressed') === 'false'));
+      programar();
+    });
+    for (const ev of ['focusin', 'focusout']) raiz.addEventListener(ev, () => setTimeout(programar));
+    for (const a of raiz.querySelectorAll('.servicio-texto a')) for (const ev of ['pointerenter', 'pointerleave']) a.addEventListener(ev, () => setTimeout(programar));
+    document.addEventListener('close', () => setTimeout(programar), true); // al cerrar la barra de cotización
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        programar();
+      },
+      { threshold: 0.4 },
+    ).observe(raiz);
   }
 </script>

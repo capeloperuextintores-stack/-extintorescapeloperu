@@ -89,8 +89,11 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
   }
-  /* En el celular el pedido es mucho más alto: sin esto, al llegar la página salta. */
+  /* En el celular los servicios y el pedido son mucho más altos: sin esto, al llegar la página salta. */
   @media (width < 64rem) {
+    #contenido > #servicios {
+      contain-intrinsic-size: auto 1640px;
+    }
     #contenido > #contacto {
       contain-intrinsic-size: auto 1800px;
     }

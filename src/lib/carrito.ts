@@ -9,6 +9,9 @@ export interface Estado { items: Item[]; cliente: Cliente; numero?: string }
 
 export const CLAVE = 'capelo-cotizacion-v1';
 export const EVENTO = 'cotizacion:cambio';
+/** La persona acaba de agregar algo: abre la barra lateral (src/scripts/panel-cotizacion.ts). */
+export const EVENTO_AGREGADO = 'cotizacion:agregado';
+export const avisarAgregado = (id: string) => window.dispatchEvent(new CustomEvent(EVENTO_AGREGADO, { detail: id }));
 export const MIN = 1;
 export const MAX = 999;
 export const LIMITE_URL = 4000;

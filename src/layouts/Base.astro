@@ -5,6 +5,7 @@ import BarraSuperior from '../components/BarraSuperior.astro';
 import Cabecera from '../components/Cabecera.astro';
 import PiePagina from '../components/PiePagina.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import PanelCotizacion from '../components/cotizacion/PanelCotizacion.astro';
 import { obtenerSitio } from '../lib/sitio';
 
 interface Props {
@@ -108,6 +109,8 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     </main>
     <PiePagina />
     <BotonWhatsApp />
+    {/* En la página de cotización la lista ya está a la vista. */}
+    {Astro.url.pathname !== '/cotizacion/' && <PanelCotizacion />}
     <script>
       import '../scripts/publico.ts';
     </script>

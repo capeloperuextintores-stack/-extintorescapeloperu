@@ -1,0 +1,265 @@
+---
+// Sale por la derecha al agregar un producto o servicio: qué se agregó, qué más lleva y el paso siguiente.
+// La llena src/scripts/panel-cotizacion.ts.
+import Icono from '../Icono.astro';
+import LogoAnimado from '../LogoAnimado.astro';
+
+const redondo = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full transition-colors';
+---
+
+<dialog data-panel-cot class="panel-cot" aria-labelledby="panel-cot-titulo">
+  <div class="panel-cot-hoja">
+    <header class="panel-cot-cabeza sobre-marca">
+      <div class="flex items-center justify-between gap-3">
+        <LogoAnimado entrada="ver" class="h-15" />
+        <button type="button" data-cerrar aria-label="Cerrar la cotización" class={`${redondo} border border-white/50 text-white hover:bg-white hover:text-noche`}>
+          <Icono name="x" class="size-5" />
+        </button>
+      </div>
+      <h2 id="panel-cot-titulo" tabindex="-1" autofocus class="panel-cot-titulo">Su cotización</h2>
+      <p data-cuenta class="mt-1 text-white/85"></p>
+    </header>
+
+    <div class="panel-cot-cuerpo" data-cuerpo>
+      <ul role="list" data-lista class="panel-cot-lista"></ul>
+      <div data-vacia hidden class="grid justify-items-center gap-3 px-4 py-12 text-center">
+        <span class="grid size-16 place-items-center rounded-full bg-bruma text-marca"><Icono name="cart" class="size-8" /></span>
+        <p class="text-lg font-semibold">Su lista está vacía</p>
+        <p class="text-tinta-suave">Agregue un producto o servicio para cotizarlo.</p>
+      </div>
+      <p role="status" data-vivo class="sr-only"></p>
+    </div>
+
+    <footer class="panel-cot-pie">
+      <p data-nota class="mb-3 flex gap-2 leading-snug text-tinta-suave">
+        <Icono name="whatsapp" class="mt-0.5 size-5 shrink-0 text-tinta" />
+        <span>Todavía no se envía. En el siguiente paso pone su nombre y la manda por WhatsApp.</span>
+      </p>
+      <a href="/cotizacion/" data-seguir class="panel-cot-ir group/ir">
+        Completar mi cotización
+        <Icono name="arrow-right" class="size-5 transition-transform group-hover/ir:translate-x-1" />
+      </a>
+      <button type="button" data-cerrar class="mt-2 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full font-semibold text-marca transition-colors hover:bg-bruma">
+        Seguir eligiendo
+      </button>
+    </footer>
+  </div>
+
+  <template data-fila>
+    <li class="panel-cot-fila">
+      <p data-nuevo hidden class="panel-cot-nuevo"><Icono name="check" class="size-5" /><span></span></p>
+      <span class="panel-cot-foto"><img data-foto alt="" width="160" height="160" decoding="async" /></span>
+      <div class="min-w-0">
+        <div class="flex items-start justify-between gap-1">
+          <a data-titulo class="min-w-0 py-1 leading-snug font-semibold underline-offset-4 hover:text-marca hover:underline"></a>
+          <button type="button" data-quitar class={`${redondo} -mt-1.5 -mr-2 text-tinta-suave hover:bg-papel hover:text-error`}>
+            <Icono name="x" class="size-5" />
+          </button>
+        </div>
+        <p data-opcion class="text-base text-tinta-suave"></p>
+        <div class="mt-2 inline-flex items-center rounded-full border border-borde-campo bg-superficie">
+          <button type="button" data-menos class={`${redondo} hover:bg-bruma aria-disabled:cursor-default aria-disabled:opacity-40`}><Icono name="minus" class="size-5" /></button>
+          <span data-cantidad class="cifras min-w-8 text-center text-lg font-bold tabular-nums"></span>
+          <button type="button" data-mas class={`${redondo} hover:bg-bruma aria-disabled:cursor-default aria-disabled:opacity-40`}><Icono name="plus" class="size-5" /></button>
+        </div>
+      </div>
+    </li>
+  </template>
+</dialog>
+
+<style>
+  .panel-cot {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(28rem, 100vw - 2rem);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-tinta);
+    overflow: visible;
+    &::backdrop {
+      background: rgb(11 12 58 / 0.6);
+    }
+  }
+  .panel-cot-hoja {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    background: var(--color-superficie);
+    box-shadow: -1rem 0 3rem rgb(11 12 58 / 0.3);
+  }
+  /* El corte en diagonal de las portadas de la web. */
+  .panel-cot-cabeza {
+    position: relative;
+    isolation: isolate;
+    padding: 0.875rem 1.25rem 2.5rem;
+    background: var(--color-noche);
+    color: white;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), 0 100%);
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-marca);
+      clip-path: polygon(68% 0, 100% 0, 100% 100%, 46% 100%);
+    }
+  }
+  .panel-cot-titulo {
+    margin-top: 0.625rem;
+    outline: none;
+    font-size: 2.25rem;
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .panel-cot-cuerpo {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem 1.25rem 1rem;
+  }
+  .panel-cot-fila {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-linea);
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  .panel-cot-fila[data-reciente] {
+    margin: 0.25rem -0.5rem 0;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--color-bruma);
+  }
+  .panel-cot-nuevo:not([hidden]) {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.625rem;
+    color: var(--color-marca);
+    font-weight: 700;
+    & :global(svg) {
+      padding: 0.125rem;
+      border-radius: 99px;
+      background: var(--color-marca);
+      color: white;
+    }
+  }
+  .panel-cot-foto {
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.625rem;
+    background: white;
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  .panel-cot-pie {
+    padding: 1rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-linea);
+    background: var(--color-papel);
+  }
+  .panel-cot-ir {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 99px;
+    background: var(--color-accion);
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition: background-color 0.2s;
+    &:hover {
+      background: var(--color-accion-hover);
+    }
+  }
+  @media (width < 30rem) {
+    .panel-cot-fila {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+    }
+    .panel-cot-foto {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+  /* Celular echado o con la letra muy grande: se desplaza todo, no solo la lista. */
+  @media (height < 34rem) {
+    .panel-cot-hoja {
+      overflow-y: auto;
+    }
+    .panel-cot-cuerpo {
+      flex: none;
+      overflow: visible;
+    }
+  }
+  :global(html:has(.panel-cot[open])) {
+    overflow: hidden;
+    /* El ancho de la barra de desplazamiento que se oculta: así la página no salta. */
+    & body {
+      padding-right: var(--ancho-barra, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-cot {
+      translate: 100% 0;
+      transition:
+        translate 0.45s var(--ease-salida),
+        display 0.45s allow-discrete,
+        overlay 0.45s allow-discrete;
+      &::backdrop {
+        opacity: 0;
+        transition:
+          opacity 0.35s,
+          display 0.45s allow-discrete,
+          overlay 0.45s allow-discrete;
+      }
+      &[open] {
+        translate: 0 0;
+        &::backdrop {
+          opacity: 1;
+        }
+      }
+    }
+    @starting-style {
+      .panel-cot[open] {
+        translate: 100% 0;
+      }
+      .panel-cot[open]::backdrop {
+        opacity: 0;
+      }
+    }
+    .panel-cot[open] .panel-cot-nuevo :global(svg) {
+      animation: panel-cot-listo 0.5s 0.25s var(--ease-salida) both;
+    }
+  }
+  @keyframes panel-cot-listo {
+    from {
+      scale: 0.3;
+      rotate: -40deg;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/panel-cotizacion.ts';
+</script>

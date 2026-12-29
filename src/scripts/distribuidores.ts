@@ -1,7 +1,7 @@
-import { CLAVE, EVENTO, agregar, cambiarCantidad, cargar, crearId, guardar, limitar, quitar } from '../lib/carrito.ts';
+import { CLAVE, EVENTO, agregar, avisarAgregado, cambiarCantidad, cargar, crearId, guardar, limitar, quitar } from '../lib/carrito.ts';
 import { coincide, llano, palabrasDe } from '../lib/coincide.ts';
 import { fijarPublico } from '../lib/publico.ts';
-import { latir, pintarFotos, volar } from './barra.ts';
+import { latir, pintarFotos } from './barra.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = document) => raiz.querySelector<T>(sel)!;
 const mayor = $('.mayor');
@@ -73,7 +73,7 @@ mayor.addEventListener('submit', (e) => {
   e.preventDefault();
   e.stopPropagation();
   poner(f, 1);
-  volar(f.querySelector<HTMLImageElement>('img[data-vuela]'), barra);
+  if (cargar().items.some((i) => i.id === idDe(f))) avisarAgregado(idDe(f));
 });
 mayor.addEventListener('change', (e) => {
   const campo = e.target as HTMLInputElement;
