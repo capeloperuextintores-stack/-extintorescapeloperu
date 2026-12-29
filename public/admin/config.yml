@@ -763,14 +763,31 @@ collections:
               - { name: nombre, label: Nombre, widget: string }
               - { name: logo, label: Logo, widget: image }
           - { name: principios_titulo, label: "Misión, visión y valores: título", widget: string }
-          - { name: mision, label: Misión, widget: text }
-          - { name: vision, label: Visión, widget: text }
+          - name: mision
+            label: Misión
+            widget: object
+            fields:
+              - { name: frase, label: Frase corta, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, con las personas en la parte de arriba: el texto va abajo" }
+              - { name: imagen_alt, label: Descripción de la foto, widget: string }
+              - { name: imagen_referencia, label: Es foto de referencia, widget: boolean, required: false, default: false }
+          - name: vision
+            label: Visión
+            widget: object
+            fields:
+              - { name: frase, label: Frase corta, widget: string }
+              - { name: texto, label: Texto, widget: text }
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal, con las personas en la parte de arriba: el texto va abajo" }
+              - { name: imagen_alt, label: Descripción de la foto, widget: string }
+              - { name: imagen_referencia, label: Es foto de referencia, widget: boolean, required: false, default: false }
           - name: valores
             label: Valores
             label_singular: Valor
             widget: list
             min: 1
             fields:
+              - { name: icono, label: Dibujo, widget: select, required: false, options: [map-pin, truck, file-text, shield-check, flame, package, gauge, signpost, graduation-cap] }
               - { name: titulo, label: Valor, widget: string }
               - { name: texto, label: Cómo lo cumplen, widget: string, required: false }
           - { name: historia_titulo, label: "Historia: título", widget: string }

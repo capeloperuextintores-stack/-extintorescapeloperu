@@ -430,9 +430,11 @@ const nosotros = defineCollection({
       clientes_titulo: z.string(),
       clientes: z.array(z.object({ nombre: z.string(), logo: z.string() })).default([]),
       principios_titulo: z.string(),
-      mision: z.string(),
-      vision: z.string(),
-      valores: z.array(z.object({ titulo: z.string(), texto: opc(z.string()) })).min(1),
+      mision: z.object({ frase: z.string(), texto: z.string(), imagen: z.string(), imagen_alt: z.string(), imagen_referencia: z.boolean().default(false) }),
+      vision: z.object({ frase: z.string(), texto: z.string(), imagen: z.string(), imagen_alt: z.string(), imagen_referencia: z.boolean().default(false) }),
+      valores: z
+        .array(z.object({ icono: opc(z.enum(['map-pin', 'truck', 'file-text', 'shield-check', 'flame', 'package', 'gauge', 'signpost', 'graduation-cap'])), titulo: z.string(), texto: opc(z.string()) }))
+        .min(1),
       // Vacías hasta tener datos reales: la sección no se muestra.
       historia_titulo: z.string(),
       historia: z.array(z.object({ anio: z.string(), titulo: z.string(), texto: opc(z.string()) })).default([]),

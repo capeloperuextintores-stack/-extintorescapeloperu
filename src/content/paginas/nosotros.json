@@ -281,22 +281,38 @@
   "clientes_titulo": "Confían en nosotros",
   "clientes": [],
   "principios_titulo": "Qué nos guía",
-  "mision": "Proteger vidas y propiedades con soluciones contra incendios confiables y un servicio cercano. También le enseñamos a prevenir incendios y a usar bien un extintor.",
-  "vision": "Aspiramos a ser una empresa de referencia en seguridad contra incendios en el país. Queremos cuidar la vida, los bienes y el medio ambiente, y que la comunidad esté mejor preparada ante un incendio.",
+  "mision": {
+    "frase": "Proteger vidas y propiedades",
+    "texto": "Damos soluciones contra incendios confiables y un servicio cercano. También le enseñamos a prevenir incendios y a usar bien un extintor.",
+    "imagen": "/images/uploads/capacitacion-portatil-barrido.jpg",
+    "imagen_alt": "Instructor de Capelo Perú apaga una fogata con un extintor durante una práctica",
+    "imagen_referencia": false
+  },
+  "vision": {
+    "frase": "Ser una empresa de referencia en el país",
+    "texto": "Queremos cuidar la vida, los bienes y el medio ambiente, y que la comunidad esté mejor preparada ante un incendio.",
+    "imagen": "/images/uploads/capacitacion-rodante-grupo.jpg",
+    "imagen_alt": "Grupo de personas atiende a los instructores de Capelo Perú en una práctica con extintores",
+    "imagen_referencia": false
+  },
   "valores": [
     {
+      "icono": "gauge",
       "titulo": "Profesionalismo",
       "texto": "Revisamos cada extintor antes de recargarlo."
     },
     {
+      "icono": "truck",
       "titulo": "Puntualidad",
       "texto": "Coordinamos con usted el recojo y la entrega."
     },
     {
+      "icono": "shield-check",
       "titulo": "Seguridad",
       "texto": "Le prestamos extintores mientras recargamos los suyos."
     },
     {
+      "icono": "file-text",
       "titulo": "Confianza",
       "texto": "Cada equipo vuelve con su etiqueta de servicio."
     }

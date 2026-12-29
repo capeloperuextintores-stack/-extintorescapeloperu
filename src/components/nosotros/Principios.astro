@@ -1,0 +1,267 @@
+---
+// «Qué nos guía»: misión y visión en dos fotos partidas en diagonal, y los valores en palabras gigantes que se encienden.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+import IconoAnimado from './IconoAnimado.astro';
+
+type Datos = CollectionEntry<'nosotros'>['data'];
+interface Props {
+  titulo: string;
+  mision: Datos['mision'];
+  vision: Datos['vision'];
+  valores: Datos['valores'];
+}
+const { titulo, mision, vision, valores } = Astro.props;
+---
+
+<section aria-labelledby="principios" class="sobre-marca bg-noche py-12 text-white lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="principios" {titulo} oscuro />
+
+    <div class="partida relative mt-7 overflow-clip rounded-2xl lg:mt-10 lg:h-136">
+      {([['Misión', mision, 'mision'], ['Visión', vision, 'vision']] as const).map(([nombre, m, clase]) => (
+        <div class:list={['mitad', clase, 'relative flex min-h-116 flex-col justify-end lg:absolute lg:inset-0 lg:min-h-0']}>
+          <Foto src={m.imagen} alt={m.imagen_alt} width="1672" height="941" sizes="(width >= 80rem) 760px, (width >= 64rem) 62vw, 160vw" loading="lazy" class="foto absolute inset-y-0 h-full w-full object-cover lg:w-[62%]" />
+          <div class="velo absolute inset-0" aria-hidden="true"></div>
+          <div class="letras relative px-5 pb-12 text-center lg:absolute lg:bottom-0 lg:w-[38%] lg:px-0 lg:pb-10">
+            <h3 class="palabra">{nombre}</h3>
+            <p class="mt-2 text-2xl leading-tight font-extrabold text-balance text-llama [font-stretch:80%] lg:text-[1.75rem]">{m.frase}</p>
+            <p class="mt-3 text-pretty lg:text-lg">{m.texto}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div data-valores class="mt-10 lg:mt-14">
+      <h3 class="sr-only">Valores</h3>
+      <div role="tablist" aria-label="Valores" class="con-js flex flex-col items-center lg:flex-row lg:justify-between">
+        {valores.map((v, i) => (
+          <button type="button" role="tab" id={`valor-boton-${i + 1}`} aria-controls={`valor-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="valor relative min-h-14 cursor-pointer px-1 pb-3">
+            {v.titulo}
+            <span class="barra" aria-hidden="true"><span class="avance"></span></span>
+          </button>
+        ))}
+      </div>
+      <div class="mt-6 grid lg:mt-8">
+        {valores.map((v, i) => (
+          <div role="tabpanel" id={`valor-${i + 1}`} aria-labelledby={`valor-boton-${i + 1}`} data-activo={i === 0 ? '' : undefined} data-anima class="detalle flex flex-col items-center gap-3 text-center">
+            {v.icono && <span class="dibujo block size-24 lg:size-28"><IconoAnimado name={v.icono} /></span>}
+            <h4 class="solo-sin-js text-2xl font-extrabold">{v.titulo}</h4>
+            {v.texto && <p class="max-w-xl text-xl text-pretty lg:text-2xl">{v.texto}</p>}
+          </div>
+        ))}
+      </div>
+      <div class="pausa-fila con-js mt-6 flex justify-center">
+        <button type="button" data-pausa class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/60 px-5 font-semibold transition-colors duration-200 hover:bg-white hover:text-noche">
+          <Icono name="pause" class="de-pausa size-4" />
+          <Icono name="play" class="de-seguir size-4" />
+          <span data-pausa-texto>Pausar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .velo {
+    background: linear-gradient(to top, rgb(11 12 58 / 0.97), rgb(11 12 58 / 0.86) 13rem, rgb(11 12 58 / 0.42) 18.5rem, transparent 23rem);
+  }
+  .palabra {
+    font-size: clamp(3.5rem, 2.4rem + 4.4vw, 5.5rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  /* En el celular van una sobre otra, con el corte inclinado. */
+  .mision {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), 0 100%);
+  }
+  .vision {
+    margin-top: -1.6rem;
+    clip-path: polygon(0 2rem, 100% 0, 100% 100%, 0 100%);
+  }
+  .foto {
+    object-position: 50% 0;
+  }
+  .mision .foto {
+    object-position: 28% 0;
+  }
+  @media (width >= 64rem) {
+    .partida {
+      --c: 50%;
+    }
+    .partida:has(.mision:hover) {
+      --c: 54%;
+    }
+    .partida:has(.vision:hover) {
+      --c: 46%;
+    }
+    .mitad {
+      transition: clip-path 0.7s var(--ease-salida);
+    }
+    .mision {
+      clip-path: polygon(0 0, calc(var(--c) + 3.8%) 0, calc(var(--c) - 4.2%) 100%, 0 100%);
+    }
+    .vision {
+      margin-top: 0;
+      clip-path: polygon(calc(var(--c) + 4.2%) 0, 100% 0, 100% 100%, calc(var(--c) - 3.8%) 100%);
+    }
+    .mision .foto {
+      left: 0;
+    }
+    .vision .foto {
+      right: 0;
+    }
+    .mision .letras {
+      left: 3%;
+    }
+    .vision .letras {
+      right: 3%;
+    }
+  }
+
+  .valor {
+    color: rgb(255 255 255 / 0.62);
+    font-size: clamp(2.5rem, 1.6rem + 2.7vw, 4rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  @media (width >= 64rem) {
+    .valor {
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+    }
+  }
+  .valor:hover,
+  .valor[aria-selected='true'] {
+    color: #fff;
+  }
+  .barra {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0.3125rem;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.2);
+    opacity: 0;
+    overflow: clip;
+  }
+  [aria-selected='true'] > .barra {
+    opacity: 1;
+  }
+  .avance {
+    display: block;
+    height: 100%;
+    background: var(--color-llama);
+    transform-origin: left;
+  }
+  .detalle {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .detalle[data-activo] {
+    visibility: visible;
+  }
+  .dibujo :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .solo-sin-js {
+    display: none;
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-valores]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .foto {
+      transition: scale 1.2s var(--ease-salida);
+    }
+    .mitad:hover .foto {
+      scale: 1.07;
+    }
+    [data-movido] .detalle[data-activo] > .dibujo {
+      animation: brotar 0.6s var(--ease-salida);
+    }
+    [data-movido] .detalle[data-activo] > p {
+      animation: llegar 0.5s 0.12s var(--ease-salida) backwards;
+    }
+    [data-corre] [aria-selected='true'] .avance {
+      animation: llenar 5s linear;
+    }
+    [data-detenido] .avance,
+    [data-corre]:has(:focus-visible) .avance {
+      animation-play-state: paused !important;
+    }
+    /* Al bajar por la página las dos fotos se juntan desde los costados. */
+    @supports (animation-timeline: view()) {
+      @media (width >= 64rem) {
+        .mitad {
+          animation: juntar linear both;
+          animation-range: entry 10% cover 38%;
+          animation-timeline: view();
+        }
+        .mision {
+          --desde: -18%;
+        }
+        .vision {
+          --desde: 18%;
+        }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa-fila,
+    .barra {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .pausa-fila {
+      display: none;
+    }
+    .detalle {
+      grid-area: auto;
+      margin-bottom: 2rem;
+      visibility: visible;
+    }
+    .solo-sin-js {
+      display: block;
+    }
+  }
+  @keyframes juntar {
+    from {
+      opacity: 0;
+      translate: var(--desde) 0;
+    }
+  }
+  @keyframes brotar {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+  @keyframes llegar {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @keyframes llenar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>
+
+<script>
+  import { iniciarParadas } from '../../scripts/paradas';
+  document.querySelectorAll<HTMLElement>('[data-valores]').forEach(iniciarParadas);
+</script>

@@ -6,6 +6,7 @@ import Icono from '../components/Icono.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Atendemos from '../components/nosotros/Atendemos.astro';
 import Hacemos from '../components/nosotros/Hacemos.astro';
+import Principios from '../components/nosotros/Principios.astro';
 import Quienes from '../components/nosotros/Quienes.astro';
 import Respaldo from '../components/nosotros/Respaldo.astro';
 import Trabajo from '../components/nosotros/Trabajo.astro';
@@ -113,28 +114,7 @@ const botonClaro = `${boton} border border-borde-campo text-noche hover:border-n
       <Respaldo titulo={d.respaldo_titulo} texto={d.respaldo_texto} respaldo={d.respaldo} normas={d.normas} />
     )}
 
-    <section aria-labelledby="principios" class="sobre-marca bg-noche py-12 text-white lg:py-16">
-      <div class={contenedor}>
-        <TituloFuego id="principios" titulo={d.principios_titulo} oscuro />
-        <div class="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-2 lg:gap-12">
-          {([['Misión', d.mision], ['Visión', d.vision]] as const).map(([nombre, texto]) => (
-            <div>
-              <h3 class="tipo-tarjeta text-white">{nombre}</h3>
-              <p class="mt-2 max-w-[60ch] text-lg leading-relaxed text-pretty text-white/85">{texto}</p>
-            </div>
-          ))}
-        </div>
-        <h3 class="sr-only">Valores</h3>
-        <dl class="mt-8 grid gap-x-8 gap-y-5 border-t border-white/20 pt-7 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-          {d.valores.map((v) => (
-            <div>
-              <dt class="text-lg font-bold text-llama">{v.titulo}</dt>
-              {v.texto && <dd class="mt-1 text-pretty text-white/85">{v.texto}</dd>}
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
+    <Principios titulo={d.principios_titulo} mision={d.mision} vision={d.vision} valores={d.valores} />
 
     {d.historia.length > 0 && (
       <section aria-labelledby="historia" class:list={[contenedor, 'py-12 lg:py-16']}>
