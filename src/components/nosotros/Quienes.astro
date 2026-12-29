@@ -26,7 +26,7 @@ const ENCUADRE = { izquierda: '12%', derecha: '80%', arriba: '50% 18%' };
         <Icono name="plus" class="panel-mas pointer-events-none absolute top-1/2 right-4 size-9 -translate-y-1/2 rounded-full bg-white p-2 text-noche lg:top-4 lg:translate-y-0" />
         <div class="absolute inset-x-0 bottom-0 p-5">
           <h3>
-            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`quienes-texto-${i}`} class="panel-palabra cursor-pointer text-left">{q.palabra}</button>
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`quienes-texto-${i}`} class="panel-palabra min-h-11 cursor-pointer text-left">{q.palabra}</button>
           </h3>
           <div id={`quienes-texto-${i}`} class="panel-texto">
             <p class="overflow-hidden text-base leading-relaxed text-pretty sm:text-lg lg:w-[26rem]"><span class="block pt-2">{q.texto}</span></p>
