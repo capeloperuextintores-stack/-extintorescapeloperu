@@ -1,0 +1,151 @@
+---
+// Portada de Cotización: título gigante, foto cortada en diagonal y los tres pasos del pedido, que se encienden por turnos.
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import MigasDePan from '../MigasDePan.astro';
+
+interface Props {
+  titulo: string;
+  texto: string;
+  imagen?: string;
+  imagenAlt?: string;
+}
+const { titulo, texto, imagen, imagenAlt = '' } = Astro.props;
+const palabras = titulo.trim().split(/\s+/);
+const ultima = palabras.pop();
+const pasos = [
+  { href: '#cot-elija', icono: 'cart', nombre: 'Elija' },
+  { href: '#cot-lista', icono: 'clipboard-check', nombre: 'Revise' },
+  { href: '#cot-envie', icono: 'whatsapp', nombre: 'Envíe' },
+] as const;
+---
+
+<header class="sobre-marca overflow-clip bg-noche text-white">
+  <div class="relative lg:min-h-104">
+    {imagen && (
+      <div class="recorte aspect-video overflow-clip lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%]">
+        <Foto src={imagen} alt={imagenAlt} width="1400" height="933" loading="eager" fetchpriority="high" sizes="(width >= 64rem) 58vw, 100vw" class="foto size-full object-cover object-top" />
+      </div>
+    )}
+    <div class="relative mx-auto max-w-7xl px-4 pt-3 pb-7 sm:px-6 lg:px-8 lg:pt-6 lg:pb-12">
+      <div class:list={[imagen && 'lg:w-[42%]']}>
+        <MigasDePan claro items={[{ texto: 'Inicio', href: '/' }, { texto: 'Cotización', href: '/cotizacion/' }]} />
+        <h1 class="titulo mt-2 lg:mt-6">{palabras.join(' ')} <span>{ultima}</span></h1>
+        <p class="mt-3 max-w-[32ch] text-lg leading-relaxed text-white/85 lg:mt-4 lg:text-xl">{texto}</p>
+        <div class="mt-5 flex flex-wrap gap-3 lg:mt-6"><slot /></div>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Pasos del pedido" class="bg-marca">
+    <ol role="list" class="mx-auto grid max-w-4xl grid-cols-3 px-2 py-3 lg:py-4">
+      {pasos.map((p, i) => (
+        <li>
+          <a href={p.href} class="paso" style={`--turno:${i * 1.5}s`}>
+            <span class="disco"><Icono name={p.icono} class="size-6 lg:size-7" />{p.nombre === 'Revise' && <span data-pasos-cuenta hidden class="cuenta cifras"></span>}</span>
+            {p.nombre}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</header>
+
+<style>
+  .titulo {
+    font-size: clamp(3.25rem, 2.2rem + 4.2vw, 6rem);
+    font-stretch: 62%;
+    font-weight: 850;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .titulo span {
+    display: block;
+    color: #ff7043;
+  }
+  .paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 3rem;
+    border-radius: 1rem;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .paso:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+  .cuenta {
+    position: absolute;
+    top: -0.375rem;
+    right: -0.5rem;
+    min-width: 1.5rem;
+    padding-inline: 0.375rem;
+    border-radius: 1rem;
+    background: var(--color-accion);
+    color: #fff;
+    font-size: 1rem;
+    font-stretch: 100%;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+  .disco {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-noche);
+  }
+  @media (width >= 40rem) {
+    .paso {
+      flex-direction: row;
+      gap: 0.875rem;
+    }
+    .disco {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .recorte {
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .foto {
+      animation: acercar-equipo 1.6s var(--ease-salida);
+    }
+    /* Elija, revise, envíe: tres vueltas y se queda quieto. */
+    .disco {
+      animation: encender-paso 4.5s ease-in-out var(--turno) 3;
+    }
+  }
+  @keyframes acercar-equipo {
+    from {
+      scale: 1.08;
+    }
+  }
+  @keyframes encender-paso {
+    0%,
+    34%,
+    100% {
+      background: #fff;
+      scale: 1;
+    }
+    8%,
+    24% {
+      background: var(--color-llama);
+      scale: 1.14;
+    }
+  }
+</style>

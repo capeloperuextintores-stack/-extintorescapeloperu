@@ -38,6 +38,7 @@ const campos = {
   plazo: $<HTMLSelectElement>('#cot-plazo'),
   comentario: $<HTMLTextAreaElement>('#cot-comentario'),
 } satisfies Record<keyof Cliente, HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
+const masDatos = $<HTMLDetailsElement>('[data-mas-datos]');
 const claves = Object.keys(campos) as (keyof Cliente)[];
 
 // Si el navegador no deja guardar, la lista vive en esta página hasta cerrarla.
@@ -120,6 +121,7 @@ function crearFila({ item, entrada, opciones, fuera }: Revisado): HTMLLIElement 
 
 const ATRIBUTOS = ['data-menos', 'data-mas', 'data-quitar', 'data-cantidad', 'data-opcion-select'];
 const filas = () => [...lleno.querySelectorAll<HTMLLIElement>('li[data-id]')];
+const enLista = new Map<string, number>(); // cantidades ya pintadas, para mover solo lo que cambia
 let pintado = ''; // lo que ya está en pantalla: escribir en el formulario no rehace la lista
 
 function pintarLista(estado: Estado) {
@@ -141,6 +143,15 @@ function pintarLista(estado: Estado) {
     bloque.hidden = !suyos.length;
     $('ul', bloque).replaceChildren(...suyos.map(crearFila));
   }
+  if (enLista.size || document.body.dataset.cotListo) {
+    for (const { item } of lista) {
+      const fila = lleno.querySelector<HTMLElement>(`li[data-id="${CSS.escape(item.id)}"]`);
+      if (!enLista.has(item.id)) fila?.classList.add('fila-nueva');
+      else if (enLista.get(item.id) !== item.cantidad) fila?.querySelector('[data-cantidad]')?.classList.add('cantidad-nueva');
+    }
+  }
+  enLista.clear();
+  lista.forEach(({ item }) => enLista.set(item.id, item.cantidad));
   for (const b of elegibles.querySelectorAll<HTMLElement>('[data-sugerido]')) {
     b.setAttribute('aria-pressed', String(estado.items.some((i) => `${i.tipo}:${i.slug}` === b.dataset.sugerido)));
   }
@@ -149,11 +160,53 @@ function pintarLista(estado: Estado) {
   if (posicion >= 0 && atributo) filas()[Math.min(posicion, filas().length - 1)]?.querySelector<HTMLElement>(`[${atributo}]`)?.focus();
 }
 
+/** Vuelve a dar el latido aunque ya lo tuviera. */
+function latir(x: HTMLElement) {
+  x.classList.remove('late');
+  void x.offsetWidth;
+  x.classList.add('late');
+}
+
+const NOMBRES: Partial<Record<keyof Cliente, string>> = {
+  nombre: 'su nombre', telefono: 'corregir el teléfono', correo: 'corregir el correo', ruc: 'el RUC', empresa: 'la razón social',
+  rubro: 'el rubro', distrito: 'la ciudad', comentario: 'elegir algo o escribir su pedido',
+};
+/** Marca lo que ya está bien y dice qué falta, sin esperar al botón de enviar. */
+function pintarAvance(estado: Estado, hay: boolean) {
+  const cliente = escrito();
+  const errores = erroresCliente(cliente, publicoActual(), hay);
+  for (const k of claves) campos[k].toggleAttribute('data-bien', !!cliente[k].trim() && !errores[k]);
+  const faltan = claves.filter((k) => errores[k]).map((k) => NOMBRES[k] ?? k);
+  const p = $('[data-falta]');
+  const texto = faltan.length ? `Falta: ${new Intl.ListFormat('es').format(faltan)}.` : 'Todo listo: ya puede enviarlo.';
+  if (p.textContent === texto) return;
+  p.textContent = texto;
+  p.toggleAttribute('data-listo', !faltan.length);
+}
+
 let formVisible = false;
 function pintarBarra(estado: Estado) {
-  const n = paraEnviar(revisados(estado.items)).length;
+  const items = paraEnviar(revisados(estado.items));
+  const n = items.length;
   barra.hidden = !n || formVisible;
+  // Las últimas cinco fotos: la que ya estaba se conserva, y solo la nueva entra saltando.
+  const claves = [...new Set(items.filter((i) => datos.indice[`${i.tipo}:${i.slug}`]?.foto).map((i) => `${i.tipo}-${i.slug}`))].slice(-5);
+  const caja = $('[data-barra-fotos]');
+  const puestas = new Map([...caja.querySelectorAll('img')].map((f) => [f.dataset.clave, f]));
+  if (claves.join() !== [...puestas.keys()].join()) {
+    for (const [k, f] of puestas) if (!claves.includes(k!)) f.remove();
+    for (const k of claves) {
+      if (puestas.has(k)) continue;
+      const f = Object.assign(new Image(160, 160), { alt: '', src: `/mini/${k}.webp` });
+      f.dataset.clave = k;
+      caja.append(f);
+    }
+  }
   $('[data-barra-texto]').textContent = `${n} en su lista`;
+  const cuenta = $('[data-pasos-cuenta]');
+  if (cuenta.textContent !== String(n)) for (const x of [cuenta, $('[data-barra-texto]')]) latir(x);
+  cuenta.hidden = !n;
+  cuenta.textContent = String(n);
   $('[data-portada-texto]').textContent = n ? `Ver mi lista (${n})` : 'Armar mi lista';
   $<HTMLAnchorElement>('[data-portada-ir]').hash = n ? 'cot-lista' : 'cot-elija';
 }
@@ -197,6 +250,7 @@ function render() {
   const hay = paraEnviar(revisados(estado.items)).length > 0;
   $('[data-comentario-opcional]').hidden = !hay || (mayorista() && estado.cliente.rubro === 'Otro');
   for (const k of claves) if (document.activeElement !== campos[k]) campos[k].value = estado.cliente[k];
+  pintarAvance(estado, hay);
   const { mensaje } = pedido(estado);
   $('[data-vista]').textContent = mensaje;
   if (mensajeEnviado && mensaje !== mensajeEnviado) {
@@ -246,8 +300,23 @@ abrir.addEventListener('click', () => {
   [...sugeridos.querySelectorAll<HTMLElement>('[data-sugerido]')].find((b) => b.offsetHeight > 0)?.focus();
 });
 
-elegibles.addEventListener('click', (e) => {
-  const clave = (e.target as Element).closest<HTMLElement>('[data-sugerido]')?.dataset.sugerido;
+/** La foto de lo elegido vuela hasta la barra. */
+function volar(foto?: HTMLImageElement | null) {
+  if (!foto?.currentSrc || barra.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = foto.getBoundingClientRect();
+  const copia = Object.assign(new Image(), { src: foto.currentSrc, alt: '' });
+  copia.style.cssText = `position:fixed;z-index:50;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;object-fit:cover;border-radius:50%;background:#fff;pointer-events:none`;
+  document.body.append(copia);
+  const x = $('[data-barra-texto]').getBoundingClientRect().left - a.left - a.width / 2;
+  const y = innerHeight - 40 - a.top - a.height / 2;
+  copia
+    .animate([{ scale: 0.8 }, { translate: `${x * 0.35}px ${y * 0.2 - 40}px`, scale: 0.6, offset: 0.4 }, { translate: `${x}px ${y}px`, scale: 0.12, opacity: 0.4 }], { duration: 700, easing: 'ease-in-out' })
+    .finished.finally(() => copia.remove());
+}
+
+function elegir(e: Event) {
+  const boton = (e.target as Element).closest<HTMLElement>('[data-sugerido]');
+  const clave = boton?.dataset.sugerido;
   const entrada = clave && datos.indice[clave];
   if (!entrada) return;
   const [tipo, slug] = clave.split(':') as [Tipo, string];
@@ -263,7 +332,13 @@ elegibles.addEventListener('click', (e) => {
   // Entra sin capacidad: se elige en la lista, o queda «Aún no lo sé» y se conversa por WhatsApp.
   cambiar((x) => agregar(x, { tipo, slug, titulo: entrada.titulo, opcion: '', cantidad: 1 }));
   anunciar(`Agregado: ${entrada.titulo}.`);
-});
+  if (vacia.contains(boton)) filas()[0]?.querySelector<HTMLElement>('select, input')?.focus({ preventScroll: true });
+  else volar(boton!.querySelector('img'));
+}
+elegibles.addEventListener('click', elegir);
+// Con la lista vacía, lo más pedido se agrega desde ahí mismo.
+const vacia = $('[data-cot-vacia]');
+vacia.addEventListener('click', elegir);
 
 for (const b of sugeridos.querySelectorAll<HTMLElement>('[data-ver-mas]')) {
   b.addEventListener('click', () => {
@@ -458,6 +533,7 @@ form.addEventListener('submit', (e) => {
   for (const k of claves) marcarError(k, errores[k]);
   const primero = claves.find((k) => errores[k]);
   if (primero) {
+    masDatos.open ||= masDatos.contains(campos[primero]);
     campos[primero].focus();
     return;
   }
@@ -492,7 +568,7 @@ $('[data-borrar-datos]').addEventListener('click', () => {
   aviso.textContent = 'Datos borrados de este navegador.';
 });
 
-// ---- Barra de celular ----
+// ---- Barra de lo elegido ----
 
 new IntersectionObserver(([x]) => {
   formVisible = x.isIntersecting;
@@ -577,3 +653,6 @@ procesarCompartida();
 ajustarAlPublico();
 mostrarSugeridos(!cargar().items.length);
 render();
+document.body.dataset.cotListo = '1'; // desde aquí, lo que entra a la lista se anima
+// Lo ya escrito no queda escondido.
+masDatos.open = [campos.correo, campos.plazo, campos.direccion].some((c) => c.value);

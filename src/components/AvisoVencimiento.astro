@@ -14,7 +14,7 @@ const sitio = await obtenerSitio();
 const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca';
 ---
 
-<section data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby="titulo-vencimiento" class="sobre-marca scroll-mt-20 bg-noche px-4 py-12 text-center text-white sm:px-6 lg:py-16">
+<section data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby="titulo-vencimiento" class="sobre-marca scroll-mt-20 bg-marca px-4 py-12 text-center text-white sm:px-6 lg:py-16">
   <span data-anima class="aguja mx-auto mb-4 block size-24 lg:size-28"><IconoAnimado name="gauge" /></span>
   <TituloFuego id="titulo-vencimiento" {titulo} subtitulo={texto} oscuro />
   <form novalidate class="mt-6">

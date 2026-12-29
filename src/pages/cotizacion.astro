@@ -2,7 +2,9 @@
 import { getCollection, getEntries, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
-import PortadaFoto from '../components/PortadaFoto.astro';
+import Foto from '../components/Foto.astro';
+import PortadaPedido from '../components/cotizacion/PortadaPedido.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 import { GRUPOS_SERVICIO, indiceCotizacion, ordenar } from '../lib/catalogo';
 import { PLAZOS, RUBROS } from '../lib/carrito';
@@ -14,7 +16,12 @@ import type { Publico } from '../lib/publico';
 
 const sitio = await obtenerSitio();
 const servicios = await getCollection('servicios');
-const indice = indiceCotizacion(await getCollection('productos'), servicios);
+const productos = await getCollection('productos');
+const indice = indiceCotizacion(productos, servicios);
+const fotos: Record<string, string | undefined> = Object.fromEntries([
+  ...productos.map((p) => [`producto:${p.id}`, p.data.imagen]),
+  ...servicios.map((x) => [`servicio:${x.id}`, x.data.imagen]),
+]);
 const pagina = (await getEntry('cotizacion', 'cotizacion'))!.data;
 interface Toque { clave: string; nombre: string }
 /** Un producto borrado del catálogo, o que ese público no compra, no aparece. */
@@ -34,7 +41,6 @@ const sugeridos: { titulo: string; para: Publico; lista: Toque[] }[] = [
 // La foto más grande de la portada, para la hoja que se imprime.
 const fotoHoja = pagina.imagen && (srcsetWebp(pagina.imagen)?.split(', ').at(-1)!.split(' ')[0] ?? pagina.imagen);
 const A_LA_VISTA = 6;
-const mini = (clave: string) => `/mini/${clave.replace(':', '-')}.webp`;
 const distribuidores = await getEntry('distribuidores', 'distribuidores');
 const datos = JSON.stringify({
   whatsapp: sitio.whatsapp,
@@ -46,35 +52,31 @@ const datos = JSON.stringify({
 const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
 const campo =
-  'w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
+  'w-full rounded-lg border border-borde-campo bg-superficie px-3 text-tinta min-h-11 hover:border-marca aria-[invalid=true]:border-error aria-[invalid=true]:border-2';
 const etiqueta = 'flex flex-col gap-1 text-base font-semibold';
 const boton =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-borde-campo bg-superficie font-semibold text-marca transition-colors hover:border-marca hover:bg-papel aria-disabled:cursor-not-allowed aria-disabled:opacity-50';
 const textoBoton = 'inline-flex min-h-11 items-center gap-2 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
 const toque =
-  'group flex min-h-16 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie p-1.5 pr-3 text-left leading-snug font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma';
+  'group flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border border-borde-campo bg-superficie p-1.5 pr-3 text-left leading-snug font-semibold text-tinta transition-colors duration-200 hover:border-marca aria-pressed:border-marca aria-pressed:bg-bruma';
 const marcaToque =
   'grid size-7 shrink-0 place-items-center rounded-full border border-borde-campo text-marca group-aria-pressed:border-marca group-aria-pressed:bg-marca group-aria-pressed:text-white';
-const rojo = 'items-center justify-center gap-2 rounded-md bg-accion font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover';
+const rojo = 'items-center justify-center gap-2 rounded-full bg-accion font-semibold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover';
 const opcional = 'font-normal text-tinta-suave';
 const fallo = '-mt-2 text-base font-semibold text-error';
-// Los números dicen el orden del pedido: elegir, revisar y enviar.
-const numero = 'cifras mr-3 inline-grid size-9 shrink-0 place-items-center rounded-full bg-noche align-middle text-lg font-bold text-white';
-const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
+const panel = 'rounded-2xl bg-superficie p-4 text-tinta sm:p-6';
+const tituloPanel = 'text-3xl leading-none font-extrabold text-noche uppercase [font-stretch:65%] focus:outline-none';
 ---
 
 <Base titulo={`${pagina.seo_titulo} | Capelo Perú`} descripcion={pagina.seo_descripcion} imagen={pagina.imagen} imagenAlt={pagina.imagen_alt} completo>
   <div class="print:hidden">
-    <PortadaFoto
+    <PortadaPedido
       titulo={pagina.portada_titulo}
       texto={pagina.portada_texto}
       imagen={pagina.imagen}
       imagenAlt={pagina.imagen_alt}
-      migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Cotización', href: '/cotizacion/' }]}
-      {contenedor}
-      encuadre="50% 0%"
     >
-      <a href="#cot-elija" data-portada-ir class={`inline-flex min-h-12 px-6 ${rojo.replace('rounded-md', 'rounded-full')}`}>
+      <a href="#cot-elija" data-portada-ir class={`inline-flex min-h-12 px-6 ${rojo}`}>
         <Icono name="cart" class="size-5" />
         <span data-portada-texto>Armar mi lista</span>
       </a>
@@ -82,12 +84,12 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
         <Icono name="whatsapp" class="size-5" />
         Pedir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
       </a>
-    </PortadaFoto>
+    </PortadaPedido>
 
     {/* La lista se pinta en el navegador: este alto deja el pie fuera de la pantalla para que no salte. */}
-    <div class:list={[contenedor, 'min-h-svh pt-8 pb-16 lg:pt-10']}>
+    <div class="min-h-svh">
       <noscript>
-        <p class="medida">
+        <p class:list={[contenedor, 'py-10']}>
           Para armar la lista necesita JavaScript. También puede pedir su cotización directamente:
           <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>escribir por WhatsApp</a>.
         </p>
@@ -96,75 +98,78 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
       <div data-cot hidden>
         <p role="status" data-cot-estado class="sr-only"></p>
 
-        <div data-cot-compartida hidden class="mb-6 rounded-md border border-marca bg-superficie p-4">
+        <div class:list={[contenedor, 'pt-9 pb-10 lg:pt-11 lg:pb-12']}>
+        <div data-cot-compartida hidden class="mb-8 rounded-2xl border border-marca bg-superficie p-4">
           <p class="font-semibold" data-compartida-texto></p>
           <div class="mt-3 flex flex-wrap gap-3">
             <button type="button" data-usar-compartida class={`inline-flex min-h-11 px-4 ${rojo}`}>Usar la lista compartida</button>
             <button type="button" data-dejar-compartida class={`${boton} px-4`}>Quedarme con la mía</button>
           </div>
         </div>
-        <p data-cot-memoria hidden class="mb-6 rounded-md border border-linea bg-superficie p-4 text-base">
+        <p data-cot-memoria hidden class="mb-8 rounded-2xl border border-linea bg-superficie p-4 text-base">
           Su navegador no deja guardar la lista. Puede enviarla ahora, pero se perderá si cierra o recarga esta página.
         </p>
 
-        <div class="grid gap-x-10 gap-y-10 lg:grid-cols-12 lg:items-start">
-          <div class="flex min-w-0 flex-col gap-10 lg:col-span-7">
-            <section aria-labelledby="cot-elija">
-              <h2 id="cot-elija" tabindex="-1" class:list={[titulo, 'scroll-mt-28']}><span class={numero}>1</span>{pagina.titulo}</h2>
-              <fieldset data-selector-publico class="mt-4">
+        <section aria-labelledby="cot-elija" class="[&_#cot-elija]:scroll-mt-28">
+              <TituloFuego id="cot-elija" titulo={pagina.titulo} subtitulo={pagina.texto} />
+              <div class="mx-auto mt-6 grid max-w-6xl gap-4 rounded-2xl bg-superficie p-4 shadow-suave sm:p-5 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-6">
+              <fieldset data-selector-publico class="min-w-0">
                 <legend class="mb-2 text-base font-semibold">¿Para quién es la compra?</legend>
-                <div class="grid gap-2 sm:grid-cols-2">
-                  {([['final', 'home', 'Para mi local, empresa u hogar'], ['distribuidor', 'store', 'Soy distribuidor o recargo extintores']] as const).map(([valor, icono, texto]) => (
-                    <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-borde-campo bg-superficie px-3 py-2 leading-snug font-semibold text-tinta transition-colors hover:border-marca has-checked:border-noche has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
+                <div class="grid grid-cols-2 gap-1 rounded-2xl bg-bruma p-1">
+                  {([['final', 'home', 'Para mi local', ', empresa u hogar'], ['distribuidor', 'store', 'Soy distribuidor', ' o recargo']] as const).map(([valor, icono, texto, resto]) => (
+                    <label class="relative flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 py-2 leading-tight font-semibold text-tinta transition-colors duration-300 hover:bg-white has-checked:bg-noche has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-marca">
                       <input type="radio" name="publico" value={valor} checked={valor === 'final'} class="sr-only" />
                       <Icono name={icono} class="size-5 shrink-0" />
-                      {texto}
+                      <span>{texto}<span class="max-sm:sr-only">{resto}</span></span>
                     </label>
                   ))}
                 </div>
               </fieldset>
 
-              <div class="mt-4">
-                <label for="cot-buscar" class="text-base font-semibold">Busque en todo el catálogo</label>
-                <div class="relative mt-1">
-                  <Icono name="search" class="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-tinta-suave" />
-                  <input id="cot-buscar" type="search" autocomplete="off" maxlength="60" placeholder="Por ejemplo: válvula, 6 kg, gabinete" class={`${campo} min-h-12 pl-10 placeholder:text-tinta-suave`} />
+              <div class="min-w-0">
+                <label for="cot-buscar" class="block text-base font-semibold">Busque en todo el catálogo</label>
+                <div class="relative mt-2">
+                  <Icono name="search" class="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-tinta-suave" />
+                  <input id="cot-buscar" type="search" autocomplete="off" maxlength="60" placeholder="Por ejemplo: válvula, 6 kg, gabinete" class={`${campo.replace('rounded-lg', 'rounded-2xl')} min-h-15 pr-4 pl-13 placeholder:text-tinta-suave`} />
                 </div>
-                <p data-busca-estado role="status" class="mt-2 text-base text-tinta-suave empty:hidden"></p>
-                <ul role="list" data-busca-lista class="mt-2 grid gap-2 empty:hidden sm:grid-cols-2"></ul>
+              </div>
+              <p data-busca-estado role="status" class="text-base text-tinta-suave empty:hidden lg:col-span-2"></p>
+              <ul role="list" data-busca-lista class="grid gap-2 empty:hidden sm:grid-cols-2 lg:col-span-2 lg:grid-cols-4"></ul>
               </div>
 
-              <button type="button" data-cot-abrir hidden aria-expanded="false" class={`${boton} mt-4 px-4`}>
+              <div class="text-center">
+              <button type="button" data-cot-abrir hidden aria-expanded="false" class={`${boton.replace('rounded-md', 'rounded-full')} mt-5 px-6`}>
                 <Icono name="plus" class="size-5" />
                 Agregar algo más
               </button>
-              <div data-cot-sugeridos hidden class="mt-5">
-                {pagina.texto && <p class="medida">{pagina.texto}</p>}
+              </div>
+              <div data-cot-sugeridos hidden>
                 {
                   sugeridos.map((g) => (
-                    <div role="group" aria-label={g.titulo} data-para={g.para} class="mt-4">
-                      <h3 class="tipo-tarjeta text-noche">{g.titulo}</h3>
-                      <ul role="list" class="mt-2 grid gap-2 sm:grid-cols-2">
+                    <div role="group" aria-label={g.titulo} data-para={g.para} class="mt-7">
+                      <h3 class="text-center text-3xl leading-none font-extrabold text-noche uppercase [font-stretch:65%]">{g.titulo}</h3>
+                      <ul role="list" class:list={['mt-3 grid gap-2 sm:gap-3', g.titulo === 'Servicios' ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-3 lg:grid-cols-6']}>
                         {g.lista.map((x, n) => (
-                          <li class="grid" hidden={n >= A_LA_VISTA} data-sobra-toque={n >= A_LA_VISTA && ''}>
-                            <button
-                              type="button"
-                              data-sugerido={x.clave}
-                              aria-pressed="false"
-                              class={toque}
-                            >
-                              {indice[x.clave].foto && <img src={mini(x.clave)} alt="" width="160" height="160" loading="lazy" decoding="async" class="size-14 shrink-0 rounded-sm bg-white object-contain" />}
-                              <span class="min-w-0 flex-1">{x.nombre}</span>
-                              <span aria-hidden="true" class={marcaToque}>
-                                <Icono name="plus" class="size-4 group-aria-pressed:hidden" />
-                                <Icono name="check" class="hidden size-4 group-aria-pressed:block" />
+                          <li class="ficha-caja grid" style={`--n:${n % A_LA_VISTA}`} hidden={n >= A_LA_VISTA} data-sobra-toque={n >= A_LA_VISTA && ''}>
+                            <button type="button" data-sugerido={x.clave} aria-pressed="false" class:list={['ficha group', x.clave.startsWith('producto') && 'ficha-chica']}>
+                              <span class:list={['ficha-foto', x.clave.startsWith('servicio') ? 'aspect-video' : 'aspect-square sm:aspect-4/3']}>
+                                {fotos[x.clave] ? (
+                                  <Foto src={fotos[x.clave]!} alt="" width="640" height={x.clave.startsWith('servicio') ? '480' : '640'} loading="lazy" sizes={x.clave.startsWith('servicio') ? '(width >= 64rem) 300px, 50vw' : '(width >= 64rem) 190px, 33vw'} class:list={['absolute', x.clave.startsWith('servicio') ? 'inset-0 size-full object-cover' : 'inset-2 size-[calc(100%-1rem)] object-contain']} />
+                                ) : (
+                                  <span class="grid size-full place-items-center text-marca"><Icono name="cart" class="size-12" /></span>
+                                )}
+                              </span>
+                              <span class="ficha-nombre">{x.nombre}</span>
+                              <span aria-hidden="true" class="ficha-marca">
+                                <Icono name="plus" class="size-5 group-aria-pressed:hidden" />
+                                <Icono name="check" class="hidden size-5 group-aria-pressed:block" />
                               </span>
                             </button>
                           </li>
                         ))}
                       </ul>
                       {g.lista.length > A_LA_VISTA && (
-                        <button type="button" data-ver-mas class={`${textoBoton} mt-2`}>
+                        <button type="button" data-ver-mas class={`${boton.replace('rounded-md', 'rounded-full').replace('inline-flex', 'flex')} mx-auto mt-5 w-fit px-6`}>
                           Ver {g.lista.length - A_LA_VISTA} más
                           <Icono name="chevron-down" class="size-5" />
                         </button>
@@ -172,29 +177,48 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                     </div>
                   ))
                 }
-                <p class="mt-4">
+                <p class="mt-5 text-center text-balance">
                   ¿Busca otra cosa? Vea{' '}
                   <a href="/productos/" data-para="final" class={enlace}>todos los productos</a>
                   <a href="/distribuidores/" data-para="distribuidor" class={enlace}>todo lo que vendemos por mayor</a>{' '}
                   o escríbalo en el comentario.
                 </p>
               </div>
-            </section>
+        </section>
+        </div>
 
-            <section aria-labelledby="cot-lista" class="scroll-mt-28" data-cot-seccion>
-              <h2 id="cot-lista" tabindex="-1" class={titulo}><span class={numero}>2</span>Revise su lista</h2>
-              <p data-cot-vacia class="mt-3 text-tinta-suave">Aquí aparecerá lo que elija. También puede escribir su pedido en el comentario.</p>
+        <div class="bg-bruma py-10 lg:py-12">
+          <div class={contenedor}>
+          <TituloFuego id="cot-pedido" titulo="Revise y envíe su pedido" />
+          <div class="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-12 lg:gap-6">
+            <section aria-labelledby="cot-lista" class:list={['flex min-w-0 scroll-mt-24 flex-col lg:col-span-7', panel]} data-cot-seccion>
+              <h3 id="cot-lista" tabindex="-1" class={tituloPanel}>Su lista</h3>
+              <div data-cot-vacia class="my-auto grid justify-items-center gap-3 px-2 py-6 text-center">
+                <span class="grid size-20 place-items-center rounded-full bg-bruma text-marca"><Icono name="cart" class="size-10" /></span>
+                <p class="max-w-[36ch] text-balance text-tinta-suave">Aquí aparecerá lo que elija. También puede escribir su pedido en el comentario.</p>
+                {(['final', 'distribuidor'] as const).map((para) => (
+                  <div data-para={para} class="flex flex-wrap justify-center gap-2">
+                    {sugeridos.filter((g) => g.para === para).flatMap((g, _, grupos) => g.lista.slice(0, grupos.length > 1 ? 2 : 4)).map((x) => (
+                      <button type="button" data-sugerido={x.clave} class={`${boton.replace('rounded-md', 'rounded-full')} px-4`}>
+                        <Icono name="plus" class="size-5 shrink-0" />
+                        {x.nombre}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+                <a href="#cot-elija" class={`${enlace} inline-flex min-h-11 items-center`}>Ver todas las opciones</a>
+              </div>
 
               <div data-cot-lleno hidden>
-                <div class="mt-4 rounded-md border border-linea bg-superficie px-3 sm:px-5">
+                <div class="mt-2">
                   {[['producto', 'Productos'], ['servicio', 'Servicios']].map(([tipo, rotulo]) => (
                     <div data-cot-bloque={tipo} hidden>
-                      <h3 class="border-b border-linea pt-4 pb-2 text-base font-bold text-noche">{rotulo}</h3>
+                      <h4 class="border-b border-linea pt-4 pb-2 text-base font-bold text-marca">{rotulo}</h4>
                       <ul role="list" class="divide-y divide-linea"></ul>
                     </div>
                   ))}
                 </div>
-                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-linea pt-3">
                   <button type="button" data-imprimir class={textoBoton}><Icono name="printer" class="size-5" />Imprimir o guardar en PDF</button>
                   <button type="button" data-compartir class={textoBoton}><Icono name="link" class="size-5" />Compartir lista</button>
                   <button type="button" data-vaciar class={textoBoton}><Icono name="x" class="size-5" />Vaciar lista</button>
@@ -208,16 +232,15 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                 <p data-compartir-aviso class="mt-2 empty:hidden text-base font-semibold text-marca"></p>
               </div>
 
-              <div data-cot-deshacer hidden class="mt-3 flex flex-wrap items-center gap-x-4 rounded-md bg-bruma px-4 py-1">
+              <div data-cot-deshacer hidden class="mt-3 flex flex-wrap items-center gap-x-4 rounded-lg bg-bruma px-4 py-1">
                 <p data-deshacer-texto class="min-w-0"></p>
                 <button type="button" data-deshacer class={textoBoton}>Deshacer</button>
               </div>
             </section>
-          </div>
 
-          <section aria-labelledby="cot-envie" class="scroll-mt-28 lg:col-span-5" data-cot-form>
-            <form id="cot-formulario" novalidate class="flex flex-col gap-4 rounded-md border border-linea bg-superficie p-4 sm:p-6">
-              <h2 id="cot-envie" class={titulo}><span class={numero}>3</span>Envíe su pedido</h2>
+          <section aria-labelledby="cot-envie" class="min-w-0 scroll-mt-24 lg:col-span-5" data-cot-form>
+            <form id="cot-formulario" novalidate class:list={['flex flex-col gap-4', panel]}>
+              <h3 id="cot-envie" class={tituloPanel}>Sus datos</h3>
               <p data-para="distribuidor" class="rounded-md bg-papel p-3 text-base">
                 Para cotizar por mayor le pedimos los datos de su empresa. Confirmamos el RUC en SUNAT antes de enviarle precios.
               </p>
@@ -232,12 +255,12 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                   <input id="cot-telefono" name="telefono" type="tel" maxlength="25" autocomplete="tel" aria-describedby="cot-telefono-error" class={`${campo} font-normal`} />
                 </label>
                 <label class={etiqueta}>
-                  <span>Correo <span class={opcional}>(opcional)</span></span>
-                  <input id="cot-correo" name="correo" type="email" maxlength="100" autocomplete="email" aria-describedby="cot-correo-error" class={`${campo} font-normal`} />
+                  <span data-para="final">Distrito <span class={opcional}>(opcional)</span></span>
+                  <span data-para="distribuidor">Ciudad o distrito</span>
+                  <input id="cot-distrito" name="distrito" type="text" maxlength="60" list="cot-distritos" autocomplete="off" aria-describedby="cot-distrito-error" class={`${campo} font-normal`} />
                 </label>
               </div>
               <p id="cot-telefono-error" hidden class={fallo}></p>
-              <p id="cot-correo-error" hidden class={fallo}></p>
               <div data-para="distribuidor" class="flex flex-col gap-4">
                 <label class={etiqueta}>
                   <span>RUC <span class={opcional}>(11 dígitos)</span></span>
@@ -261,11 +284,25 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                 </label>
                 <p id="cot-rubro-error" hidden class={fallo}></p>
               </div>
-              <div class="grid gap-4 sm:grid-cols-2">
+              <datalist id="cot-distritos">{DISTRITOS.map((d) => <option value={d} />)}</datalist>
+              <p id="cot-distrito-error" hidden class={fallo}></p>
+              <label class={etiqueta}>
+                <span>Comentario <span data-comentario-opcional class={opcional}>(opcional)</span></span>
+                <textarea id="cot-comentario" name="comentario" rows="3" maxlength="500" aria-describedby="cot-comentario-ayuda cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
+              </label>
+              <p id="cot-comentario-ayuda" data-para="final" class="-mt-3 text-base text-tinta-suave">Por ejemplo: 3 de polvo de 6 kg, vencidos.</p>
+              <p id="cot-comentario-error" hidden class={fallo}></p>
+
+              <details class="group" data-mas-datos>
+                <summary class={`${textoBoton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                  Agregar correo, fecha o dirección
+                  <Icono name="chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <div class="mt-3 flex flex-col gap-4">
+                <div class="grid gap-4 sm:grid-cols-2">
                 <label class={etiqueta}>
-                  <span data-para="final">Distrito <span class={opcional}>(opcional)</span></span>
-                  <span data-para="distribuidor">Ciudad o distrito</span>
-                  <input id="cot-distrito" name="distrito" type="text" maxlength="60" list="cot-distritos" autocomplete="off" aria-describedby="cot-distrito-error" class={`${campo} font-normal`} />
+                  <span>Correo <span class={opcional}>(opcional)</span></span>
+                  <input id="cot-correo" name="correo" type="email" maxlength="100" autocomplete="email" aria-describedby="cot-correo-error" class={`${campo} font-normal`} />
                 </label>
                 <label class={etiqueta}>
                   <span>¿Para cuándo? <span class={opcional}>(opcional)</span></span>
@@ -274,19 +311,14 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                     {PLAZOS.map((p) => <option value={p}>{p}</option>)}
                   </select>
                 </label>
-              </div>
-              <datalist id="cot-distritos">{DISTRITOS.map((d) => <option value={d} />)}</datalist>
-              <p id="cot-distrito-error" hidden class={fallo}></p>
+                </div>
+              <p id="cot-correo-error" hidden class={fallo}></p>
               <label class={etiqueta}>
                 <span>Dirección <span class={opcional}>(para entrega, recojo o visita; opcional)</span></span>
                 <input id="cot-direccion" name="direccion" type="text" maxlength="150" autocomplete="street-address" class={`${campo} font-normal`} />
               </label>
-              <label class={etiqueta}>
-                <span>Comentario <span data-comentario-opcional class={opcional}>(opcional)</span></span>
-                <textarea id="cot-comentario" name="comentario" rows="3" maxlength="500" aria-describedby="cot-comentario-ayuda cot-comentario-error" class={`${campo} py-2 font-normal`}></textarea>
-              </label>
-              <p id="cot-comentario-ayuda" data-para="final" class="-mt-3 text-base text-tinta-suave">Por ejemplo: 3 de polvo de 6 kg, vencidos.</p>
-              <p id="cot-comentario-error" hidden class={fallo}></p>
+                </div>
+              </details>
 
               <details class="group">
                 <summary class={`${textoBoton} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
@@ -296,7 +328,8 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
                 <p data-vista tabindex="0" role="group" aria-label="Su mensaje" class="mt-2 max-h-80 overflow-y-auto rounded-md bg-[#d9fdd3] px-3 py-2 text-base leading-snug whitespace-pre-wrap text-tinta [overflow-wrap:anywhere]"></p>
               </details>
 
-              <button type="submit" class={`inline-flex min-h-12 w-full px-2 text-lg sm:px-4 ${rojo}`}>
+              <p data-falta class="falta text-base font-semibold"></p>
+              <button type="submit" class={`inline-flex min-h-14 w-full px-2 text-lg sm:px-4 ${rojo}`}>
                 <Icono name="whatsapp" class="size-5 shrink-0 sm:size-6" />
                 <span>Enviar por WhatsApp</span>
               </button>
@@ -317,15 +350,18 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
               </div>
             </form>
           </section>
+          </div>
+          </div>
         </div>
       </div>
     </div>
 
-    {/* En celular y tablet: lo elegido, siempre a la vista. */}
-    <div data-cot-barra hidden class="sobre-marca fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-noche text-white lg:hidden">
+    {/* Lo elegido, siempre a la vista hasta llegar al formulario. */}
+    <div data-cot-barra hidden class="sobre-marca fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-noche text-white">
       <div class:list={[contenedor, 'flex items-center gap-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]']}>
-        <p class="cifras flex-1 leading-tight font-semibold" data-barra-texto></p>
-        <a href="#cot-lista" data-barra-ir class={`inline-flex min-h-11 px-4 ${rojo}`}>Revisar y enviar</a>
+        <div data-barra-fotos aria-hidden="true" class="hidden -space-x-2 sm:flex"></div>
+        <p class="cifras flex-1 text-xl leading-tight font-extrabold [font-stretch:75%]" data-barra-texto></p>
+        <a href="#cot-lista" data-barra-ir class={`inline-flex min-h-12 px-6 ${rojo}`}>Revisar y enviar</a>
       </div>
     </div>
   </div>
@@ -439,6 +475,112 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
       display: none;
     }
   }
+  /* Esta página ya hace la misma pregunta: el aviso de arriba sobra. */
+  [data-aviso-publico] {
+    display: none;
+  }
+  body:has([data-cot-barra]:not([hidden])) [data-flotante] {
+    display: none;
+  }
+  /* Con el teclado, lo enfocado no queda detrás de la barra. */
+  html:has([data-cot-barra]:not([hidden])) {
+    scroll-padding-bottom: 6rem;
+  }
+  .ficha {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    border: 1px solid var(--color-linea);
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--color-noche);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .ficha:hover {
+    border-color: var(--color-marca);
+  }
+  .ficha[aria-pressed='true'] {
+    border-color: var(--color-noche);
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .ficha-foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: clip;
+    background: #fff;
+  }
+  .ficha-nombre {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 1.25rem;
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .ficha-chica .ficha-nombre {
+    min-height: 3.5rem;
+    padding: 0.5rem 0.625rem;
+    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  }
+  .ficha-marca {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-bruma);
+    color: var(--color-marca);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  @media (width < 40rem) {
+    .ficha-chica .ficha-marca {
+      top: 0.25rem;
+      right: 0.25rem;
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+  }
+  .ficha:hover .ficha-marca {
+    background: var(--color-marca);
+    color: #fff;
+  }
+  .ficha[aria-pressed='true'] .ficha-marca {
+    background: var(--color-accion);
+    color: #fff;
+  }
+  [data-barra-fotos] img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--color-noche);
+    border-radius: 50%;
+    background: #fff;
+    object-fit: contain;
+  }
+  /* Dato bien escrito: borde azul y un visto que aparece. */
+  #cot-formulario input[data-bien] {
+    padding-right: 2.75rem;
+    border-color: var(--color-marca);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230004a8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.25rem;
+  }
+  .falta,
+  [data-barra-texto] {
+    transform-origin: left;
+  }
+  .falta[data-listo] {
+    color: var(--color-marca);
+  }
   @media print {
     @page {
       margin: 12mm;
@@ -503,6 +645,95 @@ const titulo = 'titulo-guia flex items-center text-noche focus:outline-none';
   @media (prefers-reduced-motion: no-preference) {
     [data-cot-barra]:not([hidden]) {
       animation: cot-sube 0.35s var(--ease-salida);
+    }
+    .ficha {
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.3s, translate 0.3s var(--ease-salida), scale 0.15s;
+    }
+    .ficha:active {
+      scale: 0.96;
+    }
+    .ficha img {
+      transition: scale 0.5s var(--ease-salida), rotate 0.5s var(--ease-salida);
+    }
+    @media (hover: hover) {
+      .ficha:hover {
+        translate: 0 -0.25rem;
+        box-shadow: 0 10px 24px rgb(11 12 58 / 0.16);
+      }
+      .ficha:hover img {
+        scale: 1.08;
+      }
+      .ficha-chica:hover img {
+        rotate: -5deg;
+      }
+      .ficha:hover .ficha-marca {
+        rotate: 90deg;
+      }
+      .ficha[aria-pressed='true']:hover .ficha-marca {
+        rotate: none;
+      }
+    }
+    .ficha-marca {
+      transition: background-color 0.25s, color 0.25s, rotate 0.35s var(--ease-salida);
+    }
+    .ficha[aria-pressed='true'] img {
+      animation: cot-brinca 0.5s var(--ease-salida);
+    }
+    /* Las que aparecen con «Ver más» o al cambiar quién compra entran en fila. */
+    .ficha-caja {
+      animation: cot-llega 0.45s var(--ease-salida) calc(var(--n) * 45ms) backwards;
+    }
+    .fila-nueva {
+      animation: cot-fila 0.9s var(--ease-salida);
+    }
+    .cantidad-nueva {
+      animation: cot-late 0.35s var(--ease-salida);
+    }
+    [data-pasos-cuenta].late,
+    [data-barra-texto].late,
+    .falta[data-listo] {
+      animation: cot-late 0.4s var(--ease-salida);
+    }
+    .ficha[aria-pressed='true'] .ficha-marca,
+    [data-barra-fotos] img {
+      animation: cot-salta 0.45s var(--ease-salida);
+    }
+  }
+  @keyframes cot-brinca {
+    40% {
+      translate: 0 -8%;
+      scale: 1.16;
+    }
+  }
+  @keyframes cot-llega {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes cot-fila {
+    from {
+      opacity: 0;
+      translate: -1.5rem 0;
+      background: #ffe3b8;
+    }
+    45% {
+      opacity: 1;
+      translate: 0 0;
+      background: #ffe3b8;
+    }
+  }
+  @keyframes cot-late {
+    45% {
+      scale: 1.12;
+    }
+  }
+  @keyframes cot-salta {
+    from {
+      scale: 0.3;
+    }
+    55% {
+      scale: 1.2;
     }
   }
   @keyframes cot-sube {
