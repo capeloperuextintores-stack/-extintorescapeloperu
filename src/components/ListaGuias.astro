@@ -3,6 +3,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icono from './Icono.astro';
 import TarjetaGuia from './TarjetaGuia.astro';
+import TituloFuego from './inicio/TituloFuego.astro';
 import { rutaTema, TEMAS } from '../lib/blog';
 import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
@@ -12,8 +13,10 @@ interface Props {
   todas: CollectionEntry<'blog'>[];
   tema?: string;
   busquedas?: string[];
+  /** Título sobre el buscador; las guías pasan a h3. */
+  titulo?: string;
 }
-const { posts, todas, tema, busquedas = [] } = Astro.props;
+const { posts, todas, tema, busquedas = [], titulo } = Astro.props;
 const sitio = await obtenerSitio();
 /** Guías por página, además de las tres de la portada: doce llenan filas de dos y de tres. */
 const porPagina = 12;
@@ -31,16 +34,17 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
 <div id="guias" data-lista={porPagina} data-en-tema={tema && ''} data-con-portada={portada ? '' : undefined} class="scroll-mt-24">
   {/* Si la dirección trae una búsqueda o una página, la lista espera al código: así no se ve entera un instante. */}
   <script is:inline>if (/[?&](q|pagina)=/.test(location.search)) document.currentScript.parentElement.dataset.espera = '';</script>
-  <div data-filtro class="mt-5 flex flex-col gap-x-6 gap-y-1 sm:gap-y-2 lg:flex-row lg:items-center">
-    <form role="search" class="w-full lg:max-w-xl">
+  {titulo && <TituloFuego id="titulo-guias" {titulo} />}
+  <div data-filtro class="mt-6 flex flex-col items-center gap-y-1 sm:gap-y-2">
+    <form role="search" class="w-full max-w-2xl">
       <label class="relative block">
         <span class="sr-only">{tema ? `Buscar en ${tema}` : 'Buscar en el blog'}</span>
-        <Icono name="search" class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-marca" />
-        <input type="search" autocomplete="off" enterkeyhint="search" placeholder={tema ? 'Buscar en este tema' : '¿Qué quiere saber?'} class="min-h-14 w-full rounded-lg border border-borde-campo bg-superficie pr-3 pl-12 text-[1.125rem] shadow-suave placeholder:text-tinta-suave" />
+        <Icono name="search" class="pointer-events-none absolute top-1/2 left-5 size-6 -translate-y-1/2 text-marca" />
+        <input type="search" autocomplete="off" enterkeyhint="search" placeholder={tema ? 'Buscar en este tema' : '¿Qué quiere saber?'} class="min-h-16 w-full rounded-full border border-borde-campo bg-superficie pr-3 pl-14 text-[1.25rem] shadow-suave placeholder:text-tinta-suave" />
       </label>
     </form>
     {busquedas.length > 0 && (
-      <div class="min-w-0 sm:flex sm:items-center sm:gap-x-1">
+      <div class="w-full min-w-0 sm:flex sm:items-center sm:justify-center sm:gap-x-1">
         <p id="mas-buscado" class="shrink-0 pr-2 text-tinta-suave max-sm:sr-only">Lo más buscado:</p>
         <ul role="list" aria-labelledby="mas-buscado" class="fila-desliza -mx-1.5">
           {busquedas.map((b) => (
@@ -53,7 +57,7 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
     )}
   </div>
   <nav aria-label="Temas del blog" class="mt-2 sm:mt-4">
-    <ul role="list" class="fila-desliza gap-2">
+    <ul role="list" class="fila-desliza gap-2 sm:justify-center">
       {temas.map((t) => (
         <li class="shrink-0">
           <a data-tema href={t.href} aria-current={t.actual ? 'page' : undefined} class="group/tema inline-flex min-h-11 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-medium transition-colors duration-200 hover:border-marca aria-[current=page]:border-marca aria-[current=page]:bg-marca aria-[current=page]:text-white">
@@ -65,7 +69,7 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
     </ul>
   </nav>
 
-  <p data-conteo tabindex="-1" aria-live="polite" class="cifras mt-3 text-tinta-suave focus:outline-none sm:mt-4">
+  <p data-conteo tabindex="-1" aria-live="polite" class="cifras mt-3 text-center text-tinta-suave focus:outline-none sm:mt-4">
     {posts.length === 1 ? '1 guía' : `${posts.length} guías`}
   </p>
   <div data-vacio hidden class="mt-4 rounded-lg border border-linea bg-superficie p-6">
@@ -91,7 +95,7 @@ const botonVacio = 'inline-flex min-h-12 cursor-pointer items-center rounded-ful
           (i === 1 || i === 2) && 'lg:group-data-portada/lista:col-span-5',
         ]}
       >
-        <TarjetaGuia post={p} puesto={!portada ? undefined : i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} />
+        <TarjetaGuia post={p} titulo={titulo ? 'h3' : 'h2'} puesto={!portada ? undefined : i === 0 ? 'principal' : i < 3 ? 'lado' : undefined} />
       </li>
     ))}
   </ul>

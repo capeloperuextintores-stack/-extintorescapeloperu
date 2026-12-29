@@ -1,0 +1,105 @@
+---
+// «Si va a abrir un negocio»: las guías como paradas de un camino que se dibuja al bajar por la página.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+import { estiloFoco } from '../../lib/blog';
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  final?: string;
+  guias: CollectionEntry<'blog'>[];
+}
+const { titulo, texto, final, guias } = Astro.props;
+---
+
+<section aria-labelledby="titulo-ruta" class="overflow-x-clip bg-superficie py-12 lg:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="titulo-ruta" {titulo} subtitulo={texto} />
+    <ol role="list" class="camino relative mx-auto mt-8 grid max-w-md gap-6 lg:mt-12 lg:max-w-none lg:gap-0" style={`--n:${guias.length}`}>
+      {guias.map((g, i) => (
+        <li class="parada relative">
+          <a href={`/blog/${g.id}/`} class="group flex items-center gap-4 rounded-xl lg:flex-col lg:gap-3 lg:text-center">
+            <span class="marco relative block size-28 shrink-0 rounded-full border-4 border-superficie bg-noche lg:size-40">
+              {g.data.imagen && <span class="block size-full overflow-clip rounded-full"><Foto src={g.data.imagen} alt="" width="320" height="320" sizes="320px" loading="lazy" style={estiloFoco(g.data.imagen_foco)} class="foto size-full object-cover" /></span>}
+              <span aria-hidden="true" class="numero cifras absolute -top-1 -left-1 grid size-11 place-items-center rounded-full bg-accion text-2xl font-extrabold text-white [font-stretch:75%] lg:size-12">{i + 1}</span>
+            </span>
+            <span class="text-[1.375rem] leading-[1.1] font-extrabold text-balance text-noche [font-stretch:72%] group-hover:text-accion lg:px-2 lg:text-2xl lg:leading-[1.08]">{g.data.titulo}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {final && <p class="mt-8 flex items-center justify-center gap-2.5 text-xl font-extrabold text-noche [font-stretch:80%] lg:mt-10 lg:text-2xl">
+      <Icono name="clipboard-check" class="size-7 text-accion" />
+      {final}
+    </p>}
+  </div>
+</section>
+
+<style>
+  .parada {
+    --linea: 6px;
+  }
+  /* El tramo que une cada parada con la siguiente. */
+  .parada:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 3.5rem;
+    left: calc(3.5rem - var(--linea) / 2);
+    width: var(--linea);
+    height: calc(100% + 1.5rem);
+    background: var(--color-llama);
+    transform-origin: top;
+  }
+  .marco {
+    box-shadow: 0 0 0 3px var(--color-llama);
+  }
+  @media (width >= 64rem) {
+    .camino {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    }
+    /* Sube y baja, como un camino. */
+    .parada:nth-child(even) {
+      padding-top: 4.5rem;
+    }
+    .parada:not(:last-child)::before {
+      top: 5rem;
+      left: 50%;
+      width: calc(100% + 1rem);
+      height: var(--linea);
+      rotate: 22deg;
+      transform-origin: 0 50%;
+    }
+    .parada:nth-child(even):not(:last-child)::before {
+      top: 9.5rem;
+      rotate: -22deg;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marco,
+    .foto {
+      transition: scale 0.5s var(--ease-salida);
+    }
+    .parada a:is(:hover, :focus-visible) .marco {
+      scale: 1.06;
+    }
+    .parada a:is(:hover, :focus-visible) .foto {
+      scale: 1.14;
+    }
+    @supports (animation-timeline: view()) {
+      .parada {
+        animation: aparecer linear both;
+        animation-range: entry 0% cover 30%;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      translate: 0 3rem;
+    }
+  }
+</style>

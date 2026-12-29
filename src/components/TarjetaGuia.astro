@@ -25,24 +25,24 @@ const lado = puesto === 'lado';
     lado && 'lg:group-data-portada/lista:grid lg:group-data-portada/lista:grid-cols-[2fr_3fr]',
   ]}
 >
-  {d.imagen ? (
-    <Foto
-      src={d.imagen}
-      alt={d.imagen_alt ?? ''}
-      width="1280"
-      height="720"
-      loading={principal ? 'eager' : 'lazy'}
-      style={estiloFoco(d.imagen_foco)}
-      sizes={principal ? '(min-width: 80rem) 710px, (min-width: 64rem) 57vw, calc(100vw - 3rem)' : '(min-width: 80rem) 400px, (min-width: 40rem) 50vw, 8rem'}
-      class:list={['foto aspect-video w-full object-cover', principal && 'lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:min-h-80 lg:group-data-portada/lista:flex-1 lg:group-data-portada/lista:basis-80', lado && 'lg:group-data-portada/lista:absolute lg:group-data-portada/lista:inset-y-0 lg:group-data-portada/lista:left-0 lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full lg:group-data-portada/lista:w-2/5']}
-    />
-  ) : (
-    <div class:list={['foto grid aspect-video w-full place-items-center bg-noche text-white', lado && 'lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full']}>
-      <Icono name="newspaper" class="size-12" />
-    </div>
-  )}
-  <div class:list={['texto flex flex-1 flex-col gap-3 p-5', principal && 'lg:group-data-portada/lista:flex-none lg:group-data-portada/lista:p-6', lado && 'lg:group-data-portada/lista:col-start-2']}>
-    <Titulo class:list={['tipo-tarjeta', principal && 'lg:group-data-portada/lista:text-[2rem] lg:group-data-portada/lista:leading-[1.15] lg:group-data-portada/lista:font-extrabold lg:group-data-portada/lista:[font-stretch:75%]']}>
+  <div class:list={['foto relative overflow-clip bg-noche', 'aspect-video w-full', lado && 'lg:group-data-portada/lista:absolute lg:group-data-portada/lista:inset-y-0 lg:group-data-portada/lista:left-0 lg:group-data-portada/lista:aspect-auto lg:group-data-portada/lista:h-full lg:group-data-portada/lista:w-2/5']}>
+    {d.imagen ? (
+      <Foto
+        src={d.imagen}
+        alt={d.imagen_alt ?? ''}
+        width="1280"
+        height="720"
+        loading="lazy"
+        style={estiloFoco(d.imagen_foco)}
+        sizes={principal ? '(min-width: 80rem) 710px, (min-width: 64rem) 57vw, 150vw' : '(min-width: 80rem) 400px, (min-width: 40rem) 50vw, 8rem'}
+        class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-salida group-hover:scale-108 motion-reduce:transform-none"
+      />
+    ) : (
+      <span class="grid size-full place-items-center text-white"><Icono name="newspaper" class="size-12" /></span>
+    )}
+  </div>
+  <div class:list={['texto flex flex-1 flex-col gap-3 p-5', lado && 'lg:group-data-portada/lista:col-start-2']}>
+    <Titulo class:list={'nombre'}>
       <a href={`/blog/${post.id}/`} data-estirado data-resaltar class="enlace-estirado text-tinta group-hover:text-marca">{d.titulo}</a>
     </Titulo>
     <p data-resaltar class:list={['resumen text-tinta-suave', lado && 'lg:max-xl:group-data-portada/lista:hidden']}>{d.resumen}</p>
@@ -58,6 +58,48 @@ const lado = puesto === 'lado';
 </article>
 
 <style is:global>
+  .tarjeta-guia .nombre {
+    font-size: clamp(1.375rem, 1.25rem + 0.4vw, 1.625rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  /* La primera guía, como portada de revista: la foto llena la tarjeta y el texto va encima. */
+  [data-portada] .tarjeta-guia.principal {
+    min-height: 29rem;
+    justify-content: flex-end;
+    background: var(--color-noche);
+
+    .foto {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .texto {
+      position: relative;
+      flex: none;
+      padding: 6rem 1.25rem 1.25rem;
+      background: linear-gradient(to top, rgb(11 12 58 / 0.97), rgb(11 12 58 / 0.88) 60%, transparent);
+    }
+    .nombre {
+      font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+      font-stretch: 62%;
+      line-height: 0.98;
+    }
+    .texto * {
+      color: #fff;
+    }
+    @media (width >= 64rem) {
+      .texto {
+        padding: 8rem 2rem 1.5rem;
+      }
+      .resumen {
+        font-size: 1.125rem;
+      }
+    }
+  }
   /* En celular la tarjeta es una fila: foto a la izquierda y título al lado. La principal del blog sigue grande. */
   @media (width < 40rem) {
     .tarjeta-guia:not([data-portada] .principal) {

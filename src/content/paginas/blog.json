@@ -24,7 +24,10 @@
       "icono": "clipboard-check",
       "titulo": "Me van a inspeccionar",
       "texto": "Qué revisan de sus extintores y cómo prepararse.",
-      "guia": "que-revisan-de-los-extintores-en-la-itse"
+      "guia": "que-revisan-de-los-extintores-en-la-itse",
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "imagen_alt": "Técnico con una tabla de apuntes revisa un extintor colgado en un pasillo",
+      "imagen_referencia": true
     },
     {
       "icono": "clock",
@@ -36,17 +39,25 @@
       "icono": "cart",
       "titulo": "Voy a comprar uno",
       "texto": "Cuál poner según su tipo de negocio.",
-      "guia": "extintores-para-tienda-oficina-y-almacen"
+      "guia": "extintores-para-tienda-oficina-y-almacen",
+      "imagen": "/images/uploads/nosotros-productos.jpg",
+      "imagen_alt": "Extintores de varios tipos en una mesa, junto a un trabajador que los revisa",
+      "imagen_referencia": true
     },
     {
       "icono": "heart-pulse",
       "titulo": "Hay una persona herida",
       "texto": "Llame al 106. Vea qué hacer mientras llega la ayuda.",
-      "guia": "primeros-auxilios-que-hacer-en-una-emergencia"
+      "guia": "primeros-auxilios-que-hacer-en-una-emergencia",
+      "imagen": "/images/uploads/blog-persona-herida.jpg",
+      "imagen_alt": "Manos con guantes azules practican compresiones de RCP en un maniquí",
+      "imagen_referencia": true
     }
   ],
+  "guias_titulo": "Todas las guías",
   "ruta_titulo": "Si va a abrir un negocio",
   "ruta_texto": "Lea estas guías en este orden y llegue preparado a la inspección municipal.",
+  "ruta_final": "Listo para la inspección",
   "ruta": [
     "requisitos-itse-segun-nivel-de-riesgo",
     "como-sacar-el-certificado-itse",

@@ -3,6 +3,8 @@ import { getCollection, getEntries, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PortadaFoto from '../components/PortadaFoto.astro';
 import Icono from '../components/Icono.astro';
+import Ruta from '../components/blog/Ruta.astro';
+import Situaciones from '../components/blog/Situaciones.astro';
 import ListaGuias from '../components/ListaGuias.astro';
 import AvisoVencimiento from '../components/AvisoVencimiento.astro';
 import { conPortada, paraPortada, publicado, recientes, tituloPagina } from '../lib/blog';
@@ -36,53 +38,30 @@ const blogLd = {
   })),
 };
 const contenedor = 'mx-auto max-w-7xl px-6';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
 <Base titulo={tituloPagina(pagina.seo_titulo, sitio.nombre_comercial, 65)} descripcion={pagina.seo_descripcion} imagen={posts[0]?.data.imagen} imagenAlt={posts[0]?.data.imagen_alt} completo>
-  <PortadaFoto titulo={pagina.titulo} texto={pagina.entradilla} imagen={pagina.imagen} imagenAlt={pagina.imagen_alt} migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }]} {contenedor} />
-  <div class:list={[contenedor, 'pt-3 pb-16']}>
-
-  {posts.length === 0 ? <p class="mt-10">Pronto publicaremos guías sobre extintores.</p> : <ListaGuias {posts} {todas} busquedas={pagina.busquedas} />}
-
-  {accesos.length > 0 && (
-    <section aria-labelledby="titulo-accesos" class="mt-14">
-      <h2 id="titulo-accesos" class="titulo-guia text-noche">{pagina.accesos_titulo ?? '¿Qué necesita resolver?'}</h2>
-      <ul role="list" class="mt-4 grid border-t border-linea sm:grid-cols-2 sm:gap-x-10">
-        {accesos.map((a) => (
-          <li class="border-b border-linea">
-            <a href={`/blog/${a.guia.id}/`} class="group flex h-full items-center gap-4 py-4">
-              <Icono name={a.icono} class="size-7 shrink-0 text-accion" />
-              <span class="min-w-0 flex-1">
-                <span class="tipo-tarjeta block text-tinta group-hover:text-marca">{a.titulo}</span>
-                <span class="mt-0.5 block text-tinta-suave">{a.texto}</span>
-              </span>
-              <Icono name="arrow-right" class="size-5 shrink-0 text-marca transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <div class="mt-14 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
-    {ruta.length > 1 && (
-      <section aria-labelledby="titulo-ruta">
-        <h2 id="titulo-ruta" class="titulo-guia text-noche">{pagina.ruta_titulo ?? 'Lea en este orden'}</h2>
-        {pagina.ruta_texto && <p class="mt-2 max-w-[52ch] text-tinta-suave">{pagina.ruta_texto}</p>}
-        <ol role="list" class="mt-3">
-          {ruta.map((g, i) => (
-            <li>
-              <a href={`/blog/${g.id}/`} class="group flex min-h-12 items-center gap-4 py-1.5 font-semibold text-tinta hover:text-marca">
-                <span aria-hidden="true" class="cifras grid size-8 shrink-0 place-items-center rounded-full bg-marca text-white">{i + 1}</span>
-                <span class="underline-offset-4 group-hover:underline">{g.data.titulo}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
+  <PortadaFoto titulo={pagina.titulo} texto={pagina.entradilla} imagen={pagina.imagen} imagenAlt={pagina.imagen_alt} migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog/' }]} {contenedor}>
+    <a href="#guias" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="search" class="size-5" />
+      Buscar una guía
+    </a>
+    {pagina.vencimiento_titulo && (
+      <a href="#titulo-vencimiento" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+        <Icono name="calendar" class="size-5" />
+        Ver cuándo vence mi extintor
+      </a>
     )}
-    {pagina.vencimiento_titulo && <AvisoVencimiento titulo={pagina.vencimiento_titulo} texto={pagina.vencimiento_texto} />}
+  </PortadaFoto>
+
+  {accesos.length > 1 && <Situaciones titulo={pagina.accesos_titulo ?? '¿Qué necesita resolver?'} {accesos} guias={porId} />}
+
+  <div class:list={[contenedor, 'pt-2 pb-12 lg:pb-16']}>
+    {posts.length === 0 ? <p class="mt-10">Pronto publicaremos guías sobre extintores.</p> : <ListaGuias {posts} {todas} titulo={pagina.guias_titulo ?? 'Todas las guías'} busquedas={pagina.busquedas} />}
   </div>
-  </div>
+
+  {ruta.length > 1 && <Ruta titulo={pagina.ruta_titulo ?? 'Lea en este orden'} texto={pagina.ruta_texto} final={pagina.ruta_final} guias={ruta} />}
+  {pagina.vencimiento_titulo && <AvisoVencimiento titulo={pagina.vencimiento_titulo} texto={pagina.vencimiento_texto} />}
   <script type="application/ld+json" is:inline set:html={jsonLd(blogLd)} />
 </Base>

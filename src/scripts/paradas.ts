@@ -1,8 +1,9 @@
-// Pestañas de Nosotros que avanzan solas: al llenarse el indicador `.avance` pasan a la siguiente.
+// Pestañas de Nosotros y del Blog que avanzan solas: al llenarse el indicador `.avance` pasan a la siguiente.
 // El CSS de cada sección pone la duración y decide cuándo se detiene.
 export function iniciarParadas(raiz: HTMLElement) {
   const paradas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const detalles = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const vertical = raiz.querySelector('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
   let actual = 0;
   const ir = (n: number, enfocar = false) => {
     if (n === actual) return;
@@ -24,7 +25,8 @@ export function iniciarParadas(raiz: HTMLElement) {
   paradas.forEach((p, i) => {
     p.addEventListener('click', () => ir(i));
     p.addEventListener('keydown', (e) => {
-      const a = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: paradas.length - 1 }[e.key];
+      const [sigue, vuelve] = vertical ? ['ArrowDown', 'ArrowUp'] : ['ArrowRight', 'ArrowLeft'];
+      const a = { [sigue]: i + 1, [vuelve]: i - 1, Home: 0, End: paradas.length - 1 }[e.key];
       if (a === undefined) return;
       e.preventDefault();
       ir((a + paradas.length) % paradas.length, true);

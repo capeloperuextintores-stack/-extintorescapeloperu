@@ -1082,8 +1082,13 @@ collections:
               - { name: titulo, label: Título, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
               - { name: texto, label: Texto, widget: string, pattern: ['^.{1,80}$', 'Máximo 80 caracteres'] }
               - { name: guia, label: Guía que abre, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo] }
+              - { name: imagen, label: Foto, widget: image, required: false, hint: "Si la deja vacía, sale la foto de la guía" }
+              - { name: imagen_alt, label: Descripción de la foto, widget: string, required: false }
+              - { name: imagen_referencia, label: Es foto de referencia, widget: boolean, required: false }
+          - { name: guias_titulo, label: Título de la lista de guías, widget: string, required: false }
           - { name: ruta_titulo, label: Título de la ruta de lectura, widget: string, required: false }
           - { name: ruta_texto, label: Texto de la ruta de lectura, widget: string, required: false }
+          - { name: ruta_final, label: Final de la ruta de lectura, widget: string, required: false }
           - { name: ruta, label: Guías de la ruta, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 8, required: false, hint: "En el orden en que conviene leerlas" }
           - { name: vencimiento_titulo, label: Título del aviso de vencimiento, widget: string, required: false, hint: "Si se deja vacío, el aviso no sale" }
           - { name: vencimiento_texto, label: Texto del aviso de vencimiento, widget: string, required: false }

@@ -1,6 +1,8 @@
 ---
 /** Calcula cuándo toca el mantenimiento y guarda un recordatorio en el calendario del visitante. No envía nada. */
 import Icono from './Icono.astro';
+import TituloFuego from './inicio/TituloFuego.astro';
+import IconoAnimado from './nosotros/IconoAnimado.astro';
 import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 
 interface Props {
@@ -9,36 +11,64 @@ interface Props {
 }
 const { titulo, texto } = Astro.props;
 const sitio = await obtenerSitio();
-const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-md border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca';
+const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca';
 ---
 
-<section data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby="titulo-vencimiento" class="rounded-lg bg-bruma p-5 sm:p-7">
-  <h2 id="titulo-vencimiento" class="titulo-guia text-noche">{titulo}</h2>
-  {texto && <p class="mt-2 max-w-[52ch] text-tinta">{texto}</p>}
-  <form novalidate class="mt-5">
-    <label for="ultima-recarga" class="block font-semibold text-tinta">Fecha de la última recarga o mantenimiento</label>
-    <div class="mt-2 flex flex-wrap gap-3">
-      <input id="ultima-recarga" type="date" min="2000-01-01" aria-describedby="error-fecha" class="min-h-12 w-full rounded-md border border-borde-campo bg-superficie px-3 text-tinta sm:w-56" />
-      <button class="inline-flex min-h-12 cursor-pointer items-center rounded-md bg-marca px-6 font-semibold text-white transition-colors duration-200 hover:bg-marca-oscuro">Calcular</button>
+<section data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby="titulo-vencimiento" class="sobre-marca scroll-mt-20 bg-noche px-4 py-12 text-center text-white sm:px-6 lg:py-16">
+  <span data-anima class="aguja mx-auto mb-4 block size-24 lg:size-28"><IconoAnimado name="gauge" /></span>
+  <TituloFuego id="titulo-vencimiento" {titulo} subtitulo={texto} oscuro />
+  <form novalidate class="mt-6">
+    <label for="ultima-recarga" class="block text-lg font-semibold">Fecha de la última recarga o mantenimiento</label>
+    <div class="mx-auto mt-3 flex max-w-xl flex-wrap justify-center gap-3">
+      <input id="ultima-recarga" type="date" min="2000-01-01" aria-describedby="error-fecha" class="min-h-14 w-full rounded-full border border-borde-campo bg-superficie px-6 text-xl text-tinta sm:w-72" />
+      <button class="inline-flex min-h-14 cursor-pointer items-center justify-center rounded-full bg-accion px-8 text-lg font-semibold text-white transition-colors duration-200 hover:bg-accion-hover max-sm:w-full">Calcular</button>
     </div>
-    <p id="error-fecha" role="alert" data-error class="mt-2 font-medium text-error empty:hidden"></p>
+    <p id="error-fecha" role="alert" data-error class="mt-2 font-semibold text-chispa empty:hidden"></p>
   </form>
-  <div role="status" class="mt-4">
+  <div role="status" class="mt-5">
     <div data-al-dia hidden>
-      <p class="text-tinta">Vence el <strong data-fecha class="whitespace-nowrap"></strong>. Guarde el aviso y su calendario se lo recordará el <span data-dia-aviso class="whitespace-nowrap"></span>.</p>
-      <div class="mt-3 flex flex-wrap gap-3">
+      <p class="resultado">Vence el <strong data-fecha class="whitespace-nowrap"></strong></p>
+      <p class="mt-2 text-lg">Guarde el aviso y su calendario se lo recordará el <span data-dia-aviso class="whitespace-nowrap"></span>.</p>
+      <div class="mt-4 flex flex-wrap justify-center gap-3">
         <a data-archivo download="vencimiento-extintor.ics" href="#titulo-vencimiento" class={secundario}><Icono name="calendar" class="size-5 text-marca" />Guardar en mi calendario</a>
         <a data-google href="https://calendar.google.com/" target="_blank" rel="noopener" class={secundario}>Google Calendar<span class="sr-only"> (abre otra pestaña)</span></a>
       </div>
     </div>
     <div data-vencido hidden>
-      <p class="text-tinta">Venció el <strong data-fecha class="whitespace-nowrap"></strong>. Pida el servicio antes de una inspección.</p>
+      <p class="resultado">Venció el <strong data-fecha class="whitespace-nowrap"></strong></p>
+      <p class="mt-2 text-lg">Pida el servicio antes de una inspección.</p>
       <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola, mi extintor está vencido y quiero cotizar el servicio.')} target="_blank" rel="noopener" class:list={[secundario, 'mt-3']}><Icono name="whatsapp" class="size-5" />Cotizar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
     </div>
   </div>
 </section>
 
 <style>
+  .aguja :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .resultado {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .resultado strong {
+    color: var(--color-llama);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-al-dia],
+    [data-vencido] {
+      animation: salir 0.5s var(--ease-salida);
+    }
+  }
+  @keyframes salir {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
   @media (scripting: none) {
     [data-vencimiento] {
       display: none;
