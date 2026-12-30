@@ -14,12 +14,14 @@ interface Props {
   texto?: string;
   momentos: CollectionEntry<'servicios'>['data']['preguntas'];
   whatsapp: string;
+  /** De qué servicio son: va en el mensaje de WhatsApp. */
+  servicio: string;
 }
-const { titulo, texto, momentos, whatsapp } = Astro.props;
+const { titulo, texto, momentos, whatsapp, servicio } = Astro.props;
 const todas = momentos.flatMap((m, g) => m.preguntas.map((p, i) => ({ ...p, g, i, momento: m.titulo })));
 const ld = jsonLd(faqPage(todas.map((p) => ({ pregunta: p.pregunta, respuesta: [p.respuesta, ...p.puntos.map((x) => `${x.replace(/\.$/, '')}.`)].join(' ') }))));
 const foco = { izquierda: '15%', centro: '50%', derecha: '88%' };
-const saludo = 'Hola, tengo una duda sobre la recarga de mis extintores: ';
+const saludo = `Hola, tengo una duda sobre este servicio: ${servicio}. `;
 ---
 
 <section id="preguntas" aria-labelledby="preguntas-frecuentes" class="sobre-marca scroll-mt-16 bg-noche py-10 text-white lg:py-14">
@@ -31,7 +33,7 @@ const saludo = 'Hola, tengo una duda sobre la recarga de mis extintores: ';
         <label for="preguntas-buscar" class="sr-only">Buscar en las preguntas</label>
         <div class="buscador">
           <Icono name="search" class="size-6 shrink-0 text-marca" />
-          <input id="preguntas-buscar" type="search" enterkeyhint="search" autocomplete="off" placeholder="Escriba su duda: aguja, precio…" />
+          <input id="preguntas-buscar" type="search" enterkeyhint="search" autocomplete="off" placeholder="Escriba su duda: fecha, precio…" />
           <button type="button" data-limpiar hidden aria-label="Borrar la búsqueda"><Icono name="x" class="size-5" /></button>
         </div>
         <p data-cuantas role="status" class="mt-3 text-center font-semibold empty:hidden"></p>

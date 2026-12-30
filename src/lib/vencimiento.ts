@@ -1,13 +1,13 @@
-/** Aviso de vencimiento del mantenimiento anual. Fechas AAAA-MM-DD; se calcula en UTC para que no cambie el día. */
+/** Aviso de vencimiento del mantenimiento (1 año) o de la prueba hidrostática (5 años). Fechas AAAA-MM-DD; se calcula en UTC para que no cambie el día. */
 const aFecha = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const aIso = (d: Date) => d.toISOString().slice(0, 10);
 export const sumarDias = (iso: string, n: number) => aIso(new Date(aFecha(iso).getTime() + n * 86_400_000));
 
-/** Un año después; el 29 de febrero pasa al 28. */
-export function vence(ultima: string): string {
+/** `anios` después; el 29 de febrero pasa al 28 si ese año no lo tiene. */
+export function vence(ultima: string, anios = 1): string {
   const d = aFecha(ultima);
   const dia = d.getUTCDate();
-  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  d.setUTCFullYear(d.getUTCFullYear() + anios);
   if (d.getUTCDate() !== dia) d.setUTCDate(0);
   return aIso(d);
 }
@@ -21,13 +21,21 @@ export function haceMeses(iso: string, n: number): string {
   return aIso(d);
 }
 
+/** Días en palabras: «1 día», «45 días» y, desde un año, «2 años y 3 meses». */
+export function enPalabras(dias: number): string {
+  if (dias < 366) return `${dias} ${dias === 1 ? 'día' : 'días'}`;
+  const meses = Math.floor(dias / 30.4375);
+  const [a, m] = [Math.floor(meses / 12), meses % 12];
+  return `${a} ${a === 1 ? 'año' : 'años'}${m ? ` y ${m} ${m === 1 ? 'mes' : 'meses'}` : ''}`;
+}
+
 export type Estado = { error: string } | { vence: string; vencido: true } | { vence: string; vencido: false; aviso: string };
 
-export function calcular(ultima: string, hoy: string): Estado {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(ultima)) return { error: 'Elija la fecha de la última recarga o mantenimiento.' };
+export function calcular(ultima: string, hoy: string, anios = 1): Estado {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ultima)) return { error: 'Elija una fecha.' };
   if (ultima > hoy) return { error: 'Esa fecha todavía no llega. Revise el año.' };
   if (ultima < '2000-01-01') return { error: 'Revise el año de la fecha.' };
-  const fin = vence(ultima);
+  const fin = vence(ultima, anios);
   if (fin < hoy) return { vence: fin, vencido: true };
   // Quince días antes; si ya pasaron, mañana, o el mismo día si vence hoy.
   const antes = sumarDias(fin, -15);

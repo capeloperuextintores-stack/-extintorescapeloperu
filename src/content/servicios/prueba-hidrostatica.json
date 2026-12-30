@@ -16,8 +16,486 @@
   "grupo": "Mantenimiento",
   "resumen": "Comprobamos con agua a presión si el cilindro de su extintor todavía resiste.",
   "dato": "Cada 5 años como máximo, según la NTP 350.043-1.",
-  "descripcion": "La prueba hidrostática comprueba si el cilindro todavía resiste la presión. Se hace con agua, en un taller.\n\n**Qué incluye**\n\n- Vaciado y desmontaje de la válvula.\n- Revisión del cilindro por dentro y por fuera.\n- Prueba con agua a presión.\n- Secado antes de volver a llenarlo.\n- Fecha de la prueba en la etiqueta.\n\n**Frecuencia, según la NTP 350.043-1:** como máximo cada 5 años. Si está vencida, se hace antes de recargar.\n\nSi el cilindro no la pasa, se retira y no se vuelve a llenar. La recarga posterior es un trabajo distinto.\n\nVea [cómo se hace y cuándo le toca](/blog/prueba-hidrostatica-de-extintores/).",
+  "descripcion": "La prueba hidrostática comprueba si el cilindro todavía resiste la presión. Se hace con agua, en un taller.\n\n**Qué incluye**\n\n- Vaciado y desmontaje de la válvula.\n- Revisión del cilindro por dentro y por fuera.\n- Prueba con agua a presión.\n- Secado antes de volver a llenarlo.\n- Fecha de la prueba en la etiqueta.",
   "en_menu": true,
   "orden": 2,
-  "icono": "droplets"
+  "icono": "droplets",
+  "seo_titulo": "Prueba hidrostática de extintores en Lima",
+  "ventajas": [
+    {
+      "icono": "calendar",
+      "titulo": "5 años",
+      "texto": "Plazo máximo, según la norma"
+    },
+    {
+      "icono": "droplets",
+      "titulo": "Con agua",
+      "texto": "En taller, con protección"
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Con fecha",
+      "texto": "Anotada en su extintor"
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Certificado",
+      "texto": "Con el número de serie"
+    }
+  ],
+  "recorrido_titulo": "Cómo se hace la prueba",
+  "recorrido_texto": "Ocho pasos para saber si el cilindro todavía aguanta la presión con la que trabaja.",
+  "recorrido": [
+    {
+      "icono": "clipboard-check",
+      "corto": "Fechas",
+      "titulo": "Revisión de las fechas",
+      "texto": "Primero vemos si de verdad le toca.",
+      "puntos": [
+        "Última prueba: la buscamos en la etiqueta y en el cilindro",
+        "Año de fabricación: si ya cumplió 20 años, se da de baja y no se prueba"
+      ],
+      "imagen": "/images/uploads/taller-inspeccion-visual.jpg",
+      "alt": "Técnico con chaleco rojo revisa el cilindro y la etiqueta de un extintor"
+    },
+    {
+      "icono": "flask-flame",
+      "corto": "Vaciado",
+      "titulo": "Vaciado del extintor",
+      "texto": "Se queda sin agente y sin presión.",
+      "puntos": [
+        "Agente: se saca por completo en un área segura",
+        "Presión: se libera toda antes de abrirlo"
+      ],
+      "imagen": "/images/uploads/taller-descarga.jpg",
+      "alt": "Mano con guante conecta la válvula del extintor a la línea de descarga"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Desmontaje",
+      "titulo": "Desmontaje de la válvula",
+      "texto": "El cilindro queda solo y abierto.",
+      "puntos": [
+        "Válvula: se saca con su tubo",
+        "Manguera: se retira, porque también se prueba"
+      ],
+      "imagen": "/images/uploads/taller-valvula.jpg",
+      "alt": "Técnico saca la válvula con su tubo del cilindro de un extintor",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/taller-manguera.jpg",
+          "alt": "Manos desenroscan la manguera de la válvula de un extintor",
+          "pie": "Retiro de manguera"
+        }
+      ]
+    },
+    {
+      "icono": "search",
+      "corto": "Revisión",
+      "titulo": "Revisión por dentro y por fuera",
+      "texto": "Hay daños que se ven antes de probar.",
+      "puntos": [
+        "Por dentro: buscamos óxido",
+        "Por fuera: buscamos golpes, abolladuras y soldaduras"
+      ],
+      "imagen": "/images/uploads/taller-inspeccion-interna.jpg",
+      "alt": "Técnico con guantes revisa el interior del cilindro por la boca"
+    },
+    {
+      "icono": "droplets",
+      "corto": "Agua",
+      "titulo": "Llenado con agua",
+      "texto": "Se llena por completo y se conecta al equipo.",
+      "puntos": [
+        "Agua, no aire: si el cilindro cede, el agua no estalla como lo haría el aire comprimido",
+        "Protección: la prueba se hace con el cilindro encerrado"
+      ],
+      "imagen": "/images/uploads/prueba-hidrostatica-jaula.jpg",
+      "alt": "Extintor conectado al equipo de prueba dentro de una jaula amarilla de seguridad"
+    },
+    {
+      "icono": "gauge",
+      "corto": "Presión",
+      "titulo": "Prueba a presión",
+      "texto": "Se sube la presión y se mira si el cilindro aguanta.",
+      "puntos": [
+        "Presión: hasta el valor que le corresponde a ese cilindro, y se mantiene un tiempo",
+        "Resultado: no debe tener fugas ni deformarse"
+      ],
+      "imagen": "/images/uploads/prueba-hidrostatica-manometros.jpg",
+      "alt": "Mano con guante regula la presión del equipo de prueba frente a dos manómetros"
+    },
+    {
+      "icono": "wind",
+      "corto": "Secado",
+      "titulo": "Secado por dentro",
+      "texto": "No puede quedar agua dentro del cilindro.",
+      "puntos": [
+        "Humedad: oxida el cilindro y endurece el polvo",
+        "Después: recién seco se puede volver a llenar"
+      ],
+      "imagen": "/images/uploads/recarga-limpieza.jpg",
+      "alt": "Manos con guantes secan la boca de un cilindro de extintor, con la válvula sobre la mesa"
+    },
+    {
+      "icono": "calendar",
+      "corto": "Registro",
+      "titulo": "Registro de la prueba",
+      "texto": "Queda anotado cuándo se hizo.",
+      "puntos": [
+        "Etiqueta: con la fecha de la prueba",
+        "Certificado: con el número de serie del extintor"
+      ],
+      "imagen": "/images/uploads/taller-etiquetado.jpg",
+      "alt": "Manos pegan la etiqueta de Extintores Capelo Perú en un extintor de 6 kg"
+    }
+  ],
+  "cotizador_titulo": "Cotice la prueba",
+  "cotizador_texto": "Marque qué extintor tiene y pídala por WhatsApp o súmela a su cotización.",
+  "cotizador_tipos": [
+    {
+      "nombre": "Polvo ABC",
+      "capacidades": [
+        {
+          "nombre": "1 kg",
+          "imagen": "/images/uploads/pqs-vacio-1-kg.jpg"
+        },
+        {
+          "nombre": "2 kg",
+          "imagen": "/images/uploads/pqs-vacio-2-kg-frente.jpg"
+        },
+        {
+          "nombre": "4 kg",
+          "imagen": "/images/uploads/pqs-cargado-4-kg.jpg"
+        },
+        {
+          "nombre": "6 kg",
+          "imagen": "/images/uploads/pqs-cargado-6-kg.jpg"
+        },
+        {
+          "nombre": "9 kg",
+          "imagen": "/images/uploads/pareja-pqs-abc.jpg"
+        },
+        {
+          "nombre": "12 kg",
+          "imagen": "/images/uploads/pareja-pqs-12-kg.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/pqs-vacio-portada.jpg",
+      "alt": "Siete extintores rojos de polvo químico seco, de 1 a 12 kg"
+    },
+    {
+      "nombre": "CO2",
+      "capacidades": [
+        {
+          "nombre": "2 kg",
+          "imagen": "/images/uploads/co2-bc-2-kg.jpg"
+        },
+        {
+          "nombre": "5 kg",
+          "imagen": "/images/uploads/pareja-co2-bc.jpg"
+        },
+        {
+          "nombre": "6 kg",
+          "imagen": "/images/uploads/co2-bc-6-kg.jpg"
+        },
+        {
+          "nombre": "10 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-10-lb.jpg"
+        },
+        {
+          "nombre": "15 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-delgado.jpg"
+        },
+        {
+          "nombre": "20 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-ancho.jpg"
+        }
+      ],
+      "sin_aguja": true,
+      "imagen": "/images/uploads/grupo-co2.jpg",
+      "alt": "Tres extintores rojos de CO2 de distinto tamaño, con corneta negra"
+    },
+    {
+      "nombre": "Agua, espuma o acetato",
+      "capacidades": [
+        {
+          "nombre": "6 L",
+          "imagen": "/images/uploads/inoxidable-6-l.jpg"
+        },
+        {
+          "nombre": "9 L",
+          "imagen": "/images/uploads/inoxidable-9-l.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/grupo-agua-espuma.jpg",
+      "alt": "Dos extintores de acero inoxidable, uno más grande que el otro"
+    },
+    {
+      "nombre": "Rodante",
+      "capacidades": [
+        {
+          "nombre": "25 kg",
+          "imagen": "/images/uploads/rodante-botella-externa-25-kg.jpg"
+        },
+        {
+          "nombre": "50 kg",
+          "imagen": "/images/uploads/pareja-rodante.jpg"
+        },
+        {
+          "nombre": "50 L",
+          "imagen": "/images/uploads/pareja-inox-rodante.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/grupo-rodante.jpg",
+      "alt": "Tres extintores rodantes: dos rojos y uno de acero inoxidable"
+    }
+  ],
+  "cotizador_estados": [
+    "Pasaron 5 años o más",
+    "Va a cumplir 5 años",
+    "No encuentro la fecha",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Lo que recibe después de la prueba",
+  "recibe": [
+    {
+      "icono": "shield-check",
+      "titulo": "El resultado",
+      "texto": "Le decimos si el cilindro pasó o no la prueba.",
+      "uso": "Si no la pasa, se retira. No acepte que lo suelden ni lo pinten para seguir usándolo.",
+      "imagen": "/images/uploads/prueba-hidrostatica-jaula.jpg",
+      "alt": "Extintor conectado al equipo de prueba dentro de una jaula amarilla de seguridad"
+    },
+    {
+      "icono": "calendar",
+      "titulo": "La fecha en su extintor",
+      "texto": "Anotada en la etiqueta.",
+      "uso": "Con ella cualquiera puede ver cuándo se hizo y cuándo toca la siguiente.",
+      "imagen": "/images/uploads/taller-etiquetado.jpg",
+      "alt": "Manos pegan la etiqueta de Extintores Capelo Perú en un extintor de 6 kg"
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Certificado",
+      "texto": "Con el número de serie de cada extintor.",
+      "uso": "Compare ese número con el del cilindro: así sabe que probaron el suyo.",
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "alt": "Un cliente firma la entrega de sus extintores en la puerta de su restaurante junto al técnico de Capelo"
+    },
+    {
+      "icono": "clipboard-check",
+      "titulo": "Factura",
+      "texto": "Por el servicio.",
+      "uso": "Guárdela junto con el certificado.",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "alt": "Una asesora de Capelo revisa con un cliente el detalle de su documento"
+    }
+  ],
+  "frecuencias_titulo": "¿Cada cuánto le toca?",
+  "frecuencias_texto": "La NTP 350.043-1 fija el plazo de la prueba y el del mantenimiento. Una no reemplaza al otro.",
+  "frecuencias": [
+    {
+      "nombre": "Prueba hidrostática",
+      "icono": "droplets",
+      "cada": "Cada 5 años",
+      "texto": "Como máximo. Si está vencida, se hace antes de recargar.",
+      "meses": 60,
+      "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+      "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad"
+    },
+    {
+      "nombre": "Mantenimiento",
+      "icono": "wrench",
+      "cada": "Cada año",
+      "texto": "Como máximo, aunque no lo haya usado y aunque la prueba esté vigente.",
+      "meses": 12,
+      "imagen": "/images/uploads/servicio-recarga-taller.jpg",
+      "alt": "Técnico con lentes y guantes revisa un extintor de polvo en el taller"
+    },
+    {
+      "nombre": "Vida del cilindro",
+      "icono": "extinguisher",
+      "cada": "Hasta 20 años",
+      "texto": "Se cuentan desde que se fabricó. Al cumplirlos se da de baja, aunque se vea bien.",
+      "meses": 240,
+      "inicio": "Año de fábrica",
+      "final": "Se da de baja",
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+    }
+  ],
+  "vencimiento_titulo": "¿Y al suyo, cuándo?",
+  "vencimiento_texto": "Ponga la fecha de la última prueba. Si nunca se la hicieron, la de fabricación: está en la etiqueta o en el cilindro.",
+  "vencimiento_anios": 5,
+  "preguntas_titulo": "Preguntas frecuentes",
+  "preguntas_texto": "Desde saber si le toca hasta qué hacer si el cilindro no la pasa.",
+  "preguntas": [
+    {
+      "titulo": "¿Le toca?",
+      "icono": "calendar",
+      "imagen": "/images/uploads/proceso-contacto.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo sé si a mi extintor le toca?",
+          "respuesta": "Busque en la etiqueta o en el cilindro la fecha de la última prueba. Si no la encuentra, mire el año de fabricación:",
+          "puntos": [
+            "Menos de 5 años: todavía no le toca",
+            "Más de 5 años y sin fecha de prueba: pídala con la próxima recarga",
+            "20 años o más: se da de baja"
+          ],
+          "enlace_texto": "Calcular mi fecha",
+          "enlace": "#datos",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía la etiqueta de su extintor",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Es cada 5 o cada 12 años?",
+          "respuesta": "En el Perú, cada 5 años como máximo, según la NTP 350.043-1. El plazo de 12 años para los de polvo es de una norma de Estados Unidos.",
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/prueba-hidrostatica-de-extintores/",
+          "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+          "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "La aguja está en verde. ¿Igual le toca?",
+          "respuesta": "Sí, si ya pasaron 5 años. La aguja mide la presión de hoy, no cuánto resiste el cilindro.",
+          "puntos": [
+            "El óxido y los golpes lo debilitan con los años",
+            "A veces no se nota por fuera"
+          ],
+          "imagen": "/images/uploads/valvula-y-manguera.jpg",
+          "alt": "Manómetro de un extintor con la aguja en la zona verde",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué pasa si no la hago?",
+          "respuesta": "Un cilindro débil puede romperse al darle presión o al usarlo. Además, con la prueba vencida no se debe recargar.",
+          "imagen": "/images/uploads/blog-usar-extintor.jpg",
+          "alt": "Persona con casco descarga un extintor sobre un fuego",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿La prueba incluye la recarga?",
+          "respuesta": "No, son dos trabajos distintos. Para probar el cilindro hay que vaciarlo, así que después se llena de nuevo. Pida que le coticen los dos juntos.",
+          "enlace_texto": "Ver la recarga",
+          "enlace": "/servicios/recarga-de-extintores/",
+          "imagen": "/images/uploads/taller-llenado.jpg",
+          "alt": "Mano con guante negro llena el cilindro con polvo usando un embudo",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿De qué depende el precio?",
+          "respuesta": "No hay un precio único. Cambia por:",
+          "puntos": [
+            "El tipo de extintor y su capacidad",
+            "Cuántos son",
+            "La recarga que toca después"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Qué datos envío para cotizar?",
+          "respuesta": "Con estos datos le cotizamos. Si no los tiene, basta una foto de la etiqueta.",
+          "puntos": [
+            "Cuántos son, de qué tipo y capacidad",
+            "Fecha de la última prueba o año de fabricación",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/contacto-otra.jpg",
+          "alt": "Una persona fotografía un extintor colgado en la pared",
+          "encuadre": "derecha"
+        }
+      ]
+    },
+    {
+      "titulo": "La prueba",
+      "icono": "droplets",
+      "imagen": "/images/uploads/prueba-hidrostatica-manometros.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Se puede hacer en mi local?",
+          "respuesta": "No. Se hace en un taller, con equipo de prueba y protección. Nunca la intente con aire comprimido: es peligroso.",
+          "imagen": "/images/uploads/prueba-hidrostatica-jaula.jpg",
+          "alt": "Extintor conectado al equipo de prueba dentro de una jaula amarilla de seguridad",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Por qué con agua?",
+          "respuesta": "Porque es más seguro. Si el cilindro cede, el agua a presión no estalla como el aire o el gas.",
+          "imagen": "/images/uploads/prueba-hidrostatica-manometros.jpg",
+          "alt": "Mano con guante regula la presión del equipo de prueba frente a dos manómetros",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿La manguera también se prueba?",
+          "respuesta": "Sí. También trabaja a presión, así que se desmonta y se prueba.",
+          "imagen": "/images/uploads/taller-manguera.jpg",
+          "alt": "Manos desenroscan la manguera de la válvula de un extintor",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Después",
+      "icono": "shield-check",
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Y si no la pasa?",
+          "respuesta": "El cilindro se retira y no se vuelve a llenar. Toca reemplazarlo.",
+          "puntos": [
+            "No acepte que lo parchen ni lo suelden",
+            "No lo pinte para seguir usándolo"
+          ],
+          "enlace_texto": "Ver extintores",
+          "enlace": "/productos/",
+          "imagen": "/images/uploads/taller-inspeccion-interna.jpg",
+          "alt": "Técnico con guantes revisa el interior del cilindro por la boca",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Cómo sé que de verdad la hicieron?",
+          "respuesta": "Pida estas tres cosas al recibir su extintor:",
+          "puntos": [
+            "La fecha de la prueba en el extintor",
+            "El certificado con su número de serie",
+            "La fecha en que toca la siguiente"
+          ],
+          "imagen": "/images/uploads/taller-etiquetado.jpg",
+          "alt": "Manos pegan la etiqueta de Extintores Capelo Perú en un extintor de 6 kg",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Me sirve para la ITSE?",
+          "respuesta": "Sí. El certificado respalda lo que declara en la inspección de su local.",
+          "enlace_texto": "Qué revisan en la ITSE",
+          "enlace": "/blog/que-revisan-de-los-extintores-en-la-itse/",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "prueba-hidrostatica-de-extintores",
+    "extintor-vencido-como-saberlo",
+    "como-elegir-un-taller-de-recarga"
+  ]
 }

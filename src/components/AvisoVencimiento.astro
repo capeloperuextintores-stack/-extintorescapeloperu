@@ -10,14 +10,39 @@ interface Props {
   texto?: string;
   /** Como parte de otra sección: en dos columnas, con atajos y el año dibujado. */
   dentro?: boolean;
+  /** Plazo: 1 año para el mantenimiento, 5 para la prueba hidrostática. */
+  anios?: 1 | 5;
 }
-const { titulo, texto, dentro } = Astro.props;
+const { titulo, texto, dentro, anios = 1 } = Astro.props;
+const t = anios === 5
+  ? {
+      campo: 'Fecha de la última prueba o de fabricación',
+      grupo: 'Hace cuánto fue la última prueba',
+      atajos: [['Hace 1 año', 12], ['Hace 3 años', 36], ['Hace más de 5 años', 61]] as const,
+      desde: 'Última prueba',
+      hasta: '5 años',
+      vencido: 'Pídala antes de la próxima recarga.',
+      mensaje: 'Hola, a mi extintor le toca la prueba hidrostática y quiero cotizarla.',
+      aviso: 'La prueba hidrostática de su extintor vence el',
+      detalle: 'Pida la prueba antes de esa fecha.',
+    }
+  : {
+      campo: 'Fecha de la última recarga o mantenimiento',
+      grupo: 'Hace cuánto fue el último servicio',
+      atajos: [['Hace 3 meses', 3], ['Hace 6 meses', 6], ['Hace más de un año', 13]] as const,
+      desde: 'Último servicio',
+      hasta: 'Un año',
+      vencido: 'Pida el servicio antes de una inspección.',
+      mensaje: 'Hola, mi extintor está vencido y quiero cotizar el servicio.',
+      aviso: 'Su extintor vence el',
+      detalle: 'Pida el mantenimiento o la recarga antes de esa fecha.',
+    };
 const Caja = dentro ? 'div' : 'section';
 const sitio = await obtenerSitio();
 const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca';
 ---
 
-<Caja data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby={dentro ? undefined : 'titulo-vencimiento'} class:list={['sobre-marca scroll-mt-20 bg-marca px-4 text-center text-white sm:px-6', dentro ? 'dentro py-8 lg:px-14 lg:py-10' : 'py-12 lg:py-16']}>
+<Caja data-vencimiento data-anios={anios} data-aviso={t.aviso} data-detalle={t.detalle} data-telefono={sitio.telefonos[0]} aria-labelledby={dentro ? undefined : 'titulo-vencimiento'} class:list={['sobre-marca scroll-mt-20 bg-marca px-4 text-center text-white sm:px-6', dentro ? 'dentro py-8 lg:px-14 lg:py-10' : 'py-12 lg:py-16']}>
   <span data-anima class="aguja mx-auto mb-4 block size-24 lg:size-28"><IconoAnimado name="gauge" /></span>
   {dentro ? (
     <div class="cabeza">
@@ -27,11 +52,11 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
   ) : <TituloFuego id="titulo-vencimiento" {titulo} subtitulo={texto} oscuro />}
   <form novalidate class="mt-6">
     {dentro && (
-      <div role="group" aria-label="Hace cuánto fue el último servicio" class="mb-4 flex flex-wrap justify-center gap-2.5">
-        {[['Hace 3 meses', 3], ['Hace 6 meses', 6], ['Hace más de un año', 13]].map(([t, m]) => <button type="button" data-hace={m} class="atajo">{t}</button>)}
+      <div role="group" aria-label={t.grupo} class="mb-4 flex flex-wrap justify-center gap-2.5">
+        {t.atajos.map(([nombre, m]) => <button type="button" data-hace={m} class="atajo">{nombre}</button>)}
       </div>
     )}
-    <label for="ultima-recarga" class="block text-lg font-semibold">Fecha de la última recarga o mantenimiento</label>
+    <label for="ultima-recarga" class="block text-lg font-semibold">{t.campo}</label>
     <div class="mx-auto mt-3 flex max-w-xl flex-wrap justify-center gap-3">
       <input id="ultima-recarga" type="date" min="2000-01-01" aria-describedby="error-fecha" class="min-h-14 w-full rounded-full border border-borde-campo bg-superficie px-6 text-xl text-tinta sm:w-72" />
       <button class="inline-flex min-h-14 cursor-pointer items-center justify-center rounded-full bg-accion px-8 text-lg font-semibold text-white transition-colors duration-200 hover:bg-accion-hover max-sm:w-full">Calcular</button>
@@ -43,7 +68,7 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
       <div data-anio hidden class="anio">
         <p class="dias" data-dias></p>
         <div aria-hidden="true" class="pista"><span class="gastado"></span><span class="aqui"><Icono name="extinguisher" class="size-6" /></span></div>
-        <p aria-hidden="true" class="flex justify-between font-semibold"><span>Último servicio</span><span>Un año</span></p>
+        <p aria-hidden="true" class="flex justify-between font-semibold"><span>{t.desde}</span><span>{t.hasta}</span></p>
       </div>
     )}
     <div data-al-dia hidden>
@@ -56,8 +81,8 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
     </div>
     <div data-vencido hidden>
       <p class="resultado">Venció el <strong data-fecha class="whitespace-nowrap"></strong></p>
-      <p class="mt-2 text-lg">Pida el servicio antes de una inspección.</p>
-      <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola, mi extintor está vencido y quiero cotizar el servicio.')} target="_blank" rel="noopener" class:list={[secundario, 'mt-3']}><Icono name="whatsapp" class="size-5" />Cotizar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
+      <p class="mt-2 text-lg">{t.vencido}</p>
+      <a href={enlaceWhatsApp(sitio.whatsapp, t.mensaje)} target="_blank" rel="noopener" class:list={[secundario, 'mt-3']}><Icono name="whatsapp" class="size-5" />Cotizar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
     </div>
   </div>
 </Caja>
@@ -182,10 +207,11 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
 <script>
   import { fechaLarga } from '../lib/fecha.ts';
   import { fechaLima } from '../lib/horario.ts';
-  import { calcular, calendario, enGoogle, haceMeses } from '../lib/vencimiento.ts';
+  import { calcular, calendario, enGoogle, enPalabras, haceMeses } from '../lib/vencimiento.ts';
 
   const caja = document.querySelector<HTMLElement>('[data-vencimiento]');
   if (caja) {
+    const anios = Number(caja.dataset.anios);
     const una = <T extends HTMLElement>(s: string) => caja.querySelector<T>(s)!;
     const campo = una<HTMLInputElement>('input');
     const larga = (iso: string) => fechaLarga(new Date(iso));
@@ -204,13 +230,12 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
       if (!anio) return;
       const faltan = Math.round((Date.parse(fin) - Date.parse(fechaLima(new Date()))) / 86_400_000);
       const n = Math.abs(faltan);
-      const dias = `${n} ${n === 1 ? 'día' : 'días'}`;
-      anio.querySelector('[data-dias]')!.textContent = faltan > 0 ? `${n === 1 ? 'Falta' : 'Faltan'} ${dias}` : faltan ? `Se pasó por ${dias}` : 'Vence hoy';
+      anio.querySelector('[data-dias]')!.textContent = faltan > 0 ? `${/^1 (día|año)$/.test(enPalabras(n)) ? 'Falta' : 'Faltan'} ${enPalabras(n)}` : faltan ? `Se pasó por ${enPalabras(n)}` : 'Vence hoy';
       anio.style.setProperty('--va', '0');
       anio.hidden = false;
       // Se mide para que el extintor salga del comienzo y corra hasta hoy.
       void anio.offsetWidth;
-      anio.style.setProperty('--va', String(Math.min(1, Math.max(0, 1 - faltan / 365))));
+      anio.style.setProperty('--va', String(Math.min(1, Math.max(0, 1 - faltan / (365 * anios)))));
     };
     atajos.forEach((b) =>
       b.addEventListener('click', () => {
@@ -223,7 +248,7 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
     una('form').addEventListener('submit', (e) => {
       e.preventDefault();
       limpiar();
-      const r = calcular(campo.value, fechaLima(new Date()));
+      const r = calcular(campo.value, fechaLima(new Date()), anios);
       if ('error' in r) {
         una('[data-error]').textContent = r.error;
         campo.setAttribute('aria-invalid', 'true');
@@ -236,8 +261,8 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
       bloque.hidden = false;
       if (r.vencido) return;
       una('[data-dia-aviso]').textContent = larga(r.aviso);
-      const titulo = `Su extintor vence el ${larga(r.vence)}`;
-      const detalle = `Pida el mantenimiento o la recarga antes de esa fecha. Extintores Capelo Perú: ${caja.dataset.telefono}`;
+      const titulo = `${caja.dataset.aviso} ${larga(r.vence)}`;
+      const detalle = `${caja.dataset.detalle} Extintores Capelo Perú: ${caja.dataset.telefono}`;
       URL.revokeObjectURL(archivo);
       archivo = URL.createObjectURL(new Blob([calendario(r.aviso, titulo, detalle)], { type: 'text/calendar' }));
       una<HTMLAnchorElement>('[data-archivo]').href = archivo;

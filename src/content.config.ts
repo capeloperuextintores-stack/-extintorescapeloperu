@@ -10,7 +10,7 @@ const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const opc = <T extends z.ZodType>(s: T) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
 
-const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame', 'extinguisher', 'rodante', 'siren', 'lightbulb', 'gabinete']);
+const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame', 'extinguisher', 'rodante', 'siren', 'lightbulb', 'gabinete', 'wind']);
 
 // Tarjeta con foto al final de un menú desplegable; la foto es de adorno.
 const destacadoMenu = opc(z.object({ titulo: z.string().max(40), texto: z.string().max(90), boton: z.string().max(24), enlace: z.string(), imagen: z.string() }));
@@ -194,9 +194,11 @@ const servicios = defineCollection({
       // Cada una con su línea de tiempo; con 0 meses toca después de usarlo. Reemplaza el título «Detalles del servicio».
       frecuencias_titulo: opc(z.string()),
       frecuencias_texto: opc(z.string()),
-      frecuencias: z.array(z.object({ nombre: z.string().max(20), icono, cada: z.string().max(20), texto: z.string(), meses: z.number().int().min(0).max(60), imagen: z.string(), alt: z.string() })).max(4).default([]),
+      frecuencias: z.array(z.object({ nombre: z.string().max(20), icono, cada: z.string().max(20), texto: z.string(), meses: z.number().int().min(0).max(240), inicio: opc(z.string().max(20)), final: opc(z.string().max(20)), imagen: z.string(), alt: z.string() })).max(4).default([]),
       vencimiento_titulo: opc(z.string()),
       vencimiento_texto: opc(z.string()),
+      // Plazo que calcula el recordatorio: 1 (mantenimiento) o 5 (prueba hidrostática).
+      vencimiento_anios: z.preprocess((v) => Number(v || 1), z.union([z.literal(1), z.literal(5)])),
       preguntas_titulo: opc(z.string()),
       preguntas_texto: opc(z.string()),
       // Por momentos del servicio, en el orden en que le surgen al cliente.
