@@ -353,22 +353,48 @@
     {
       "icono": "file-text",
       "titulo": "Certificado",
-      "texto": "Con el número de serie, el año de fabricación y los vencimientos de cada extintor."
+      "texto": "Con el número de serie, el año de fabricación y los vencimientos de cada extintor.",
+      "uso": "En la inspección de la municipalidad (ITSE) pueden pedírselo.",
+      "forma": "documento",
+      "campos": [
+        "N.º de serie",
+        "Año de fabricación",
+        "Próximo mantenimiento",
+        "Próxima prueba hidrostática"
+      ]
     },
     {
       "icono": "shield-check",
       "titulo": "Protocolo de garantía",
-      "texto": "Un año desde la fecha del servicio."
+      "texto": "Un año desde la fecha del servicio.",
+      "uso": "Cubre que la aguja baje o suba sola, si el precinto está entero.",
+      "forma": "documento",
+      "campos": [
+        "Fecha del servicio",
+        "N.º de serie",
+        "Vencimientos"
+      ],
+      "sello": "1 año"
     },
     {
       "icono": "calendar",
       "titulo": "Tarjeta en cada equipo",
-      "texto": "Para anotar la revisión de cada mes."
+      "texto": "Para anotar la revisión de cada mes.",
+      "uso": "Va colgada del extintor: ahí se ve cuándo fue la última revisión.",
+      "forma": "tarjeta",
+      "campos": []
     },
     {
       "icono": "clipboard-check",
       "titulo": "Factura",
-      "texto": "Por el servicio y los repuestos."
+      "texto": "Por el servicio y los repuestos.",
+      "uso": "Guárdela con la garantía: son los papeles que prueban el servicio.",
+      "forma": "factura",
+      "campos": [
+        "Servicio",
+        "Repuestos",
+        "Total"
+      ]
     }
   ],
   "frecuencias_titulo": "¿Cada cuánto le toca?",

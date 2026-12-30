@@ -333,12 +333,17 @@ collections:
         widget: list
         collapsed: true
         required: false
+        max: 4
         summary: '{{titulo}}'
         hint: "Documentos y garantías. Sin ellos, la sección no sale."
         fields:
           - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
-          - { name: titulo, label: Título, widget: string }
+          - { name: titulo, label: Título, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] }
           - { name: texto, label: Texto, widget: string }
+          - { name: uso, label: Para qué le sirve, widget: string, required: false }
+          - { name: forma, label: Dibujo, widget: select, options: [documento, tarjeta, factura], hint: "La tarjeta lleva los doce meses" }
+          - { name: campos, label: Datos que lleva, label_singular: Dato, widget: list, required: false, max: 4, hint: "Salen escritos en el papel. La tarjeta no los usa", field: { name: dato, label: Dato, widget: string } }
+          - { name: sello, label: Texto del sello, widget: string, required: false, hint: "Sin él sale un visto. Ejemplo: 1 año", pattern: ['^.{0,8}$', 'Máximo 8 caracteres'] }
       - { name: frecuencias_titulo, label: "Cada cuánto toca: título", widget: string, required: false }
       - { name: frecuencias_texto, label: "Cada cuánto toca: texto", widget: string, required: false }
       - name: frecuencias
