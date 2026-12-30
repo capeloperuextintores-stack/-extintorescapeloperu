@@ -41,6 +41,8 @@ collections:
       - { name: portada, label: Foto de la portada, widget: image, required: false, hint: "La grande de su página. Horizontal, 1280×800 px o más; si la deja vacía, sale la imagen" }
       - { name: portada_alt, label: Texto alternativo de la portada, widget: string, required: false }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
+      - { name: icono, label: Icono en el menú, widget: select, required: false, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+      - { name: menu_texto, label: Línea corta en el menú, widget: string, required: false, pattern: ['^.{0,40}$', 'Hasta 40 letras'] }
       - { name: orden, label: Orden, widget: number, value_type: int }
 
   - name: productos
@@ -170,6 +172,7 @@ collections:
       - { name: titulo, label: Título, widget: string }
       - { name: titulo_corto, label: Título corto (menú), widget: string, required: false }
       - { name: grupo, label: Grupo, widget: select, options: [Mantenimiento, Capacitaciones, Instalaciones] }
+      - { name: icono, label: Icono en el menú, widget: select, required: false, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
       - name: resumen
         label: Resumen
         widget: text
@@ -311,6 +314,31 @@ collections:
             widget: list
             required: false
             field: { name: mensaje, label: Mensaje, widget: string }
+          - name: menu
+            label: Menú de arriba
+            widget: object
+            hint: La tarjeta con foto que sale dentro de cada menú desplegable
+            fields:
+              - name: productos
+                label: Tarjeta del menú Productos
+                widget: object
+                required: false
+                fields:
+                  - { name: titulo, label: Título, widget: string, pattern: ['^.{1,40}$', 'Hasta 40 letras'] }
+                  - { name: texto, label: Texto, widget: string, pattern: ['^.{1,90}$', 'Hasta 90 letras'] }
+                  - { name: boton, label: Texto del enlace, widget: string, pattern: ['^.{1,24}$', 'Hasta 24 letras'] }
+                  - { name: enlace, label: Enlace, widget: string, hint: "Ejemplo: /#plan" }
+                  - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 960×540 px" }
+              - name: servicios
+                label: Tarjeta del menú Servicios
+                widget: object
+                required: false
+                fields:
+                  - { name: titulo, label: Título, widget: string, pattern: ['^.{1,40}$', 'Hasta 40 letras'] }
+                  - { name: texto, label: Texto, widget: string, pattern: ['^.{1,90}$', 'Hasta 90 letras'] }
+                  - { name: boton, label: Texto del enlace, widget: string, pattern: ['^.{1,24}$', 'Hasta 24 letras'] }
+                  - { name: enlace, label: Enlace, widget: string, hint: "Ejemplo: /#plan" }
+                  - { name: imagen, label: Foto, widget: image, hint: "Horizontal, 960×540 px" }
           - name: pie
             label: Portada del pie de página
             widget: object
@@ -359,7 +387,7 @@ collections:
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 1200×800 px. Se muestra entera sobre fondo blanco; sin foto sale una gráfica de marca." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: etiqueta, label: Etiqueta (nombre corto del servicio), widget: string }
               - { name: fondo, label: Foto de fondo, widget: image, required: false, hint: "Foto horizontal 16:9, de al menos 1920 px de ancho, con lo importante a la derecha: en computadora el texto va encima, a la izquierda. Sin foto sale un fondo gráfico." }
               - { name: fondo_alt, label: Texto alternativo del fondo, widget: string, required: false, hint: Obligatorio si hay foto de fondo }
@@ -404,7 +432,7 @@ collections:
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
           - { name: perfiles_titulo, label: Título de perfiles, widget: string }
@@ -414,7 +442,7 @@ collections:
             widget: list
             collapsed: true
             fields:
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: text }
               - { name: lugar, label: Lugar que se elige en el plan, widget: select, options: [hogar, oficina, tienda, restaurante, taller, industria, vehiculo] }
@@ -439,7 +467,7 @@ collections:
             fields:
               - { name: id, label: Identificador, widget: select, options: [hogar, oficina, tienda, restaurante, taller, industria, vehiculo] }
               - { name: nombre, label: Nombre, widget: string }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: imagen, label: Imagen, widget: image, required: false, hint: "3:2, 960×640 px. Sin foto queda el icono." }
               - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
               - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
@@ -464,7 +492,7 @@ collections:
             fields:
               - { name: id, label: Identificador, widget: string, hint: "Corto y sin espacios, p. ej. cocina" }
               - { name: nombre, label: Nombre, widget: string }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: evitar, label: Qué evitar, widget: text, required: false }
               - { name: clase, label: Clase de fuego, widget: select, options: [A, B, C, D, K] }
               - { name: imagen, label: Foto, widget: image, required: false, hint: "3:2, 1440×960 px. Sin foto queda el icono." }
@@ -612,7 +640,7 @@ collections:
             summary: "{{fields.tema}}"
             fields:
               - { name: tema, label: Tema, widget: string }
-              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - name: preguntas
                 label: Preguntas
                 label_singular: Pregunta
@@ -785,7 +813,7 @@ collections:
             hint: "Cuatro es lo ideal"
             fields:
               - { name: corto, label: Nombre corto, widget: string, hint: "Una sola palabra, por ejemplo Visita" }
-              - { name: icono, label: Icono, widget: select, hint: "map-pin, truck, file-text y shield-check tienen dibujo animado", options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, hint: "map-pin, truck, file-text y shield-check tienen dibujo animado", options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: dato, label: Compromiso, widget: string, hint: "Sale en grande. Dos o tres palabras, por ejemplo Sin costo" }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: string }
@@ -833,7 +861,7 @@ collections:
             widget: list
             required: false
             fields:
-              - { name: icono, label: Icono, widget: select, hint: "flame, package, gauge, signpost, graduation-cap, map-pin, truck, file-text y shield-check tienen dibujo animado", options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame] }
+              - { name: icono, label: Icono, widget: select, hint: "flame, package, gauge, signpost, graduation-cap, map-pin, truck, file-text y shield-check tienen dibujo animado", options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
               - { name: titulo, label: Título, widget: string }
               - { name: texto, label: Texto, widget: string }
               - { name: puntos, label: Qué incluye, label_singular: Punto, widget: list, required: false, max: 3, field: { name: punto, label: Punto, widget: string } }

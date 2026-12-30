@@ -128,5 +128,6 @@
     }
   ],
   "en_menu": true,
-  "orden": 1
+  "orden": 1,
+  "icono": "extinguisher"
 }

@@ -34,5 +34,6 @@
   ],
   "descripcion": "Instalamos los gabinetes en su local, para que el equipo quede protegido y a la mano.\n\n**Tipos de gabinetes**\n\n- Metálicos para extintor.\n- De policarbonato para extintor.\n- Metálicos para manguera contra incendio.\n\n**Costo:** la instalación se cotiza aparte del gabinete. Díganos cuántos son y dónde irán.\n\nVea los [gabinetes para extintores](/productos/accesorios/gabinetes/).",
   "en_menu": true,
-  "orden": 3
+  "orden": 3,
+  "icono": "gabinete"
 }

@@ -1,0 +1,235 @@
+---
+// Al pasar el ratón (o llegar con el teclado) al carrito de arriba: lo que lleva en su lista, sin salir de la página.
+// Es un adelanto; en pantallas táctiles no sale y el carrito lleva directo a Cotización.
+import Icono from '../Icono.astro';
+---
+
+<div data-carro-hoja class="carro" role="group" aria-label="Resumen de su cotización">
+  <div class="carro-hoja">
+    <div data-carro-vacio class="text-center">
+      <span class="carro-icono"><Icono name="cart" class="size-6" /></span>
+      <p class="mt-3 text-lg leading-tight font-extrabold text-noche">Su lista está vacía</p>
+      <p class="mt-1 text-base leading-snug text-tinta-suave">Agregue lo que necesita o vea primero qué extintor le conviene.</p>
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <a href="/productos/" class="carro-boton carro-claro">Ver productos</a>
+        <a href="/#plan" class="carro-boton carro-rojo">Arme su plan</a>
+      </div>
+    </div>
+    <div data-carro-lleno hidden>
+      <p class="flex items-baseline justify-between gap-3 border-b border-linea pb-3">
+        <span class="text-lg font-extrabold text-noche">Su cotización</span>
+        <span data-carro-cuenta class="text-base text-tinta-suave tabular-nums"></span>
+      </p>
+      <ul role="list" data-carro-lista></ul>
+      <p data-carro-resto hidden class="pt-2 text-base text-tinta-suave"></p>
+      <a href="/cotizacion/" class="carro-boton carro-rojo group/ir mt-3 w-full">
+        Completar mi cotización
+        <Icono name="arrow-right" class="size-4 transition-transform group-hover/ir:translate-x-1" />
+      </a>
+    </div>
+  </div>
+  <p role="status" data-carro-vivo class="sr-only"></p>
+  <template>
+    <li class="carro-fila">
+      <img alt="" width="160" height="160" decoding="async" class="carro-foto" />
+      <span class="min-w-0">
+        <span data-titulo class="block leading-snug font-semibold"></span>
+        <span data-detalle class="block text-sm text-tinta-suave tabular-nums"></span>
+      </span>
+      <button type="button" data-quitar class="carro-quitar"><Icono name="x" class="size-4" /></button>
+    </li>
+  </template>
+</div>
+
+<style>
+  .carro {
+    display: none;
+  }
+  @media (hover: hover) and (width >= 64rem) {
+    .carro {
+      display: block;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 1;
+      width: 22rem;
+      /* El aire hasta la hoja cuenta como carrito: el ratón baja sin que se cierre. */
+      padding-top: 1.375rem;
+      visibility: hidden;
+      opacity: 0;
+      color: var(--color-tinta);
+      transition: opacity 0.18s, visibility 0s 0.18s;
+      transition-delay: 0.15s, 0.33s;
+    }
+    :global([data-carro]:not(.carro-cerrado):is(:hover, :has(:focus-visible))) .carro {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0.1s, 0.1s;
+    }
+  }
+  .carro-hoja {
+    max-height: calc(100svh - 8.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+    border-top: 4px solid var(--color-accion);
+    border-radius: 1rem;
+    background: var(--color-superficie);
+    box-shadow: 0 24px 60px -18px rgb(11 12 58 / 0.5);
+  }
+  .carro :focus-visible {
+    outline-color: var(--color-marca);
+  }
+  .carro-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--color-accion);
+    color: #fff;
+  }
+  .carro-boton {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.18s;
+  }
+  .carro-claro {
+    border: 1px solid var(--color-linea);
+    color: var(--color-noche);
+    &:hover {
+      background: var(--color-bruma);
+    }
+  }
+  .carro-rojo {
+    background: var(--color-accion);
+    color: #fff;
+    &:hover {
+      background: var(--color-accion-hover);
+    }
+  }
+  .carro-fila {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .carro-foto {
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.625rem;
+    background: #fff;
+    object-fit: cover;
+  }
+  .carro-quitar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-tinta-suave);
+    cursor: pointer;
+    transition: background-color 0.18s, color 0.18s;
+    &:hover {
+      background: var(--color-bruma);
+      color: var(--color-error);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carro-hoja {
+      transform: translateY(-0.5rem);
+      transition: transform 0.3s var(--ease-salida) 0.1s;
+    }
+    :global([data-carro]:not(.carro-cerrado):is(:hover, :has(:focus-visible))) {
+      & .carro-hoja {
+        transform: none;
+      }
+      & .carro-icono {
+        animation: carro-salta 0.5s var(--ease-salida) 0.12s both;
+      }
+      & .carro-fila {
+        animation: carro-entra 0.35s var(--ease-salida) calc(0.12s + var(--f, 0) * 0.05s) both;
+      }
+    }
+  }
+  @keyframes carro-salta {
+    from { transform: scale(0.6) rotate(-12deg); }
+    60% { transform: scale(1.08) rotate(4deg); }
+  }
+  @keyframes carro-entra {
+    from { opacity: 0; transform: translateX(0.75rem); }
+  }
+</style>
+
+<script>
+  import { CLAVE, EVENTO, cargar, guardar, quitar, type Item } from '../../lib/carrito.ts';
+
+  const caja = document.querySelector<HTMLElement>('[data-carro]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string, raiz: ParentNode = caja) => raiz.querySelector<T>(sel)!;
+  const lista = $('[data-carro-lista]');
+  const plantilla = $<HTMLTemplateElement>('template');
+  const A_LA_VISTA = 4;
+
+  function fila(item: Item, i: number) {
+    const li = plantilla.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    li.dataset.id = item.id;
+    li.style.setProperty('--f', String(i));
+    const foto = $<HTMLImageElement>('img', li);
+    foto.addEventListener('error', () => (foto.style.visibility = 'hidden'));
+    foto.src = `/mini/${item.tipo}-${item.slug}.webp`;
+    $('[data-titulo]', li).textContent = item.titulo;
+    $('[data-detalle]', li).textContent = [item.opcion, item.tipo === 'servicio' && item.cantidad === 1 ? 'Servicio' : `Cantidad: ${item.cantidad}`].filter(Boolean).join(' · ');
+    $('[data-quitar]', li).setAttribute('aria-label', `Quitar ${item.titulo}${item.opcion ? ` (${item.opcion})` : ''}`);
+    return li;
+  }
+
+  let pintado = false;
+  function pintar() {
+    pintado = true;
+    const { items } = cargar();
+    const n = items.length;
+    $('[data-carro-vacio]').hidden = n > 0;
+    $('[data-carro-lleno]').hidden = !n;
+    $('[data-carro-cuenta]').textContent = `${n} en su lista`;
+    lista.replaceChildren(...[...items].reverse().slice(0, A_LA_VISTA).map(fila)); // lo último, primero
+    const resto = n - A_LA_VISTA;
+    $('[data-carro-resto]').hidden = resto <= 0;
+    $('[data-carro-resto]').textContent = `Y ${resto} más en su lista`;
+  }
+
+  // Las fotos se piden recién cuando alguien se acerca al carrito.
+  for (const e of ['pointerenter', 'focusin']) caja.addEventListener(e, () => pintado || pintar());
+  const refrescar = () => pintado && pintar();
+  addEventListener(EVENTO, refrescar);
+  addEventListener('storage', (e) => (e.key === CLAVE || e.key === null) && refrescar());
+
+  lista.addEventListener('click', (e) => {
+    const id = (e.target as Element).closest('[data-quitar]')?.closest<HTMLElement>('[data-id]')?.dataset.id;
+    if (!id) return;
+    const estado = cargar();
+    const item = estado.items.find((i) => i.id === id);
+    const teclado = !!lista.querySelector(':focus-visible');
+    guardar({ ...estado, items: quitar(estado.items, id) });
+    $('[data-carro-vivo]').textContent = `Quitado: ${item?.titulo ?? ''}.`;
+    if (teclado) (lista.querySelector<HTMLElement>('[data-quitar]') ?? $('[data-carro-vacio] a')).focus();
+  });
+
+  // Escape lo cierra; vuelve a salir la próxima vez que se llegue al carrito.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !caja.matches(':hover, :has(:focus-visible)')) return;
+    if ($('[data-carro-hoja]').contains(document.activeElement)) $('a').focus();
+    caja.classList.add('carro-cerrado');
+  });
+  caja.addEventListener('pointerleave', () => caja.classList.remove('carro-cerrado'));
+  caja.addEventListener('focusout', (e) => caja.contains(e.relatedTarget as Node | null) || caja.classList.remove('carro-cerrado'));
+</script>

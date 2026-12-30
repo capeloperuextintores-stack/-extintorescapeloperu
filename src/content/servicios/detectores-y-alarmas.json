@@ -22,5 +22,6 @@
   ],
   "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Alarmas contra incendio.\n- Mantenimiento de los que ya tiene.\n\nCuéntenos qué tipo de local tiene y cuántos metros mide: de eso depende lo que pide la norma.\n\nVea [en qué locales son obligatorios](/blog/detectores-de-humo-y-alarmas/).",
   "en_menu": true,
-  "orden": 5
+  "orden": 5,
+  "icono": "siren"
 }

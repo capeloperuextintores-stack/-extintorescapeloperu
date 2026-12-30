@@ -28,5 +28,6 @@
   ],
   "descripcion": "Fijamos las luces de emergencia en la pared y las dejamos listas para encender cuando se corte la electricidad.\n\n**Qué incluye**\n\n- Ubicación según las salidas de su local.\n- Lámpara fijada en la pared.\n- Faros orientados hacia el camino de salida.\n- Prueba de encendido sin corriente.\n\n**Costo:** la instalación se cotiza aparte de la lámpara. Díganos cuántos ambientes y salidas tiene.\n\nVea [dónde instalar las luces de emergencia](/blog/luces-de-emergencia-para-su-local/).",
   "en_menu": true,
-  "orden": 4
+  "orden": 4,
+  "icono": "lightbulb"
 }

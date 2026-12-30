@@ -10,6 +10,11 @@ const horaHM = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const opc = <T extends z.ZodType>(s: T) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
 
+const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame', 'extinguisher', 'rodante', 'siren', 'lightbulb', 'gabinete']);
+
+// Tarjeta con foto al final de un menú desplegable; la foto es de adorno.
+const destacadoMenu = opc(z.object({ titulo: z.string().max(40), texto: z.string().max(90), boton: z.string().max(24), enlace: z.string(), imagen: z.string() }));
+
 const ajustes = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/ajustes' }),
   schema: z.object({
@@ -37,6 +42,7 @@ const ajustes = defineCollection({
     feriados: z.array(z.object({ fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), nombre: z.string() })).default([]),
     mensajes_barra: z.array(z.string()).default([]),
     // Portada del pie de página; la foto es de adorno (sin texto alternativo).
+    menu: z.object({ productos: destacadoMenu, servicios: destacadoMenu }).default({}),
     pie: z.object({ titulo: z.string().max(60), texto: opc(z.string().max(120)), imagen: opc(z.string()) }),
     redes: z.object({
       facebook: opc(z.string().url()),
@@ -71,6 +77,9 @@ const categorias = defineCollection({
       portada: opc(z.string()),
       portada_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
+      // Icono y línea corta de su columna en el menú.
+      icono: opc(icono),
+      menu_texto: opc(z.string().max(40)),
       orden: z.number(),
     })
     .superRefine(conAlt),
@@ -165,6 +174,7 @@ const servicios = defineCollection({
       norma: opc(z.string()),
       pasos_titulo: opc(z.string()),
       pasos: z.array(z.object({ titulo: z.string(), texto: z.string(), imagen: z.string(), alt: z.string() })).default([]),
+      icono: opc(icono),
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })
@@ -176,7 +186,6 @@ const paginaUnica = (archivo: string) =>
 
 
 // Los mismos nombres que en Icono.astro y en los select de public/admin/config.yml.
-const icono = z.enum(['flame', 'shield-check', 'graduation-cap', 'signpost', 'home', 'store', 'building', 'truck', 'clipboard-check', 'map-pin', 'clock', 'calendar', 'search', 'arrow-up', 'badge-check', 'message-circle', 'wrench', 'users', 'package', 'heart-pulse', 'phone', 'whatsapp', 'zap', 'fuel', 'cooking-pot', 'file-text', 'bolt', 'alert', 'gauge', 'droplets', 'flask-flame']);
 const lugar = z.enum(['hogar', 'oficina', 'tienda', 'restaurante', 'taller', 'industria', 'vehiculo']);
 const tarjeta = { icono, titulo: z.string(), texto: z.string() };
 

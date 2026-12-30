@@ -3,8 +3,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import TarjetaProducto from './TarjetaProducto.astro';
 import { modelosPorFamilia } from '../lib/catalogo';
-import { CLASES_FUEGO } from '../lib/clases-fuego';
-import { llano } from '../lib/coincide';
+import { loBuscado } from '../lib/buscado';
 import { paraDe, publicosDe } from '../lib/publico';
 
 interface Props {
@@ -17,16 +16,11 @@ interface Props {
 }
 const { productos, categoria, paraTodos = false, marcaDe } = Astro.props;
 const familias = modelosPorFamilia(await getCollection('productos'));
-const agente = (a?: string) => (a === 'CO2' ? 'co2 gas carbónico' : a === 'PQS' ? 'pqs polvo químico seco' : a);
-const busca = (p: (typeof productos)[number]) => {
-  const partes = [p, ...(familias.get(p.id) ?? [])].flatMap(({ data: d }) => [d.titulo, d.titulo_tarjeta, d.titulo_distribuidor, agente(d.agente), d.tipo, d.origen, d.certificacion, ...(d.capacidades ?? []), ...(d.clases_fuego ?? []).map((c) => `clase ${c} ${CLASES_FUEGO[c]}`)]);
-  return [...new Set(partes.filter((t) => t && t !== 'No aplica').map((t) => llano(t!)))].join(' | ');
-};
 ---
 
 <ul role="list" class="rejilla-productos">
   {productos.map((p, n) => (
-    <li class="caja ficha-caja" style={`--n:${n % 8}`} data-busca={busca(p)} data-tipo={categoria} data-marca={marcaDe?.(p)} data-para={paraTodos ? undefined : paraDe(publicosDe(p.data))}>
+    <li class="caja ficha-caja" style={`--n:${n % 8}`} data-busca={loBuscado([p, ...(familias.get(p.id) ?? [])])} data-tipo={categoria} data-marca={marcaDe?.(p)} data-para={paraTodos ? undefined : paraDe(publicosDe(p.data))}>
       <TarjetaProducto producto={p} {categoria} {paraTodos} />
     </li>
   ))}

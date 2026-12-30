@@ -1,120 +1,193 @@
 ---
 import Icono from './Icono.astro';
+import LogoAnimado from './LogoAnimado.astro';
 import { menuPrincipal, enlaceContacto, obtenerMegaMenus } from '../lib/navegacion';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 
 const megaMenus = await obtenerMegaMenus();
 const sitio = await obtenerSitio();
-const fila = 'flex min-h-[50px] items-center gap-3 rounded-sm py-2 text-base font-medium hover:text-llama active:text-llama';
-const boton = 'flex min-h-12 w-full items-center justify-center gap-2 rounded-md text-base font-semibold';
+const boton = 'flex min-h-14 items-center justify-center gap-2 rounded-full px-3 text-lg font-bold';
+const aviso = 'flex min-h-14 items-center gap-3 rounded-xl border border-white/20 px-4 py-2 font-semibold hover:border-white/60 active:bg-white/10';
+const cuadro = 'inline-flex size-11 cursor-pointer items-center justify-center rounded-xl hover:bg-white/10 active:bg-white/20';
+const ruta = Astro.url.pathname;
+const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const aviso1 = sitio.menu.servicios;
+const fichas = [...menuPrincipal, { texto: 'Cotización', href: '/cotizacion/', icono: 'cart' as const, megaMenu: undefined }];
 ---
 
 <div data-menu-movil>
-  <button
-    type="button"
-    data-abrir
-    aria-expanded="false"
-    aria-controls="menu-movil"
-    aria-label="Abrir menú"
-    class="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
-  >
+  <button type="button" data-abrir aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú" class={`${cuadro} bg-white/12`}>
     <Icono name="menu" class="size-6" />
   </button>
 
-  <div
-    id="menu-movil"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-label="Menú principal"
-    class="sobre-marca fixed inset-0 z-50 flex flex-col overflow-y-auto bg-noche text-white"
-  >
-    <div class="flex h-16 shrink-0 items-center justify-end px-4">
-      <button
-        type="button"
-        data-cerrar
-        aria-label="Cerrar menú"
-        class="inline-flex size-11 items-center justify-center rounded-md hover:bg-white/10"
-      >
+  <div id="menu-movil" hidden role="dialog" aria-modal="true" aria-label="Menú principal" class="mov sobre-marca fixed inset-0 z-50 overflow-y-auto bg-noche text-white">
+    <div class="sticky top-0 z-10 flex h-16 items-center gap-3 bg-noche px-4 sm:px-6 lg:px-8">
+      <a href="/" aria-label="Extintores Capelo Perú, inicio" class="mr-auto flex rounded-md"><LogoAnimado entrada="ver" class="h-14" /></a>
+      <button type="button" data-cerrar aria-label="Cerrar menú" class={`${cuadro} bg-white/12`}>
         <Icono name="x" class="size-6" />
       </button>
     </div>
 
-    <nav aria-label="Principal" class="px-6">
-      <ul class="divide-y divide-white/20">
-        {menuPrincipal.map((item) => {
-          const mega = item.megaMenu ? megaMenus[item.megaMenu] : null;
-          return (
-            <li>
-              {mega ? (
-                <>
-                  <button
-                    type="button"
-                    data-acordeon
-                    aria-expanded="false"
-                    aria-controls={`acordeon-${item.megaMenu}`}
-                    class={`group w-full ${fila}`}
-                  >
-                    <Icono name={item.icono} class="size-4 shrink-0 text-accion" />
+    <div class="mx-auto max-w-3xl px-4 pt-3 pb-8 sm:px-6">
+      <a href="/productos/" data-buscar class="mov-entra flex min-h-13 items-center gap-3 rounded-xl border border-white/25 bg-white/5 px-4 text-white/80 hover:border-white/60">
+        <Icono name="search" class="size-5 text-white" />
+        Buscar en la web…
+      </a>
+
+      <nav aria-label="Principal" class="mt-3">
+        <ul role="list" class="grid grid-flow-dense grid-cols-2 gap-2.5 md:grid-cols-4">
+          {fichas.map((item, i) => {
+            const mega = item.megaMenu ? megaMenus[item.megaMenu] : null;
+            return (
+              <>
+                <li class="mov-entra relative" style={`--i:${i + 1}`}>
+                  <a href={item.href} aria-current={esActual(item.href) ? 'page' : undefined} class="mov-ficha">
+                    <Icono name={item.icono} class="mov-icono size-7" />
                     {item.texto}
-                    <Icono name="chevron-down" class="ml-auto size-5 transition-transform duration-200 group-aria-expanded:rotate-180" />
-                  </button>
-                  <div id={`acordeon-${item.megaMenu}`} hidden class="pb-4">
+                  </a>
+                  {mega && (
+                    <button
+                      type="button"
+                      data-acordeon
+                      aria-expanded="false"
+                      aria-controls={`acordeon-${item.megaMenu}`}
+                      aria-label={`Ver todo en ${item.texto}`}
+                      class="group absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-xl border border-white/25 hover:bg-white/10 aria-expanded:border-accion aria-expanded:bg-accion"
+                    >
+                      <Icono name="chevron-down" class="size-5 transition-transform duration-300 group-aria-expanded:rotate-180" />
+                    </button>
+                  )}
+                </li>
+                {mega && (
+                  <li id={`acordeon-${item.megaMenu}`} hidden class="mov-panel col-span-full">
                     {mega.columnas.map((col) => (
-                      <div class="mt-3 first:mt-0">
-                        <p class="text-base font-semibold text-llama">
+                      <div class="mov-grupo">
+                        <p class="flex items-center gap-3 border-b border-white/20 pb-2 font-bold">
+                          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accion"><Icono name={col.icono ?? 'package'} class="size-5" /></span>
                           {col.href ? <a href={col.href} class="flex min-h-11 items-center underline-offset-4 hover:underline active:underline">{col.titulo}</a> : col.titulo}
                         </p>
-                        <ul>
+                        <ul role="list" class="mt-1">
                           {col.enlaces.map((e) => (
-                            <li data-para={e.para}><a href={e.href} class="flex min-h-11 items-center pl-7 text-base text-white/80 hover:text-white active:text-white">{e.texto}</a></li>
+                            <li data-para={e.para}>
+                              <a href={e.href} class="flex min-h-12 items-center gap-3 rounded-lg text-white/90 hover:text-white active:bg-white/10">
+                                {e.foto ? (
+                                  <img src={e.foto} alt="" width="160" height="160" loading="lazy" decoding="async" class="size-9 shrink-0 rounded-lg bg-white object-contain" />
+                                ) : (
+                                  <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/12"><Icono name={e.icono ?? 'package'} class="size-5" /></span>
+                                )}
+                                {e.texto}
+                              </a>
+                            </li>
                           ))}
                         </ul>
                       </div>
                     ))}
-                    <a href={mega.verTodos.href} class="mt-3 flex min-h-11 items-center text-base font-semibold underline underline-offset-4 hover:text-llama active:text-llama">
-                      {mega.verTodos.texto}
+                    <a href={mega.verTodos.href} class="col-span-full flex min-h-11 items-center gap-2 font-bold underline underline-offset-4">
+                      {mega.verTodos.texto} <Icono name="arrow-right" class="size-4" />
                     </a>
-                  </div>
-                </>
-              ) : (
-                <a href={item.href} class={fila}>
-                  <Icono name={item.icono} class="size-4 shrink-0 text-accion" />
-                  {item.texto}
-                </a>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                  </li>
+                )}
+              </>
+            );
+          })}
+        </ul>
+      </nav>
 
-    <div class="mt-auto px-6 pt-8">
-      <div class="space-y-3">
-        <a href={enlaceContacto.href} aria-current={Astro.url.pathname === enlaceContacto.href ? 'page' : undefined} class={`${boton} bg-accion text-white hover:bg-accion-hover active:bg-accion-hover`}>
-          <Icono name="mail" class="size-5" /> {enlaceContacto.texto}
+      <div class="mov-entra mt-4 grid grid-cols-2 gap-2.5" style="--i:9">
+        <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={`${boton} bg-whatsapp text-[#062E14]`}>
+          <Icono name="whatsapp" class="size-5" /> WhatsApp
         </a>
-        <a href="/cotizacion/" class={`${boton} bg-white text-noche hover:bg-papel active:bg-linea`}>
-          <Icono name="cart" class="size-5" /> Cotización
+        <a href={enlaceContacto.href} aria-current={ruta === enlaceContacto.href ? 'page' : undefined} class={`${boton} bg-accion hover:bg-accion-hover active:bg-accion-hover`}>
+          <Icono name="phone" class="size-5" /> {enlaceContacto.texto}
+        </a>
+      </div>
+
+      <div class="mov-entra mt-2.5 grid gap-2.5 md:grid-cols-2" style="--i:10">
+        {aviso1 && (
+          <a href={aviso1.enlace} class={`${aviso} leading-tight`}>
+            <Icono name="calendar" class="size-5 shrink-0 text-llama" />
+            <span>{aviso1.titulo} <span class="block font-normal text-white/80">{aviso1.boton}</span></span>
+          </a>
+        )}
+        {sitio.telefonos.map((t) => (
+          <a href={`tel:+51${t.replace(/\s/g, '')}`} class={`${aviso} tabular-nums`}>
+            <Icono name="phone" class="size-5 shrink-0 text-llama" /> {t}
+          </a>
+        ))}
+        <a href={`mailto:${sitio.correos[0]}`} class={`${aviso} break-all`}>
+          <Icono name="mail" class="size-5 shrink-0 text-llama" /> {sitio.correos[0]}
         </a>
       </div>
     </div>
-
-    <div class="space-y-1 px-6 pb-8 pt-4 text-base tabular-nums text-white/80">
-      <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class="flex min-h-11 items-center gap-3 hover:text-white active:text-white">
-        <Icono name="whatsapp" class="size-5" /> WhatsApp
-      </a>
-      {sitio.telefonos.map((t) => (
-        <a href={`tel:+51${t.replace(/\s/g, '')}`} class="flex min-h-11 items-center gap-3 hover:text-white active:text-white">
-          <Icono name="phone" class="size-5" /> {t}
-        </a>
-      ))}
-      <a href={`mailto:${sitio.correos[0]}`} class="flex min-h-11 items-center gap-3 break-all hover:text-white active:text-white">
-        <Icono name="mail" class="size-5 shrink-0" /> {sitio.correos[0]}
-      </a>
-    </div>
   </div>
 </div>
+
+<style>
+  .mov-ficha {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    min-height: 6.25rem;
+    padding: 0.875rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.06);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 0.2s, border-color 0.2s;
+    & :global(.mov-icono) {
+      color: color-mix(in oklab, var(--color-accion), white 35%);
+    }
+    &:hover,
+    &:active {
+      background: rgb(255 255 255 / 0.13);
+    }
+    &[aria-current] {
+      border-color: var(--color-accion);
+      background: color-mix(in srgb, var(--color-accion) 26%, transparent);
+    }
+  }
+  .mov-panel {
+    display: grid;
+    gap: 1rem 1.5rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.06);
+    @media (width >= 40rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mov:not([hidden]) {
+      animation: mov-lado 0.35s var(--ease-salida);
+      & .mov-entra {
+        animation: mov-sube 0.45s var(--ease-salida) calc(var(--i, 0) * 40ms + 80ms) backwards;
+      }
+      & .mov-ficha :global(svg > *) {
+        animation: mov-traza 0.8s ease-out calc(var(--i, 0) * 40ms + 200ms) backwards;
+      }
+    }
+    .mov-panel:not([hidden]) {
+      animation: mov-abre 0.3s var(--ease-salida);
+    }
+  }
+  @keyframes mov-lado {
+    from { opacity: 0; transform: translateX(100%); }
+  }
+  @keyframes mov-sube {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  @keyframes mov-traza {
+    from { stroke-dasharray: 60; stroke-dashoffset: 60; }
+    to { stroke-dasharray: 60; stroke-dashoffset: 0; }
+  }
+  @keyframes mov-abre {
+    from { opacity: 0; transform: translateY(-10px); }
+  }
+</style>
 
 <script>
   const raiz = document.querySelector<HTMLElement>('[data-menu-movil]')!;
@@ -133,7 +206,7 @@ const boton = 'flex min-h-12 w-full items-center justify-center gap-2 rounded-md
   abrirBtn.addEventListener('click', () => fijar(true));
   panel.querySelector('[data-cerrar]')!.addEventListener('click', () => fijar(false));
   panel.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('a')) fijar(false); // enlaces a la misma página
+    if ((e.target as HTMLElement).closest('a')) fijar(false); // enlaces a la misma página y el buscador
   });
 
   panel.querySelectorAll<HTMLButtonElement>('[data-acordeon]').forEach((b) =>

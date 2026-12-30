@@ -82,7 +82,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
       </div>
     )
   }
-  <div data-pista aria-live="polite" class="relative grid touch-pan-y overflow-clip lg:min-h-[clamp(36rem,82svh,56rem)]">
+  <div data-pista aria-live="polite" class="relative grid touch-pan-y overflow-clip lg:min-h-[clamp(36rem,82svh,56rem)] xl:min-h-[calc(clamp(36rem,82svh,56rem)+4.75rem)]">
     {
       diapositivas.map((d, i) => {
         const Titulo = i === 0 ? 'h1' : 'h2';
@@ -111,7 +111,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
             aria-roledescription="diapositiva"
             aria-label={`${i + 1} de ${n}`}
             class:list={[
-              'relative flex min-w-0 flex-col bg-noche [grid-area:1/1] lg:justify-center not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200',
+              'relative flex min-w-0 flex-col bg-noche [grid-area:1/1] lg:justify-center xl:pt-19 not-data-activa:invisible not-data-activa:opacity-0 motion-safe:transition-[opacity,visibility] motion-safe:duration-[400ms] motion-safe:ease-out not-data-activa:duration-200 data-activa:delay-200',
               // Sobre foto, columna más estrecha para no tapar a las personas.
               fondo && '[--columna:25rem]',
               (!fondo || mixta) && 'heroe-fondo',
@@ -125,7 +125,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                   // Móvil y tablet: ocupa la franja de la foto, así la barra de temas no salta.
                   <div
                     data-fichas
-                    class="@container relative z-[1] h-(--foto) shrink-0 p-2 sm:p-4 lg:absolute lg:top-6 lg:right-[max(2rem,calc((100%-96rem)/2))] lg:bottom-28 lg:left-[calc(max(0px,(100%-80rem)/2)+var(--columna)+3rem)] lg:h-auto lg:p-0"
+                    class="@container relative z-[1] h-(--foto) shrink-0 p-2 sm:p-4 lg:absolute lg:top-6 xl:top-25 lg:right-[max(2rem,calc((100%-96rem)/2))] lg:bottom-28 lg:left-[calc(max(0px,(100%-80rem)/2)+var(--columna)+3rem)] lg:h-auto lg:p-0"
                   >
                     <ul
                       class:list={['grid h-full grid-cols-[repeat(var(--fichas),minmax(0,1fr))] justify-end gap-1.5 sm:gap-3 lg:gap-2', rejilla]}
@@ -175,7 +175,7 @@ const sello = { A: 'bg-[#15803d]', B: 'bg-[#c4141a]', C: 'bg-[#1d4ed8]', D: 'bg-
                   </span>
                 )}
                 {producto && (
-                  <div class={`${franja} bg-superficie p-4 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[55%] lg:h-auto xl:left-1/2 lg:px-10 lg:pt-10 lg:pb-28`}>
+                  <div class={`${franja} bg-superficie p-4 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[55%] lg:h-auto xl:left-1/2 lg:px-10 lg:pt-10 xl:pt-29 lg:pb-28`}>
                     <Foto
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       src={d.imagen!}

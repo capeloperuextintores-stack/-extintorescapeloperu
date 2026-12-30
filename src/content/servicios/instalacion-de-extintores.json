@@ -28,5 +28,6 @@
   ],
   "descripcion": "Los extintores vienen con su soporte, pero hay que fijarlo en la pared. Nosotros lo hacemos en su local.\n\n**Qué incluye**\n\n- Ubicación del extintor, a la vista y al alcance.\n- Soporte fijado en la pared.\n- Montaje del extintor a la altura correcta.\n\n**Altura:** en los extintores de hasta 18 kg, la parte más alta no debe pasar de 1.50 m desde el piso.\n\n**Costo:** la instalación se cotiza aparte del extintor. Díganos cuántos son y cómo son sus paredes.\n\n¿Le falta la señal? También la colocamos. Vea [dónde colocar los extintores](/blog/donde-colocar-los-extintores/).",
   "en_menu": true,
-  "orden": 2
+  "orden": 2,
+  "icono": "extinguisher"
 }

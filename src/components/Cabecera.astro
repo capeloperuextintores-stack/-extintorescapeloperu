@@ -2,66 +2,174 @@
 import LogoAnimado from './LogoAnimado.astro';
 import MegaMenu from './MegaMenu.astro';
 import MenuMovil from './MenuMovil.astro';
+import BuscadorMenu from './BuscadorMenu.astro';
+import CarritoMenu from './cotizacion/CarritoMenu.astro';
 import Icono from './Icono.astro';
 import { menuPrincipal, enlaceContacto, obtenerMegaMenus } from '../lib/navegacion';
+import { obtenerSitio } from '../lib/sitio';
 
 const megaMenus = await obtenerMegaMenus();
+const { menu } = await obtenerSitio();
 const ruta = Astro.url.pathname;
 const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const cuadro =
+  'relative inline-flex size-11 cursor-pointer items-center justify-center rounded-xl border border-white/25 transition-colors hover:border-white/70 hover:bg-white/10 active:bg-white/20';
 ---
 
-<header class="sobre-marca sticky top-0 z-40 bg-noche text-white">
-  <!-- relative: ancla del panel de los mega-menús, centrado en el header -->
-  <div class="relative mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8 xl:h-[4.75rem] xl:gap-6">
+<header class="cab sobre-marca sticky top-0 z-40 text-white">
+  <!-- relative: ancla del panel de los mega-menús -->
+  <div class="relative mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8 xl:h-[4.75rem]">
     <a href="/" class="flex shrink-0 rounded-md" aria-label="Extintores Capelo Perú, inicio">
-      <LogoAnimado entrada="abrir" class="h-14 xl:h-17" />
+      <LogoAnimado entrada="abrir" class="cab-logo h-14 xl:h-17" />
     </a>
 
-    <nav aria-label="Principal" class="hidden xl:block">
+    <nav aria-label="Principal" data-nav class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-1">
         {menuPrincipal.map((item) =>
           item.megaMenu ? (
-            <MegaMenu etiqueta={item.texto} icono={item.icono} datos={megaMenus[item.megaMenu]} actual={esActual(item.href)} />
+            <MegaMenu etiqueta={item.texto} datos={megaMenus[item.megaMenu]} destacado={menu[item.megaMenu]} actual={esActual(item.href)} />
           ) : (
             <li>
-              <a
-                href={item.href}
-                aria-current={esActual(item.href) ? 'page' : undefined}
-                class="relative inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium before:absolute before:inset-x-0 before:-inset-y-0.5 hover:bg-white/10 active:bg-white/20 aria-[current=page]:bg-white/10 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-llama"
-              >
-                <Icono name={item.icono} class="size-4" />
+              <a href={item.href} aria-current={esActual(item.href) ? 'page' : undefined} class="cab-enlace">
                 {item.texto}
               </a>
             </li>
           ),
         )}
       </ul>
+      <span data-tinta aria-hidden="true" class="tinta"></span>
     </nav>
 
-    <div class="ml-auto flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 max-xl:ml-auto sm:gap-3">
       <a
         href={enlaceContacto.href}
         aria-current={esActual(enlaceContacto.href) ? 'page' : undefined}
-        class="hidden h-11 items-center gap-2 rounded-md bg-accion px-4 text-sm font-semibold text-white hover:bg-accion-hover active:bg-accion-hover xl:inline-flex"
+        class="cab-contacto hidden h-12 items-center gap-2 rounded-full bg-accion px-5 font-bold text-white transition-colors hover:bg-accion-hover active:bg-accion-hover xl:inline-flex"
       >
-        <Icono name="mail" class="size-[1.125rem]" />
+        <Icono name="phone" class="size-[1.125rem]" />
         {enlaceContacto.texto}
       </a>
-      <a href="/cotizacion/" aria-label="Cotización" class="relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-md bg-white text-sm font-semibold text-noche hover:bg-papel active:bg-linea xl:px-4">
-        <Icono name="cart" class="size-5" />
-        <span class="hidden xl:inline">Cotización</span>
-        {' '}
-        <span data-cotizacion-contador hidden class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accion px-1 text-xs font-bold text-white tabular-nums">0</span>
+      <a href="/productos/" data-buscar aria-label="Buscar en la web" class={cuadro}>
+        <Icono name="search" class="size-5" />
       </a>
+      <div data-carro class="relative">
+        <a href="/cotizacion/" aria-label="Cotización" class={`${cuadro} w-auto px-1.5 max-sm:flex-col sm:gap-2 sm:px-3`}>
+          <Icono name="cart" class="size-5" />
+          <span class="text-[0.6875rem] leading-tight font-semibold sm:text-[0.9375rem]">Cotización</span>
+          <span data-cotizacion-contador hidden class="absolute -top-1.5 -right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accion px-1 text-xs font-bold text-white tabular-nums">0</span>
+        </a>
+        {ruta !== '/cotizacion/' && <CarritoMenu />}
+      </div>
       <div class="xl:hidden"><MenuMovil /></div>
     </div>
   </div>
 </header>
+<BuscadorMenu />
 
 <style>
+  .cab {
+    transition: translate 0.35s var(--ease-salida);
+  }
+  /* El fondo va aparte: así puede volverse degradado sobre la portada del inicio. */
+  .cab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-noche);
+  }
+  .cab :global(.cab-logo) {
+    transform-origin: 0 50%;
+    transition: scale 0.35s var(--ease-salida);
+  }
+  :global(html.cab-baja) .cab :global(.cab-logo) {
+    scale: 0.86;
+  }
+  /* Bajando se esconde para dejar leer; al subir vuelve. */
+  :global(html.cab-oculta) .cab:not(:focus-within) {
+    translate: 0 -105%;
+  }
+
+  .cab :global(.cab-enlace) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.75rem;
+    padding-inline: 0.8rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .cab :global(.cab-enlace:is(:hover, [aria-expanded='true'])) {
+    background: rgb(255 255 255 / 0.12);
+  }
+  /* Línea roja: una sola, que corre de un enlace a otro. Sin JavaScript, cada uno la suya. */
+  .tinta,
+  .cab :global([data-nav]:not([data-con-tinta]) .cab-enlace[aria-current])::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--color-accion);
+  }
+  .cab :global([data-nav]:not([data-con-tinta]) .cab-enlace[aria-current])::after {
+    inset-inline: 0;
+    bottom: 0;
+  }
+  .tinta {
+    top: 0;
+    left: 0;
+    width: 1px;
+    opacity: 0;
+    transform-origin: 0 50%;
+    pointer-events: none;
+    transform: translate(var(--desde, 0px), var(--piso, 0px)) scaleX(var(--largo, 0));
+    transition: transform 0.4s var(--ease-salida), opacity 0.2s;
+  }
+  .tinta[data-va] {
+    opacity: 1;
+  }
+
+  /* Inicio, en computadora: el encabezado va sobre la foto y se vuelve sólido al bajar. */
+  @media (width >= 80rem) {
+    :global(body:has([data-heroe])) .cab {
+      margin-bottom: -4.75rem;
+      &::before {
+        transition: opacity 0.3s;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 -2.25rem;
+        z-index: -2;
+        pointer-events: none;
+        background: linear-gradient(rgb(11 12 58 / 0.94), rgb(11 12 58 / 0.8) 58%, rgb(11 12 58 / 0));
+        transition: opacity 0.3s;
+      }
+    }
+    :global(html:not(.cab-baja) body:has([data-heroe])) .cab:not(:has([aria-expanded='true']))::before,
+    :global(html.cab-baja body:has([data-heroe])) .cab::after {
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     [data-cotizacion-contador].latido {
       animation: latido 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) {
+      .cab-contacto:hover :global(svg) {
+        animation: cab-timbra 0.6s ease-in-out;
+      }
+      [data-buscar]:hover :global(svg) {
+        animation: cab-busca 0.6s var(--ease-salida);
+      }
+      a[href='/cotizacion/']:hover :global(svg) {
+        animation: cab-carrito 0.55s var(--ease-salida);
+      }
     }
   }
   @keyframes latido {
@@ -69,8 +177,22 @@ const esActual = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWit
       transform: scale(1.25);
     }
   }
+  @keyframes cab-timbra {
+    20%, 60% { transform: rotate(-16deg); }
+    40%, 80% { transform: rotate(14deg); }
+  }
+  @keyframes cab-busca {
+    45% { transform: translate(-2px, -2px) rotate(-14deg) scale(1.12); }
+  }
+  @keyframes cab-carrito {
+    40% { transform: translateX(4px) rotate(-8deg); }
+  }
 </style>
 
+<script>
+  import { vigilarCabecera } from '../scripts/cabecera.ts';
+  vigilarCabecera();
+</script>
 <script>
   import { cargar, CLAVE, EVENTO } from '../lib/carrito.ts';
 

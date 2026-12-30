@@ -6,5 +6,7 @@
   "portada": "/images/uploads/portada-accesorios.jpg",
   "portada_alt": "Pedestales, gabinetes rojos, manguera, pitones, soportes y válvulas sobre una mesa de acero",
   "imagen_referencia": true,
-  "orden": 3
+  "orden": 3,
+  "icono": "gauge",
+  "menu_texto": "Repuestos y equipos"
 }

@@ -9,7 +9,7 @@ const enlaces = [
 ---
 
 <!-- top = alto de la cabecera fija (h-16, xl:h-[4.75rem]) -->
-<nav data-indice aria-label="En esta página" class="sticky top-16 z-30 border-b border-linea bg-superficie xl:top-[4.75rem]">
+<nav data-indice aria-label="En esta página" class="sticky top-16 z-30 border-b border-linea bg-superficie transition-[top] duration-350 ease-(--ease-salida) xl:top-[4.75rem]">
   <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
     <p class="shrink-0 text-sm font-bold tracking-wide whitespace-nowrap text-tinta-suave uppercase max-md:hidden">
       En esta página<span data-cuenta hidden> · <span class="text-accion-hover tabular-nums"></span></span>
@@ -34,6 +34,8 @@ const enlaces = [
 <style is:global>
   /* Las anclas deben quedar bajo la cabecera y el índice (61 px). */
   html:has([data-indice]) { scroll-padding-top: 7.8125rem; }
+  /* Al esconderse la cabecera, sube a su lugar. */
+  html.cab-oculta [data-indice] { top: 0; }
   @media (min-width: 80rem) {
     html:has([data-indice]) { scroll-padding-top: 8.5625rem; }
   }
@@ -66,6 +68,12 @@ const enlaces = [
     const li = enlaces[actual].parentElement!;
     lista.scrollTo({ left: li.offsetLeft - (lista.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
   }
+
+  // Las secciones lejanas aún no tienen su alto real: antes de saltar a una se arman todas, para caer justo en ella.
+  addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (a?.pathname === location.pathname && a.hash) document.documentElement.classList.add('todo-armado');
+  }, { capture: true });
 
   // Una medición por fotograma, y la primera después del primer pintado.
   let pendiente = 0;

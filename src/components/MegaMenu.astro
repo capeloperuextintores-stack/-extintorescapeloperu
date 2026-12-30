@@ -1,79 +1,262 @@
 ---
+import Foto from './Foto.astro';
 import Icono from './Icono.astro';
-import type { ComponentProps } from 'astro/types';
 import type { MegaMenu } from '../lib/navegacion';
 
 interface Props {
   etiqueta: string;
   datos: MegaMenu;
-  icono?: ComponentProps<typeof Icono>['name'];
+  /** Tarjeta con foto al final. */
+  destacado?: { titulo: string; texto: string; boton: string; enlace: string; imagen: string };
   actual?: boolean;
 }
-const { etiqueta, datos, icono, actual = false } = Astro.props;
+const { etiqueta, datos, destacado, actual = false } = Astro.props;
 const id = `megamenu-${etiqueta.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '')}`;
-const enlaceCls = 'block rounded-md px-2 py-1.5 text-sm text-white/70 hover:bg-white/5 hover:text-white active:bg-white/10';
 ---
 
 <li data-megamenu>
-  <button
-    type="button"
-    aria-expanded="false"
-    aria-controls={id}
-    class:list={[
-      'group relative inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium before:absolute before:inset-x-0 before:-inset-y-0.5 hover:bg-white/10 aria-expanded:bg-white/10',
-      'after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 aria-expanded:after:bg-llama',
-      actual && 'bg-white/10 after:bg-llama',
-    ]}
-    aria-current={actual ? 'true' : undefined}
-  >
-    {icono && <Icono name={icono} class="size-4" />}
+  <button type="button" aria-expanded="false" aria-controls={id} class="cab-enlace group" aria-current={actual ? 'true' : undefined}>
     {etiqueta}
-    <Icono
-      name="chevron-down"
-      class="size-4 transition-transform duration-200 group-aria-expanded:rotate-180"
-    />
+    <Icono name="chevron-down" class="size-4 opacity-80 transition-transform duration-300 group-aria-expanded:rotate-180" />
   </button>
-  <div id={id} hidden class="mm-panel absolute left-1/2 top-full -translate-x-1/2 pt-2">
-    <div class="w-max max-w-[min(92vw,60rem)] rounded-xl border border-white/10 bg-noche p-6 text-white shadow-lg">
-      <div
-        class="grid gap-8"
-        style={`grid-template-columns: repeat(${datos.columnas.length}, minmax(11rem, 1fr))`}
-      >
-        {datos.columnas.map((col) => (
-          <div>
-            <p class="mb-2 text-sm font-bold uppercase tracking-wider text-llama">
-              {col.href ? (
-                <a href={col.href} class="block rounded-md px-2 py-1 underline-offset-4 hover:underline">{col.titulo}</a>
-              ) : (
-                <span class="block px-2 py-1">{col.titulo}</span>
-              )}
-            </p>
-            <ul>
-              {col.enlaces.map((e) => (
-                <li data-para={e.para}><a href={e.href} class={enlaceCls}>{e.texto}</a></li>
+  <div id={id} hidden class:list={['mm-panel absolute top-full right-8 z-10 pt-2 text-tinta', datos.columnas.length > 3 ? 'left-8' : 'w-[62rem]']}>
+    <div class="mm-hoja">
+      <div class:list={['mm-cuerpo', datos.columnas.length > 3 && 'mm-ancho']}>
+        {datos.columnas.map((col, c) => (
+          <div class="mm-columna" style={`--c:${c}`}>
+            <div class="mm-cabeza">
+              <span class="mm-icono"><Icono name={col.icono ?? 'package'} class="size-5" /></span>
+              <p>
+                {col.href ? <a href={col.href} class="mm-titulo">{col.titulo}</a> : <span class="mm-titulo">{col.titulo}</span>}
+                {col.texto && <span class="block text-sm text-tinta-suave">{col.texto}</span>}
+              </p>
+            </div>
+            <ul role="list">
+              {col.enlaces.map((e, i) => (
+                <li data-para={e.para} class="mm-fila" style={`--f:${i}`}>
+                  <a href={e.href} aria-current={Astro.url.pathname === e.href ? 'page' : undefined} class="mm-enlace">
+                    {e.foto ? (
+                      <img src={e.foto} alt="" width="160" height="160" loading="lazy" decoding="async" class="mm-foto" />
+                    ) : (
+                      <span class="mm-cuadro"><Icono name={e.icono ?? 'package'} class="size-[1.125rem]" /></span>
+                    )}
+                    <span class="min-w-0 flex-1 text-balance">{e.texto}</span>
+                    {!e.foto && <Icono name="arrow-right" class="mm-flecha size-4" />}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
         ))}
+        {destacado && (
+          <a href={destacado.enlace} class="mm-destacado sobre-marca">
+            <span class="block overflow-hidden"><Foto src={destacado.imagen} alt="" width="960" height="540" loading="lazy" sizes="16rem" class="mm-retrato" /></span>
+            <span class="block p-4">
+              <strong class="block text-lg leading-tight font-extrabold text-balance">{destacado.titulo}</strong>
+              <span class="mt-1.5 block text-sm leading-snug text-white/80">{destacado.texto}</span>
+              <span class="mt-3 flex items-center gap-1.5 font-bold">{destacado.boton} <Icono name="arrow-right" class="mm-sigue size-4" /></span>
+            </span>
+          </a>
+        )}
       </div>
-      <div class="mt-5 border-t border-white/10 pt-3 text-center">
-        <a href={datos.verTodos.href} class="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.8125rem] text-white/70 hover:bg-white/5 hover:text-white">
-          {datos.verTodos.texto}
-          <Icono name="arrow-right" class="size-4" />
-        </a>
-      </div>
+      <a href={datos.verTodos.href} class="mm-todos">
+        {datos.verTodos.texto}
+        <Icono name="arrow-right" class="mm-sigue size-4" />
+      </a>
     </div>
   </div>
 </li>
 
 <style>
+  .mm-hoja {
+    max-height: calc(100svh - 8.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 4px solid var(--color-accion);
+    border-radius: 1rem;
+    background: var(--color-superficie);
+    box-shadow: 0 24px 60px -18px rgb(11 12 58 / 0.5);
+  }
+  .mm-cuerpo {
+    display: flex;
+    gap: 1.75rem;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .mm-columna {
+    flex: 1 1 0;
+    min-width: 0;
+    & + & {
+      border-left: 1px solid var(--color-linea);
+      margin-left: -0.75rem;
+      padding-left: 1rem;
+    }
+  }
+  .mm-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+  /* Con títulos de dos líneas, todas las rayas quedan a la misma altura. */
+  .mm-ancho .mm-cabeza {
+    min-height: 5rem;
+  }
+  .mm-icono {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--color-accion);
+    color: #fff;
+  }
+  .mm-titulo {
+    display: block;
+    color: var(--color-noche);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  a.mm-titulo:hover {
+    color: var(--color-accion-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mm-enlace {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.375rem;
+    border-radius: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.18s, color 0.18s;
+  }
+  .mm-enlace:is(:hover, [aria-current]) {
+    background: var(--color-bruma);
+    color: var(--color-noche);
+  }
+  .mm-cuadro {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 0.5625rem;
+    background: var(--color-bruma);
+    color: var(--color-accion-hover);
+    transition: background-color 0.18s, color 0.18s;
+  }
+  .mm-enlace:is(:hover, [aria-current]) .mm-cuadro {
+    background: var(--color-accion);
+    color: #fff;
+  }
+  .mm-foto {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.5625rem;
+    background: #fff;
+    object-fit: contain;
+    transition: transform 0.3s var(--ease-salida), border-color 0.18s;
+  }
+  .mm-enlace:hover .mm-foto {
+    border-color: var(--color-accion);
+    transform: scale(1.14);
+  }
+  .mm-enlace :global(.mm-flecha) {
+    flex: none;
+    color: var(--color-accion);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.18s, transform 0.25s var(--ease-salida);
+  }
+  .mm-enlace:is(:hover, :focus-visible) :global(.mm-flecha) {
+    opacity: 1;
+    transform: none;
+  }
+  .mm-destacado {
+    flex: 0 0 15rem;
+    align-self: flex-start;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--color-noche);
+    color: #fff;
+    transition: transform 0.3s var(--ease-salida), box-shadow 0.3s;
+    & :global(.mm-retrato) {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-salida);
+    }
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 32px -18px rgb(11 12 58 / 0.8);
+    }
+    &:hover :global(.mm-retrato) {
+      transform: scale(1.07);
+    }
+  }
+  .mm-hoja :global(.mm-sigue) {
+    transition: transform 0.25s var(--ease-salida);
+  }
+  .mm-hoja a:hover > :global(.mm-sigue),
+  .mm-destacado:hover :global(.mm-sigue) {
+    transform: translateX(4px);
+  }
+  .mm-todos {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    margin-inline: 1.25rem;
+    border-top: 1px solid var(--color-linea);
+    color: var(--color-accion-hover);
+    font-weight: 700;
+    outline-offset: -3px;
+  }
+
+  /* La hoja baja, los iconos se dibujan y las filas entran una tras otra. */
   @media (prefers-reduced-motion: no-preference) {
     .mm-panel:not([hidden]) {
-      animation: mm-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      & .mm-hoja {
+        animation: mm-in 0.32s var(--ease-salida);
+      }
+      & .mm-icono {
+        animation: mm-salta 0.45s var(--ease-salida) calc(var(--c) * 60ms + 60ms) backwards;
+      }
+      & .mm-icono :global(svg > *) {
+        animation: mm-traza 0.7s ease-out calc(var(--c) * 60ms + 160ms) backwards;
+      }
+      & .mm-fila {
+        animation: mm-fila 0.35s var(--ease-salida) calc(var(--c) * 50ms + var(--f) * 25ms + 60ms) backwards;
+      }
+      & .mm-destacado {
+        animation: mm-lado 0.5s var(--ease-salida) 0.12s backwards;
+      }
     }
   }
   @keyframes mm-in {
-    from { opacity: 0; transform: translateY(-8px); }
+    from { opacity: 0; transform: translateY(-10px); }
+  }
+  @keyframes mm-salta {
+    from { opacity: 0; transform: scale(0.6) rotate(-14deg); }
+  }
+  @keyframes mm-traza {
+    from { stroke-dasharray: 60; stroke-dashoffset: 60; }
+    to { stroke-dasharray: 60; stroke-dashoffset: 0; }
+  }
+  @keyframes mm-fila {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes mm-lado {
+    from { opacity: 0; transform: translateX(18px); }
   }
 </style>
 

@@ -85,7 +85,7 @@ const ld = jsonLd(localBusiness(sitio, Astro.site!.href));
 
 <style is:global>
   /* Lo que está bajo la primera pantalla no se maqueta hasta acercarse (baja el bloqueo en móvil). */
-  #contenido:has([data-indice]) > section:nth-of-type(n + 3) {
+  html:not(.todo-armado) #contenido:has([data-indice]) > section:nth-of-type(n + 3) {
     content-visibility: auto;
     contain-intrinsic-size: auto 800px;
   }

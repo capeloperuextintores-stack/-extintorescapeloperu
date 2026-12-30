@@ -1,4 +1,4 @@
-import type { Columna, MegaMenu } from './navegacion.ts';
+import type { Columna, MegaMenu, NombreIcono } from './navegacion.ts';
 import { NOMBRE_PUBLICO, opcionesDePublico, paraDe, primerosPorPublico, publicosDe, type Publico } from './publico.ts';
 
 // Tipos estructurales: así este módulo no depende de astro:content.
@@ -6,11 +6,14 @@ interface Entrada {
   id: string;
   data: { titulo: string; titulo_corto?: string; orden?: number; en_menu?: boolean };
 }
+interface Categoria extends Entrada {
+  data: Entrada['data'] & { icono?: NombreIcono; menu_texto?: string };
+}
 interface Producto extends Entrada {
   data: Entrada['data'] & { categoria: { id: string }; publico?: string[]; familia?: { id: string } };
 }
 interface Servicio extends Entrada {
-  data: Entrada['data'] & { grupo: string };
+  data: Entrada['data'] & { grupo: string; icono?: NombreIcono };
 }
 export interface Fila {
   grupo?: string;
@@ -19,6 +22,12 @@ export interface Fila {
 }
 
 export const GRUPOS_SERVICIO = ['Mantenimiento', 'Capacitaciones', 'Instalaciones'];
+
+const GRUPO_MENU: Record<string, { icono: NombreIcono; texto: string }> = {
+  Mantenimiento: { icono: 'wrench', texto: 'Recarga y pruebas' },
+  Capacitaciones: { icono: 'graduation-cap', texto: 'Teoría y práctica' },
+  Instalaciones: { icono: 'shield-check', texto: 'Lo dejamos colocado' },
+};
 
 export function ordenar<T extends Entrada>(entradas: T[]): T[] {
   return [...entradas].sort(
@@ -90,16 +99,19 @@ export function productosPortada<P extends Entrada & { data: { destacado?: boole
     .slice(0, n);
 }
 
-export function megaMenuProductos(categorias: Entrada[], productos: Producto[]): MegaMenu {
+export function megaMenuProductos(categorias: Categoria[], productos: (Producto & { data: { imagen?: string } })[]): MegaMenu {
   const grupos = agruparPorCategoria(categorias, productos);
   const columnas: Columna[] = ordenar(categorias).map((c) => ({
     titulo: c.data.titulo,
     href: `/productos/${c.id}/`,
+    ...(c.data.icono && { icono: c.data.icono }),
+    ...(c.data.menu_texto && { texto: c.data.menu_texto }),
     // 8 por público: el título de la columna enlaza a la categoría, donde están todos.
     enlaces: primerosPorPublico(grupos.get(c.id)!.filter((p) => p.data.en_menu), 8).map(({ item: p, para }) => ({
       texto: p.data.titulo_corto ?? p.data.titulo,
       href: `/productos/${c.id}/${p.id}/`,
       ...(para && { para }),
+      ...(p.data.imagen && { foto: `/mini/producto-${p.id}.webp` }),
     })),
   }));
   return { columnas, verTodos: { texto: 'Ver todos los productos', href: '/productos/' } };
@@ -108,9 +120,10 @@ export function megaMenuProductos(categorias: Entrada[], productos: Producto[]):
 export function megaMenuServicios(servicios: Servicio[]): MegaMenu {
   const columnas = GRUPOS_SERVICIO.map((g) => ({
     titulo: g,
+    ...GRUPO_MENU[g],
     enlaces: ordenar(servicios)
       .filter((s) => s.data.grupo === g && s.data.en_menu)
-      .map((s) => ({ texto: s.data.titulo_corto ?? s.data.titulo, href: `/servicios/${s.id}/` })),
+      .map((s) => ({ texto: s.data.titulo_corto ?? s.data.titulo, href: `/servicios/${s.id}/`, ...(s.data.icono && { icono: s.data.icono }) })),
   })).filter((c) => c.enlaces.length > 0);
   return { columnas, verTodos: { texto: 'Ver todos los servicios', href: '/servicios/' } };
 }
