@@ -311,6 +311,14 @@ collections:
             widget: list
             required: false
             field: { name: mensaje, label: Mensaje, widget: string }
+          - name: pie
+            label: Portada del pie de página
+            widget: object
+            hint: Sale al final de cada página, menos en Contacto y Cotización
+            fields:
+              - { name: titulo, label: Título, widget: string, pattern: ['^.{1,60}$', 'Hasta 60 letras'] }
+              - { name: texto, label: Texto, widget: string, required: false, pattern: ['^.{0,120}$', 'Hasta 120 letras'] }
+              - { name: imagen, label: Foto, widget: image, required: false, hint: "Horizontal, 2700×760 px. Lo importante, a la derecha: a la izquierda va el título" }
           - name: redes
             label: Redes sociales
             widget: object

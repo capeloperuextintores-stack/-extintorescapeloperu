@@ -36,6 +36,8 @@ const ajustes = defineCollection({
     // Días sin atención; fecha YYYY-MM-DD, hora de Lima.
     feriados: z.array(z.object({ fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), nombre: z.string() })).default([]),
     mensajes_barra: z.array(z.string()).default([]),
+    // Portada del pie de página; la foto es de adorno (sin texto alternativo).
+    pie: z.object({ titulo: z.string().max(60), texto: opc(z.string().max(120)), imagen: opc(z.string()) }),
     redes: z.object({
       facebook: opc(z.string().url()),
       instagram: opc(z.string().url()),
