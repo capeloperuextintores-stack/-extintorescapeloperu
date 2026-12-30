@@ -746,4 +746,29 @@ const galeria = defineCollection({
     }),
 });
 
-export const collections = { formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto, paginaServicios, paginaProductos };
+const legal = defineCollection({
+  loader: paginaUnica('legal.json'),
+  schema: z.object({
+    libro: z.object({
+      titulo: z.string(),
+      entradilla: z.string(),
+      plazo: z.string(),
+      // A dónde llegan las hojas; vacío, el primer correo de Ajustes.
+      correo: opc(z.email()),
+      // Remitente de las copias: un buzón que exista en el hosting de la web.
+      correo_envio: z.email(),
+      seo_titulo: z.string(),
+      seo_descripcion: z.string(),
+    }),
+    privacidad: z.object({
+      titulo: z.string(),
+      entradilla: z.string(),
+      actualizado: z.coerce.date(),
+      cuerpo: z.string(),
+      seo_titulo: z.string(),
+      seo_descripcion: z.string(),
+    }),
+  }),
+});
+
+export const collections = { legal, formulario, ajustes, categorias, productos, servicios, inicio, nosotros, distribuidores, paginaBlog, paginaGaleria, blog, galeria, cotizacion: paginaCotizacion, paginaContacto, paginaServicios, paginaProductos };

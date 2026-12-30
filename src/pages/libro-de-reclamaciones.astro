@@ -1,0 +1,255 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import LibroAbierto from '../components/LibroAbierto.astro';
+import MigasDePan from '../components/MigasDePan.astro';
+import { obtenerSitio } from '../lib/sitio';
+
+const { libro } = (await getEntry('legal', 'legal'))!.data;
+const sitio = await obtenerSitio();
+
+const campo = 'mt-1 w-full min-h-11 rounded-md border border-borde-campo bg-superficie px-3 font-normal text-tinta hover:border-marca aria-[invalid=true]:border-2 aria-[invalid=true]:border-error';
+const rotulo = 'block text-base font-semibold';
+const opcional = 'font-normal text-tinta-suave';
+const titulo = 'float-left mb-4 w-full text-2xl leading-none font-extrabold text-noche [font-stretch:75%]';
+const bloque = 'min-w-0 [&>legend+*]:clear-both';
+const boton = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors';
+const enlace = 'font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro';
+
+const tipos = [
+  { valor: 'reclamo', nombre: 'Reclamo', texto: 'No está conforme con un producto o un servicio.' },
+  { valor: 'queja', nombre: 'Queja', texto: 'Le incomodó la atención, u otra cosa que no es el producto ni el servicio.' },
+];
+---
+
+<Base titulo={`${libro.seo_titulo} | Capelo Perú`} descripcion={libro.seo_descripcion} completo>
+  <div class="mx-auto max-w-6xl px-4 pt-3 pb-14 sm:px-6 lg:px-8 lg:pb-20">
+    <div class="print:hidden">
+      <MigasDePan items={[{ texto: 'Inicio', href: '/' }, { texto: libro.titulo, href: '/libro-de-reclamaciones/' }]} />
+    </div>
+    <header data-cabeza class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-5">
+      <LibroAbierto class="h-16 w-auto shrink-0 lg:h-20" />
+      <div class="min-w-0 flex-1 basis-72">
+        <h1 class="titulo-blog text-noche">{libro.titulo}</h1>
+        <p data-entradilla class="tipo-entradilla mt-1">{libro.entradilla}</p>
+      </div>
+    </header>
+
+    {/* Se llena al registrar la hoja. */}
+    <section data-listo hidden tabindex="-1" aria-labelledby="libro-listo" class="mt-6 focus:outline-none">
+      <div class="rounded-xl bg-noche p-5 text-white sobre-marca sm:p-7 print:hidden">
+        <h2 id="libro-listo" class="flex items-center gap-3 text-2xl leading-tight font-extrabold [font-stretch:75%] sm:text-3xl">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion"><Icono name="check" class="visto-libro size-6" /></span>
+          <span>Registramos su hoja N.º <span data-numero class="cifras whitespace-nowrap"></span></span>
+        </h2>
+        <p data-copia-si hidden class="mt-3">Enviamos una copia a <strong data-correo class="[overflow-wrap:anywhere]"></strong>. Si no la ve, revise la carpeta de correo no deseado.</p>
+        <p data-copia-no hidden class="mt-3 font-semibold">Su hoja está registrada, pero no pudimos enviarle la copia por correo. Imprímala o guárdela en PDF ahora.</p>
+        <p class="mt-1">{libro.plazo}</p>
+        <button type="button" data-imprimir class={`${boton} mt-4 bg-white text-marca hover:bg-bruma`}><Icono name="printer" class="size-5" />Imprimir o guardar en PDF</button>
+      </div>
+      <div data-hoja class="mt-5 rounded-xl bg-superficie p-3 shadow-suave sm:p-7 print:mt-0 print:p-0"></div>
+    </section>
+
+    <div data-zona class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-8">
+      <form data-libro action="/libro/enviar.php" method="post" class="flex min-w-0 flex-col gap-9 rounded-xl bg-superficie p-4 shadow-suave sm:p-7">
+        <fieldset class={bloque}>
+          <legend class={titulo}>1. Sus datos</legend>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="lr-nombre" class={rotulo}>Nombre completo o razón social</label>
+              <input id="lr-nombre" name="nombre" type="text" required maxlength="120" autocomplete="name" class={campo} />
+            </div>
+            <div>
+              <label for="lr-documento_tipo" class={rotulo}>Documento</label>
+              <select id="lr-documento_tipo" name="documento_tipo" required class={campo}>
+                <option value="DNI">DNI</option>
+                <option value="CE">Carné de extranjería</option>
+                <option value="Pasaporte">Pasaporte</option>
+                <option value="RUC">RUC</option>
+              </select>
+            </div>
+            <div>
+              <label for="lr-documento" class={rotulo}>Número de documento</label>
+              <input id="lr-documento" name="documento" type="text" required maxlength="20" autocomplete="off" class={`${campo} cifras`} />
+            </div>
+            <div>
+              <label for="lr-correo" class={rotulo}>Correo</label>
+              <input id="lr-correo" name="correo" type="email" required maxlength="120" autocomplete="email" class={campo} />
+            </div>
+            <div>
+              <label for="lr-telefono" class={rotulo}>Teléfono <span class={opcional}>(opcional)</span></label>
+              <input id="lr-telefono" name="telefono" type="tel" maxlength="25" autocomplete="tel" class={campo} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lr-domicilio" class={rotulo}>Domicilio <span class={opcional}>(opcional, salvo que quiera la respuesta por carta)</span></label>
+              <input id="lr-domicilio" name="domicilio" type="text" maxlength="200" autocomplete="street-address" class={campo} />
+            </div>
+          </div>
+          <div class="menor mt-3">
+            <label class="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" name="menor" value="si" class="size-5 shrink-0 accent-marca" />Soy menor de edad</label>
+            <div class="padres mt-2 grid gap-4 rounded-lg bg-papel p-4 sm:grid-cols-2">
+              <p class="sm:col-span-2">Datos de su padre, madre o representante. Escriba al menos un teléfono o un correo.</p>
+              <div>
+                <label for="lr-padre_nombre" class={rotulo}>Nombre completo</label>
+                <input id="lr-padre_nombre" name="padre_nombre" type="text" maxlength="120" autocomplete="off" class={campo} />
+              </div>
+              <div>
+                <label for="lr-padre_telefono" class={rotulo}>Teléfono</label>
+                <input id="lr-padre_telefono" name="padre_telefono" type="tel" maxlength="25" autocomplete="off" class={campo} />
+              </div>
+              <div>
+                <label for="lr-padre_correo" class={rotulo}>Correo</label>
+                <input id="lr-padre_correo" name="padre_correo" type="email" maxlength="120" autocomplete="off" class={campo} />
+              </div>
+              <div>
+                <label for="lr-padre_domicilio" class={rotulo}>Domicilio <span class={opcional}>(opcional)</span></label>
+                <input id="lr-padre_domicilio" name="padre_domicilio" type="text" maxlength="200" autocomplete="off" class={campo} />
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class={bloque}>
+          <legend class={titulo}>2. Producto o servicio</legend>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <fieldset data-grupo="bien">
+              <legend class={rotulo}>¿Qué compró o contrató?</legend>
+              <div class="mt-1 flex gap-2">
+                {[['producto', 'Producto'], ['servicio', 'Servicio']].map(([v, t]) => (
+                  <label class="opcion flex-1"><input type="radio" name="bien" value={v} required class="size-5 shrink-0 accent-marca" />{t}</label>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label for="lr-monto" class={rotulo}>Monto en soles <span class={opcional}>(opcional)</span></label>
+              <input id="lr-monto" name="monto" type="text" inputmode="decimal" maxlength="14" autocomplete="off" class={`${campo} cifras`} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lr-descripcion" class={rotulo}>Descripción</label>
+              <input id="lr-descripcion" name="descripcion" type="text" required maxlength="300" autocomplete="off" aria-describedby="lr-descripcion-ayuda" class={campo} />
+              <p id="lr-descripcion-ayuda" class="mt-1 text-base text-tinta-suave">Por ejemplo: recarga de dos extintores de 6 kg. Si tiene boleta o factura, agregue su número.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class={bloque}>
+          <legend class={titulo}>3. Qué pasó y qué pide</legend>
+          <div class="grid gap-4">
+            <fieldset data-grupo="tipo">
+              <legend class="sr-only">¿Es un reclamo o una queja?</legend>
+              <div class="grid gap-2 sm:grid-cols-2">
+                {tipos.map((t) => (
+                  <label class="opcion items-start! py-3!"><input type="radio" name="tipo" value={t.valor} required class="mt-0.5 size-5 shrink-0 accent-marca" /><span class="leading-snug"><strong class="block">{t.nombre}</strong>{t.texto}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label for="lr-detalle" class={rotulo}>Cuente qué pasó</label>
+              <textarea id="lr-detalle" name="detalle" required rows="5" maxlength="3000" class={`${campo} py-2`}></textarea>
+            </div>
+            <div>
+              <label for="lr-pedido" class={rotulo}>¿Qué solución pide?</label>
+              <textarea id="lr-pedido" name="pedido" required rows="3" maxlength="1500" class={`${campo} py-2`}></textarea>
+            </div>
+            <fieldset data-grupo="respuesta">
+              <legend class={rotulo}>¿Cómo quiere la respuesta?</legend>
+              <div class="mt-1 grid gap-2 sm:grid-cols-2">
+                <label class="opcion"><input type="radio" name="respuesta" value="correo" checked class="size-5 shrink-0 accent-marca" />A mi correo</label>
+                <label class="opcion"><input type="radio" name="respuesta" value="carta" class="size-5 shrink-0 accent-marca" />Por carta a mi domicilio</label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <div class="border-t border-linea pt-5">
+          <div data-grupo="conforme">
+            <label class="flex min-h-11 cursor-pointer items-start gap-3 py-2 leading-snug"><input type="checkbox" name="conforme" value="si" required class="mt-0.5 size-5 shrink-0 accent-marca" /><span>Estoy conforme con lo que escribí en esta hoja. Reemplaza a mi firma.</span></label>
+          </div>
+          <div class="trampa" aria-hidden="true"><label>No llene este campo <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+          <input type="hidden" name="envio" value="" />
+          <div data-fallo role="alert" class="mt-3 rounded-lg border border-error p-4 empty:hidden"></div>
+          <button type="submit" class={`${boton} mt-4 w-full bg-accion text-lg text-white hover:bg-accion-hover disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:px-10`}>
+            <span data-enviar>Registrar mi hoja</span>
+          </button>
+          <p class="mt-4 text-base text-tinta-suave">Usamos sus datos solo para atender esta hoja. Lea la <a href="/privacidad/" class={enlace}>política de privacidad</a>.</p>
+        </div>
+      </form>
+
+      <aside class="flex min-w-0 flex-col gap-6 text-base lg:sticky lg:top-24 lg:self-start">
+        <div class="rounded-xl bg-bruma p-5">
+          <h2 class="text-lg font-bold text-noche">Proveedor</h2>
+          <p class="mt-2 font-semibold">{sitio.razon_social}</p>
+          {sitio.ruc && <p class="cifras">RUC {sitio.ruc}</p>}
+          <p class="mt-2">{sitio.direcciones[0].direccion}</p>
+        </div>
+        <div class="px-1">
+          <h2 class="text-lg font-bold text-noche">Después de registrarla</h2>
+          <p class="mt-2">{libro.plazo}</p>
+          <p class="mt-2">Registrar un reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para denunciar ante el Indecopi.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/libro.ts';
+</script>
+
+<style>
+  .opcion {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--radius-md);
+    padding: 0.375rem 0.75rem;
+    transition: border-color 0.2s, background-color 0.2s;
+    &:hover {
+      border-color: var(--color-marca);
+    }
+    &:has(:checked) {
+      border-color: var(--color-marca);
+      background: var(--color-bruma);
+    }
+  }
+  .menor:not(:has([name='menor']:checked)) .padres {
+    display: none;
+  }
+  .trampa {
+    position: absolute;
+    left: -200vw;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-listo]:not([hidden]) :global(.visto-libro > *) {
+      stroke-dasharray: 24;
+      animation: libro-visto 0.5s var(--ease-salida) 0.15s backwards;
+    }
+  }
+  @keyframes libro-visto {
+    from {
+      stroke-dashoffset: 24;
+    }
+  }
+  /* La hoja ya registrada: sobra la invitación a llenarla. */
+  [data-cabeza]:has(~ [data-listo]:not([hidden])) [data-entradilla] {
+    display: none;
+  }
+  @media print {
+    /* Entra en una sola página A4. */
+    [data-hoja] :global(:is(table, p)) {
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+    }
+    [data-hoja] :global(:is(td, th)) {
+      padding: 4px 8px !important;
+    }
+    [data-cabeza],
+    [data-listo]:not([hidden]) ~ [data-zona] {
+      display: none;
+    }
+  }
+</style>

@@ -4,6 +4,7 @@ import LogoAnimado from './LogoAnimado.astro';
 import { getCollection } from 'astro:content';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
+import LibroAbierto from './LibroAbierto.astro';
 import { ordenar } from '../lib/catalogo';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
 
@@ -212,6 +213,14 @@ const zona = 'zona py-2.5 md:px-6 md:py-0';
           ))}
         </ul>
       )}
+      {/* Aviso obligatorio del Libro de Reclamaciones: dibujo y nombre, a la vista en todas las páginas. */}
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 px-14">
+        <a href="/libro-de-reclamaciones/" class="group inline-flex min-h-13 items-center gap-3 rounded-lg bg-white py-1.5 pr-4 pl-3 text-left text-base leading-tight font-bold text-marca transition-colors hover:bg-bruma">
+          <LibroAbierto class="h-9 w-auto shrink-0 transition-[scale] duration-300 ease-salida motion-safe:group-hover:scale-110" />
+          <span>Libro de<br />Reclamaciones</span>
+        </a>
+        <a href="/privacidad/" class={`${enlace} text-base`}><span class="raya">Política de privacidad</span></a>
+      </div>
       {/* Los lados quedan libres para los botones flotantes. */}
       <p class="mt-2.5 px-14">&copy; {new Date().getFullYear()} {sitio.razon_social}{sitio.ruc && <> · <span class="whitespace-nowrap">RUC {sitio.ruc}</span></>}. <span class="whitespace-nowrap">Todos los derechos reservados.</span></p>
     </div>

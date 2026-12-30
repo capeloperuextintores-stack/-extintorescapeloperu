@@ -138,7 +138,20 @@ Si falla:
 - **Visto verde, pero la web no aparece**: en el Administrador de archivos de hPanel revise si se creó `public_html/public_html/`. Si es así, su cuenta FTP ya entra directo en `public_html`: en `deploy.yml` cambie `server-dir: public_html/` por `server-dir: ./`.
 - Si la web muestra la página de bienvenida de Hostinger, borre el archivo `default.php` de `public_html`.
 
-## 9. Comprobación final
+## 9. Libro de Reclamaciones y privacidad
+
+El Libro de Reclamaciones (`/libro-de-reclamaciones/`) funciona con un programa en PHP que solo corre en el hosting: en su computadora la página se ve, pero no registra.
+
+1. En hPanel → **Emails**, cree el buzón `libro@extintorescapeloperu.com.pe`. Desde ahí salen las copias. Si prefiere otro nombre, cámbielo en el panel: **Libro de Reclamaciones y privacidad → Correo que envía las copias**.
+2. Registre un reclamo de prueba con su propio correo. Deben llegar dos correos: la copia del cliente y el aviso a `ventas@extintorescapeloperu.com`. Revise también la carpeta de no deseados.
+3. En el Administrador de archivos, junto a `public_html` (no dentro), aparece la carpeta `libro-reclamaciones` con cada hoja. **No la borre ni la mueva:** la norma pide guardar las hojas y sus respuestas al menos dos años. Descargue una copia cada mes.
+4. Responda cada reclamo o queja por escrito en 15 días hábiles como máximo y guarde la respuesta.
+5. En el local tenga un libro físico rotulado «Libro de Reclamaciones de Respaldo», para cuando el virtual no funcione, y el aviso del libro a la vista.
+6. Inscriba el banco de datos personales de clientes en el Registro Nacional de Protección de Datos Personales (Ministerio de Justicia).
+
+## 10. Comprobación final
+
+- [ ] El reclamo de prueba del paso 9 llegó a los dos correos y su hoja está en `libro-reclamaciones`.
 
 - [ ] `https://www.extintorescapeloperu.com.pe` abre con el candado.
 - [ ] `http://extintorescapeloperu.com.pe` (sin www) lleva a la dirección con https y www.

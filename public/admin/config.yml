@@ -1246,6 +1246,35 @@ collections:
               - { name: tema, label: Tema, widget: select, options: [Cómo elegir, Uso del extintor, Mantenimiento, Normas, Prevención] }
               - { name: titulo, label: Título, widget: string }
               - { name: descripcion, label: Descripción, widget: text, pattern: ['^[\s\S]{1,160}$', 'Máximo 160 caracteres'] }
+      - name: legal
+        label: Libro de Reclamaciones y privacidad
+        file: src/content/paginas/legal.json
+        format: json
+        fields:
+          - name: libro
+            label: Libro de Reclamaciones
+            widget: object
+            collapsed: true
+            hint: "Las preguntas de la hoja son las del formato oficial: por eso no se cambian aquí. La razón social, el RUC y la dirección salen de Ajustes"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: entradilla, label: Texto de presentación, widget: string }
+              - { name: plazo, label: Plazo de respuesta, widget: string, hint: "La norma da 15 días hábiles como máximo" }
+              - { name: correo, label: Correo que recibe los reclamos, widget: string, required: false, hint: "Si lo deja vacío, llegan al primer correo de Ajustes" }
+              - { name: correo_envio, label: Correo que envía las copias, widget: string, hint: "Debe ser un buzón creado en el hosting de la web (hPanel → Emails). Si no existe, las copias no llegan" }
+              - { name: seo_titulo, label: Título para Google, widget: string }
+              - { name: seo_descripcion, label: Descripción para Google, widget: text }
+          - name: privacidad
+            label: Política de privacidad
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: entradilla, label: Texto de presentación, widget: string }
+              - { name: actualizado, label: Vigente desde, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: Cámbiela cuando cambie el texto }
+              - { name: cuerpo, label: Texto, widget: richtext }
+              - { name: seo_titulo, label: Título para Google, widget: string }
+              - { name: seo_descripcion, label: Descripción para Google, widget: text }
 
   - name: blog
     label: Blog
