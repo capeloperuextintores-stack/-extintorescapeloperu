@@ -296,48 +296,99 @@
     {
       "nombre": "Polvo ABC",
       "capacidades": [
-        "1 kg",
-        "2 kg",
-        "4 kg",
-        "6 kg",
-        "9 kg",
-        "12 kg"
+        {
+          "nombre": "1 kg",
+          "imagen": "/images/uploads/pqs-vacio-1-kg.jpg"
+        },
+        {
+          "nombre": "2 kg",
+          "imagen": "/images/uploads/pqs-vacio-2-kg-frente.jpg"
+        },
+        {
+          "nombre": "4 kg",
+          "imagen": "/images/uploads/pqs-cargado-4-kg.jpg"
+        },
+        {
+          "nombre": "6 kg",
+          "imagen": "/images/uploads/pqs-cargado-6-kg.jpg"
+        },
+        {
+          "nombre": "9 kg",
+          "imagen": "/images/uploads/pareja-pqs-abc.jpg"
+        },
+        {
+          "nombre": "12 kg",
+          "imagen": "/images/uploads/pareja-pqs-12-kg.jpg"
+        }
       ],
-      "imagen": "/images/uploads/pqs-cargado-6-kg.jpg",
-      "alt": "Extintor rojo de polvo químico seco ABC"
+      "imagen": "/images/uploads/pqs-vacio-portada.jpg",
+      "alt": "Siete extintores rojos de polvo químico seco, de 1 a 12 kg"
     },
     {
       "nombre": "CO2",
       "capacidades": [
-        "2 kg",
-        "5 kg",
-        "6 kg",
-        "10 lb",
-        "15 lb",
-        "20 lb"
+        {
+          "nombre": "2 kg",
+          "imagen": "/images/uploads/co2-bc-2-kg.jpg"
+        },
+        {
+          "nombre": "5 kg",
+          "imagen": "/images/uploads/pareja-co2-bc.jpg"
+        },
+        {
+          "nombre": "6 kg",
+          "imagen": "/images/uploads/co2-bc-6-kg.jpg"
+        },
+        {
+          "nombre": "10 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-10-lb.jpg"
+        },
+        {
+          "nombre": "15 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-delgado.jpg"
+        },
+        {
+          "nombre": "20 lb",
+          "imagen": "/images/uploads/pareja-co2-aluminio-ancho.jpg"
+        }
       ],
       "sin_aguja": true,
-      "imagen": "/images/uploads/pareja-co2-bc.jpg",
-      "alt": "Extintor rojo de CO2 con corneta negra"
+      "imagen": "/images/uploads/grupo-co2.jpg",
+      "alt": "Tres extintores rojos de CO2 de distinto tamaño, con corneta negra"
     },
     {
       "nombre": "Agua, espuma o acetato",
       "capacidades": [
-        "6 L",
-        "9 L"
+        {
+          "nombre": "6 L",
+          "imagen": "/images/uploads/inoxidable-6-l.jpg"
+        },
+        {
+          "nombre": "9 L",
+          "imagen": "/images/uploads/inoxidable-9-l.jpg"
+        }
       ],
-      "imagen": "/images/uploads/inoxidable-6-l.jpg",
-      "alt": "Extintor de acero inoxidable"
+      "imagen": "/images/uploads/grupo-agua-espuma.jpg",
+      "alt": "Dos extintores de acero inoxidable, uno más grande que el otro"
     },
     {
       "nombre": "Rodante",
       "capacidades": [
-        "25 kg",
-        "50 kg",
-        "50 L"
+        {
+          "nombre": "25 kg",
+          "imagen": "/images/uploads/rodante-botella-externa-25-kg.jpg"
+        },
+        {
+          "nombre": "50 kg",
+          "imagen": "/images/uploads/pareja-rodante.jpg"
+        },
+        {
+          "nombre": "50 L",
+          "imagen": "/images/uploads/pareja-inox-rodante.jpg"
+        }
       ],
-      "imagen": "/images/uploads/pareja-rodante.jpg",
-      "alt": "Extintor rodante rojo con dos ruedas"
+      "imagen": "/images/uploads/grupo-rodante.jpg",
+      "alt": "Tres extintores rodantes: dos rojos y uno de acero inoxidable"
     }
   ],
   "cotizador_estados": [
@@ -347,54 +398,38 @@
     "No lo sé"
   ],
   "recibe_titulo": "Lo que recibe con su extintor",
-  "recibe_imagen": "/images/uploads/proceso-entrega.jpg",
-  "recibe_alt": "Dueño de un restaurante firma la entrega de dos extintores recargados",
   "recibe": [
     {
       "icono": "file-text",
       "titulo": "Certificado",
       "texto": "Con el número de serie, el año de fabricación y los vencimientos de cada extintor.",
       "uso": "En la inspección de la municipalidad (ITSE) pueden pedírselo.",
-      "forma": "documento",
-      "campos": [
-        "N.º de serie",
-        "Año de fabricación",
-        "Próximo mantenimiento",
-        "Próxima prueba hidrostática"
-      ]
+      "imagen": "/images/uploads/proceso-entrega.jpg",
+      "alt": "Un cliente firma la entrega de sus extintores en la puerta de su restaurante junto al técnico de Capelo"
     },
     {
       "icono": "shield-check",
       "titulo": "Protocolo de garantía",
       "texto": "Un año desde la fecha del servicio.",
       "uso": "Cubre que la aguja baje o suba sola, si el precinto está entero.",
-      "forma": "documento",
-      "campos": [
-        "Fecha del servicio",
-        "N.º de serie",
-        "Vencimientos"
-      ],
-      "sello": "1 año"
+      "imagen": "/images/uploads/taller-precinto.jpg",
+      "alt": "Manos de un técnico colocando el precinto en la válvula de un extintor"
     },
     {
       "icono": "calendar",
       "titulo": "Tarjeta en cada equipo",
       "texto": "Para anotar la revisión de cada mes.",
       "uso": "Va colgada del extintor: ahí se ve cuándo fue la última revisión.",
-      "forma": "tarjeta",
-      "campos": []
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "alt": "Una persona anota la revisión del mes en la tarjeta que cuelga del extintor"
     },
     {
       "icono": "clipboard-check",
       "titulo": "Factura",
       "texto": "Por el servicio y los repuestos.",
       "uso": "Guárdela con la garantía: son los papeles que prueban el servicio.",
-      "forma": "factura",
-      "campos": [
-        "Servicio",
-        "Repuestos",
-        "Total"
-      ]
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "alt": "Una asesora de Capelo revisa con un cliente el detalle de su documento"
     }
   ],
   "frecuencias_titulo": "¿Cada cuánto le toca?",

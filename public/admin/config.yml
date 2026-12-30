@@ -319,14 +319,22 @@ collections:
         hint: "Sin tipos, el cotizador no sale y queda el botón de WhatsApp."
         fields:
           - { name: nombre, label: Nombre, widget: string, pattern: ['^.{1,30}$', 'Máximo 30 caracteres'] }
-          - { name: capacidades, label: Capacidades, label_singular: Capacidad, widget: list, required: false, hint: "Una por capacidad. «No lo sé» sale siempre" }
+          - name: capacidades
+            label: Capacidades
+            label_singular: Capacidad
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{nombre}}'
+            hint: "De menor a mayor. «No lo sé» sale siempre"
+            fields:
+              - { name: nombre, label: Capacidad, widget: string, hint: "Con su unidad: 6 kg, 10 lb o 9 L. Según el número, el extintor se ve más chico o más grande" }
+              - { name: imagen, label: Foto de esa capacidad, widget: image, required: false, hint: "Vertical 4:5 con fondo blanco, 1000×1250 px. Sin ella sale la foto general" }
           - { name: sin_aguja, label: No lleva manómetro, widget: boolean, required: false, hint: "No se le pregunta por la aguja. Ejemplo: CO2" }
-          - { name: imagen, label: Foto, widget: image, hint: "Vertical 4:5 con fondo blanco, 1000×1250 px" }
+          - { name: imagen, label: Foto general, widget: image, hint: "La que sale con «No lo sé». Vertical 4:5 con fondo blanco, 1000×1250 px" }
           - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
       - { name: cotizador_estados, label: "Cotizador: cómo están", label_singular: Estado, widget: list, required: false, hint: "La última es la que sale marcada" }
       - { name: recibe_titulo, label: Título de lo que recibe el cliente, widget: string, required: false }
-      - { name: recibe_imagen, label: Foto de lo que recibe, widget: image, required: false, hint: "Horizontal 3:2, 1200×840 px" }
-      - { name: recibe_alt, label: Descripción de esa foto, widget: string, required: false }
       - name: recibe
         label: Lo que recibe el cliente
         label_singular: Documento
@@ -341,9 +349,8 @@ collections:
           - { name: titulo, label: Título, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] }
           - { name: texto, label: Texto, widget: string }
           - { name: uso, label: Para qué le sirve, widget: string, required: false }
-          - { name: forma, label: Dibujo, widget: select, options: [documento, tarjeta, factura], hint: "La tarjeta lleva los doce meses" }
-          - { name: campos, label: Datos que lleva, label_singular: Dato, widget: list, required: false, max: 4, hint: "Salen escritos en el papel. La tarjeta no los usa", field: { name: dato, label: Dato, widget: string } }
-          - { name: sello, label: Texto del sello, widget: string, required: false, hint: "Sin él sale un visto. Ejemplo: 1 año", pattern: ['^.{0,8}$', 'Máximo 8 caracteres'] }
+          - { name: imagen, label: Foto, widget: image, hint: "Horizontal 3:2, 1200×840 px" }
+          - { name: alt, label: Descripción de la foto, widget: string }
       - { name: frecuencias_titulo, label: "Cada cuánto toca: título", widget: string, required: false }
       - { name: frecuencias_texto, label: "Cada cuánto toca: texto", widget: string, required: false }
       - name: frecuencias

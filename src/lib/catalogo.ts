@@ -162,7 +162,7 @@ export function opcionesVendidas(d: { capacidades?: string[]; presentaciones?: s
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
 export function indiceCotizacion(
   productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[]; imagen?: string } })[],
-  servicios: (Servicio & { data: { opciones?: string[]; imagen?: string; cotizador_tipos?: { nombre: string; capacidades: string[] }[]; cotizador_estados?: string[] } })[],
+  servicios: (Servicio & { data: { opciones?: string[]; imagen?: string; cotizador_tipos?: { nombre: string; capacidades: { nombre: string }[] }[]; cotizador_estados?: string[] } })[],
 ): Record<string, EntradaCotizacion> {
   const indice: Record<string, EntradaCotizacion> = {};
   const foto = (d: { imagen?: string }) => (d.imagen ? { foto: true as const } : {});
@@ -178,7 +178,7 @@ export function indiceCotizacion(
   }
   for (const s of servicios) {
     const tipos = s.data.cotizador_tipos ?? [];
-    const detalles = [...new Set([...tipos.flatMap((t) => [t.nombre, ...t.capacidades]), ...(s.data.cotizador_estados ?? [])])];
+    const detalles = [...new Set([...tipos.flatMap((t) => [t.nombre, ...t.capacidades.map((c) => c.nombre)]), ...(s.data.cotizador_estados ?? [])])];
     indice[`servicio:${s.id}`] = { titulo: s.data.titulo, href: `/servicios/${s.id}/`, opciones: s.data.opciones ?? [], ...(tipos.length && { detalles }), ...foto(s.data) };
   }
   return indice;

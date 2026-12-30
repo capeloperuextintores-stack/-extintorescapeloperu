@@ -1,5 +1,5 @@
 ---
-// Cotizador del servicio: qué extintor, qué capacidad, cuántos y cómo están. La foto y el resumen cambian al marcar.
+// Cotizador del servicio: qué extintor, qué capacidad, cuántos y cómo están. La foto cambia con el tipo y la capacidad.
 // Suma a la lista de cotización o arma el mensaje de WhatsApp. No da precios. Sin JavaScript queda el enlace a WhatsApp.
 import type { CollectionEntry } from 'astro:content';
 import Foto from '../Foto.astro';
@@ -14,6 +14,16 @@ interface Props {
 const { servicio, whatsapp } = Astro.props;
 const d = servicio.data;
 const tipos = d.cotizador_tipos;
+// El extintor chico se ve más chico: tamaño aproximado según su carga, frente a la mayor de su tipo.
+const carga = (c: string) => parseFloat(c) * (/lb/i.test(c) ? 0.4536 : 1) || 0;
+const tamano = (c: string, todas: { nombre: string }[]) => {
+  const mayor = Math.max(...todas.map((x) => carga(x.nombre)));
+  return carga(c) && mayor ? ((carga(c) / mayor) ** 0.2).toFixed(2) : 1;
+};
+const fotos = tipos.flatMap((t, i) => [
+  { i, capacidad: '', src: t.imagen, alt: t.alt, tamano: 1 as string | number },
+  ...t.capacidades.flatMap((c) => (c.imagen ? [{ i, capacidad: c.nombre, src: c.imagen, alt: `Extintor de ${t.nombre} de ${c.nombre}`, tamano: tamano(c.nombre, t.capacidades) }] : [])),
+]);
 const foto = enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}. Les envío la foto de la etiqueta de mi extintor.`);
 const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-lg font-semibold transition-colors duration-200';
 ---
@@ -23,8 +33,8 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
   <form data-cotizador data-servicio={servicio.id} data-titulo={d.titulo} data-numero={whatsapp} class="mx-auto mt-6 max-w-6xl overflow-clip rounded-2xl bg-superficie text-tinta lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
     <div class="vitrina">
       <div class="fotos">
-        {tipos.map((t, i) => (
-          <div data-foto-tipo data-activo={i === 0 ? '' : undefined}><Foto src={t.imagen} alt={t.alt} width="1000" height="1250" sizes="(width >= 64rem) 340px, 150px" loading="lazy" class="size-full object-contain" /></div>
+        {fotos.map((f, n) => (
+          <div data-foto-tipo={f.i} data-foto-capacidad={f.capacidad} data-activo={n === 0 ? '' : undefined} style={`--t:${f.tamano}`}><Foto src={f.src} alt={f.alt} width="1000" height="1250" sizes="(width >= 64rem) 340px, 280px" loading="lazy" class="size-full object-contain" /></div>
         ))}
       </div>
       <p aria-live="polite" class="resumen">
@@ -45,7 +55,7 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         <fieldset data-capacidades={i} hidden={i !== 0} disabled={i !== 0}>
           <legend class="pregunta">¿De qué capacidad?</legend>
           <div class="opciones">
-            {t.capacidades.map((c) => <label class="opcion"><input type="radio" name="capacidad" value={c} class="sr-only" />{c}</label>)}
+            {t.capacidades.map((c) => <label class="opcion"><input type="radio" name="capacidad" value={c.nombre} class="sr-only" />{c.nombre}</label>)}
             <label class="opcion"><input type="radio" name="capacidad" value="" checked={i === 0} class="sr-only" />No lo sé</label>
           </div>
         </fieldset>
@@ -87,15 +97,15 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
 <style>
   .vitrina {
     display: grid;
-    grid-template-columns: 7rem 1fr;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
+    gap: 0.25rem;
+    padding: 2rem 1rem 0.5rem;
     border-bottom: 1px solid var(--color-linea);
+    background: radial-gradient(circle at 50% 42%, #fff 25%, var(--color-bruma) 72%);
+    text-align: center;
   }
   .fotos {
     display: grid;
-    height: 8.5rem;
+    height: 18rem;
     & > * {
       grid-area: 1 / 1;
       min-height: 0;
@@ -103,6 +113,12 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
     }
     & > :not([data-activo]) {
       display: none;
+    }
+    & :global(img) {
+      /* La foto trae margen blanco: se agranda y se funde con el fondo. */
+      scale: calc((0.4 + 0.6 * var(--t)) * 1.1);
+      transform-origin: 50% 92%;
+      mix-blend-mode: multiply;
     }
   }
   .resumen strong {
@@ -173,17 +189,21 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
   }
   @media (width >= 64rem) {
     .vitrina {
-      grid-template-columns: 1fr;
       grid-template-rows: 1fr auto;
+      gap: 1rem;
       padding: 2rem 1.5rem;
       border-right: 1px solid var(--color-linea);
       border-bottom: 0;
-      text-align: center;
+      background: none;
     }
     .fotos {
       height: 100%;
       min-height: 22rem;
       max-height: 30rem;
+      & :global(img) {
+        scale: var(--t);
+        transform-origin: 50% 100%;
+      }
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -229,8 +249,17 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
       const texto = (k: string) => String(d.get(k) ?? '');
       return { tipo: texto('tipo'), capacidad: texto('capacidad'), estado: texto('estado'), n: limitar(cantidad.value) };
     };
+    const mostrarFoto = (tipo: string, capacidad: string) => {
+      const suyas = [...form.querySelectorAll<HTMLElement>(`[data-foto-tipo="${tipo}"]`)];
+      // Sin foto de esa capacidad queda la general, que es la primera.
+      const nueva = suyas.find((f) => f.dataset.fotoCapacidad === capacidad) ?? suyas[0];
+      form.querySelectorAll('[data-foto-tipo]').forEach((f) => f.toggleAttribute('data-activo', f === nueva));
+      // Las otras capacidades se van cargando para que el cambio sea inmediato.
+      if (form.hasAttribute('data-movido')) suyas.forEach((f) => (f.querySelector('img')!.loading = 'eager'));
+    };
     const pintar = () => {
       const { tipo, capacidad, estado, n } = elegido();
+      mostrarFoto(una('[name="tipo"]:checked').dataset.indice!, capacidad);
       const sabido = estado !== 'No lo sé' ? estado : '';
       const cuantos = una('[data-cuantos]');
       if (cuantos.textContent !== String(n)) {
@@ -254,7 +283,6 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         // Todas comparten nombre: al cambiar de tipo se vuelve a «No lo sé».
         if (suyo) f.querySelector<HTMLInputElement>('[value=""]')!.checked = true;
       });
-      form.querySelectorAll<HTMLElement>('[data-foto-tipo]').forEach((f, j) => f.toggleAttribute('data-activo', String(j) === i));
       // El CO2 no lleva manómetro: no se le pregunta por la aguja.
       const aguja = form.querySelector<HTMLElement>('[data-de-aguja]');
       if (aguja) {

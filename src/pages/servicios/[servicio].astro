@@ -151,7 +151,7 @@ const jsonld = {
 
   {cotizador && <Cotizador {servicio} whatsapp={sitio.whatsapp} />}
 
-  {d.recibe.length > 0 && <Recibe titulo={d.recibe_titulo ?? 'Lo que recibe'} imagen={d.recibe_imagen} alt={d.recibe_alt} cosas={d.recibe} />}
+  {d.recibe.length > 0 && <Recibe titulo={d.recibe_titulo ?? 'Lo que recibe'} cosas={d.recibe} />}
 
   {d.videos.length > 0 && d.recorrido.length === 0 && (
     <section id="video" aria-labelledby="video-titulo" class="scroll-mt-16 py-10 lg:py-14">

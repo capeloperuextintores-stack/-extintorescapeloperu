@@ -1,6 +1,6 @@
 ---
-// Lo que el cliente recibe al terminar: los papeles en una pila. El elegido pasa al frente, se llena y se sella.
-// Avanza solo, con pausa. Sin JavaScript queda la pila quieta y todos los textos.
+// Lo que el cliente recibe al terminar: una foto por cada cosa. Avanza solo, con pausa.
+// Sin JavaScript salen todas las fotos con su texto.
 import type { CollectionEntry } from 'astro:content';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
@@ -9,12 +9,9 @@ import TituloFuego from '../inicio/TituloFuego.astro';
 type Datos = CollectionEntry<'servicios'>['data'];
 interface Props {
   titulo: string;
-  imagen?: Datos['recibe_imagen'];
-  alt?: Datos['recibe_alt'];
   cosas: Datos['recibe'];
 }
-const { titulo, imagen, alt = '', cosas } = Astro.props;
-const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+const { titulo, cosas } = Astro.props;
 ---
 
 <section id="recibe" aria-labelledby="recibe-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
@@ -30,28 +27,17 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
           </button>
         ))}
       </div>
-      <div class="mesa">
-        {imagen && <Foto src={imagen} alt={alt} width="1200" height="840" sizes="(width >= 80rem) 700px, (width >= 64rem) 55vw, 100vw" loading="lazy" class="fondo" />}
-        <div class="pila" aria-hidden="true">
-          {cosas.map((c, i) => (
-            <div class:list={['papel', c.forma]} data-frente={i === 0 ? '' : undefined} style={`--o:${i}`}>
-              <div class="membrete">
-                <img src="/logo-capelo-320.webp" alt="" width="320" height="203" loading="lazy" />
-                <b>{c.titulo}</b>
-              </div>
-              {c.forma === 'tarjeta' ? (
-                <ul class="meses">{MESES.map((m, n) => <li style={`--i:${n}`}>{m}<Icono name="check" class="mes-hecho size-5" /></li>)}</ul>
-              ) : (
-                <dl>{c.campos.map((t, n) => <div style={`--i:${n}`}><dt>{t}</dt><dd></dd></div>)}</dl>
-              )}
-              {c.forma !== 'tarjeta' && <span class="sello">{c.sello ? <b>{c.sello}</b> : <Icono name="check" class="size-8 lg:size-12" />}</span>}
-            </div>
-          ))}
-        </div>
+      <div class="mesa con-js">
+        {cosas.map((c, i) => (
+          <div class="foto" data-frente={i === 0 ? '' : undefined}>
+            <Foto src={c.imagen} alt={c.alt} width="1200" height="840" sizes="(width >= 80rem) 700px, (width >= 64rem) 55vw, 100vw" loading="lazy" />
+          </div>
+        ))}
       </div>
       <div class="detalles">
         {cosas.map((c, i) => (
           <div role="tabpanel" id={`recibe-${i + 1}`} aria-labelledby={`recibe-boton-${i + 1}`} data-activo={i === 0 ? '' : undefined} class="panel">
+            <noscript><img src={c.imagen} alt={c.alt} width="1200" height="840" loading="lazy" class="mb-4 rounded-2xl" /></noscript>
             <h3>{c.titulo}</h3>
             <p class="text-xl font-semibold text-balance text-noche lg:text-2xl">{c.texto}</p>
             {c.uso && <p class="mt-3 flex gap-3 text-lg text-pretty text-tinta-suave"><Icono name="lightbulb" class="mt-0.5 size-6 shrink-0 text-accion" /><span>{c.uso}</span></p>}
@@ -64,7 +50,6 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
           <Icono name="play" class="de-seguir size-4" />
           <span data-pausa-texto>Pausar</span>
         </button>
-        <p class="text-tinta-suave">Dibujos de ejemplo.</p>
       </div>
     </div>
   </div>
@@ -127,143 +112,27 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
   }
   .mesa {
     position: relative;
-    display: grid;
-    place-items: center;
-    height: 27rem;
+    aspect-ratio: 10 / 7;
     overflow: hidden;
     border-radius: 1.5rem;
     background: var(--color-noche);
   }
-  .mesa :global(.fondo) {
+  .foto {
     position: absolute;
     inset: 0;
+    visibility: hidden;
+  }
+  .foto[data-sale] {
+    visibility: visible;
+  }
+  .foto[data-frente] {
+    z-index: 1;
+    visibility: visible;
+  }
+  .foto :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.45;
-  }
-  .pila {
-    position: relative;
-    display: grid;
-    width: min(68%, 17rem);
-    height: 82%;
-    margin-top: 2%;
-  }
-  .papel {
-    --giro: calc(var(--o) * 3.5deg - 3deg);
-    grid-area: 1 / 1;
-    position: relative;
-    z-index: calc(9 - var(--o));
-    display: flex;
-    flex-direction: column;
-    padding: 1.25rem;
-    border-radius: 0.375rem;
-    background: #fff;
-    color: var(--color-noche);
-    box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.35);
-    transform-origin: 50% 100%;
-    rotate: var(--giro);
-    translate: calc(var(--o) * 4% - 4%) 0;
-  }
-  .membrete {
-    display: grid;
-    justify-items: center;
-    gap: 0.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--color-noche);
-    text-align: center;
-  }
-  .membrete img {
-    width: 4.75rem;
-    height: auto;
-  }
-  .membrete b {
-    font-size: 1.375rem;
-    font-stretch: 70%;
-    font-weight: 850;
-    line-height: 1;
-  }
-  dl {
-    display: grid;
-    gap: 0.625rem;
-    margin-top: 0.75rem;
-  }
-  dt {
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  /* Lo escrito a mano: un trazo, sin datos inventados. */
-  dd {
-    height: 0.75rem;
-    margin-top: 0.25rem;
-    border-bottom: 1px solid var(--color-borde-campo);
-    background: linear-gradient(var(--color-marca), var(--color-marca)) 0 40% / calc(82% - var(--i) * 11%) 3px no-repeat;
-  }
-  .factura dl > div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: 0.75rem;
-  }
-  .factura dl > div:last-child {
-    padding-top: 0.75rem;
-    border-top: 2px solid var(--color-noche);
-  }
-  .sello {
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    display: grid;
-    place-items: center;
-    width: 4rem;
-    height: 4rem;
-    border: 4px double var(--color-accion);
-    border-radius: 50%;
-    background: #fff;
-    color: var(--color-accion);
-    font-size: 1.125rem;
-    font-stretch: 70%;
-    font-weight: 850;
-    line-height: 1;
-    text-align: center;
-    rotate: -14deg;
-  }
-  /* Tarjeta colgante: con su ojal y su cordón. */
-  .tarjeta {
-    padding-top: 2.5rem;
-    border-radius: 1.75rem 1.75rem 0.375rem 0.375rem;
-  }
-  .tarjeta::before {
-    content: '';
-    position: absolute;
-    top: 0.75rem;
-    left: calc(50% - 0.625rem);
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 4px solid var(--color-llama);
-    border-radius: 50%;
-    background: var(--color-noche);
-  }
-  .meses {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    flex: 1;
-    gap: 0.375rem;
-    margin-top: 0.75rem;
-  }
-  .meses li {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    border: 1px solid var(--color-linea);
-    border-radius: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-  .meses :global(svg) {
-    color: #1f7a3b;
   }
   .detalles {
     display: grid;
@@ -312,35 +181,8 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
     }
     .mesa {
       grid-area: 1 / 1 / 4 / 2;
-      height: 36rem;
-    }
-    .pila {
-      width: 22rem;
-    }
-    .papel {
-      padding: 1.75rem;
-    }
-    .membrete img {
-      width: 7.5rem;
-    }
-    .membrete b {
-      font-size: 1.75rem;
-    }
-    dl {
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-    dt,
-    .meses li {
-      font-size: 1rem;
-    }
-    .sello {
-      width: 6.5rem;
-      height: 6.5rem;
-      font-size: 1.75rem;
-    }
-    .tarjeta {
-      padding-top: 2.75rem;
+      aspect-ratio: auto;
+      min-height: 32rem;
     }
     .botones {
       grid-template-columns: 1fr;
@@ -381,34 +223,22 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
     }
   }
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .papel {
-      transition: rotate 0.7s var(--ease-salida), translate 0.7s var(--ease-salida);
-    }
     [aria-selected='true'] .avance {
       animation: rcb-llenar 6s linear forwards;
     }
-    [data-frente] {
-      animation: rcb-sacar 0.8s var(--ease-salida);
+    /* La foto nueva entra como una cortina y sigue acercándose despacio. */
+    [data-movido] [data-frente] {
+      animation: rcb-cortina 0.8s var(--ease-salida);
     }
-    [data-frente].tarjeta {
-      transform-origin: 50% 0;
-      animation: rcb-colgar 2.4s ease-in-out;
-    }
-    [data-frente] dd {
-      animation: rcb-escribir 0.6s ease-out calc(0.6s + var(--i) * 0.4s) backwards;
-    }
-    [data-frente] :global(.mes-hecho) {
-      animation: rcb-marcar 0.4s var(--ease-salida) calc(0.6s + var(--i) * 0.2s) backwards;
-    }
-    [data-frente] .sello {
-      animation: rcb-sellar 0.45s cubic-bezier(0.5, 0, 0.75, 0) 2.4s backwards;
+    [data-frente] :global(img) {
+      animation: rcb-acercar 7s ease-out both;
     }
     [data-activo] p {
       animation: rcb-entrar 0.5s var(--ease-salida);
     }
-    /* Fuera de la vista nada avanza; al leer o señalar, no cambia de papel. */
-    [data-recibe]:not([data-corre]) :is(.avance, .papel, dd, .sello),
-    [data-recibe]:not([data-corre]) :global(.mes-hecho),
+    /* Fuera de la vista nada avanza; al leer o señalar, no cambia de foto. */
+    [data-recibe]:not([data-corre]) :is(.avance, .foto),
+    [data-recibe]:not([data-corre]) .foto :global(img),
     [data-recibe]:is([data-detenido], :has(.mesa:hover, .detalles:hover), :has(:focus-visible)) .avance {
       animation-play-state: paused;
     }
@@ -418,41 +248,14 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
       transform: scaleX(1);
     }
   }
-  @keyframes rcb-sacar {
+  @keyframes rcb-cortina {
     from {
-      translate: 0 -18%;
-      rotate: 9deg;
+      clip-path: inset(0 0 0 100%);
     }
   }
-  @keyframes rcb-colgar {
-    0% {
-      rotate: 16deg;
-    }
-    30% {
-      rotate: -11deg;
-    }
-    60% {
-      rotate: 5deg;
-    }
-    80% {
-      rotate: -4deg;
-    }
-  }
-  @keyframes rcb-escribir {
-    from {
-      background-size: 0 3px;
-    }
-  }
-  @keyframes rcb-marcar {
-    from {
-      scale: 0;
-      rotate: -50deg;
-    }
-  }
-  @keyframes rcb-sellar {
-    from {
-      scale: 2.6;
-      opacity: 0;
+  @keyframes rcb-acercar {
+    to {
+      scale: 1.07;
     }
   }
   @keyframes rcb-entrar {
@@ -466,12 +269,12 @@ const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'O
   import { iniciarParadas } from '../../scripts/paradas';
   const raiz = document.querySelector<HTMLElement>('[data-recibe]');
   if (raiz) {
-    const papeles = [...raiz.querySelectorAll<HTMLElement>('.papel')];
+    const fotos = [...raiz.querySelectorAll<HTMLElement>('.foto')];
     raiz.addEventListener('parada', (e) => {
       const n = (e as CustomEvent<number>).detail;
-      papeles.forEach((p, i) => {
-        p.style.setProperty('--o', String((i - n + papeles.length) % papeles.length));
-        p.toggleAttribute('data-frente', i === n);
+      fotos.forEach((f, i) => {
+        f.toggleAttribute('data-sale', f.hasAttribute('data-frente'));
+        f.toggleAttribute('data-frente', i === n);
       });
     });
     iniciarParadas(raiz);
