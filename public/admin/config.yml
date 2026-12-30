@@ -233,10 +233,10 @@ collections:
             hint: "El video se detiene y pregunta. En orden. Pregunte solo lo que el video ya explicó."
             fields:
               - { name: segundo, label: "Segundo en que se detiene", widget: number, value_type: float, min: 0, hint: "Al terminar una frase, para no cortar la voz" }
-              - { name: pregunta, label: Pregunta, widget: string, hint: "Hasta 70 letras" }
-              - { name: opciones, label: Respuestas, label_singular: Respuesta, widget: list, min: 2, max: 3, field: { name: opcion, label: Respuesta, widget: string } }
-              - { name: correcta, label: "Número de la respuesta correcta", widget: number, value_type: int, min: 1, max: 3 }
-              - { name: explicacion, label: Explicación, widget: string, hint: "Sale después de responder. Hasta 110 letras" }
+              - { name: pregunta, label: Pregunta, widget: string, pattern: ['^.{1,70}$', 'Máximo 70 caracteres'] }
+              - { name: respuesta, label: Respuesta correcta, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: otras, label: Otras respuestas, label_singular: Respuesta equivocada, widget: list, min: 1, max: 2, hint: "Una o dos. En la web salen mezcladas con la correcta", field: { name: otra, label: Respuesta equivocada, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] } }
+              - { name: explicacion, label: Explicación, widget: string, hint: Sale después de responder, pattern: ['^.{1,110}$', 'Máximo 110 caracteres'] }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
           - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: opciones
@@ -339,6 +339,23 @@ collections:
           - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
           - { name: titulo, label: Título, widget: string }
           - { name: texto, label: Texto, widget: string }
+      - { name: frecuencias_titulo, label: "Cada cuánto toca: título", widget: string, required: false }
+      - { name: frecuencias_texto, label: "Cada cuánto toca: texto", widget: string, required: false }
+      - name: frecuencias
+        label: "Cada cuánto toca: trabajos"
+        label_singular: Trabajo
+        widget: list
+        collapsed: true
+        required: false
+        max: 4
+        summary: '{{nombre}}: {{cada}}'
+        hint: "Hasta 4, sobre una línea de cinco años. Sin ellos salen los «Detalles del servicio» de la descripción."
+        fields:
+          - { name: nombre, label: Trabajo, widget: string, pattern: ['^.{1,20}$', 'Máximo 20 caracteres'] }
+          - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+          - { name: cada, label: Cada cuánto, widget: string, hint: "Ejemplo: Cada 5 años", pattern: ['^.{1,20}$', 'Máximo 20 caracteres'] }
+          - { name: texto, label: Explicación, widget: string }
+          - { name: meses, label: Meses entre uno y otro, widget: number, value_type: int, min: 0, max: 60, hint: "Marca la línea. 12 es un año. Ponga 0 si no tiene fecha fija" }
       - { name: vencimiento_titulo, label: Título del recordatorio, widget: string, required: false, hint: "Si se deja vacío, el recordatorio no sale" }
       - { name: vencimiento_texto, label: Texto del recordatorio, widget: string, required: false }
       - { name: preguntas_titulo, label: Título de las preguntas, widget: string, required: false }
@@ -1517,10 +1534,10 @@ collections:
             hint: "El video se detiene y pregunta. En orden. Pregunte solo lo que el video ya explicó."
             fields:
               - { name: segundo, label: "Segundo en que se detiene", widget: number, value_type: float, min: 0, hint: "Al terminar una frase, para no cortar la voz" }
-              - { name: pregunta, label: Pregunta, widget: string, hint: "Hasta 70 letras" }
-              - { name: opciones, label: Respuestas, label_singular: Respuesta, widget: list, min: 2, max: 3, field: { name: opcion, label: Respuesta, widget: string } }
-              - { name: correcta, label: "Número de la respuesta correcta", widget: number, value_type: int, min: 1, max: 3 }
-              - { name: explicacion, label: Explicación, widget: string, hint: "Sale después de responder. Hasta 110 letras" }
+              - { name: pregunta, label: Pregunta, widget: string, pattern: ['^.{1,70}$', 'Máximo 70 caracteres'] }
+              - { name: respuesta, label: Respuesta correcta, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+              - { name: otras, label: Otras respuestas, label_singular: Respuesta equivocada, widget: list, min: 1, max: 2, hint: "Una o dos. En la web salen mezcladas con la correcta", field: { name: otra, label: Respuesta equivocada, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] } }
+              - { name: explicacion, label: Explicación, widget: string, hint: Sale después de responder, pattern: ['^.{1,110}$', 'Máximo 110 caracteres'] }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
           - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: videos

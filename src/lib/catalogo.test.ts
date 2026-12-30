@@ -242,10 +242,12 @@ test('partirNombre: el último nombre lleva su enlace', () => {
 
 test('partesServicio: no pierde nada de la descripción', () => {
   const r = partesServicio(json('servicios/recarga-de-extintores').descripcion);
-  assert.deepEqual(r.datos.map((d) => d.titulo), ['Frecuencia, según la NTP 350.043-1', 'Plazo']);
-  assert.match(r.datos[0].texto, /^- Recarga:/);
-  assert.equal(r.datos[1].texto, 'De 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.');
-  assert.ok(r.foto?.imagen);
+  assert.deepEqual(r.datos.map((d) => d.titulo), ['Plazo']);
+  const u = partesServicio(json('servicios/uso-y-manejo-de-extintores').descripcion);
+  assert.deepEqual(u.datos.map((d) => d.titulo), ['Objetivos']);
+  assert.match(u.datos[0].texto, /^- Prevenir incendios/);
+  assert.equal(r.datos[0].texto, 'De 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.');
+  assert.ok(u.foto?.imagen);
   assert.deepEqual(r.sueltos, []);
   const g = partesServicio('Entrada.\n\n**Tipos**\n\n- Uno\n\n**Costo:** aparte.\n\nVea [algo](/x/).\n\n**Nota** en negrita.');
   assert.deepEqual(g, { intro: 'Entrada.', foto: undefined, datos: [{ titulo: 'Costo', texto: 'Aparte.' }], sueltos: ['Vea [algo](/x/).', '**Nota** en negrita.'] });

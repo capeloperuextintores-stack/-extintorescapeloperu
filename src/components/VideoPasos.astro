@@ -15,8 +15,8 @@ interface Props {
   portadaMovil?: string;
   texto?: string;
   pasos: { segundo: number; titulo: string }[];
-  /** El video se detiene en ese segundo y pregunta; `correcta` cuenta desde 1. */
-  preguntas?: { segundo: number; pregunta: string; opciones: string[]; correcta: number; explicacion: string }[];
+  /** El video se detiene en ese segundo y pregunta. */
+  preguntas?: { segundo: number; pregunta: string; respuesta: string; otras: string[]; explicacion: string }[];
   /** A dónde lleva el botón de cotizar que sale al terminar el video. */
   cotizar?: string;
   transcripcion?: string;
@@ -32,6 +32,11 @@ const ligera = (src?: string, ancho = 1280) => {
   return webp && existsSync('public' + decodeURI(webp)) ? webp : src;
 };
 const id = `video-${video.split('/').pop()!.replace(/\W/g, '')}`;
+/** El lugar de la correcta cambia de una pregunta a otra, pero es siempre el mismo en cada una. */
+const mezcladas = preguntas.map((p) => {
+  const correcta = p.pregunta.length % (p.otras.length + 1);
+  return { ...p, correcta, opciones: p.otras.toSpliced(correcta, 0, p.respuesta) };
+});
 const poster = ligera(portada);
 const posterMovil = ligera(portadaMovil, 640);
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -104,8 +109,8 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
     }
   </script>
   {
-    preguntas.map((p, n) => (
-      <div data-pregunta={p.segundo} data-correcta={p.correcta - 1} role="group" aria-labelledby={`${id}-p${n}`} hidden class="capa sobre-marca">
+    mezcladas.map((p, n) => (
+      <div data-pregunta={p.segundo} data-correcta={p.correcta} role="group" aria-labelledby={`${id}-p${n}`} hidden class="capa sobre-marca">
         <p class="cifras font-semibold text-white/80">Pregunta {n + 1} de {preguntas.length}</p>
         <p id={`${id}-p${n}`} tabindex="-1" class="titulo">{p.pregunta}</p>
         <div class="opciones">

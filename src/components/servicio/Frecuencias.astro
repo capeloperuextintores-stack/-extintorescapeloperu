@@ -1,0 +1,211 @@
+---
+// Cada cuánto toca cada trabajo, sobre una línea de cinco años. Se elige con botones de opción: funciona sin JavaScript.
+import type { CollectionEntry } from 'astro:content';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  frecuencias: CollectionEntry<'servicios'>['data']['frecuencias'];
+}
+const { titulo, texto, frecuencias } = Astro.props;
+const TOTAL = 60;
+const marcas = (meses: number) => (meses ? Array.from({ length: Math.floor(TOTAL / meses) }, (_, i) => (i + 1) * meses) : []);
+// Lo que toca menos seguido se dibuja más alto: así ninguna marca tapa a otra.
+const alto = (meses: number) => Math.round(30 + 70 * (Math.log(meses) / Math.log(TOTAL)));
+---
+
+<section id="datos" aria-labelledby="datos-titulo" class="scroll-mt-16 py-10 lg:py-14">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <TituloFuego id="datos-titulo" {titulo} />
+    {texto && <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-balance text-tinta-suave">{texto.replace(/NTP (?=\d)/g, 'NTP\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060')}</p>}
+    <div class="frecuencias mt-6 lg:mt-8">
+      <fieldset class="opciones" style={`--total:${frecuencias.length}`}>
+        <legend class="sr-only">Elija un trabajo para ver cada cuánto toca</legend>
+        {frecuencias.map((f, i) => (
+          <label>
+            <input type="radio" name="frecuencia" checked={i === 0} class="sr-only" />
+            <Icono name={f.icono} class="size-6 shrink-0 lg:size-7" />
+            <span>{f.nombre}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="mt-4 rounded-2xl border border-linea bg-superficie px-4 pt-6 pb-5 sm:px-8 lg:px-12 lg:pt-8 lg:pb-7">
+        <div aria-live="polite" class="textos">
+          {frecuencias.map((f) => (
+            <div class="detalle text-center">
+              <p class="cada"><span class="sr-only">{f.nombre}: </span>{f.cada}</p>
+              <p class="mx-auto mt-2 max-w-xl text-lg text-balance text-tinta-suave">{f.texto}</p>
+            </div>
+          ))}
+        </div>
+        <div aria-hidden="true" class="linea mt-6">
+          {frecuencias.map((f) => (
+            <div class="capa">
+              {f.meses
+                ? marcas(f.meses).map((m) => <span class="marca" style={`--m:${m};--alto:${alto(f.meses)}%`} />)
+                : <span class="siempre"><b>En cualquier momento</b></span>}
+            </div>
+          ))}
+        </div>
+        <ol aria-hidden="true" role="presentation" class="anios">
+          {['Hoy', '1', '2', '3', '4', '5'].map((a) => <li>{a}</li>)}
+        </ol>
+        <p aria-hidden="true" class="mt-1 text-center text-tinta-suave">Años</p>
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: 1rem;
+    background: var(--color-superficie);
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.0625rem);
+    font-stretch: 90%;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  label :global(svg) {
+    color: var(--color-accion);
+    transition: color 0.2s;
+  }
+  label:hover {
+    border-color: var(--color-marca);
+  }
+  label:has(:checked) {
+    border-color: var(--color-noche);
+    background: var(--color-noche);
+    color: #fff;
+  }
+  label:has(:checked) :global(svg) {
+    color: #fff;
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+  @media (width >= 48rem) {
+    .opciones {
+      grid-template-columns: repeat(var(--total), minmax(0, 1fr));
+    }
+  }
+  .cada {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  /* Todos ocupan el mismo sitio: al cambiar no salta la página. */
+  .textos {
+    display: grid;
+  }
+  .detalle {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .linea {
+    position: relative;
+    height: 6rem;
+    margin-inline: 0.5rem;
+    border-bottom: 3px solid var(--color-noche);
+  }
+  .capa {
+    position: absolute;
+    inset: 0;
+  }
+  .marca {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--m) / 60 * 100%);
+    width: var(--grosor, 2px);
+    height: var(--alto);
+    translate: -50%;
+    border-radius: 2px 2px 0 0;
+    background: var(--color, color-mix(in srgb, var(--color-borde-campo) 55%, white));
+    transform-origin: bottom;
+  }
+  .siempre {
+    position: absolute;
+    inset: auto 0 0;
+    display: var(--caja, none);
+    place-items: center;
+    height: 100%;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: var(--color-accion);
+    color: #fff;
+    font-size: 1.125rem;
+  }
+  .anios {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0.5rem 0;
+    font-weight: 700;
+    color: var(--color-tinta-suave);
+  }
+  /* Cada rótulo queda centrado bajo su año, sin ocupar ancho. */
+  .anios li {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    white-space: nowrap;
+  }
+  .frecuencias:has(label:nth-of-type(1) :checked) :is(.detalle, .capa):nth-child(1),
+  .frecuencias:has(label:nth-of-type(2) :checked) :is(.detalle, .capa):nth-child(2),
+  .frecuencias:has(label:nth-of-type(3) :checked) :is(.detalle, .capa):nth-child(3),
+  .frecuencias:has(label:nth-of-type(4) :checked) :is(.detalle, .capa):nth-child(4) {
+    --color: var(--color-accion);
+    --grosor: clamp(2px, 0.4vw, 5px);
+    --caja: grid;
+    --crecer: fre-crecer;
+    --abrir: fre-abrir;
+    --llegar: fre-llegar;
+    z-index: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marca {
+      animation: var(--crecer, none) 0.45s var(--ease-salida) calc(var(--m) * 14ms) backwards;
+    }
+    .siempre {
+      animation: var(--abrir, none) 0.7s var(--ease-salida);
+    }
+    .cada {
+      animation: var(--llegar, none) 0.4s var(--ease-salida);
+    }
+  }
+  @keyframes fre-crecer {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes fre-abrir {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @keyframes fre-llegar {
+    from {
+      opacity: 0.3;
+      translate: 0 0.75rem;
+    }
+  }
+</style>

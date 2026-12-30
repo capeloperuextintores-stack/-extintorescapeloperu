@@ -142,14 +142,8 @@ const videoPropio = z
     portada_movil: opc(z.string()),
     texto: z.string(),
     pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).default([]),
-    // El video se detiene en ese segundo y pregunta. `correcta` cuenta desde 1.
-    preguntas: z
-      .array(
-        z
-          .object({ segundo: z.number().min(0), pregunta: z.string().max(70), opciones: z.array(z.string().max(40)).min(2).max(3), correcta: z.number().int().min(1), explicacion: z.string().max(110) })
-          .refine((p) => p.correcta <= p.opciones.length, { path: ['correcta'], message: 'correcta debe ser el número de una de las opciones' }),
-      )
-      .default([]),
+    // El video se detiene en ese segundo y pregunta. Las respuestas se mezclan solas.
+    preguntas: z.array(z.object({ segundo: z.number().min(0), pregunta: z.string().max(70), respuesta: z.string().max(40), otras: z.array(z.string().max(40)).min(1).max(2), explicacion: z.string().max(110) })).default([]),
     transcripcion: opc(z.string()),
     // De publicación: Google la pide para mostrar el video.
     fecha: opc(z.coerce.date()),
@@ -193,12 +187,16 @@ const servicios = defineCollection({
       casos_texto: opc(z.string()),
       cotizador_titulo: opc(z.string()),
       cotizador_texto: opc(z.string()),
-      cotizador_tipos: z.array(z.object({ nombre: z.string().max(30), capacidades: z.array(z.string().max(20)).default([]), sin_aguja: z.boolean().optional(), imagen: z.string(), alt: z.string() })).default([]),
-      cotizador_estados: z.array(z.string().max(40)).default([]),
+      cotizador_tipos: z.array(z.object({ nombre: z.string().max(30), capacidades: z.array(z.string()).default([]), sin_aguja: z.boolean().optional(), imagen: z.string(), alt: z.string() })).default([]),
+      cotizador_estados: z.array(z.string()).default([]),
       recibe_titulo: opc(z.string()),
       recibe_imagen: opc(z.string()),
       recibe_alt: opc(z.string()),
       recibe: z.array(z.object({ icono, titulo: z.string(), texto: z.string() })).default([]),
+      // Sobre una línea de cinco años; con 0 meses no tiene fecha fija. Reemplaza el título «Detalles del servicio».
+      frecuencias_titulo: opc(z.string()),
+      frecuencias_texto: opc(z.string()),
+      frecuencias: z.array(z.object({ nombre: z.string().max(20), icono, cada: z.string().max(20), texto: z.string(), meses: z.number().int().min(0).max(60) })).max(4).default([]),
       vencimiento_titulo: opc(z.string()),
       vencimiento_texto: opc(z.string()),
       preguntas_titulo: opc(z.string()),

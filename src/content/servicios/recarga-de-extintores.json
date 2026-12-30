@@ -25,7 +25,7 @@
   "grupo": "Mantenimiento",
   "resumen": "Mantenimiento anual y recarga de extintores en Lima. Recogemos los suyos y le dejamos otros en préstamo.",
   "dato": "Lo devolvemos en 1 o 2 días hábiles, con certificado.",
-  "descripcion": "Mantenimiento y recarga de extintores portátiles, paso a paso.\n\n**Qué incluye**\n\n- Inspección inicial: presión (el CO2, por peso), daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Precinto, etiqueta y tarjeta nuevos.\n- Inspección visual final.\n\n![Cuatro momentos del servicio: pesaje de un extintor, extintores en el taller, registro y revisión antes de la recarga](/images/uploads/recarga-servicio-integral.jpg)\n\n**Frecuencia, según la NTP 350.043-1**\n\n- Recarga: después de cualquier uso, aunque sea parcial, o cuando la inspección o el mantenimiento lo indiquen.\n- Mantenimiento: como máximo cada año, aunque el extintor no se haya usado.\n- Prueba hidrostática: como máximo cada 5 años, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.\n- Inspección: cada 30 días, a cargo de quien tiene el extintor.\n\n**Plazo:** de 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.",
+  "descripcion": "Mantenimiento y recarga de extintores portátiles, paso a paso.\n\n**Qué incluye**\n\n- Inspección inicial: presión (el CO2, por peso), daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Precinto, etiqueta y tarjeta nuevos.\n- Inspección visual final.\n\n**Plazo:** de 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.",
   "en_menu": true,
   "orden": 1,
   "icono": "gauge",
@@ -99,31 +99,28 @@
         {
           "segundo": 16.1,
           "pregunta": "Antes de abrir un extintor, ¿cómo debe estar?",
-          "opciones": [
-            "Vacío y sin presión",
+          "respuesta": "Vacío y sin presión",
+          "otras": [
             "Lleno y con presión"
           ],
-          "correcta": 1,
           "explicacion": "Por eso primero se descarga y recién después se saca la válvula."
         },
         {
           "segundo": 38.45,
           "pregunta": "¿Dónde debe quedar la aguja del manómetro?",
-          "opciones": [
-            "En el rojo",
-            "En el verde"
+          "respuesta": "En el verde",
+          "otras": [
+            "En el rojo"
           ],
-          "correcta": 2,
           "explicacion": "El verde indica que la presión es la correcta."
         },
         {
           "segundo": 52.7,
           "pregunta": "¿Qué fechas anotamos en la etiqueta?",
-          "opciones": [
-            "Solo la de la recarga",
-            "Recarga y próxima inspección"
+          "respuesta": "Recarga y próxima inspección",
+          "otras": [
+            "Solo la de la recarga"
           ],
-          "correcta": 2,
           "explicacion": "Así usted sabe cuándo le toca la próxima inspección."
         }
       ],
@@ -372,6 +369,38 @@
       "icono": "clipboard-check",
       "titulo": "Factura",
       "texto": "Por el servicio y los repuestos."
+    }
+  ],
+  "frecuencias_titulo": "¿Cada cuánto le toca?",
+  "frecuencias_texto": "Son los plazos de la NTP 350.043-1. Toque un trabajo y mire sus fechas en cinco años.",
+  "frecuencias": [
+    {
+      "nombre": "Inspección",
+      "icono": "search",
+      "cada": "Cada 30 días",
+      "texto": "La hace quien tiene el extintor.",
+      "meses": 1
+    },
+    {
+      "nombre": "Mantenimiento",
+      "icono": "wrench",
+      "cada": "Cada año",
+      "texto": "Como máximo, aunque el extintor no se haya usado.",
+      "meses": 12
+    },
+    {
+      "nombre": "Prueba hidrostática",
+      "icono": "droplets",
+      "cada": "Cada 5 años",
+      "texto": "Como máximo, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.",
+      "meses": 60
+    },
+    {
+      "nombre": "Recarga",
+      "icono": "extinguisher",
+      "cada": "Después de usarlo",
+      "texto": "Aunque sea un uso parcial. También cuando la inspección o el mantenimiento lo indiquen.",
+      "meses": 0
     }
   ],
   "vencimiento_titulo": "¿Cuándo me toca?",
