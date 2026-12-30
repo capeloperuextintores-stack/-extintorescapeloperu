@@ -10,7 +10,7 @@ interface Props {
 const { servicios } = Astro.props;
 ---
 
-<div class="fila-servicios rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:1.5rem] xl:[--columnas:3]">
+<div class:list={['fila-servicios', servicios.length === 3 && 'de-tres', 'rejilla-centrada mt-6 [--hueco:1.25rem] md:[--columnas:2] lg:mt-8 lg:[--hueco:1.5rem] xl:[--columnas:3]']}>
   {servicios.map((s, n) => <div id={s.id} class="servicio-caja ficha-caja grid" style={`--n:${n}`}><FichaServicio servicio={s} /></div>)}
 </div>
 
@@ -29,6 +29,25 @@ const { servicios } = Astro.props;
     }
     .fila-servicios > .servicio-caja {
       width: 86%;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
+  /* Tres tarjetas no llenan filas de dos: en tablet también se deslizan. */
+  @media (48rem <= width < 80rem) {
+    .de-tres {
+      position: relative;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      margin-inline: -1.5rem;
+      padding: 0.25rem 1.5rem 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.5rem;
+      scrollbar-width: none;
+    }
+    .de-tres > .servicio-caja {
+      width: 44%;
       flex-shrink: 0;
       scroll-snap-align: start;
     }

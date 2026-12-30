@@ -1,0 +1,718 @@
+---
+// Preguntas ordenadas por momento del servicio: las fotos eligen el momento, el buscador mira en todas y
+// «Siguiente» las recorre en orden. En computadora la respuesta sale al lado; en celular, debajo de su pregunta.
+// Sin JavaScript salen todas abiertas, una debajo de otra.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+import { faqPage, jsonLd } from '../../lib/seo';
+import { enlaceWhatsApp } from '../../lib/sitio';
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  momentos: CollectionEntry<'servicios'>['data']['preguntas'];
+  whatsapp: string;
+}
+const { titulo, texto, momentos, whatsapp } = Astro.props;
+const todas = momentos.flatMap((m, g) => m.preguntas.map((p, i) => ({ ...p, g, i, momento: m.titulo })));
+const ld = jsonLd(faqPage(todas.map((p) => ({ pregunta: p.pregunta, respuesta: [p.respuesta, ...p.puntos.map((x) => `${x.replace(/\.$/, '')}.`)].join(' ') }))));
+const foco = { izquierda: '15%', centro: '50%', derecha: '88%' };
+const saludo = 'Hola, tengo una duda sobre la recarga de mis extintores: ';
+---
+
+<section id="preguntas" aria-labelledby="preguntas-frecuentes" class="sobre-marca scroll-mt-16 bg-noche py-10 text-white lg:py-14">
+  <div data-preguntas data-saludo={saludo} data-numero={whatsapp} class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" style={`--filas:${todas.length}`}>
+    <TituloFuego oscuro id="preguntas-frecuentes" {titulo} subtitulo={texto} />
+
+    <div class="con-js">
+      <div class="mx-auto mt-5 max-w-2xl lg:mt-7">
+        <label for="preguntas-buscar" class="sr-only">Buscar en las preguntas</label>
+        <div class="buscador">
+          <Icono name="search" class="size-6 shrink-0 text-marca" />
+          <input id="preguntas-buscar" type="search" enterkeyhint="search" autocomplete="off" placeholder="Escriba su duda: aguja, precio…" />
+          <button type="button" data-limpiar hidden aria-label="Borrar la búsqueda"><Icono name="x" class="size-5" /></button>
+        </div>
+        <p data-cuantas role="status" class="mt-3 text-center font-semibold empty:hidden"></p>
+      </div>
+
+      <div class="fotos mt-5 lg:mt-7" role="group" aria-label="Momento del servicio" data-fotos>
+        {momentos.map((m, g) => (
+          <button type="button" data-momento={g} aria-pressed={g === 0 ? 'true' : 'false'} class="momento">
+            <Foto src={m.imagen} alt="" width="800" height="560" sizes="(width >= 64rem) 520px, 60vw" loading="lazy" class="size-full object-cover" />
+            <span class="rotulo">
+              <Icono name={m.icono} class="size-7 shrink-0" />
+              <span><strong>{m.titulo}</strong><span class="vistas"><span data-vistas>0</span> de {m.preguntas.length} leídas</span></span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <ul role="list" class="lista mt-4 lg:mt-6">
+      {todas.map((p, n) => (
+        <li data-pregunta data-grupo={p.g} data-activa={n === 0 ? '' : undefined} class:list={['caso', p.g > 0 && 'fuera']}>
+          <h3 class="contents">
+            <button type="button" id={`duda-boton-${n + 1}`} aria-expanded={n === 0 ? 'true' : 'false'} aria-controls={`duda-${n + 1}`} class="duda">
+              <span class="marca" aria-hidden="true"><Icono name="plus" class="de-abrir size-5" /><Icono name="check" class="de-leida size-5" /><Icono name="arrow-right" class="de-ver size-5" /></span>
+              <span data-texto>{p.pregunta}</span>
+            </button>
+          </h3>
+          <div id={`duda-${n + 1}`} role="region" aria-labelledby={`duda-boton-${n + 1}`} class="respuesta">
+            <div class:list={['dentro', p.imagen && 'con-foto']}>
+              {p.imagen && <div class="retrato" style={`--foco:${foco[p.encuadre ?? 'centro']}`}><Foto src={p.imagen} alt={p.alt ?? ''} width="900" height="900" sizes="(width >= 80rem) 560px, (width >= 64rem) 55vw, 100vw" loading="lazy" class="size-full object-cover" /></div>}
+              <p class="grande" aria-hidden="true">{p.pregunta}</p>
+              <p class="cuerpo">{p.respuesta}</p>
+              {p.puntos.length > 0 && (
+                <ul role="list" class="mt-4 grid gap-2.5">
+                  {p.puntos.map((x, i) => <li class="punto flex gap-3" style={`--i:${i}`}><Icono name="check" class="mt-0.5 size-5 shrink-0 text-accion" />{x}</li>)}
+                </ul>
+              )}
+              <div class="pie-respuesta">
+                {p.enlace && p.enlace_texto && <a href={p.enlace} class="enlace">{p.enlace_texto}<Icono name="arrow-right" class="size-5 shrink-0" /></a>}
+                {n < todas.length - 1 && (
+                  <button type="button" data-siguiente class:list={['con-js siguiente', todas[n + 1].g === p.g && 'contigua']}><span class="sr-only">Siguiente pregunta: </span><span>{todas[n + 1].pregunta}</span><Icono name="chevron-down" class="size-5 shrink-0" /></button>
+                )}
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-center text-lg lg:mt-8">
+      <span data-pie>¿Su duda no está aquí?</span>
+      <a data-preguntar href={enlaceWhatsApp(whatsapp, saludo)} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-[#062E14] hover:brightness-95"><Icono name="whatsapp" class="size-6" />Preguntar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
+    </p>
+  </div>
+  <script is:inline type="application/ld+json" set:html={ld} />
+</section>
+
+<style>
+  .buscador {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding-inline: 1.25rem 0.375rem;
+    border-radius: 2rem;
+    background: #fff;
+    color: var(--color-tinta);
+    &:focus-within {
+      outline: 3px solid var(--color-llama);
+      outline-offset: 3px;
+    }
+    & input {
+      flex: 1;
+      min-width: 0;
+      height: 3.5rem;
+      background: none;
+      font-size: 1.125rem;
+      outline: 0;
+      &::placeholder {
+        color: var(--color-tinta-suave);
+        opacity: 1;
+      }
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+    & button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      cursor: pointer;
+      &:hover {
+        background: var(--color-bruma);
+      }
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  /* Las fotos se abren y se cierran como un abanico: la elegida se queda con el espacio. */
+  .fotos {
+    display: flex;
+    gap: 0.5rem;
+    transition: opacity 0.3s;
+  }
+  .momento {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 15rem;
+    overflow: clip;
+    border-radius: 1rem;
+    background: var(--color-marca);
+    text-align: left;
+    cursor: pointer;
+    transition: flex-grow 0.7s var(--ease-salida);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(11 12 58 / 0.94), rgb(11 12 58 / 0.45) 45%, rgb(11 12 58 / 0.2));
+      transition: opacity 0.4s;
+    }
+    & :global(img) {
+      position: absolute;
+      inset: 0;
+      transition: scale 0.9s var(--ease-salida);
+    }
+    &:hover :global(img) {
+      scale: 1.07;
+    }
+    &[aria-pressed='true'] {
+      flex-grow: 2.6;
+      box-shadow: inset 0 0 0 4px var(--color-accion);
+      & .rotulo {
+        background: var(--color-accion);
+      }
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-llama);
+      outline-offset: 3px;
+    }
+  }
+  .rotulo {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4.5rem;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    transition: background-color 0.4s;
+    & strong {
+      display: block;
+      font-size: 1.625rem;
+      font-stretch: 65%;
+      font-weight: 850;
+      line-height: 1;
+    }
+  }
+  .vistas {
+    display: block;
+    margin-top: 0.25rem;
+    line-height: 1.2;
+  }
+  .buscando .momento {
+    flex-grow: 1;
+    box-shadow: none;
+    & .rotulo {
+      background: none;
+    }
+  }
+
+  .caso.fuera {
+    display: none;
+  }
+  .duda {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 3.75rem;
+    padding: 0.625rem 1rem 0.625rem 0.625rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+    &:hover {
+      background: rgb(255 255 255 / 0.1);
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-llama);
+      outline-offset: -3px;
+    }
+  }
+  .marca {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid rgb(255 255 255 / 0.55);
+    border-radius: 50%;
+    transition: background-color 0.25s, border-color 0.25s, rotate 0.4s var(--ease-salida);
+    & :global(svg) {
+      grid-area: 1 / 1;
+    }
+    & :global(:is(.de-leida, .de-ver)) {
+      display: none;
+    }
+  }
+  [data-leida]:not([data-activa]) .marca {
+    border-color: transparent;
+    background: var(--color-marca);
+    & :global(.de-leida) {
+      display: block;
+    }
+    & :global(.de-abrir) {
+      display: none;
+    }
+  }
+  [data-activa] .marca {
+    rotate: 45deg;
+    border-color: var(--color-accion);
+    background: var(--color-accion);
+    color: #fff;
+  }
+  .duda :global(mark) {
+    border-radius: 0.25rem;
+    background: var(--color-llama);
+    color: var(--color-noche);
+  }
+  .respuesta {
+    color: var(--color-tinta);
+  }
+  .retrato {
+    overflow: clip;
+    & :global(img) {
+      object-position: var(--foco) 35%;
+    }
+  }
+  /* Las fotos de las respuestas cerradas no se descargan. */
+  .caso:not([data-activa]) .retrato :global(img) {
+    display: none;
+  }
+  .grande {
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1.02;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  .cuerpo {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .pie-respuesta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .enlace,
+  .siguiente {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-marca);
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-marca);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (width < 64rem) {
+    .fotos {
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .momento {
+      flex: 0 0 auto;
+      width: 10.5rem;
+      height: 10.5rem;
+    }
+    .rotulo {
+      gap: 0.5rem;
+      min-height: 4rem;
+      padding: 0.625rem 0.75rem;
+    }
+    .caso {
+      border-bottom: 1px solid rgb(255 255 255 / 0.22);
+    }
+    /* La pregunta que sigue ya se ve justo debajo; el botón queda para pasar al otro momento. */
+    .grande,
+    .contigua {
+      display: none;
+    }
+    .respuesta {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 0.4s var(--ease-salida), visibility 0.4s;
+    }
+    .dentro {
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #fff;
+      & > .cuerpo {
+        margin-top: 1rem;
+      }
+      & > :not(.retrato) {
+        margin-inline: 1rem;
+      }
+      & > .retrato {
+        height: 10.5rem;
+      }
+      & > :last-child {
+        margin-bottom: 0.75rem;
+      }
+    }
+    [data-activa] .respuesta {
+      grid-template-rows: 1fr;
+      margin-bottom: 0.75rem;
+      visibility: visible;
+    }
+  }
+  @media (48rem <= width < 64rem) {
+    .fotos {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .momento {
+      flex: 1 1 0;
+      width: auto;
+    }
+    .momento[aria-pressed='true'] {
+      flex-grow: 1.35;
+    }
+    .rotulo {
+      flex-direction: column;
+      align-items: flex-start;
+      white-space: normal;
+    }
+  }
+  @media (width >= 64rem) {
+    /* Preguntas a la izquierda y todas las respuestas en el mismo lugar: la página no salta.
+       La última fila absorbe lo que sobra de alto. */
+    .lista {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: repeat(var(--filas), auto) 1fr;
+      column-gap: 1.5rem;
+    }
+    .caso:not(.fuera) {
+      display: contents;
+    }
+    .duda {
+      grid-column: 1;
+    }
+    [data-activa] .duda {
+      background: #fff;
+      color: var(--color-noche);
+    }
+    [data-activa] .marca {
+      rotate: none;
+      & :global(.de-abrir) {
+        display: none;
+      }
+      & :global(.de-ver) {
+        display: block;
+      }
+    }
+    .respuesta {
+      position: relative;
+      overflow: clip;
+      grid-row: 1 / -1;
+      grid-column: 2;
+      min-height: 24rem;
+      padding: 2.25rem 2.5rem;
+      border-radius: 1rem;
+      background: #fff;
+      visibility: hidden;
+    }
+    .dentro {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .retrato {
+      height: 11rem;
+      margin: -2.25rem -2.5rem 1.75rem;
+    }
+    .cuerpo {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+    }
+    .punto {
+      font-size: 1.125rem;
+    }
+    .pie-respuesta {
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+    .siguiente {
+      max-width: 24rem;
+      margin-left: auto;
+    }
+    [data-activa] .respuesta {
+      z-index: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (width >= 80rem) {
+    /* La foto ocupa todo el costado, con el corte inclinado de la marca. */
+    .con-foto {
+      padding-right: 38%;
+    }
+    .retrato {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 38%;
+      height: auto;
+      margin: 0;
+      clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .con-foto .pie-respuesta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .con-foto .siguiente {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-activa] .retrato :global(img) {
+      animation: pre-acercar 5s var(--ease-salida) both;
+    }
+    [data-movido] .caso:not(.fuera) .duda {
+      animation: pre-entrar 0.45s var(--ease-salida) calc(var(--o, 0) * 0.05s) backwards;
+    }
+    [data-movido] [data-activa] .cuerpo {
+      animation: pre-subir 0.5s var(--ease-salida) 0.08s backwards;
+    }
+    [data-movido] [data-activa] .grande {
+      animation: pre-subir 0.5s var(--ease-salida) backwards;
+    }
+    [data-movido] [data-activa] .punto {
+      animation: pre-subir 0.45s var(--ease-salida) calc(0.18s + var(--i) * 0.08s) backwards;
+    }
+    @media (width >= 64rem) {
+      [data-movido] [data-activa] .respuesta {
+        animation: pre-abrir 0.6s var(--ease-salida);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .momento,
+    .momento :global(img),
+    .marca,
+    .respuesta {
+      transition: none;
+    }
+  }
+  @media (scripting: none) {
+    .con-js,
+    .marca {
+      display: none;
+    }
+    .lista,
+    .caso.fuera,
+    .caso:not(.fuera) {
+      display: block;
+    }
+    .caso:not([data-activa]) .retrato :global(img) {
+      display: block;
+    }
+    .duda {
+      padding-left: 0;
+      background: none !important;
+      color: #fff !important;
+    }
+    .grande {
+      display: none;
+    }
+    .respuesta {
+      display: block;
+      min-height: 0;
+      margin-bottom: 1rem;
+      visibility: visible;
+    }
+  }
+  @media print {
+    .caso.fuera {
+      display: block;
+    }
+  }
+  @keyframes pre-entrar {
+    from {
+      opacity: 0;
+      translate: -1.5rem 0;
+    }
+  }
+  @keyframes pre-acercar {
+    from {
+      scale: 1.12;
+    }
+  }
+  @keyframes pre-subir {
+    from {
+      opacity: 0;
+      translate: 0 0.875rem;
+    }
+  }
+  @keyframes pre-abrir {
+    from {
+      clip-path: inset(0 100% 0 0 round 1rem);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 1rem);
+    }
+  }
+</style>
+
+<script>
+  import { preparar, type Ficha } from '../../lib/busqueda.ts';
+
+  const raiz = document.querySelector<HTMLElement>('[data-preguntas]');
+  if (raiz) {
+    const casos = [...raiz.querySelectorAll<HTMLElement>('[data-pregunta]')];
+    const fotos = [...raiz.querySelectorAll<HTMLButtonElement>('[data-momento]')];
+    const campo = raiz.querySelector<HTMLInputElement>('#preguntas-buscar')!;
+    const limpiar = raiz.querySelector<HTMLButtonElement>('[data-limpiar]')!;
+    const cuantas = raiz.querySelector<HTMLElement>('[data-cuantas]')!;
+    const pie = raiz.querySelector<HTMLElement>('[data-pie]')!;
+    const wa = raiz.querySelector<HTMLAnchorElement>('[data-preguntar]')!;
+    const ancha = matchMedia('(width >= 64rem)');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const boton = (c: HTMLElement) => c.querySelector<HTMLButtonElement>('.duda')!;
+    const textos = casos.map((c) => c.querySelector<HTMLElement>('[data-texto]')!);
+    const originales = textos.map((t) => t.textContent!);
+    let grupo = 0;
+
+    const leer = (c: HTMLElement) => {
+      c.setAttribute('data-leida', '');
+      const g = c.dataset.grupo!;
+      fotos[+g].querySelector('[data-vistas]')!.textContent = String(casos.filter((x) => x.dataset.grupo === g && x.hasAttribute('data-leida')).length);
+    };
+    const abrir = (cual?: HTMLElement) => {
+      for (const c of casos) {
+        const si = c === cual;
+        c.toggleAttribute('data-activa', si);
+        boton(c).setAttribute('aria-expanded', String(si));
+      }
+      if (cual) leer(cual);
+    };
+    const mostrar = (visibles: HTMLElement[]) => {
+      let o = 0;
+      for (const c of casos) {
+        const si = visibles.includes(c);
+        c.classList.toggle('fuera', !si);
+        if (si) c.style.setProperty('--o', String(o++));
+      }
+    };
+    const elegir = (g: number) => {
+      grupo = g;
+      raiz.setAttribute('data-movido', '');
+      fotos.forEach((f, i) => f.setAttribute('aria-pressed', String(i === g)));
+      const tira = fotos[g].parentElement!;
+      if (tira.scrollWidth > tira.clientWidth) tira.scrollTo({ left: fotos[g].offsetLeft - 16, behavior: quieto.matches ? 'auto' : 'smooth' });
+      mostrar(casos.filter((c) => +c.dataset.grupo! === g));
+    };
+
+    // Las palabras encontradas se resaltan en la pregunta.
+    const resaltar = (marcar?: (t: string) => boolean) =>
+      textos.forEach((t, i) => {
+        t.replaceChildren(
+          ...originales[i].split(/([\p{L}\p{N}]+)/u).map((trozo) => {
+            if (!marcar || !/[\p{L}\p{N}]/u.test(trozo) || !marcar(trozo)) return trozo;
+            const m = document.createElement('mark');
+            m.textContent = trozo;
+            return m;
+          }),
+        );
+      });
+    let buscador: ReturnType<typeof preparar> | undefined;
+    const buscar = () => {
+      const q = campo.value.trim();
+      limpiar.hidden = !campo.value;
+      raiz.classList.toggle('buscando', !!q);
+      wa.href = `https://wa.me/${raiz.dataset.numero}?text=${encodeURIComponent(raiz.dataset.saludo + q)}`;
+      pie.textContent = '¿Su duda no está aquí?';
+      if (!q) {
+        cuantas.textContent = '';
+        resaltar();
+        elegir(grupo);
+        abrir(casos.find((c) => +c.dataset.grupo! === grupo));
+        return;
+      }
+      buscador ??= preparar(Object.fromEntries(casos.map((c, i) => [`p${i}`, [originales[i], fotos[+c.dataset.grupo!].querySelector('strong')!.textContent!, [...c.querySelectorAll('.cuerpo, .punto, .enlace')].map((x) => x.textContent).join(' ')] as Ficha])));
+      const { ids, marcar } = buscador(q);
+      const halladas = ids.map((id) => casos[+id.slice(1)]);
+      fotos.forEach((f) => f.setAttribute('aria-pressed', 'false'));
+      resaltar(marcar);
+      mostrar(halladas);
+      // La primera abierta es la que mejor responde.
+      abrir(halladas[0]);
+      cuantas.textContent = halladas.length ? `${halladas.length} ${halladas.length === 1 ? 'pregunta' : 'preguntas'} sobre «${q}»` : `No hay preguntas sobre «${q}»`;
+      if (!halladas.length) pie.textContent = 'Envíenosla y le respondemos';
+    };
+    let espera = 0;
+    campo.addEventListener('input', () => {
+      clearTimeout(espera);
+      espera = window.setTimeout(buscar, 180);
+    });
+    const vaciar = () => {
+      clearTimeout(espera);
+      campo.value = '';
+      buscar();
+    };
+    limpiar.addEventListener('click', () => {
+      vaciar();
+      campo.focus();
+    });
+
+    raiz.addEventListener('click', (e) => {
+      const en = e.target as Element;
+      const foto = en.closest<HTMLElement>('[data-momento]');
+      if (foto) {
+        if (campo.value) {
+          grupo = +foto.dataset.momento!;
+          return vaciar();
+        }
+        elegir(+foto.dataset.momento!);
+        return abrir(casos.find((c) => +c.dataset.grupo! === grupo));
+      }
+      const caso = en.closest<HTMLElement>('[data-pregunta]');
+      if (!caso) return;
+      if (en.closest('[data-siguiente]')) {
+        const otro = casos[casos.indexOf(caso) + 1];
+        if (campo.value) {
+          grupo = +otro.dataset.grupo!;
+          vaciar();
+        } else if (+otro.dataset.grupo! !== grupo) elegir(+otro.dataset.grupo!);
+        raiz.setAttribute('data-movido', '');
+        abrir(otro);
+        const b = boton(otro);
+        b.focus({ preventScroll: true });
+        // En celular la respuesta anterior se cierra: la nueva pregunta queda arriba.
+        if (!ancha.matches) setTimeout(() => b.scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' }), 420);
+        return;
+      }
+      if (en.closest('.duda')) {
+        raiz.setAttribute('data-movido', '');
+        // En computadora siempre queda una respuesta a la vista.
+        abrir(caso.hasAttribute('data-activa') && !ancha.matches ? undefined : caso);
+      }
+    });
+  }
+</script>

@@ -1,20 +1,30 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry, getEntries } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import type { ComponentProps } from 'astro/types';
 import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import AgregarCotizacion from '../../components/AgregarCotizacion.astro';
+import AvisoVencimiento from '../../components/AvisoVencimiento.astro';
 import FilaServicios from '../../components/FilaServicios.astro';
 import FotosServicio from '../../components/FotosServicio.astro';
 import PasosFoto from '../../components/PasosFoto.astro';
 import SelectorVideos from '../../components/SelectorVideos.astro';
+import TarjetaGuia from '../../components/TarjetaGuia.astro';
 import VisorFotos from '../../components/VisorFotos.astro';
 import BarraPedido from '../../components/cotizacion/BarraPedido.astro';
 import PortadaPedido from '../../components/cotizacion/PortadaPedido.astro';
+import Casos from '../../components/inicio/Casos.astro';
 import TituloFuego from '../../components/inicio/TituloFuego.astro';
+import Cotizador from '../../components/servicio/Cotizador.astro';
+import Preguntas from '../../components/servicio/Preguntas.astro';
+import Recibe from '../../components/servicio/Recibe.astro';
+import Recorrido from '../../components/servicio/Recorrido.astro';
+import Ventajas from '../../components/servicio/Ventajas.astro';
+import { publicado } from '../../lib/blog';
 import { partesServicio, partirNombre, puntosIncluye, relacionados, rotuloIncluye } from '../../lib/catalogo';
 import { aHtml } from '../../lib/markdown';
+import { localBusiness } from '../../lib/seo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -42,18 +52,25 @@ const puntos = puntosIncluye(d.descripcion, Infinity).map((p) => {
 });
 const rotulo = rotuloIncluye(d.descripcion);
 // La foto de la portada ya se vio: va al final. Si es la única, no se repite.
-const fotos = d.fotos.length > 1 ? [...d.fotos.filter((f) => f.imagen !== d.imagen), ...d.fotos.filter((f) => f.imagen === d.imagen)] : [];
+const fotos = d.recorrido.length ? [] : d.fotos.length > 1 ? [...d.fotos.filter((f) => f.imagen !== d.imagen), ...d.fotos.filter((f) => f.imagen === d.imagen)] : [];
 const datos = await Promise.all([...(d.norma ? [{ titulo: 'Norma', texto: d.norma }] : []), ...partes.datos].map(async (x) => ({ titulo: x.titulo, html: await aHtml(x.texto) })));
 // Pasa por aHtml: sale con sus medidas y copias livianas.
 const foto = partes.foto && (await aHtml(`![${partes.foto.alt}](${partes.foto.imagen})`));
+const nombreFoto = partes.foto && decodeURI(partes.foto.imagen).split('/').pop()!.replace(/\.\w+$/, '');
+const cotizador = d.cotizador_tipos.length > 0;
+const casos = d.casos_titulo ? (await getEntry('inicio', 'inicio'))!.data.casos : [];
+const guias = (await getEntries(d.guias)).filter((g) => publicado(g.data));
 const sueltos = partes.sueltos.length ? await aHtml(partes.sueltos.join('\n\n')) : '';
 const pasos: ComponentProps<typeof PortadaPedido>['pasos'] = [
-  { href: '#incluye', icono: 'clipboard-check', nombre: rotulo.split(' ')[0] },
-  d.videos.length ? { href: '#video', icono: 'play', nombre: 'Video' } : datos.length ? { href: '#datos', icono: 'file-text', nombre: 'Detalles' } : { href: '#otros', icono: 'wrench', nombre: 'Otros' },
-  { href: '#cotizar', icono: 'whatsapp', nombre: 'Cotizar' },
+  { href: '#incluye', icono: 'clipboard-check', nombre: d.recorrido.length ? 'Servicio' : rotulo.split(' ')[0] },
+  d.preguntas.length ? { href: '#preguntas', icono: 'message-circle', nombre: 'Preguntas' } : d.videos.length ? { href: '#video', icono: 'play', nombre: 'Video' } : datos.length ? { href: '#datos', icono: 'file-text', nombre: 'Detalles' } : { href: '#otros', icono: 'wrench', nombre: 'Otros' },
+  cotizador ? { href: '#cotizar', icono: 'cart', nombre: 'Cotizar' } : { href: '#cotizar', icono: 'whatsapp', nombre: 'WhatsApp' },
 ];
+// La franja sigue el orden de la página.
+if (cotizador) pasos.splice(1, 2, pasos[2], pasos[1]);
 const ancho = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const boton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors duration-200';
+const { '@context': _, ...negocio } = localBusiness(sitio, Astro.site!.href);
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -62,11 +79,12 @@ const jsonld = {
   serviceType: d.grupo,
   url: new URL(`/servicios/${servicio.id}/`, Astro.site).href,
   ...(d.imagen && { image: new URL(d.imagen, Astro.site).href }),
-  provider: { '@type': 'LocalBusiness', name: sitio.nombre_comercial },
+  areaServed: { '@type': 'City', name: 'Lima' },
+  provider: negocio,
 };
 ---
 
-<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+<Base titulo={`${d.seo_titulo ?? d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
   <PortadaPedido
     titulo={inicio}
     {acento}
@@ -78,13 +96,34 @@ const jsonld = {
     {pasos}
     alta
   >
-    <div class="cotizar"><AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" /></div>
+    {cotizador ? (
+      <a href="#cotizar" class={`${boton} bg-accion text-white hover:bg-accion-hover`}><Icono name="cart" class="size-5" />Cotizar</a>
+    ) : (
+      <div class="cotizar"><AgregarCotizacion tipo="servicio" slug={servicio.id} titulo={d.titulo} opciones={d.opciones ?? []} variante="boton" /></div>
+    )}
     <a href={escribir()} target="_blank" rel="noopener" class={`${boton} self-start border border-white/60 text-white hover:bg-white hover:text-noche`}>
       <Icono name="whatsapp" class="size-5" />
       Escribir<span class="sr-only"> por WhatsApp (abre otra pestaña)</span>
     </a>
   </PortadaPedido>
 
+  {d.ventajas.length > 0 && <Ventajas ventajas={d.ventajas} />}
+
+  {d.recorrido.length > 0 ? (
+  <section id="incluye" aria-labelledby="incluye-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
+    <div class={ancho}>
+      <TituloFuego id="incluye-titulo" titulo={d.recorrido_titulo ?? 'Así trabajamos'} />
+      {d.recorrido_texto && <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-balance text-tinta-suave">{d.recorrido_texto}</p>}
+      <div class="mt-6 lg:mt-8"><Recorrido etapas={d.recorrido} titulo={d.recorrido_titulo ?? 'Así trabajamos'} /></div>
+      {d.videos.length > 0 && (
+        <section id="video" aria-labelledby="video-titulo" class="scroll-mt-16 pt-12 lg:pt-16">
+          <TituloFuego id="video-titulo" titulo="Véalo en video" />
+          <SelectorVideos videos={d.videos} lista diferido />
+        </section>
+      )}
+    </div>
+  </section>
+  ) : (
   <section id="incluye" aria-labelledby="incluye-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
     <div class={ancho}>
       <TituloFuego id="incluye-titulo" titulo={puntos.length ? (rotulo === 'Incluye' ? 'Qué incluye' : rotulo) : 'El servicio'} />
@@ -105,8 +144,15 @@ const jsonld = {
       </div>
     </div>
   </section>
+  )}
 
-  {d.videos.length > 0 && (
+  {casos.length > 0 && <Casos titulo={d.casos_titulo!} subtitulo={d.casos_texto} {casos} numero={sitio.whatsapp} />}
+
+  {cotizador && <Cotizador {servicio} whatsapp={sitio.whatsapp} />}
+
+  {d.recibe.length > 0 && <Recibe titulo={d.recibe_titulo ?? 'Lo que recibe'} imagen={d.recibe_imagen} alt={d.recibe_alt} cosas={d.recibe} />}
+
+  {d.videos.length > 0 && d.recorrido.length === 0 && (
     <section id="video" aria-labelledby="video-titulo" class="scroll-mt-16 py-10 lg:py-14">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <TituloFuego id="video-titulo" titulo={d.videos.length > 1 ? 'Véalo en videos' : 'Véalo en video'} />
@@ -127,8 +173,8 @@ const jsonld = {
   {datos.length > 0 && (
     <section id="datos" aria-labelledby="datos-titulo" class="scroll-mt-16 py-10 lg:py-14">
       <div class={ancho}>
-        <TituloFuego id="datos-titulo" titulo="Lo que debe saber" />
-        {foto && <div class="foto-datos mt-6 lg:mt-9" set:html={foto} />}
+        <TituloFuego id="datos-titulo" titulo="Detalles del servicio" />
+        {foto && <div data-album class="foto-datos mt-6 lg:mt-9"><a href={partes.foto!.imagen} data-foto={nombreFoto} data-pie={partes.foto!.alt}><Fragment set:html={foto} /><span class="sr-only"> (ampliar)</span></a></div>}
         <dl class="mx-auto mt-4 max-w-4xl divide-y divide-linea lg:mt-6">
           {datos.map((x) => (
             <div class="grid gap-x-10 gap-y-2 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
@@ -142,6 +188,22 @@ const jsonld = {
     </section>
   )}
 
+  {d.preguntas.length > 0 && <Preguntas titulo={d.preguntas_titulo ?? 'Preguntas frecuentes'} texto={d.preguntas_texto} momentos={d.preguntas} whatsapp={sitio.whatsapp} />}
+
+  {guias.length > 0 && (
+    <section aria-labelledby="guias-titulo" class="bg-superficie py-10 lg:py-14">
+      <div class={ancho}>
+        <TituloFuego id="guias-titulo" titulo="Guías para decidir" />
+        <ul role="list" class="guias mt-6 grid gap-4 md:grid-cols-3 lg:mt-8 lg:gap-6">
+          {guias.map((g) => <li><TarjetaGuia post={g} titulo="h3" /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {d.vencimiento_titulo && <AvisoVencimiento titulo={d.vencimiento_titulo} texto={d.vencimiento_texto} />}
+
+  {!cotizador && (
   <section id="cotizar" aria-labelledby="cotizar-titulo" class="sobre-marca scroll-mt-16 bg-marca px-4 py-10 text-center text-white lg:py-12">
     <TituloFuego oscuro id="cotizar-titulo" titulo="Pida su cotización" />
     {!datos.length && sueltos && <div class="prosa claro mx-auto mt-3 text-lg text-pretty text-white/90" set:html={sueltos} />}
@@ -170,6 +232,7 @@ const jsonld = {
       </>
     )}
   </section>
+  )}
 
   {otros.length > 0 && (
     <section id="otros" aria-labelledby="otros-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
@@ -181,7 +244,7 @@ const jsonld = {
   )}
 
   <BarraPedido href="/cotizacion/#cot-lista" texto="Revisar y enviar" />
-  {fotos.length > 0 && <VisorFotos />}
+  {(fotos.length > 0 || d.recorrido.length > 0 || foto) && <VisorFotos />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />
 </Base>
 
@@ -221,11 +284,39 @@ const jsonld = {
     max-width: 44rem;
     margin-inline: auto;
   }
+  .foto-datos a {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+    cursor: zoom-in;
+  }
   .foto-datos :global(img) {
     width: auto;
     max-height: 26rem;
     margin-inline: auto;
     border-radius: 1rem;
+  }
+  /* En celular una foto muy ancha se ve grande y se desliza; al tocarla se amplía. */
+  @media (width < 48rem) {
+    .foto-datos {
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .foto-datos :global(img) {
+      max-width: none;
+      height: 13rem;
+    }
+    .foto-datos a {
+      margin-inline: 0;
+    }
+  }
+  /* En tablet las tres guías van en columnas angostas: basta el título. */
+  @media (40rem <= width < 64rem) {
+    .guias :global(.resumen) {
+      display: none;
+    }
   }
   .claro :global(a) {
     color: #fff;

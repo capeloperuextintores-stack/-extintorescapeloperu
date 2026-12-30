@@ -142,6 +142,14 @@ const videoPropio = z
     portada_movil: opc(z.string()),
     texto: z.string(),
     pasos: z.array(z.object({ segundo: z.number().min(0), titulo: z.string() })).default([]),
+    // El video se detiene en ese segundo y pregunta. `correcta` cuenta desde 1.
+    preguntas: z
+      .array(
+        z
+          .object({ segundo: z.number().min(0), pregunta: z.string().max(70), opciones: z.array(z.string().max(40)).min(2).max(3), correcta: z.number().int().min(1), explicacion: z.string().max(110) })
+          .refine((p) => p.correcta <= p.opciones.length, { path: ['correcta'], message: 'correcta debe ser el número de una de las opciones' }),
+      )
+      .default([]),
     transcripcion: opc(z.string()),
     // De publicación: Google la pide para mostrar el video.
     fecha: opc(z.coerce.date()),
@@ -175,6 +183,32 @@ const servicios = defineCollection({
       pasos_titulo: opc(z.string()),
       pasos: z.array(z.object({ titulo: z.string(), texto: z.string(), imagen: z.string(), alt: z.string() })).default([]),
       icono: opc(icono),
+      // Lo que sigue es opcional: cada sección de la ficha sale solo si tiene datos.
+      seo_titulo: opc(z.string()),
+      ventajas: z.array(z.object({ icono, titulo: z.string().max(18), texto: z.string().max(40) })).max(4).default([]),
+      recorrido_titulo: opc(z.string()),
+      recorrido_texto: opc(z.string()),
+      recorrido: z.array(z.object({ icono, corto: z.string().max(14), titulo: z.string(), texto: z.string(), puntos: z.array(z.string()).default([]), imagen: z.string(), alt: z.string(), fotos: z.array(z.object({ imagen: z.string(), alt: z.string(), pie: z.string().max(24) })).max(3).default([]) })).max(8).default([]),
+      casos_titulo: opc(z.string()),
+      casos_texto: opc(z.string()),
+      cotizador_titulo: opc(z.string()),
+      cotizador_texto: opc(z.string()),
+      cotizador_tipos: z.array(z.object({ nombre: z.string().max(30), capacidades: z.array(z.string().max(20)).default([]), sin_aguja: z.boolean().optional(), imagen: z.string(), alt: z.string() })).default([]),
+      cotizador_estados: z.array(z.string().max(40)).default([]),
+      recibe_titulo: opc(z.string()),
+      recibe_imagen: opc(z.string()),
+      recibe_alt: opc(z.string()),
+      recibe: z.array(z.object({ icono, titulo: z.string(), texto: z.string() })).default([]),
+      vencimiento_titulo: opc(z.string()),
+      vencimiento_texto: opc(z.string()),
+      preguntas_titulo: opc(z.string()),
+      preguntas_texto: opc(z.string()),
+      // Por momentos del servicio, en el orden en que le surgen al cliente.
+      preguntas: z.array(z.object({
+        titulo: z.string().max(14), icono, imagen: z.string(),
+        preguntas: z.array(z.object({ pregunta: z.string(), respuesta: z.string(), puntos: z.array(z.string()).default([]), enlace_texto: opc(z.string()), enlace: opc(z.string()), imagen: opc(z.string()), alt: opc(z.string()), encuadre: opc(z.enum(['izquierda', 'centro', 'derecha'])) })).min(1),
+      })).max(5).default([]),
+      guias: z.array(reference('blog')).max(3).default([]),
       en_menu: z.boolean().optional(),
       orden: opc(z.number()),
     })

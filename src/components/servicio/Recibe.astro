@@ -1,0 +1,64 @@
+---
+// Lo que el cliente recibe al terminar: foto grande y los documentos, que se marcan uno a uno al bajar.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+
+type Datos = CollectionEntry<'servicios'>['data'];
+interface Props {
+  titulo: string;
+  imagen?: Datos['recibe_imagen'];
+  alt?: Datos['recibe_alt'];
+  cosas: Datos['recibe'];
+}
+const { titulo, imagen, alt = '', cosas } = Astro.props;
+---
+
+<section id="recibe" aria-labelledby="recibe-titulo" class="scroll-mt-16 bg-superficie py-10 lg:py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <TituloFuego id="recibe-titulo" {titulo} />
+    <div class:list={['mt-6 grid items-center gap-6 lg:mt-9 lg:gap-12', imagen && 'lg:grid-cols-[1.3fr_1fr]']}>
+      {imagen && <Foto src={imagen} alt={alt} width="1200" height="840" sizes="(width >= 80rem) 700px, (width >= 64rem) 55vw, 100vw" loading="lazy" class="aspect-3/2 w-full rounded-2xl object-cover" />}
+      <ul role="list" class="divide-y divide-linea">
+        {cosas.map((c) => (
+          <li class="flex gap-4 py-4">
+            <Icono name={c.icono} class="icono size-9 shrink-0 text-accion" />
+            <div>
+              <h3>{c.titulo}</h3>
+              <p class="mt-1 text-tinta-suave">{c.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  h3 {
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-noche);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Como un sello que cae sobre el papel. En variable: el compactador uniría animation y animation-timeline. */
+      li :global(.icono) {
+        --rcb-ver: view();
+        animation: rcb-sellar linear both;
+        animation-timeline: var(--rcb-ver);
+        animation-range: entry 30% cover 25%;
+      }
+    }
+  }
+  @keyframes rcb-sellar {
+    from {
+      scale: 2;
+      rotate: -20deg;
+      opacity: 0.2;
+    }
+  }
+</style>

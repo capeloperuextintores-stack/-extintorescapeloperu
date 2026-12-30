@@ -18,8 +18,7 @@ const paso = Math.min(35, Math.round(560 / titulo.length));
 
 <div data-titulo-fuego class:list={['fuego-cabecera', oscuro && 'fuego-oscuro']} style={`--paso:${paso}ms`}>
   <div class="flex flex-col items-center text-center">
-    <h2 id={id} class="fuego-titulo">
-      <span class="sr-only">{titulo}</span>
+    <h2 id={id} aria-label={titulo} class="fuego-titulo">
       <span aria-hidden="true">
         {palabras.map((p, i) => {
           const viva = i === palabras.length - 1;

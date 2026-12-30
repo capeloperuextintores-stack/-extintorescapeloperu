@@ -46,3 +46,10 @@ test('nuevoNumero: día, mes y tres signos', () => {
   assert.equal(nuevoNumero(new Date(2026, 11, 5), () => 0), 'CP-0512-222');
   assert.match(nuevoNumero(), /^CP-\d{4}-[2-9A-HJKMNP-Z]{3}$/);
 });
+
+test('leerEnlace: acepta la opción que armó el cotizador del servicio y descarta otras palabras', () => {
+  const indice = { 'servicio:recarga': { titulo: 'Recarga', href: '/', opciones: [], detalles: ['CO2', '5 kg', 'Se usaron'] } };
+  const leer = (opcion: string) => leerEnlace(new URL(enlaceLista('https://x.pe/', [{ id: '', tipo: 'servicio', slug: 'recarga', titulo: '', opcion, cantidad: 3 }], 'final')).hash, indice)?.items[0].opcion;
+  assert.equal(leer('CO2 · 5 kg · Se usaron'), 'CO2 · 5 kg · Se usaron');
+  assert.equal(leer('CO2 · gratis'), '');
+});

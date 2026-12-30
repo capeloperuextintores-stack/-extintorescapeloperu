@@ -1,0 +1,47 @@
+---
+// Franja bajo la portada: lo que más pesa al decidir, en una fila (dos por dos en celular).
+import type { CollectionEntry } from 'astro:content';
+import Icono from '../Icono.astro';
+
+interface Props {
+  ventajas: CollectionEntry<'servicios'>['data']['ventajas'];
+}
+const { ventajas } = Astro.props;
+---
+
+<section aria-label="Condiciones del servicio" class="border-b border-linea bg-superficie">
+  <ul role="list" class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:px-8 lg:py-8">
+    {ventajas.map((v, i) => (
+      <li class="ventaja flex gap-3 lg:justify-center" style={`--n:${i}`}>
+        <Icono name={v.icono} class="size-8 shrink-0 text-accion lg:size-10" />
+        <p><strong>{v.titulo}</strong><span class="mt-1 block leading-snug text-tinta-suave">{v.texto}</span></p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  strong {
+    display: block;
+    font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 0.95;
+    color: var(--color-noche);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ventaja :global(svg) {
+      animation: ven-salto 0.8s var(--ease-salida) calc(0.5s + var(--n) * 0.18s) backwards;
+    }
+  }
+  @keyframes ven-salto {
+    0% {
+      scale: 0.4;
+      rotate: -30deg;
+    }
+    55% {
+      scale: 1.25;
+      rotate: 8deg;
+    }
+  }
+</style>

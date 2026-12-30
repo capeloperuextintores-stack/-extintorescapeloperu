@@ -142,8 +142,9 @@ export function relacionados<T extends Entrada & { data: { grupo?: string; categ
   return otros.sort((a, b) => peso(a) - peso(b)).slice(0, n);
 }
 
-/** `para`: el único público que lo compra; sin él, los dos. `foto`: tiene miniatura en /mini/. */
-export interface EntradaCotizacion { titulo: string; href: string; opciones: string[]; para?: Publico; foto?: true }
+/** `para`: el único público que lo compra; sin él, los dos. `foto`: tiene miniatura en /mini/.
+ * `detalles`: palabras con que el cotizador del servicio arma la opción («CO2 · 5 kg · Se usaron»). */
+export interface EntradaCotizacion { titulo: string; href: string; opciones: string[]; para?: Publico; foto?: true; detalles?: string[] }
 
 /** Cruza capacidades y presentaciones ("4 kg · Vacío"); si falta una lista, queda la otra. */
 export function opcionesProducto(capacidades: string[] = [], presentaciones: string[] = []): string[] {
@@ -161,7 +162,7 @@ export function opcionesVendidas(d: { capacidades?: string[]; presentaciones?: s
 /** Índice para /cotizacion/: claves `producto:<id>` y `servicio:<id>`. */
 export function indiceCotizacion(
   productos: (Producto & { data: { capacidades?: string[]; presentaciones?: string[]; imagen?: string } })[],
-  servicios: (Servicio & { data: { opciones?: string[]; imagen?: string } })[],
+  servicios: (Servicio & { data: { opciones?: string[]; imagen?: string; cotizador_tipos?: { nombre: string; capacidades: string[] }[]; cotizador_estados?: string[] } })[],
 ): Record<string, EntradaCotizacion> {
   const indice: Record<string, EntradaCotizacion> = {};
   const foto = (d: { imagen?: string }) => (d.imagen ? { foto: true as const } : {});
@@ -176,7 +177,9 @@ export function indiceCotizacion(
     };
   }
   for (const s of servicios) {
-    indice[`servicio:${s.id}`] = { titulo: s.data.titulo, href: `/servicios/${s.id}/`, opciones: s.data.opciones ?? [], ...foto(s.data) };
+    const tipos = s.data.cotizador_tipos ?? [];
+    const detalles = [...new Set([...tipos.flatMap((t) => [t.nombre, ...t.capacidades]), ...(s.data.cotizador_estados ?? [])])];
+    indice[`servicio:${s.id}`] = { titulo: s.data.titulo, href: `/servicios/${s.id}/`, opciones: s.data.opciones ?? [], ...(tipos.length && { detalles }), ...foto(s.data) };
   }
   return indice;
 }

@@ -71,7 +71,8 @@ export function leerEnlace(hash: string, indice: Indice): { items: Item[]; publi
     if (!Object.hasOwn(indice, clave)) continue;
     const entrada = indice[clave];
     const pedida = resto.join(':');
-    const opcion = entrada.opciones.includes(pedida) ? pedida : '';
+    const armada = !!entrada.detalles && pedida.split(' · ').every((x) => entrada.detalles!.includes(x));
+    const opcion = armada || entrada.opciones.includes(pedida) ? pedida : '';
     if (items.some((i) => i.id === crearId(tipo as Tipo, slug, opcion))) continue;
     items = agregar(items, { tipo: tipo as Tipo, slug, titulo: entrada.titulo, opcion, cantidad: limitar(cantidad) });
   }

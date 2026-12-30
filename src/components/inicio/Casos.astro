@@ -270,10 +270,10 @@ const arco = (de: number, a: number, r: number) => `M${punto(de, r)}A${r} ${r} 0
       transition: transform 0.45s var(--ease-salida);
     }
     [data-movido] .panel[data-activo] {
-      animation: llegar 0.45s var(--ease-salida);
+      animation: casos-llegar 0.45s var(--ease-salida);
     }
   }
-  @keyframes llegar {
+  @keyframes casos-llegar {
     from {
       opacity: 0;
       translate: 0 0.75rem;

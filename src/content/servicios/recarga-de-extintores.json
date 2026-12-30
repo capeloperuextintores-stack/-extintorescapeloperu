@@ -23,10 +23,702 @@
   "titulo": "Mantenimiento y recarga de extintores",
   "titulo_corto": "Mantenimiento y recarga",
   "grupo": "Mantenimiento",
-  "resumen": "Mantenimiento anual y recarga de extintores: inspección, limpieza, llenado, pruebas, etiquetado y revisión final.",
-  "dato": "Después de cada uso. De 30 min a 1 h por extintor.",
-  "descripcion": "Mantenimiento y recarga de extintores portátiles, paso a paso.\n\n**Qué incluye**\n\n- Inspección inicial: manómetro en zona verde, daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Nueva etiqueta de servicio y registro.\n- Inspección visual final.\n\n![Cuatro momentos del servicio: pesaje de un extintor, extintores en el taller, registro y revisión antes de la recarga](/images/uploads/recarga-servicio-integral.jpg)\n\n**Frecuencia, según la NTP 350.043-1**\n\n- Recarga: después de cualquier uso, aunque sea parcial, o cuando la inspección o el mantenimiento lo indiquen.\n- Mantenimiento: como máximo cada año, aunque el extintor no se haya usado.\n- Prueba hidrostática: como máximo cada 5 años, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.\n- Inspección: cada 30 días, a cargo de quien tiene el extintor.\n\n**Duración:** de 30 min a 1 h por extintor.",
+  "resumen": "Mantenimiento anual y recarga de extintores en Lima. Recogemos los suyos y le dejamos otros en préstamo.",
+  "dato": "Lo devolvemos en 1 o 2 días hábiles, con certificado.",
+  "descripcion": "Mantenimiento y recarga de extintores portátiles, paso a paso.\n\n**Qué incluye**\n\n- Inspección inicial: presión (el CO2, por peso), daños y etiqueta de servicio.\n- Vaciado y despresurización.\n- Desmontaje de manguera, boquilla y válvula.\n- Limpieza y revisión de sellos y juntas.\n- Llenado con el agente correcto y presurización (nitrógeno para PQS).\n- Prueba de presión.\n- Precinto, etiqueta y tarjeta nuevos.\n- Inspección visual final.\n\n![Cuatro momentos del servicio: pesaje de un extintor, extintores en el taller, registro y revisión antes de la recarga](/images/uploads/recarga-servicio-integral.jpg)\n\n**Frecuencia, según la NTP 350.043-1**\n\n- Recarga: después de cualquier uso, aunque sea parcial, o cuando la inspección o el mantenimiento lo indiquen.\n- Mantenimiento: como máximo cada año, aunque el extintor no se haya usado.\n- Prueba hidrostática: como máximo cada 5 años, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.\n- Inspección: cada 30 días, a cargo de quien tiene el extintor.\n\n**Plazo:** de 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.",
   "en_menu": true,
   "orden": 1,
-  "icono": "gauge"
+  "icono": "gauge",
+  "seo_titulo": "Recarga y mantenimiento de extintores en Lima",
+  "ventajas": [
+    {
+      "icono": "truck",
+      "titulo": "Recojo",
+      "texto": "En su local"
+    },
+    {
+      "icono": "extinguisher",
+      "titulo": "Préstamo",
+      "texto": "No se queda sin extintores"
+    },
+    {
+      "icono": "clock",
+      "titulo": "1 o 2 días",
+      "texto": "Hábiles, y se los devolvemos"
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "1 año",
+      "texto": "De garantía por el servicio"
+    }
+  ],
+  "videos": [
+    {
+      "titulo": "Proceso de recarga",
+      "video": "/images/uploads/proceso-recarga-video.mp4",
+      "fecha": "2026-12-30",
+      "portada": "/images/uploads/proceso-recarga-video.jpg",
+      "movil": "/images/uploads/proceso-recarga-video-movil.mp4",
+      "portada_movil": "/images/uploads/proceso-recarga-video-movil.jpg",
+      "texto": "Los ocho pasos con fotos del taller, narración, subtítulos y tres preguntas. Toque un paso para ir directo a él.",
+      "pasos": [
+        {
+          "segundo": 5.6,
+          "titulo": "Inspección"
+        },
+        {
+          "segundo": 11.4,
+          "titulo": "Descarga"
+        },
+        {
+          "segundo": 16.7,
+          "titulo": "Desmontaje"
+        },
+        {
+          "segundo": 21.9,
+          "titulo": "Limpieza"
+        },
+        {
+          "segundo": 30.5,
+          "titulo": "Recarga"
+        },
+        {
+          "segundo": 39.0,
+          "titulo": "Pruebas"
+        },
+        {
+          "segundo": 47.0,
+          "titulo": "Etiquetado"
+        },
+        {
+          "segundo": 53.3,
+          "titulo": "Revisión final"
+        }
+      ],
+      "preguntas": [
+        {
+          "segundo": 16.1,
+          "pregunta": "Antes de abrir un extintor, ¿cómo debe estar?",
+          "opciones": [
+            "Vacío y sin presión",
+            "Lleno y con presión"
+          ],
+          "correcta": 1,
+          "explicacion": "Por eso primero se descarga y recién después se saca la válvula."
+        },
+        {
+          "segundo": 38.45,
+          "pregunta": "¿Dónde debe quedar la aguja del manómetro?",
+          "opciones": [
+            "En el rojo",
+            "En el verde"
+          ],
+          "correcta": 2,
+          "explicacion": "El verde indica que la presión es la correcta."
+        },
+        {
+          "segundo": 52.7,
+          "pregunta": "¿Qué fechas anotamos en la etiqueta?",
+          "opciones": [
+            "Solo la de la recarga",
+            "Recarga y próxima inspección"
+          ],
+          "correcta": 2,
+          "explicacion": "Así usted sabe cuándo le toca la próxima inspección."
+        }
+      ],
+      "transcripcion": "¿Qué pasa con su extintor cuando lo recargamos? Véalo en ocho pasos.\n\nUno: inspección. Revisamos la presión, el cilindro y la etiqueta.\n\nDos: descarga. Lo dejamos vacío y sin presión antes de abrirlo.\n\nTres: desmontaje. Retiramos la manguera y sacamos la válvula.\n\nCuatro: limpieza. Revisamos el cilindro por dentro, limpiamos la válvula, y cambiamos las piezas y los sellos que haga falta.\n\nCinco: recarga. Ponemos la cantidad exacta de polvo, colocamos el collarín, y le damos presión hasta que la aguja marque verde.\n\nSeis: pruebas. Comprobamos que no haya fugas. Luego van el seguro, el precinto y la manguera.\n\nSiete: etiquetado. Anotamos la fecha de la recarga, y la de la próxima inspección.\n\nOcho: revisión final. Lo miramos una vez más, y vuelve a su sitio, listo para usarse.\n\n¿Ya le toca a su extintor? Escríbanos, y lo recogemos en su local."
+    }
+  ],
+  "recorrido_titulo": "Proceso de recarga",
+  "recorrido_texto": "Ocho pasos para que su extintor funcione cuando lo necesite. Mientras tanto, le dejamos otro en préstamo.",
+  "recorrido": [
+    {
+      "icono": "search",
+      "corto": "Inspección",
+      "titulo": "Inspección inicial",
+      "texto": "Antes de recargarlo, lo revisamos a fondo.",
+      "puntos": [
+        "Presión: la aguja debe estar en la zona verde; si está en rojo, necesita servicio",
+        "Daños físicos: buscamos abolladuras, óxido o golpes en el cilindro",
+        "Etiqueta: vemos la fecha de la última recarga; el servicio vale un año"
+      ],
+      "imagen": "/images/uploads/taller-inspeccion-visual.jpg",
+      "alt": "Técnico con chaleco rojo revisa el cilindro y la etiqueta de un extintor"
+    },
+    {
+      "icono": "flask-flame",
+      "corto": "Descarga",
+      "titulo": "Descarga del extintor",
+      "texto": "Lo dejamos vacío y sin presión antes de abrirlo.",
+      "puntos": [
+        "Vaciado: si aún tiene agente, lo descargamos por completo en un área segura",
+        "Despresurización: liberamos toda la presión antes de desmontarlo"
+      ],
+      "imagen": "/images/uploads/taller-descarga.jpg",
+      "alt": "Mano con guante conecta la válvula del extintor a la línea de descarga"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Desmontaje",
+      "titulo": "Desmontaje del extintor",
+      "texto": "Separamos cada pieza para revisarla y limpiarla.",
+      "puntos": [
+        "Manguera y boquilla: las retiramos con cuidado",
+        "Válvula: la sacamos, la inspeccionamos y limpiamos sus componentes"
+      ],
+      "imagen": "/images/uploads/taller-valvula.jpg",
+      "alt": "Técnico saca la válvula con su tubo del cilindro de un extintor",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/taller-manguera.jpg",
+          "alt": "Manos desenroscan la manguera de la válvula de un extintor",
+          "pie": "Retiro de manguera"
+        }
+      ]
+    },
+    {
+      "icono": "droplets",
+      "corto": "Limpieza",
+      "titulo": "Limpieza y revisión de piezas",
+      "texto": "No queda polvo viejo dentro del cilindro.",
+      "puntos": [
+        "Limpieza: por dentro y por fuera, hasta quitar todo residuo",
+        "Sellos y juntas: revisamos todos y cambiamos los que haga falta"
+      ],
+      "imagen": "/images/uploads/taller-inspeccion-interna.jpg",
+      "alt": "Técnico con guantes revisa el interior del cilindro por la boca",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/taller-limpieza-valvula.jpg",
+          "alt": "Técnico limpia una válvula desmontada con una pistola de aire",
+          "pie": "Limpieza de válvula"
+        },
+        {
+          "imagen": "/images/uploads/taller-vastago.jpg",
+          "alt": "Alicate sostiene el vástago recién sacado de la válvula",
+          "pie": "Cambio de piezas"
+        },
+        {
+          "imagen": "/images/uploads/taller-o-ring.jpg",
+          "alt": "Manos colocan un sello de goma negro en la rosca de la válvula",
+          "pie": "Cambio de O-ring"
+        }
+      ]
+    },
+    {
+      "icono": "gauge",
+      "corto": "Recarga",
+      "titulo": "Recarga del extintor",
+      "texto": "Lo llenamos según las especificaciones del fabricante.",
+      "puntos": [
+        "Agente correcto: el que le corresponde a su extintor, sea agua, polvo químico seco o CO2",
+        "Llenado: la cantidad exacta que indica el fabricante",
+        "Presurización: con el gas adecuado, nitrógeno si es de polvo, hasta la presión correcta"
+      ],
+      "imagen": "/images/uploads/taller-llenado.jpg",
+      "alt": "Mano con guante negro llena el cilindro con polvo usando un embudo",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/taller-collarin.jpg",
+          "alt": "Manos colocan el collarín blanco en el cuello del cilindro",
+          "pie": "Collarín y sello"
+        },
+        {
+          "imagen": "/images/uploads/taller-presurizado.jpg",
+          "alt": "Extintor sujeto en la máquina mientras recibe presión",
+          "pie": "Presurizado"
+        },
+        {
+          "imagen": "/images/uploads/taller-manometro.jpg",
+          "alt": "Técnico presuriza el extintor y mira el manómetro",
+          "pie": "Control de aguja"
+        }
+      ]
+    },
+    {
+      "icono": "shield-check",
+      "corto": "Pruebas",
+      "titulo": "Armado y pruebas",
+      "texto": "Lo volvemos a montar y comprobamos que funcione.",
+      "puntos": [
+        "Prueba de estanqueidad: nos aseguramos de que no haya fugas",
+        "Armado: ajustamos bien la válvula, la manguera y la boquilla",
+        "Seguro y precinto: los colocamos al final"
+      ],
+      "imagen": "/images/uploads/taller-estanqueidad.jpg",
+      "alt": "Técnico inclina un extintor de 20 libras durante la prueba de estanqueidad",
+      "fotos": [
+        {
+          "imagen": "/images/uploads/taller-seguro.jpg",
+          "alt": "Manos ponen el seguro en la manija del extintor",
+          "pie": "Seguro"
+        },
+        {
+          "imagen": "/images/uploads/taller-precinto.jpg",
+          "alt": "Manos pasan un precinto blanco por la manija del extintor",
+          "pie": "Precinto"
+        },
+        {
+          "imagen": "/images/uploads/taller-armado-manguera.jpg",
+          "alt": "Técnico enrosca la manguera en un extintor ya armado",
+          "pie": "Manguera"
+        }
+      ]
+    },
+    {
+      "icono": "file-text",
+      "corto": "Etiquetado",
+      "titulo": "Etiquetado y registro",
+      "texto": "Todo lo que hicimos queda por escrito.",
+      "puntos": [
+        "Etiqueta nueva: con la fecha de la recarga y la de la próxima inspección",
+        "Registro: anotamos los detalles del trabajo de cada extintor"
+      ],
+      "imagen": "/images/uploads/taller-etiquetado.jpg",
+      "alt": "Manos pegan la etiqueta de Extintores Capelo Perú en un extintor de 6 kg"
+    },
+    {
+      "icono": "badge-check",
+      "corto": "Revisión final",
+      "titulo": "Revisión final",
+      "texto": "Lo miramos una vez más y vuelve a su sitio.",
+      "puntos": [
+        "Inspección visual: comprobamos que esté en perfecto estado",
+        "Colocación: lo dejamos en su lugar original, visible y fácil de alcanzar"
+      ],
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "alt": "Extintor colgado bajo su señal en el pasillo de una oficina"
+    }
+  ],
+  "casos_titulo": "¿Recarga o mantenimiento?",
+  "casos_texto": "Elija qué le pasó a su extintor o marque cómo lo ve, y le decimos qué le toca.",
+  "cotizador_titulo": "Cotice su servicio",
+  "cotizador_texto": "Marque qué extintor tiene y pídalo por WhatsApp o súmelo a su cotización.",
+  "cotizador_tipos": [
+    {
+      "nombre": "Polvo ABC",
+      "capacidades": [
+        "1 kg",
+        "2 kg",
+        "4 kg",
+        "6 kg",
+        "9 kg",
+        "12 kg"
+      ],
+      "imagen": "/images/uploads/pqs-cargado-6-kg.jpg",
+      "alt": "Extintor rojo de polvo químico seco ABC"
+    },
+    {
+      "nombre": "CO2",
+      "capacidades": [
+        "2 kg",
+        "5 kg",
+        "6 kg",
+        "10 lb",
+        "15 lb",
+        "20 lb"
+      ],
+      "sin_aguja": true,
+      "imagen": "/images/uploads/pareja-co2-bc.jpg",
+      "alt": "Extintor rojo de CO2 con corneta negra"
+    },
+    {
+      "nombre": "Agua, espuma o acetato",
+      "capacidades": [
+        "6 L",
+        "9 L"
+      ],
+      "imagen": "/images/uploads/inoxidable-6-l.jpg",
+      "alt": "Extintor de acero inoxidable"
+    },
+    {
+      "nombre": "Rodante",
+      "capacidades": [
+        "25 kg",
+        "50 kg",
+        "50 L"
+      ],
+      "imagen": "/images/uploads/pareja-rodante.jpg",
+      "alt": "Extintor rodante rojo con dos ruedas"
+    }
+  ],
+  "cotizador_estados": [
+    "Se usaron",
+    "Vencidos o por vencer",
+    "La aguja no está en verde",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Lo que recibe con su extintor",
+  "recibe_imagen": "/images/uploads/proceso-entrega.jpg",
+  "recibe_alt": "Dueño de un restaurante firma la entrega de dos extintores recargados",
+  "recibe": [
+    {
+      "icono": "file-text",
+      "titulo": "Certificado",
+      "texto": "Con el número de serie, el año de fabricación y los vencimientos de cada extintor."
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "Protocolo de garantía",
+      "texto": "Un año desde la fecha del servicio."
+    },
+    {
+      "icono": "calendar",
+      "titulo": "Tarjeta en cada equipo",
+      "texto": "Para anotar la revisión de cada mes."
+    },
+    {
+      "icono": "clipboard-check",
+      "titulo": "Factura",
+      "texto": "Por el servicio y los repuestos."
+    }
+  ],
+  "vencimiento_titulo": "¿Cuándo me toca?",
+  "vencimiento_texto": "Escriba la fecha del último servicio y guarde un recordatorio en su calendario.",
+  "preguntas_titulo": "Preguntas frecuentes",
+  "preguntas": [
+    {
+      "titulo": "¿Le toca?",
+      "icono": "calendar",
+      "imagen": "/images/uploads/proceso-contacto.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Por qué hay que recargarlo?",
+          "respuesta": "Porque con el tiempo puede perder presión o compactarse el polvo, y fallar justo cuando lo necesite. Por fuera no siempre se nota.",
+          "imagen": "/images/uploads/capacitacion-practica.jpg",
+          "alt": "Trabajador con casco apaga un fuego con un extintor",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Cada cuánto se recarga?",
+          "respuesta": "Después de cada uso, aunque haya sido un segundo. Si no lo usó, estos son los plazos de la NTP 350.043-1:",
+          "puntos": [
+            "Cada 30 días: usted lo mira y lo anota",
+            "Cada año como máximo: mantenimiento en el taller",
+            "Cada 5 años como máximo: prueba hidrostática"
+          ],
+          "enlace_texto": "Ver los plazos",
+          "enlace": "/blog/cada-cuanto-recargar-un-extintor/",
+          "imagen": "/images/uploads/servicio-recarga-revision.jpg",
+          "alt": "Técnico revisa un extintor en el taller",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Cómo sé si necesita servicio?",
+          "respuesta": "Mírelo con calma. Basta una de estas señales:",
+          "puntos": [
+            "La aguja está fuera de la zona verde",
+            "El precinto está roto o falta",
+            "Tiene golpes, óxido o la manguera dañada",
+            "Ya lo usó, aunque fue poco",
+            "Pasó un año desde el último servicio"
+          ],
+          "enlace_texto": "Marcar cómo está el mío",
+          "enlace": "#casos",
+          "imagen": "/images/uploads/servicio-vertical-extintor.jpg",
+          "alt": "Revisión de un extintor colgado en la pared",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Recarga o mantenimiento?",
+          "respuesta": "Depende de si lo usó y de cómo está el polvo. El técnico lo revisa y le dice cuál corresponde.",
+          "puntos": [
+            "Recarga: si lo usó, aunque sea poco, o si el polvo está compactado",
+            "Mantenimiento: si no lo usó y el polvo sigue suelto, una vez al año"
+          ],
+          "enlace_texto": "Elija su caso",
+          "enlace": "#casos",
+          "imagen": "/images/uploads/heroe-recarga.jpg",
+          "alt": "Técnico anota cómo está un extintor",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Dónde veo si está vencido?",
+          "respuesta": "En la etiqueta y en la tarjeta que cuelga del extintor. Mire dos fechas:",
+          "puntos": [
+            "Último servicio: un año como máximo",
+            "Última prueba hidrostática: 5 años como máximo",
+            "Sin tarjeta ni fecha, trátelo como vencido"
+          ],
+          "enlace_texto": "Cómo saber si está vencido",
+          "enlace": "/blog/extintor-vencido-como-saberlo/",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Extintor con su etiqueta y su tarjeta colgada",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "La aguja está en verde. ¿Igual le toca servicio?",
+          "respuesta": "Sí, si ya pasó un año. La aguja solo mide la presión.",
+          "puntos": [
+            "No muestra si el polvo se compactó",
+            "No dice cuándo fue el último servicio"
+          ],
+          "enlace_texto": "Cada cuánto se recarga",
+          "enlace": "/blog/cada-cuanto-recargar-un-extintor/",
+          "imagen": "/images/uploads/valvula-y-manguera.jpg",
+          "alt": "Manómetro de un extintor con la aguja en la zona verde",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "Mi extintor de CO2 no tiene aguja. ¿Cómo sé si está cargado?",
+          "respuesta": "Los de CO2 no llevan manómetro: su carga se comprueba pesándolos. Lo hacemos en el servicio.",
+          "puntos": [
+            "Se recarga después de cada uso",
+            "También si al pesarlo se nota que perdió carga"
+          ],
+          "imagen": "/images/uploads/pareja-co2-bc.jpg",
+          "alt": "Extintor de CO2 con corneta, sin manómetro"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Dónde me conviene recargarlo?",
+          "respuesta": "En un taller especializado que abra el extintor y le entregue papeles. Antes de contratar, pregunte:",
+          "puntos": [
+            "¿Lo abren o solo miran la aguja?",
+            "¿Qué documento entregan y lleva el número de serie?",
+            "¿Cuánto dura la garantía y qué cubre?",
+            "¿Me dejan extintores en préstamo?"
+          ],
+          "enlace_texto": "Cómo elegir un taller",
+          "enlace": "/blog/como-elegir-un-taller-de-recarga/",
+          "imagen": "/images/uploads/servicio-vertical-recarga.jpg",
+          "alt": "Taller de extintores con equipos numerados"
+        },
+        {
+          "pregunta": "¿Cuánto cuesta y de qué depende?",
+          "respuesta": "No hay un precio único: dos extintores del mismo tamaño pueden necesitar trabajos distintos. Cambia por:",
+          "puntos": [
+            "El agente: polvo, CO2, agua o acetato",
+            "La capacidad y la cantidad de extintores",
+            "Los repuestos, solo si hay que cambiarlos",
+            "La prueba hidrostática, si le toca"
+          ],
+          "enlace_texto": "Qué cambia el precio",
+          "enlace": "/blog/cuanto-cuesta-recargar-un-extintor/",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Qué datos envío para cotizar?",
+          "respuesta": "Con estos datos le cotizamos. Si no los tiene, basta una foto de la etiqueta.",
+          "puntos": [
+            "Cuántos son, de qué tipo y capacidad",
+            "Fecha del último servicio y de la prueba hidrostática",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía la etiqueta de su extintor",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿La prueba hidrostática está incluida?",
+          "respuesta": "No siempre. Se suma si pasaron 5 años desde la última. Son dos trabajos distintos: después de la prueba, el extintor se llena de nuevo.",
+          "enlace_texto": "Ver la prueba hidrostática",
+          "enlace": "/servicios/prueba-hidrostatica/",
+          "imagen": "/images/uploads/servicio-vertical-hidrostatica.jpg",
+          "alt": "Técnico junto a un extintor dentro del módulo de prueba"
+        },
+        {
+          "pregunta": "¿Conviene recargarlo o comprar uno nuevo?",
+          "respuesta": "Si el cilindro está sano y tiene menos de 20 años, se puede recargar. En los más pequeños, compare las dos cotizaciones.",
+          "enlace_texto": "Ver extintores nuevos",
+          "enlace": "/productos/",
+          "imagen": "/images/uploads/categoria-extintores-portatiles.jpg",
+          "alt": "Fila de extintores rojos nuevos"
+        }
+      ]
+    },
+    {
+      "titulo": "En el taller",
+      "icono": "wrench",
+      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Me quedo sin extintores mientras tanto?",
+          "respuesta": "No. Al recoger los suyos le dejamos otros en préstamo, y los retiramos cuando se los devolvemos.",
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "alt": "Técnico con extintores en la furgoneta",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Qué incluye la recarga?",
+          "respuesta": "Es un servicio completo, de principio a fin:",
+          "puntos": [
+            "Inspección de la presión, los daños y la etiqueta",
+            "Vaciado y desmontaje de manguera, boquilla y válvula",
+            "Limpieza completa y revisión de sellos y juntas",
+            "Llenado con el agente que corresponde",
+            "Armado y prueba de presión",
+            "Etiqueta nueva, registro y revisión final"
+          ],
+          "enlace_texto": "Ver el recorrido con fotos",
+          "enlace": "#incluye",
+          "imagen": "/images/uploads/recarga-limpieza.jpg",
+          "alt": "Técnico con guantes limpia un cilindro abierto"
+        },
+        {
+          "pregunta": "¿Cuánto demora?",
+          "respuesta": "De 30 minutos a 1 hora de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.",
+          "puntos": [
+            "Desconfíe si se lo devuelven en cinco minutos y sin abrirlo"
+          ],
+          "imagen": "/images/uploads/taller-revision.jpg",
+          "alt": "Técnico trabaja en un extintor sobre la mesa del taller",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Puedo cambiar el agente al recargarlo?",
+          "respuesta": "No. Se llena con el agente que indica su etiqueta. Si necesita otro, hay que comprar otro equipo.",
+          "enlace_texto": "Qué extintor le conviene",
+          "enlace": "/blog/clases-de-fuego-que-extintor-elegir/",
+          "imagen": "/images/uploads/inoxidable-6-l.jpg",
+          "alt": "Extintor de acero inoxidable"
+        },
+        {
+          "pregunta": "¿Y si mi extintor no pasa la inspección?",
+          "respuesta": "Le avisamos de inmediato y le damos opciones: repararlo o reemplazarlo. Se da de baja, sin remedio, el que:",
+          "puntos": [
+            "No pasa la prueba hidrostática",
+            "Tiene óxido profundo, golpes fuertes o soldaduras",
+            "Cumplió 20 años de fabricado"
+          ],
+          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+          "alt": "Extintor dentro del módulo de prueba, junto al técnico"
+        }
+      ]
+    },
+    {
+      "titulo": "Entrega",
+      "icono": "truck",
+      "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué documentos recibo?",
+          "respuesta": "Guárdelos y tómeles una foto el día de la entrega.",
+          "puntos": [
+            "Certificado, con el número de serie y los vencimientos de cada extintor",
+            "Protocolo de garantía",
+            "Factura",
+            "Tarjeta en cada equipo"
+          ],
+          "enlace_texto": "Cómo es el certificado",
+          "enlace": "/blog/certificado-de-operatividad-de-extintores/",
+          "imagen": "/images/uploads/proceso-entrega.jpg",
+          "alt": "Cliente firma la entrega de sus extintores"
+        },
+        {
+          "pregunta": "¿Cómo sé que me devolvieron el mío?",
+          "respuesta": "Anote el número de serie antes de entregarlo y compárelo al recibirlo. Debe ser el mismo del certificado.",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Técnico compara los datos de un extintor con su lista",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Una etiqueta nueva prueba que lo recargaron?",
+          "respuesta": "No. Pida también el certificado con el número de serie, la garantía y la factura.",
+          "imagen": "/images/uploads/pqs-cargado-6-kg.jpg",
+          "alt": "Extintor de polvo con su etiqueta"
+        },
+        {
+          "pregunta": "¿Estos documentos me sirven para la ITSE?",
+          "respuesta": "Sí. Respaldan lo que declara en la inspección de su local. El extintor vencido sale como observación en el acta.",
+          "enlace_texto": "Qué revisan en la ITSE",
+          "enlace": "/blog/que-revisan-de-los-extintores-en-la-itse/",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "Después",
+      "icono": "shield-check",
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué cubre la garantía?",
+          "respuesta": "Un año, para la recarga y el mantenimiento. Cubre que la aguja baje o suba sola.",
+          "puntos": [
+            "El precinto debe estar entero",
+            "El extintor, sin uso ni golpes"
+          ],
+          "enlace_texto": "Qué cubre y qué no",
+          "enlace": "/blog/garantia-de-la-recarga-que-cubre/",
+          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+          "alt": "Técnico deja el extintor en su lugar, con su señal"
+        },
+        {
+          "pregunta": "La aguja bajó sin usarlo. ¿Me cobran?",
+          "respuesta": "No, si el precinto está entero y no tiene golpes. Buscamos la fuga, cambiamos la pieza y le volvemos a dar presión.",
+          "imagen": "/images/uploads/proceso-servicio.jpg",
+          "alt": "Técnico vuelve a dar presión a un extintor",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "Alguien rompió el precinto. ¿Qué hago?",
+          "respuesta": "Tráigalo al taller: sin precinto no se sabe si alguien lo usó. Este caso tiene costo.",
+          "puntos": [
+            "Comprobamos el peso y la presión",
+            "Si está completo, le ponemos un precinto nuevo",
+            "Si le falta carga, se recarga"
+          ],
+          "imagen": "/images/uploads/blog-recargar-extintor.jpg",
+          "alt": "Mano sobre la válvula de un extintor",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Cómo pido la garantía?",
+          "respuesta": "Por WhatsApp. Envíenos tres cosas y le decimos qué corresponde.",
+          "puntos": [
+            "Una foto de la aguja",
+            "Una foto del precinto",
+            "El número de serie, que está en la etiqueta"
+          ],
+          "imagen": "/images/uploads/contacto-otra.jpg",
+          "alt": "Persona toma una foto de su extintor con el celular",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Qué reviso yo cada mes?",
+          "respuesta": "Solo mirarlo, sin herramientas, y anotarlo en la tarjeta.",
+          "puntos": [
+            "Que la aguja esté en verde",
+            "Que el precinto esté entero",
+            "Que la manguera y el cilindro no tengan daños",
+            "Que nada le tape el paso"
+          ],
+          "enlace_texto": "Descargar el formato mensual",
+          "enlace": "/blog/formato-inspeccion-mensual-de-extintores/",
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "alt": "Encargado anota la revisión en la tarjeta del extintor",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Por qué mi negocio necesita extintores?",
+          "respuesta": "Porque permiten apagar un fuego cuando recién empieza, antes de que crezca. Protegen a sus trabajadores, a sus clientes y lo que construyó.",
+          "enlace_texto": "Cuántos necesita su local",
+          "enlace": "/blog/cuantos-extintores-necesita-mi-local/",
+          "imagen": "/images/uploads/nosotros-practica.jpg",
+          "alt": "Trabajador apaga un fuego que recién empieza",
+          "encuadre": "izquierda"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "cuanto-cuesta-recargar-un-extintor",
+    "que-incluye-la-recarga-de-un-extintor",
+    "cada-cuanto-recargar-un-extintor"
+  ],
+  "preguntas_texto": "Desde saber si le toca hasta usar la garantía, en el orden en que pasan las cosas."
 }

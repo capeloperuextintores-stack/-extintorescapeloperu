@@ -1,0 +1,403 @@
+---
+// El servicio etapa por etapa: un extintor avanza por el riel y la foto cambia con él cada 5 s, con pausa.
+// Sin JavaScript salen todas las etapas, una debajo de otra.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+
+interface Props {
+  etapas: CollectionEntry<'servicios'>['data']['recorrido'];
+  /** Nombre del recorrido para lectores de pantalla. */
+  titulo: string;
+}
+const { etapas, titulo } = Astro.props;
+// «Prueba de presión: comprobamos…» lleva en negrita lo que va antes de los dos puntos.
+const partir = (p: string) => p.match(/^([^:]{3,60}: )(.+)$/s)?.slice(1) ?? ['', p];
+const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$/, '');
+---
+
+<div data-recorrido style={`--n:${etapas.length}`}>
+  <div class="con-js riel-caja">
+    <div class="riel" role="tablist" aria-label={titulo}>
+      {etapas.map((e, i) => (
+        <button type="button" role="tab" id={`etapa-boton-${i + 1}`} aria-controls={`etapa-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="parada">
+          <span class="disco"><Icono name={e.icono} class="size-5 lg:size-6" /></span>
+          <span class="nombre max-md:sr-only">{e.corto}</span>
+          <span class="barra" aria-hidden="true"><span class="avance"></span></span>
+        </button>
+      ))}
+    </div>
+    <span class="carro" aria-hidden="true"><span><Icono name="extinguisher" class="size-7 lg:size-8" /></span></span>
+  </div>
+
+  <div data-album class="pantalla mt-4 lg:mt-6">
+    {etapas.map((e, i) => (
+      <div role="tabpanel" id={`etapa-${i + 1}`} aria-labelledby={`etapa-boton-${i + 1}`} data-activo={i === 0 ? '' : undefined} class="panel">
+        <a href={e.imagen} data-foto={nombre(e.imagen)} data-pie={e.titulo} class="marco group focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-marca">
+          <Foto src={e.imagen} alt={e.alt} width="1200" height="840" sizes="(width >= 80rem) 720px, (width >= 64rem) 58vw, 100vw" loading="lazy" class="foto size-full object-cover" />
+          <span class="lupa absolute top-3 right-3 grid size-12 place-items-center rounded-full bg-noche text-white transition-colors duration-200 group-hover:bg-accion"><Icono name="zoom" class="size-6" /></span>
+          <span class="sr-only"> (ampliar)</span>
+        </a>
+        <div class="texto">
+          <h3 class="etapa-titulo">{i + 1}. {e.titulo}</h3>
+          <p class="mt-2 text-lg text-pretty text-tinta-suave lg:mt-3 lg:text-xl">{e.texto}</p>
+          <ul role="list" class="mt-3 grid gap-2 lg:mt-5">
+            {e.puntos.map((p) => (
+              <li class="flex gap-3"><Icono name="check" class="mt-0.5 size-5 shrink-0 text-accion" /><span>{partir(p)[0] && <strong class="text-noche">{partir(p)[0]}</strong>}{partir(p)[1]}</span></li>
+            ))}
+          </ul>
+          {e.fotos.length > 0 && (
+            <ul role="list" class="mt-5 grid grid-cols-3 gap-3">
+              {e.fotos.map((f) => (
+                <li>
+                  <a href={f.imagen} data-foto={nombre(f.imagen)} data-pie={f.pie} class="mini focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-marca">
+                    <span class="mini-foto"><Foto src={f.imagen} alt={f.alt} width="1224" height="816" sizes="(width >= 48rem) 180px, 33vw" loading="lazy" class="size-full object-cover" /></span>
+                    <span class="mini-pie">{f.pie}</span>
+                    <span class="sr-only"> (ampliar)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="con-js pausa-caja mt-3 text-center lg:mt-4">
+    <button type="button" data-pausa class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-borde-campo px-4 font-semibold transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+      <Icono name="pause" class="de-pausa size-4" />
+      <Icono name="play" class="de-seguir size-4" />
+      <span data-pausa-texto>Pausar</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  [data-recorrido] {
+    --paso: 0;
+  }
+  .riel-caja {
+    position: relative;
+  }
+  .riel {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    /* La vía y lo ya recorrido, de centro a centro de los discos. */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      inset-inline: calc(50% / var(--n));
+      height: 4px;
+      border-radius: 2px;
+      background: var(--color-linea);
+    }
+    &::after {
+      background: var(--color-accion);
+      transform: scaleX(calc(var(--paso) / (var(--n) - 1)));
+      transform-origin: left;
+      transition: transform 0.9s var(--ease-salida);
+    }
+  }
+  .parada {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0.125rem 0 0.75rem;
+    cursor: pointer;
+    font-size: 1.25rem;
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-tinta-suave);
+  }
+  .parada[aria-selected='true'] {
+    color: var(--color-noche);
+  }
+  .disco {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--color-borde-campo);
+    border-radius: 50%;
+    background: var(--color-superficie);
+    color: var(--color-noche);
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+  }
+  .parada:hover .disco {
+    border-color: var(--color-marca);
+  }
+  .parada[data-hecha] .disco {
+    border-color: var(--color-accion);
+    background: var(--color-accion);
+    color: #fff;
+  }
+  .barra {
+    position: absolute;
+    bottom: 0;
+    width: min(100% - 0.75rem, 5rem);
+    height: 4px;
+  }
+  .avance {
+    display: none;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--color-llama);
+    transform-origin: left;
+  }
+  [aria-selected='true'] .avance {
+    display: block;
+  }
+  /* El extintor viaja sobre la vía: su caja mide una parada y se corre de a una. */
+  .carro {
+    position: absolute;
+    z-index: 2;
+    top: calc(1.5rem - clamp(2.75rem, 12vw, 3.5rem) / 2);
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: calc(100% / var(--n));
+    pointer-events: none;
+    transform: translateX(calc(var(--paso) * 100%));
+    transition: transform 0.9s var(--ease-salida);
+    & > span {
+      display: grid;
+      place-items: center;
+      width: clamp(2.75rem, 12vw, 3.5rem);
+      height: clamp(2.75rem, 12vw, 3.5rem);
+      border-radius: 50%;
+      background: var(--color-noche);
+      color: #fff;
+    }
+  }
+  .pantalla {
+    display: grid;
+  }
+  .panel {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    /* Reserva el alto de la etapa más larga: la página no salta. */
+    visibility: hidden;
+  }
+  .panel:is([data-activo], [data-sale]) {
+    visibility: visible;
+  }
+  .panel[data-activo] {
+    z-index: 1;
+  }
+  .panel[data-sale] .texto {
+    visibility: hidden;
+  }
+  /* Las fotos que aún no tocan no se descargan. */
+  .panel:not([data-activo], [data-sale]) :global(picture img) {
+    display: none;
+  }
+  .marco {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: clip;
+    border-radius: 1rem;
+    background: var(--color-papel);
+  }
+  .mini {
+    position: relative;
+    display: block;
+    border-radius: 0.5rem;
+  }
+  .mini-foto {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    border-radius: 0.5rem;
+    background: var(--color-papel);
+  }
+  .mini-foto :global(img) {
+    transition: scale 0.4s var(--ease-salida);
+  }
+  .mini:hover .mini-foto :global(img) {
+    scale: 1.08;
+  }
+  .mini-pie {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
+    font-stretch: 76%;
+    font-weight: 750;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-noche);
+  }
+  .mini:hover .mini-pie {
+    color: var(--color-marca);
+  }
+  .etapa-titulo {
+    font-size: clamp(1.75rem, 1.4rem + 1.7vw, 3rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  /* En celular el riel sale un poco del margen: caben ocho paradas de 44 px. */
+  @media (width < 48rem) {
+    .riel-caja {
+      margin-inline: -0.75rem;
+    }
+    .disco {
+      width: 2.375rem;
+      height: 2.375rem;
+      margin-block: 0.1875rem;
+    }
+  }
+  @media (width >= 48rem) {
+    .panel {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      /* Todas las etapas ocupan el mismo alto: las fotos quedan una sobre otra al cambiar. */
+      align-content: stretch;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .panel {
+      gap: 3rem;
+    }
+    .marco {
+      aspect-ratio: 3 / 2;
+    }
+  }
+  [data-detenido] :global(.de-pausa),
+  [data-recorrido]:not([data-detenido]) :global(.de-seguir) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [aria-selected='true'] .avance {
+      animation: rec-llenar 5s linear;
+    }
+    [data-recorrido]:is([data-detenido], :not([data-corre]), :has(.pantalla:hover), :has(:focus-visible)) .avance,
+    :global(html:has(.visor[open])) .avance {
+      animation-play-state: paused;
+    }
+    [data-movido] .panel[data-activo] .marco {
+      animation: rec-cortar 0.9s var(--ease-salida);
+    }
+    .panel[data-activo] :global(.foto) {
+      animation: rec-acercar 6s var(--ease-salida) both;
+    }
+    [data-movido] .panel[data-activo] .texto > * {
+      animation: rec-subir 0.6s var(--ease-salida) backwards;
+    }
+    [data-movido] .panel[data-activo] .texto > :nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    [data-movido] .panel[data-activo] .texto > :nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    [data-movido] .panel[data-activo] .texto > :nth-child(4) {
+      animation-delay: 0.24s;
+    }
+    /* Se balancea mientras avanza, como si lo llevaran en la mano. */
+    [data-corre]:not([data-detenido]) .carro > span {
+      animation: rec-vaiven 5s ease-in-out infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pausa-caja,
+    .barra {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .con-js,
+    .lupa {
+      display: none;
+    }
+    .pantalla {
+      gap: 2rem;
+    }
+    .panel {
+      grid-area: auto;
+      visibility: visible;
+    }
+    .panel:not([data-activo], [data-sale]) :global(picture img) {
+      display: block;
+    }
+  }
+  @keyframes rec-llenar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes rec-cortar {
+    from {
+      clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes rec-acercar {
+    from {
+      scale: 1.1;
+    }
+  }
+  @keyframes rec-subir {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  @keyframes rec-vaiven {
+    0%,
+    20%,
+    100% {
+      rotate: 0deg;
+    }
+    4% {
+      rotate: -16deg;
+    }
+    9% {
+      rotate: 12deg;
+    }
+    14% {
+      rotate: -6deg;
+    }
+  }
+</style>
+
+<script>
+  import { iniciarParadas } from '../../scripts/paradas';
+  const raiz = document.querySelector<HTMLElement>('[data-recorrido]');
+  if (raiz) {
+    const paneles = [...raiz.querySelectorAll<HTMLElement>('.panel')];
+    const botones = [...raiz.querySelectorAll<HTMLElement>('[role="tab"]')];
+    // La siguiente se descarga antes de que le toque.
+    const adelantar = (n: number) => paneles[(n + 1) % paneles.length].querySelectorAll('img').forEach((f) => (f.loading = 'eager'));
+    raiz.addEventListener('parada', (e) => adelantar((e as CustomEvent<number>).detail));
+    iniciarParadas(raiz);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      adelantar(0);
+      o.disconnect();
+    }).observe(raiz);
+    // Al ver el video de abajo, los pasos se detienen: no compiten con él ni mueven la página. Queda el botón «Seguir».
+    document.addEventListener(
+      'play',
+      () => raiz.hasAttribute('data-detenido') || raiz.querySelector<HTMLButtonElement>('[data-pausa]')?.click(),
+      true,
+    );
+    // El visor avisa qué foto se vio: queda esa.
+    raiz.addEventListener('vista', (e) => botones[paneles.findIndex((p) => p.contains(e.target as Node))]?.click());
+  }
+</script>

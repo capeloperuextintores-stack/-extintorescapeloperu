@@ -20,9 +20,9 @@ const canal = sitio.redes.youtube;
 const albumes = (await getCollection('galeria')).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime() || a.id.localeCompare(b.id));
 const servicios = (await getCollection('servicios')).sort((a, b) => (a.data.orden ?? 99) - (b.data.orden ?? 99));
 
-// Los videos de los servicios salen solos: se cargan una vez, en el servicio.
+// Los videos de los servicios salen solos: se cargan una vez, en el servicio. Primero los de capacitación.
 const propios = [
-  ...servicios.flatMap((s) => s.data.videos.map((v) => ({ ...v, enlace: { texto: 'Ver la capacitación', href: `/servicios/${s.id}/` } }))),
+  ...servicios.toSorted((a, b) => a.data.recorrido.length - b.data.recorrido.length).flatMap((s) => s.data.videos.map((v) => ({ ...v, enlace: { texto: s.id === 'uso-y-manejo-de-extintores' ? 'Ver la capacitación' : 'Ver el servicio', href: `/servicios/${s.id}/` } }))),
   ...albumes.flatMap((a) => a.data.videos_propios),
 ];
 const conFotos = albumes.filter((a) => a.data.fotos.length > 0);

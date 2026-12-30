@@ -223,6 +223,20 @@ collections:
             fields:
               - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
               - { name: titulo, label: Título, widget: string }
+          - name: preguntas
+            label: Preguntas dentro del video
+            label_singular: Pregunta
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{pregunta}}'
+            hint: "El video se detiene y pregunta. En orden. Pregunte solo lo que el video ya explicó."
+            fields:
+              - { name: segundo, label: "Segundo en que se detiene", widget: number, value_type: float, min: 0, hint: "Al terminar una frase, para no cortar la voz" }
+              - { name: pregunta, label: Pregunta, widget: string, hint: "Hasta 70 letras" }
+              - { name: opciones, label: Respuestas, label_singular: Respuesta, widget: list, min: 2, max: 3, field: { name: opcion, label: Respuesta, widget: string } }
+              - { name: correcta, label: "Número de la respuesta correcta", widget: number, value_type: int, min: 1, max: 3 }
+              - { name: explicacion, label: Explicación, widget: string, hint: "Sale después de responder. Hasta 110 letras" }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
           - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: opciones
@@ -245,6 +259,119 @@ collections:
           - { name: texto, label: Texto, widget: text }
           - { name: imagen, label: Imagen, widget: image, hint: "Cuadrada, 1000×1000 px" }
           - { name: alt, label: Texto alternativo de la imagen, widget: string, hint: Describa la foto para quien no la ve }
+      - { name: seo_titulo, label: Título para Google, widget: string, required: false, hint: "Ejemplo: Recarga y mantenimiento de extintores en Lima. Sin él sale el título" }
+      - name: ventajas
+        label: Franja bajo la portada
+        label_singular: Dato
+        widget: list
+        collapsed: true
+        required: false
+        max: 4
+        summary: '{{titulo}}'
+        hint: "Hasta 4 datos cortos. Sin ellos, la franja no sale."
+        fields:
+          - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+          - { name: titulo, label: Título, widget: string, pattern: ['^.{1,18}$', 'Máximo 18 caracteres'] }
+          - { name: texto, label: Texto, widget: string, pattern: ['^.{1,40}$', 'Máximo 40 caracteres'] }
+      - { name: recorrido_titulo, label: Título del recorrido, widget: string, required: false }
+      - { name: recorrido_texto, label: Texto bajo el título, widget: string, required: false }
+      - name: recorrido
+        label: Recorrido con fotos
+        label_singular: Etapa
+        widget: list
+        collapsed: true
+        required: false
+        max: 8
+        summary: '{{corto}}'
+        hint: "Hasta 8 etapas, en orden; el número sale solo. Reemplaza a «Qué incluye» y a sus fotos en la página del servicio."
+        fields:
+          - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+          - { name: corto, label: Nombre corto, widget: string, pattern: ['^.{1,14}$', 'Máximo 14 caracteres'] }
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: text }
+          - { name: puntos, label: Puntos, label_singular: Punto, widget: list, required: false, hint: "Lo que va antes de los dos puntos sale en negrita. Ejemplo: Prueba de presión: comprobamos que no haya fugas" }
+          - { name: imagen, label: Foto, widget: image, hint: "Horizontal 3:2, 1200×840 px" }
+          - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
+          - name: fotos
+            label: Fotos pequeñas
+            label_singular: Foto
+            widget: list
+            collapsed: true
+            required: false
+            max: 3
+            summary: '{{pie}}'
+            hint: "Hasta 3, debajo de los puntos. Se amplían al tocarlas"
+            fields:
+              - { name: imagen, label: Foto, widget: image, hint: "Horizontal 3:2, 1200×800 px" }
+              - { name: pie, label: Nombre, widget: string, pattern: ['^.{1,24}$', 'Máximo 24 caracteres'] }
+              - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
+      - { name: casos_titulo, label: Título de «¿Recarga o mantenimiento?», widget: string, required: false, hint: "Si se deja vacío, la sección no sale. Los casos se editan en la página de Inicio" }
+      - { name: casos_texto, label: Texto de «¿Recarga o mantenimiento?», widget: string, required: false }
+      - { name: cotizador_titulo, label: Título del cotizador, widget: string, required: false }
+      - { name: cotizador_texto, label: Texto del cotizador, widget: string, required: false }
+      - name: cotizador_tipos
+        label: "Cotizador: tipos de extintor"
+        label_singular: Tipo
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{nombre}}'
+        hint: "Sin tipos, el cotizador no sale y queda el botón de WhatsApp."
+        fields:
+          - { name: nombre, label: Nombre, widget: string, pattern: ['^.{1,30}$', 'Máximo 30 caracteres'] }
+          - { name: capacidades, label: Capacidades, label_singular: Capacidad, widget: list, required: false, hint: "Una por capacidad. «No lo sé» sale siempre" }
+          - { name: sin_aguja, label: No lleva manómetro, widget: boolean, required: false, hint: "No se le pregunta por la aguja. Ejemplo: CO2" }
+          - { name: imagen, label: Foto, widget: image, hint: "Vertical 4:5 con fondo blanco, 1000×1250 px" }
+          - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
+      - { name: cotizador_estados, label: "Cotizador: cómo están", label_singular: Estado, widget: list, required: false, hint: "La última es la que sale marcada" }
+      - { name: recibe_titulo, label: Título de lo que recibe el cliente, widget: string, required: false }
+      - { name: recibe_imagen, label: Foto de lo que recibe, widget: image, required: false, hint: "Horizontal 3:2, 1200×840 px" }
+      - { name: recibe_alt, label: Descripción de esa foto, widget: string, required: false }
+      - name: recibe
+        label: Lo que recibe el cliente
+        label_singular: Documento
+        widget: list
+        collapsed: true
+        required: false
+        summary: '{{titulo}}'
+        hint: "Documentos y garantías. Sin ellos, la sección no sale."
+        fields:
+          - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+          - { name: titulo, label: Título, widget: string }
+          - { name: texto, label: Texto, widget: string }
+      - { name: vencimiento_titulo, label: Título del recordatorio, widget: string, required: false, hint: "Si se deja vacío, el recordatorio no sale" }
+      - { name: vencimiento_texto, label: Texto del recordatorio, widget: string, required: false }
+      - { name: preguntas_titulo, label: Título de las preguntas, widget: string, required: false }
+      - { name: preguntas_texto, label: Texto de las preguntas, widget: string, required: false }
+      - name: preguntas
+        label: Preguntas frecuentes
+        label_singular: Momento
+        widget: list
+        collapsed: true
+        required: false
+        max: 5
+        summary: '{{titulo}}'
+        hint: "Hasta 5 momentos del servicio, en orden, cada uno con sus preguntas. También las lee Google."
+        fields:
+          - { name: titulo, label: Nombre, widget: string, pattern: ['^.{1,14}$', 'Máximo 14 caracteres'] }
+          - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
+          - { name: imagen, label: Foto, widget: image, hint: "Horizontal 3:2, 1200×840 px, con lo importante al centro" }
+          - name: preguntas
+            label: Preguntas
+            label_singular: Pregunta
+            widget: list
+            collapsed: true
+            summary: '{{pregunta}}'
+            fields:
+              - { name: pregunta, label: Pregunta, widget: string }
+              - { name: respuesta, label: Respuesta, widget: text }
+              - { name: puntos, label: Puntos, label_singular: Punto, widget: list, required: false }
+              - { name: enlace_texto, label: Texto del enlace, widget: string, required: false }
+              - { name: enlace, label: Enlace, widget: string, required: false, hint: "Ejemplo: /blog/extintor-vencido-como-saberlo/" }
+              - { name: imagen, label: Foto de la respuesta, widget: image, required: false, hint: "Desde 1000 px. Se recorta en vertical en computadora" }
+              - { name: alt, label: Descripción de la foto, widget: string, required: false }
+              - { name: encuadre, label: Parte de la foto que se ve, widget: select, options: [izquierda, centro, derecha], required: false }
+      - { name: guias, label: Guías del blog, widget: relation, collection: blog, value_field: '{{slug}}', search_fields: [titulo], display_fields: [titulo], multiple: true, max: 3, required: false }
       - { name: en_menu, label: Mostrar en el menú, widget: boolean, required: false, default: true }
       - { name: orden, label: Orden, widget: number, value_type: int, required: false }
 
@@ -1380,6 +1507,20 @@ collections:
             fields:
               - { name: segundo, label: "Segundo en que empieza", widget: number, value_type: float, min: 0 }
               - { name: titulo, label: Título, widget: string }
+          - name: preguntas
+            label: Preguntas dentro del video
+            label_singular: Pregunta
+            widget: list
+            collapsed: true
+            required: false
+            summary: '{{pregunta}}'
+            hint: "El video se detiene y pregunta. En orden. Pregunte solo lo que el video ya explicó."
+            fields:
+              - { name: segundo, label: "Segundo en que se detiene", widget: number, value_type: float, min: 0, hint: "Al terminar una frase, para no cortar la voz" }
+              - { name: pregunta, label: Pregunta, widget: string, hint: "Hasta 70 letras" }
+              - { name: opciones, label: Respuestas, label_singular: Respuesta, widget: list, min: 2, max: 3, field: { name: opcion, label: Respuesta, widget: string } }
+              - { name: correcta, label: "Número de la respuesta correcta", widget: number, value_type: int, min: 1, max: 3 }
+              - { name: explicacion, label: Explicación, widget: string, hint: "Sale después de responder. Hasta 110 letras" }
           - { name: transcripcion, label: Lo que dice el video, widget: text, required: false, hint: "Para quien no puede oírlo o prefiere leer." }
           - { name: fecha, label: Fecha de publicación del video, widget: datetime, required: false, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', hint: "Ayuda a que Google muestre el video" }
       - name: videos

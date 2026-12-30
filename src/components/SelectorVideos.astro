@@ -13,8 +13,10 @@ import { duracionMp4 } from '../lib/duracion';
 interface Props {
   videos: (CollectionEntry<'servicios'>['data']['videos'][number] & { enlace?: { texto: string; href: string } })[];
   lista?: boolean;
+  /** Las portadas se descargan solo al acercarse a la sección. */
+  diferido?: boolean;
 }
-const { videos, lista = false } = Astro.props;
+const { videos, lista = false, diferido = false } = Astro.props;
 const duraciones = videos.map((v) => duracionMp4(v.video));
 const varios = videos.length > 1;
 const id = (titulo: string) => `video-${ancla(titulo)}`;
@@ -66,8 +68,8 @@ const foco = 'cursor-pointer rounded-md border font-semibold transition-colors d
     {
       videos.map((v, i) => (
         <div data-panel id={id(v.titulo)} class="scroll-mt-24 not-first:mt-10 data-listo:mt-0">
-          {lista && <h3 class:list={[varios ? 'sr-only' : 'tipo-tarjeta']}>{v.titulo}</h3>}
-          <VideoPasos titulo={v.titulo} video={v.video} portada={v.portada} movil={v.movil} portadaMovil={v.portada_movil} texto={v.texto} pasos={v.pasos} transcripcion={v.transcripcion} primero={i === 0 && !lista} />
+          {lista && <h3 class:list={[varios || diferido ? 'sr-only' : 'tipo-tarjeta']}>{v.titulo}</h3>}
+          <VideoPasos titulo={v.titulo} video={v.video} portada={v.portada} movil={v.movil} portadaMovil={v.portada_movil} texto={v.texto} pasos={v.pasos} preguntas={v.preguntas} cotizar={v.enlace ? `${v.enlace.href}#cotizar` : '#cotizar'} transcripcion={v.transcripcion} primero={i === 0 && !lista} {diferido} />
           <div class:list={['mt-5 flex flex-wrap gap-3 empty:hidden', lista && 'justify-center']}>
           {v.enlace && (
             <a href={v.enlace.href} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-accion px-6 font-semibold text-white transition-colors duration-200 hover:bg-accion-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca">

@@ -1,0 +1,297 @@
+---
+// Cotizador del servicio: qué extintor, qué capacidad, cuántos y cómo están. La foto y el resumen cambian al marcar.
+// Suma a la lista de cotización o arma el mensaje de WhatsApp. No da precios. Sin JavaScript queda el enlace a WhatsApp.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import TituloFuego from '../inicio/TituloFuego.astro';
+import { enlaceWhatsApp } from '../../lib/sitio';
+
+interface Props {
+  servicio: CollectionEntry<'servicios'>;
+  whatsapp: string;
+}
+const { servicio, whatsapp } = Astro.props;
+const d = servicio.data;
+const tipos = d.cotizador_tipos;
+const foto = enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}. Les envío la foto de la etiqueta de mi extintor.`);
+const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-lg font-semibold transition-colors duration-200';
+---
+
+<section id="cotizar" aria-labelledby="cotizar-titulo" class="sobre-marca scroll-mt-16 bg-marca px-4 py-10 sm:px-6 lg:py-14">
+  <TituloFuego oscuro id="cotizar-titulo" titulo={d.cotizador_titulo ?? 'Pida su cotización'} subtitulo={d.cotizador_texto} />
+  <form data-cotizador data-servicio={servicio.id} data-titulo={d.titulo} data-numero={whatsapp} class="mx-auto mt-6 max-w-6xl overflow-clip rounded-2xl bg-superficie text-tinta lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+    <div class="vitrina">
+      <div class="fotos">
+        {tipos.map((t, i) => (
+          <div data-foto-tipo data-activo={i === 0 ? '' : undefined}><Foto src={t.imagen} alt={t.alt} width="1000" height="1250" sizes="(width >= 64rem) 340px, 150px" loading="lazy" class="size-full object-contain" /></div>
+        ))}
+      </div>
+      <p aria-live="polite" class="resumen">
+        <strong><span data-cuantos class="cifras">1</span> × <span data-que>{tipos[0].nombre}</span></strong>
+        <span data-detalle></span>
+      </p>
+    </div>
+    <div class="grid content-start gap-5 p-4 sm:p-6 lg:gap-6 lg:p-8">
+      <fieldset>
+        <legend class="pregunta">¿Qué extintor tiene?</legend>
+        <div class="opciones">
+          {tipos.map((t, i) => (
+            <label class="opcion"><input type="radio" name="tipo" value={t.nombre} checked={i === 0} data-indice={i} data-sin-aguja={t.sin_aguja ? '' : undefined} class="sr-only" />{t.nombre}</label>
+          ))}
+        </div>
+      </fieldset>
+      {tipos.map((t, i) => (
+        <fieldset data-capacidades={i} hidden={i !== 0} disabled={i !== 0}>
+          <legend class="pregunta">¿De qué capacidad?</legend>
+          <div class="opciones">
+            {t.capacidades.map((c) => <label class="opcion"><input type="radio" name="capacidad" value={c} class="sr-only" />{c}</label>)}
+            <label class="opcion"><input type="radio" name="capacidad" value="" checked={i === 0} class="sr-only" />No lo sé</label>
+          </div>
+        </fieldset>
+      ))}
+      <div>
+        <label for="cotizador-cantidad" class="pregunta block">¿Cuántos son?</label>
+        <div class="mt-2 inline-flex items-center rounded-full border border-borde-campo">
+          <button type="button" data-salto="-1" aria-label="Uno menos" class="salto"><Icono name="minus" class="size-5" /></button>
+          <input id="cotizador-cantidad" name="cantidad" type="text" inputmode="numeric" value="1" maxlength="3" autocomplete="off" class="cifras h-12 w-14 bg-transparent text-center text-xl font-bold" />
+          <button type="button" data-salto="1" aria-label="Uno más" class="salto"><Icono name="plus" class="size-5" /></button>
+        </div>
+      </div>
+      {d.cotizador_estados.length > 0 && (
+        <fieldset>
+          <legend class="pregunta">¿Cómo están?</legend>
+          <div class="opciones">
+            {d.cotizador_estados.map((e, i) => (
+              <label class="opcion" data-de-aguja={/aguja/i.test(e) ? '' : undefined}><input type="radio" name="estado" value={e} checked={i === d.cotizador_estados.length - 1} class="sr-only" />{e}</label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <div class="flex flex-wrap gap-3 border-t border-linea pt-5 max-sm:*:w-full">
+        <button type="submit" class={`${grande} bg-accion text-white hover:bg-accion-hover`}><Icono name="cart" class="size-5" />Agregar a la cotización</button>
+        <a data-enviar href={enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}.`)} target="_blank" rel="noopener" class={`${grande} bg-whatsapp text-[#062E14] hover:brightness-95`}><Icono name="whatsapp" class="size-6" />Pedir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
+        <p data-aviso role="status" class="w-full font-semibold empty:hidden"></p>
+      </div>
+      <p class="text-pretty">
+        ¿No sabe cuál tiene?{' '}
+        <a href={foto} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Envíenos una foto de la etiqueta<span class="sr-only"> por WhatsApp (abre otra pestaña)</span></a>
+      </p>
+    </div>
+  </form>
+  <noscript>
+    <p class="mt-5 text-center"><a href={foto} class={`${grande} bg-white text-noche`}>Escribir por WhatsApp</a></p>
+  </noscript>
+</section>
+
+<style>
+  .vitrina {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .fotos {
+    display: grid;
+    height: 8.5rem;
+    & > * {
+      grid-area: 1 / 1;
+      min-height: 0;
+      height: 100%;
+    }
+    & > :not([data-activo]) {
+      display: none;
+    }
+  }
+  .resumen strong {
+    display: block;
+    font-size: clamp(1.625rem, 1.4rem + 1.4vw, 2.5rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+    color: var(--color-noche);
+    text-wrap: balance;
+  }
+  .resumen [data-detalle] {
+    display: block;
+    min-height: 1.5em;
+    margin-top: 0.375rem;
+    color: var(--color-tinta-suave);
+  }
+  .pregunta {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-noche);
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .opcion {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .opcion:hover {
+    border-color: var(--color-marca);
+  }
+  .opcion:has(:checked) {
+    border-color: var(--color-noche);
+    background: var(--color-noche);
+    color: #fff;
+  }
+  .opcion:has(:focus-visible) {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 2px;
+  }
+  .salto {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .salto:hover {
+    background: var(--color-bruma);
+  }
+  .salto:focus-visible,
+  form :is(a, button, input):focus-visible {
+    outline-color: var(--color-marca);
+  }
+  @media (width >= 64rem) {
+    .vitrina {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--color-linea);
+      border-bottom: 0;
+      text-align: center;
+    }
+    .fotos {
+      height: 100%;
+      min-height: 22rem;
+      max-height: 30rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* El extintor elegido entra girando, como si lo pusieran sobre la mesa. */
+    [data-movido] .fotos > [data-activo] {
+      animation: ctz-entrar 0.7s var(--ease-salida);
+      transform-origin: 50% 100%;
+    }
+    [data-movido] .resumen [data-pulso] {
+      display: inline-block;
+      animation: ctz-pulso 0.35s var(--ease-salida);
+    }
+  }
+  @media (scripting: none) {
+    [data-cotizador] {
+      display: none;
+    }
+  }
+  @keyframes ctz-entrar {
+    from {
+      opacity: 0;
+      rotate: -14deg;
+      translate: -20% 0;
+    }
+  }
+  @keyframes ctz-pulso {
+    from {
+      scale: 1.35;
+    }
+  }
+</style>
+
+<script>
+  import { agregar, avisarAgregado, cargar, crearId, guardar, limitar } from '../../lib/carrito.ts';
+
+  const form = document.querySelector<HTMLFormElement>('[data-cotizador]');
+  if (form) {
+    const una = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const cantidad = una<HTMLInputElement>('[name="cantidad"]');
+    const { servicio, titulo, numero } = form.dataset as Record<string, string>;
+    const elegido = () => {
+      const d = new FormData(form);
+      const texto = (k: string) => String(d.get(k) ?? '');
+      return { tipo: texto('tipo'), capacidad: texto('capacidad'), estado: texto('estado'), n: limitar(cantidad.value) };
+    };
+    const pintar = () => {
+      const { tipo, capacidad, estado, n } = elegido();
+      const sabido = estado !== 'No lo sé' ? estado : '';
+      const cuantos = una('[data-cuantos]');
+      if (cuantos.textContent !== String(n)) {
+        cuantos.textContent = String(n);
+        cuantos.removeAttribute('data-pulso');
+        void cuantos.offsetWidth; // vuelve a empezar la animación
+        cuantos.setAttribute('data-pulso', '');
+      }
+      una('[data-que]').textContent = [tipo, capacidad].filter(Boolean).join(' de ');
+      una('[data-detalle]').textContent = sabido;
+      const lineas = [`Hola, quiero cotizar este servicio: ${titulo}.`, `- Extintor: ${tipo}`, `- Capacidad: ${capacidad || 'no la sé'}`, `- Cantidad: ${n}`, ...(estado ? [`- Estado: ${sabido || 'no lo sé'}`] : [])];
+      una<HTMLAnchorElement>('[data-enviar]').href = `https://wa.me/${numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
+      una('[data-aviso]').textContent = '';
+    };
+    const cambiarTipo = () => {
+      const tipo = una<HTMLInputElement>('[name="tipo"]:checked');
+      const i = tipo.dataset.indice!;
+      form.querySelectorAll<HTMLFieldSetElement>('[data-capacidades]').forEach((f) => {
+        const suyo = f.dataset.capacidades === i;
+        f.hidden = f.disabled = !suyo;
+        // Todas comparten nombre: al cambiar de tipo se vuelve a «No lo sé».
+        if (suyo) f.querySelector<HTMLInputElement>('[value=""]')!.checked = true;
+      });
+      form.querySelectorAll<HTMLElement>('[data-foto-tipo]').forEach((f, j) => f.toggleAttribute('data-activo', String(j) === i));
+      // El CO2 no lleva manómetro: no se le pregunta por la aguja.
+      const aguja = form.querySelector<HTMLElement>('[data-de-aguja]');
+      if (aguja) {
+        aguja.hidden = tipo.hasAttribute('data-sin-aguja');
+        const radio = aguja.querySelector('input')!;
+        if (aguja.hidden && radio.checked) [...form.querySelectorAll<HTMLInputElement>('[name="estado"]')].at(-1)!.checked = true;
+        radio.disabled = aguja.hidden;
+      }
+    };
+    form.addEventListener('change', (e) => {
+      form.setAttribute('data-movido', '');
+      const el = e.target as HTMLInputElement;
+      if (el.name === 'tipo') cambiarTipo();
+      if (el === cantidad) cantidad.value = String(limitar(cantidad.value));
+      pintar();
+    });
+    cantidad.addEventListener('input', pintar);
+    form.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-salto]');
+      if (!b) return;
+      form.setAttribute('data-movido', '');
+      cantidad.value = String(limitar(limitar(cantidad.value) + Number(b.dataset.salto)));
+      pintar();
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { tipo, capacidad, estado, n } = elegido();
+      const opcion = [tipo, capacidad, estado !== 'No lo sé' && estado].filter(Boolean).join(' · ');
+      const antes = cargar();
+      if (guardar({ ...antes, items: agregar(antes.items, { tipo: 'servicio', slug: servicio, titulo, opcion, cantidad: n }) })) avisarAgregado(crearId('servicio', servicio, opcion));
+      else una('[data-aviso]').textContent = 'No se pudo guardar en este navegador. Pídalo por WhatsApp.';
+    });
+    // Al volver atrás el navegador conserva lo marcado, pero no la foto ni las capacidades.
+    const capacidad = una<HTMLInputElement>('[name="capacidad"]:checked')?.value;
+    cambiarTipo();
+    const suya = [...form.querySelectorAll<HTMLInputElement>('[data-capacidades]:not([hidden]) input')].find((r) => r.value === capacidad);
+    if (suya) suya.checked = true;
+    pintar();
+  }
+</script>

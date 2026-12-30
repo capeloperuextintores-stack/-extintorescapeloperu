@@ -15,30 +15,37 @@ interface Props {
   portadaMovil?: string;
   texto?: string;
   pasos: { segundo: number; titulo: string }[];
+  /** El video se detiene en ese segundo y pregunta; `correcta` cuenta desde 1. */
+  preguntas?: { segundo: number; pregunta: string; opciones: string[]; correcta: number; explicacion: string }[];
+  /** A dónde lleva el botón de cotizar que sale al terminar el video. */
+  cotizar?: string;
   transcripcion?: string;
   /** false: no adelanta la portada (el video no es lo primero que se ve). */
   primero?: boolean;
+  /** La portada tampoco se descarga hasta que el video esté cerca de verse. */
+  diferido?: boolean;
 }
-const { titulo, video, portada, movil, portadaMovil, texto, pasos, transcripcion, primero = true } = Astro.props;
+const { titulo, video, portada, movil, portadaMovil, texto, pasos, preguntas = [], cotizar, transcripcion, primero = true, diferido = false } = Astro.props;
 /** La copia WebP que crea scripts/optimizar-imagenes.mjs: pesa menos y la portada es lo primero que se ve. */
 const ligera = (src?: string, ancho = 1280) => {
   const webp = src?.replace(/\.(jpe?g|png)$/i, `-${ancho}.webp`);
   return webp && existsSync('public' + decodeURI(webp)) ? webp : src;
 };
+const id = `video-${video.split('/').pop()!.replace(/\W/g, '')}`;
 const poster = ligera(portada);
 const posterMovil = ligera(portadaMovil, 640);
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 ---
 
-<figure data-video-pasos class="mt-4">
+<figure data-video-pasos data-diferido={diferido || undefined} class="mt-4">
   {/* preload="none": el video solo se descarga al darle a reproducir. */}
   {primero && poster && <link rel="preload" as="image" href={poster} media={movil && '(width >= 40rem)'} fetchpriority="high" />}
   {primero && movil && posterMovil && <link rel="preload" as="image" href={posterMovil} media="(width < 40rem)" fetchpriority="high" />}
   <div class="relative">
   <video
     src={video}
-    poster={movil ? undefined : poster}
-    data-ancho={movil && JSON.stringify([video, poster])}
+    poster={movil || diferido ? undefined : poster}
+    data-ancho={(movil || diferido) && JSON.stringify([video, poster])}
     data-movil={movil && JSON.stringify([movil, posterMovil])}
     controls
     playsinline
@@ -47,16 +54,29 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
     class="aspect-video max-h-[88svh] w-full data-vertical:aspect-[27/40] rounded-md bg-noche object-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca"
   ></video>
   {/* Antes de pintar: elige horizontal o vertical y descarga una sola portada. Al girar el celular cambia solo si aún no se reprodujo. */}
-  {movil && (
+  {(movil || diferido) && (
     <script is:inline>
       (() => {
         const v = document.currentScript.previousElementSibling;
         const celular = matchMedia('(width < 40rem)');
+        const caja = v.closest('[data-video-pasos]');
+        let cerca = !caja.hasAttribute('data-diferido');
+        if (!cerca)
+          new IntersectionObserver(
+            ([e], o) => {
+              if (!e.isIntersecting) return;
+              o.disconnect();
+              cerca = true;
+              elegir();
+            },
+            { rootMargin: '600px' },
+          ).observe(v);
         const elegir = () => {
           if (v.readyState > 0 || !v.paused) return;
-          const [src, portada] = JSON.parse(celular.matches ? v.dataset.movil : v.dataset.ancho);
-          v.toggleAttribute('data-vertical', celular.matches);
-          v.poster = portada;
+          const vertical = celular.matches && 'movil' in v.dataset;
+          const [src, portada] = JSON.parse(vertical ? v.dataset.movil : v.dataset.ancho);
+          v.toggleAttribute('data-vertical', vertical);
+          if (cerca) v.poster = portada;
           if (v.getAttribute('src') !== src) v.src = src;
         };
         elegir();
@@ -83,6 +103,41 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       v.addEventListener('play', () => (v.controls = true), { once: true });
     }
   </script>
+  {
+    preguntas.map((p, n) => (
+      <div data-pregunta={p.segundo} data-correcta={p.correcta - 1} role="group" aria-labelledby={`${id}-p${n}`} hidden class="capa sobre-marca">
+        <p class="cifras font-semibold text-white/80">Pregunta {n + 1} de {preguntas.length}</p>
+        <p id={`${id}-p${n}`} tabindex="-1" class="titulo">{p.pregunta}</p>
+        <div class="opciones">
+          {p.opciones.map((o) => (
+            <button type="button" data-opcion>
+              <Icono name="check" class="bien size-5 shrink-0" />
+              <Icono name="x" class="mal size-5 shrink-0" />
+              {o}
+            </button>
+          ))}
+        </div>
+        <p data-explica aria-live="polite" class="explica" data-texto={p.explicacion} />
+        <div class="acciones">
+          <button type="button" data-seguir class="principal" hidden>Seguir viendo</button>
+          <button type="button" data-repasar class="simple" hidden>Ver ese paso otra vez</button>
+          <button type="button" data-sin class="simple">Seguir sin preguntas</button>
+        </div>
+      </div>
+    ))
+  }
+  {
+    preguntas.length > 0 && (
+      <div data-fin role="group" aria-labelledby={`${id}-fin`} hidden class="capa sobre-marca">
+        <p id={`${id}-fin`} tabindex="-1" class="titulo">¿Ya le toca a su extintor?</p>
+        <p data-puntaje class="explica" />
+        <div class="acciones">
+          {cotizar && <a href={cotizar} class="principal">Cotizar mi recarga</a>}
+          <button type="button" data-de-nuevo class="simple">Ver de nuevo</button>
+        </div>
+      </div>
+    )
+  }
   </div>
   <figcaption>
     {texto && <p class="mt-2 text-tinta-suave">{texto}</p>}
@@ -120,10 +175,155 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 </figure>
 
 <style>
+  .capa {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-noche);
+    color: white;
+    text-align: center;
+    animation: capa-entra 0.35s var(--ease-out, ease-out);
+  }
+  .capa[hidden] {
+    display: none;
+  }
+  @keyframes capa-entra {
+    from {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+  }
+  .capa .titulo {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-weight: 850;
+    font-stretch: 72%;
+    line-height: 1.1;
+    text-wrap: balance;
+    outline: none;
+  }
+  .capa .opciones {
+    display: grid;
+    gap: 0.5rem;
+    width: min(100%, 26rem);
+  }
+  .capa .explica {
+    max-width: 44ch;
+    text-wrap: balance;
+  }
+  .capa .explica:empty {
+    display: none;
+  }
+  .capa .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+  .capa :is(button, a) {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.4rem 1.25rem;
+    font-weight: 600;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+    &[hidden] {
+      display: none;
+    }
+    &:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+  }
+  .capa [data-opcion] {
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--color-noche);
+    & :is(.bien, .mal) {
+      display: none;
+    }
+    &:hover:not([aria-disabled]) {
+      background: var(--color-bruma);
+    }
+    &[aria-disabled] {
+      cursor: default;
+    }
+    &[data-es='bien'] {
+      background: #146c34;
+      color: white;
+      animation: capa-late 0.4s;
+      & .bien {
+        display: block;
+      }
+    }
+    &[data-es='mal'] {
+      background: var(--color-accion);
+      color: white;
+      & .mal {
+        display: block;
+      }
+    }
+  }
+  @keyframes capa-late {
+    50% {
+      transform: scale(1.05);
+    }
+  }
+  .capa .principal {
+    background: var(--color-accion);
+    color: white;
+    &:hover {
+      background: var(--color-accion-hover);
+    }
+  }
+  .capa .simple {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (width >= 40rem) {
+    .capa .opciones {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      width: min(100%, 36rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .capa,
+    .capa [data-opcion] {
+      animation: none !important;
+    }
+  }
   @media (scripting: none) {
     [data-reproducir] {
       display: none;
     }
+  }
+  .paso {
+    position: relative;
+    overflow: clip;
+  }
+  /* Cuánto va del paso que suena. */
+  .paso[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--color-accion);
+    transform: scaleX(var(--avance, 0));
+    transform-origin: left;
+    transition: transform 0.25s linear;
   }
   .paso[aria-current] {
     border-color: var(--color-accion);
@@ -142,6 +342,11 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
     const segundo = (b: HTMLButtonElement) => Number(b.dataset.segundo);
     const marcar = () => {
       const actual = pasos.filter((b) => video.currentTime >= segundo(b) - 0.05).at(-1);
+      if (actual) {
+        const sigue = pasos[pasos.indexOf(actual) + 1];
+        const fin = sigue ? segundo(sigue) : video.duration;
+        actual.style.setProperty('--avance', String(Math.min(1, (video.currentTime - segundo(actual)) / (fin - segundo(actual)) || 0)));
+      }
       pasos.forEach((b) => (b === actual ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     };
     video.addEventListener('timeupdate', marcar);
@@ -151,6 +356,94 @@ const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       video.focus({ preventScroll: true });
     });
     video.addEventListener('play', () => (portada.hidden = true), { once: true });
+    // Preguntas: el video se detiene, se responde y sigue. Al adelantarlo no saltan las que quedaron atrás.
+    const capas = [...caja.querySelectorAll<HTMLElement>('[data-pregunta]')];
+    const fin = caja.querySelector<HTMLElement>('[data-fin]');
+    if (fin) {
+      let aciertos = 0;
+      let activas = true;
+      let antes = 0;
+      const respondidas = new Set<HTMLElement>();
+      const q = <T extends HTMLElement = HTMLElement>(c: HTMLElement, s: string) => c.querySelector<T>(s)!;
+      const cerrar = () => {
+        video.controls = true;
+        [...capas, fin].forEach((c) => (c.hidden = true));
+      };
+      const abrir = (c: HTMLElement) => {
+        cerrar();
+        c.hidden = false;
+        video.controls = false;
+        q(c, '.titulo').focus({ preventScroll: true });
+      };
+      const seguir = (desde?: number) => {
+        if (desde !== undefined) video.currentTime = desde;
+        antes = video.currentTime;
+        video.focus({ preventScroll: true });
+        video.play().catch(() => {});
+      };
+      // En pantalla completa la pregunta no se vería: el video sigue de largo.
+      const completa = () => !!document.fullscreenElement || !!(video as { webkitDisplayingFullscreen?: boolean }).webkitDisplayingFullscreen;
+      const mirar = () => {
+        if (video.paused) return;
+        const t = video.currentTime;
+        const c = capas.find((x) => Number(x.dataset.pregunta) > antes && Number(x.dataset.pregunta) <= t && !respondidas.has(x));
+        const seguido = t - antes < 1;
+        antes = t;
+        if (c && seguido && activas && !completa()) {
+          video.pause();
+          abrir(c);
+        } else requestAnimationFrame(mirar);
+      };
+      video.addEventListener('play', () => {
+        cerrar();
+        antes = video.currentTime;
+        requestAnimationFrame(mirar);
+      });
+      video.addEventListener('ended', () => {
+        if (completa()) return;
+        q(fin, '[data-puntaje]').textContent = respondidas.size ? `Respondió bien ${aciertos} de ${respondidas.size}.` : '';
+        abrir(fin);
+      });
+      q(fin, '[data-de-nuevo]').addEventListener('click', () => {
+        aciertos = 0;
+        activas = true;
+        respondidas.clear();
+        capas.forEach((c) => {
+          c.querySelectorAll('[data-opcion]').forEach((o) => ['aria-disabled', 'data-es'].forEach((a) => o.removeAttribute(a)));
+          q(c, '[data-explica]').textContent = '';
+          q(c, '[data-seguir]').hidden = q(c, '[data-repasar]').hidden = true;
+          q(c, '[data-sin]').hidden = false;
+        });
+        seguir(0);
+      });
+      capas.forEach((c) => {
+        const opciones = [...c.querySelectorAll<HTMLButtonElement>('[data-opcion]')];
+        const buena = opciones[Number(c.dataset.correcta)];
+        opciones.forEach((o) =>
+          o.addEventListener('click', () => {
+            if (respondidas.has(c)) return;
+            respondidas.add(c);
+            const acerto = o === buena;
+            if (acerto) aciertos++;
+            else o.dataset.es = 'mal';
+            buena.dataset.es = 'bien';
+            opciones.forEach((x) => x.setAttribute('aria-disabled', 'true'));
+            const e = q(c, '[data-explica]');
+            e.textContent = `${acerto ? '¡Correcto!' : 'No es esa.'} ${e.dataset.texto}`;
+            q(c, '[data-seguir]').hidden = false;
+            q(c, '[data-repasar]').hidden = acerto;
+            q(c, '[data-sin]').hidden = true;
+            q(c, '[data-seguir]').focus({ preventScroll: true });
+          }),
+        );
+        q(c, '[data-seguir]').addEventListener('click', () => seguir());
+        q(c, '[data-sin]').addEventListener('click', () => {
+          activas = false;
+          seguir();
+        });
+        q(c, '[data-repasar]').addEventListener('click', () => seguir(segundo(pasos.filter((b) => segundo(b) < Number(c.dataset.pregunta)).at(-1)!)));
+      });
+    }
     pasos.forEach((b) =>
       b.addEventListener('click', () => {
         const ir = () => {
