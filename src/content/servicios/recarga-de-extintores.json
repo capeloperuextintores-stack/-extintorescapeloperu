@@ -1,13 +1,14 @@
 {
-  "imagen": "/images/uploads/servicio-recarga-revision.jpg",
+  "imagen": "/images/uploads/servicio-recarga-taller.jpg",
   "imagen_vertical": "/images/uploads/servicio-vertical-recarga.jpg",
-  "imagen_alt": "Un técnico revisa un extintor en el taller y anota los datos",
+  "imagen_alt": "Técnico con lentes y guantes revisa un extintor de polvo en el taller de recarga",
   "imagen_referencia": true,
   "fotos": [
     {
-      "imagen": "/images/uploads/servicio-recarga-revision.jpg",
+      "imagen": "/images/uploads/servicio-recarga-taller.jpg",
       "rotulo": "Revisión",
-      "alt": "Un técnico revisa un extintor en el taller y anota los datos"
+      "alt": "Técnico con lentes y guantes revisa un extintor de polvo en el taller de recarga",
+      "foco": "Derecha"
     },
     {
       "imagen": "/images/uploads/valvula-y-manguera.jpg",
@@ -459,8 +460,8 @@
       "cada": "Cada 5 años",
       "texto": "Como máximo, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.",
       "meses": 60,
-      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-      "alt": "Técnico con lentes anota datos junto a un extintor dentro de una cabina de prueba"
+      "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+      "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad"
     },
     {
       "nombre": "Recarga",
@@ -498,9 +499,9 @@
           ],
           "enlace_texto": "Ver los plazos",
           "enlace": "/blog/cada-cuanto-recargar-un-extintor/",
-          "imagen": "/images/uploads/servicio-recarga-revision.jpg",
-          "alt": "Técnico revisa un extintor en el taller",
-          "encuadre": "centro"
+          "imagen": "/images/uploads/servicio-recarga-taller.jpg",
+          "alt": "Técnico con lentes y guantes revisa un extintor de polvo en el taller de recarga",
+          "encuadre": "derecha"
         },
         {
           "pregunta": "¿Cómo sé si necesita servicio?",
@@ -623,8 +624,8 @@
           "respuesta": "No siempre. Se suma si pasaron 5 años desde la última. Son dos trabajos distintos: después de la prueba, el extintor se llena de nuevo.",
           "enlace_texto": "Ver la prueba hidrostática",
           "enlace": "/servicios/prueba-hidrostatica/",
-          "imagen": "/images/uploads/servicio-vertical-hidrostatica.jpg",
-          "alt": "Técnico junto a un extintor dentro del módulo de prueba"
+          "imagen": "/images/uploads/servicio-vertical-prueba-hidrostatica.jpg",
+          "alt": "Técnico de Capelo regula la presión en el banco de prueba hidrostática"
         },
         {
           "pregunta": "¿Conviene recargarlo o comprar uno nuevo?",
@@ -639,7 +640,7 @@
     {
       "titulo": "En el taller",
       "icono": "wrench",
-      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
       "preguntas": [
         {
           "pregunta": "¿Me quedo sin extintores mientras tanto?",
@@ -690,8 +691,9 @@
             "Tiene óxido profundo, golpes fuertes o soldaduras",
             "Cumplió 20 años de fabricado"
           ],
-          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-          "alt": "Extintor dentro del módulo de prueba, junto al técnico"
+          "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+          "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
+          "encuadre": "derecha"
         }
       ]
     },

@@ -195,6 +195,7 @@ collections:
           - { name: imagen, label: Foto, widget: image, hint: "Horizontal 4:3, 1200×900 px" }
           - { name: rotulo, label: Qué muestra, widget: string, pattern: ['^.{1,18}$', 'Máximo 18 caracteres'], hint: "Es el texto del botón. Ejemplo: Práctica" }
           - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
+          - { name: foco, label: Dónde está lo importante de la foto, widget: select, required: false, options: [Centro, Izquierda, Derecha, Arriba, Arriba a la izquierda, Arriba a la derecha], hint: "La tarjeta recorta los lados. Elija dónde está la cara o el extintor" }
       - { name: imagen_alt, label: Texto alternativo de la imagen, widget: string, required: false, hint: Obligatorio si hay imagen }
       - { name: imagen_referencia, label: "Imagen de referencia (reemplazar por foto real)", widget: boolean, required: false }
       - name: videos

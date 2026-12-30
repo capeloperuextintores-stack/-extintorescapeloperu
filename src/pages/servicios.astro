@@ -26,6 +26,7 @@ const situaciones = d.situaciones.flatMap((x): ComponentProps<typeof Situaciones
     puntos: puntosIncluye(s.data.descripcion),
     foto: x.imagen ?? s.data.imagen,
     alt: x.imagen ? x.imagen_alt : s.data.imagen_alt,
+    foco: x.imagen ? undefined : s.data.fotos.find((f) => f.imagen === s.data.imagen)?.foco,
     enlace: { texto: 'Ver el servicio', href: `/servicios/${s.id}/` },
     otro: { texto: 'Cotizar', href: `/contacto/?pedido=${s.id}` },
   }];

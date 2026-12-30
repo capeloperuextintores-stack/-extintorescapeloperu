@@ -1211,8 +1211,8 @@
           "imagen_referencia": true
         },
         {
-          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-          "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba",
+          "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+          "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
           "pie": "Prueba de presión",
           "imagen_referencia": true
         }
@@ -1418,8 +1418,8 @@
           "dato": "5 años",
           "dato_texto": "plazo máximo entre pruebas",
           "norma": "NTP 350.043-1, 10.3.1 y 10.3.6",
-          "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-          "imagen_alt": "Extintor dentro de una cabina de prueba mientras un técnico anota los datos",
+          "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+          "imagen_alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
           "imagen_referencia": true
         },
         {

@@ -2,6 +2,7 @@
 // Tarjeta grande de la página de Servicios: la foto manda y pasa por los momentos del servicio.
 import type { CollectionEntry } from 'astro:content';
 import AgregarCotizacion from './AgregarCotizacion.astro';
+import { estiloFoco } from '../lib/blog';
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import { puntosIncluye } from '../lib/catalogo';
@@ -12,7 +13,7 @@ interface Props {
 const { servicio } = Astro.props;
 const d = servicio.data;
 const href = `/servicios/${servicio.id}/`;
-const fotos = d.fotos.length ? d.fotos : d.imagen ? [{ imagen: d.imagen, alt: d.imagen_alt ?? '', rotulo: '' }] : [];
+const fotos = d.fotos.length ? d.fotos : d.imagen ? [{ imagen: d.imagen, alt: d.imagen_alt ?? '', rotulo: '', foco: undefined }] : [];
 // Solo el nombre de cada punto, sin su explicación.
 const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim());
 ---
@@ -21,7 +22,7 @@ const puntos = puntosIncluye(d.descripcion).map((p) => p.split(/[:(]/)[0].trim()
   <div class="escenario sobre-marca relative isolate aspect-square overflow-clip bg-noche text-white sm:aspect-[4/3]">
     {fotos.map((f, i) => (
       <div class="toma absolute inset-0 -z-10" data-toma data-activa={i === 0 ? '' : undefined}>
-        <Foto src={f.imagen} alt={f.alt} width="1200" height="900" loading="lazy" sizes="(width >= 80rem) 400px, (width >= 48rem) 50vw, 100vw" class="size-full object-cover" />
+        <Foto src={f.imagen} alt={f.alt} width="1200" height="900" loading="lazy" sizes="(width >= 80rem) 400px, (width >= 48rem) 50vw, 100vw" class="size-full object-cover" style={estiloFoco(f.foco)} />
       </div>
     ))}
     <div class="velo-servicio absolute inset-0 -z-10" aria-hidden="true"></div>

@@ -163,7 +163,7 @@ const servicios = defineCollection({
       // Para la tarjeta del inicio (4:5); sin ella se recorta `imagen`.
       imagen_vertical: opc(z.string()),
       // En la página de Servicios la tarjeta pasa de una a otra; sin ellas sale `imagen`.
-      fotos: z.array(z.object({ imagen: z.string(), rotulo: z.string().max(18), alt: z.string() })).max(3).default([]),
+      fotos: z.array(z.object({ imagen: z.string(), rotulo: z.string().max(18), alt: z.string(), foco: opc(z.enum(['Centro', 'Izquierda', 'Derecha', 'Arriba', 'Arriba a la izquierda', 'Arriba a la derecha'])) })).max(3).default([]),
       imagen_alt: opc(z.string()),
       imagen_referencia: z.boolean().optional(),
       // En la ficha ocupan el lugar de `imagen`, que sigue en las tarjetas. Con dos o más salen botones para elegir.

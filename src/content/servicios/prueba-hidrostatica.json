@@ -1,13 +1,14 @@
 {
-  "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-  "imagen_vertical": "/images/uploads/servicio-vertical-hidrostatica.jpg",
-  "imagen_alt": "Técnico anota datos junto a un extintor dentro de una cabina de prueba",
+  "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+  "imagen_vertical": "/images/uploads/servicio-vertical-prueba-hidrostatica.jpg",
+  "imagen_alt": "Técnico de Capelo regula la presión en el banco de prueba hidrostática",
   "imagen_referencia": true,
   "fotos": [
     {
-      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
       "rotulo": "Prueba",
-      "alt": "Un técnico anota datos junto a un extintor dentro de una cabina de prueba"
+      "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
+      "foco": "Derecha"
     }
   ],
   "titulo": "Prueba hidrostática de extintores",

@@ -1,10 +1,10 @@
 {
-  "imagen": "/images/uploads/recarga-prueba-presion.jpg",
-  "imagen_alt": "Técnico anota los datos de un extintor dentro de una cabina de prueba",
+  "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+  "imagen_alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad",
   "imagen_referencia": true,
   "titulo": "Prueba hidrostática: qué es y cuándo toca",
   "fecha": "2026-12-27",
-  "imagen_foco": "Izquierda",
+  "imagen_foco": "Derecha",
   "tema": "Mantenimiento",
   "resumen": "Qué es la prueba hidrostática de un extintor, cada cuántos años se hace, cómo se realiza y qué pasa si el cilindro no la aprueba.",
   "puntos": [
