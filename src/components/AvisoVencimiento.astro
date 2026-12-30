@@ -8,16 +8,29 @@ import { enlaceWhatsApp, obtenerSitio } from '../lib/sitio';
 interface Props {
   titulo: string;
   texto?: string;
+  /** Como parte de otra sección: en dos columnas, con atajos y el año dibujado. */
+  dentro?: boolean;
 }
-const { titulo, texto } = Astro.props;
+const { titulo, texto, dentro } = Astro.props;
+const Caja = dentro ? 'div' : 'section';
 const sitio = await obtenerSitio();
 const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-5 font-semibold text-tinta transition-colors duration-200 hover:border-marca';
 ---
 
-<section data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby="titulo-vencimiento" class="sobre-marca scroll-mt-20 bg-marca px-4 py-12 text-center text-white sm:px-6 lg:py-16">
+<Caja data-vencimiento data-telefono={sitio.telefonos[0]} aria-labelledby={dentro ? undefined : 'titulo-vencimiento'} class:list={['sobre-marca scroll-mt-20 bg-marca px-4 text-center text-white sm:px-6', dentro ? 'dentro py-8 lg:px-14 lg:py-10' : 'py-12 lg:py-16']}>
   <span data-anima class="aguja mx-auto mb-4 block size-24 lg:size-28"><IconoAnimado name="gauge" /></span>
-  <TituloFuego id="titulo-vencimiento" {titulo} subtitulo={texto} oscuro />
+  {dentro ? (
+    <div class="cabeza">
+      <h3 id="titulo-vencimiento">{titulo}</h3>
+      {texto && <p class="mt-2 text-lg text-balance text-white/90">{texto}</p>}
+    </div>
+  ) : <TituloFuego id="titulo-vencimiento" {titulo} subtitulo={texto} oscuro />}
   <form novalidate class="mt-6">
+    {dentro && (
+      <div role="group" aria-label="Hace cuánto fue el último servicio" class="mb-4 flex flex-wrap justify-center gap-2.5">
+        {[['Hace 3 meses', 3], ['Hace 6 meses', 6], ['Hace más de un año', 13]].map(([t, m]) => <button type="button" data-hace={m} class="atajo">{t}</button>)}
+      </div>
+    )}
     <label for="ultima-recarga" class="block text-lg font-semibold">Fecha de la última recarga o mantenimiento</label>
     <div class="mx-auto mt-3 flex max-w-xl flex-wrap justify-center gap-3">
       <input id="ultima-recarga" type="date" min="2000-01-01" aria-describedby="error-fecha" class="min-h-14 w-full rounded-full border border-borde-campo bg-superficie px-6 text-xl text-tinta sm:w-72" />
@@ -25,7 +38,14 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
     </div>
     <p id="error-fecha" role="alert" data-error class="mt-2 font-semibold text-chispa empty:hidden"></p>
   </form>
-  <div role="status" class="mt-5">
+  <div role="status" class="respuesta mt-5">
+    {dentro && (
+      <div data-anio hidden class="anio">
+        <p class="dias" data-dias></p>
+        <div aria-hidden="true" class="pista"><span class="gastado"></span><span class="aqui"><Icono name="extinguisher" class="size-6" /></span></div>
+        <p aria-hidden="true" class="flex justify-between font-semibold"><span>Último servicio</span><span>Un año</span></p>
+      </div>
+    )}
     <div data-al-dia hidden>
       <p class="resultado">Vence el <strong data-fecha class="whitespace-nowrap"></strong></p>
       <p class="mt-2 text-lg">Guarde el aviso y su calendario se lo recordará el <span data-dia-aviso class="whitespace-nowrap"></span>.</p>
@@ -40,7 +60,7 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
       <a href={enlaceWhatsApp(sitio.whatsapp, 'Hola, mi extintor está vencido y quiero cotizar el servicio.')} target="_blank" rel="noopener" class:list={[secundario, 'mt-3']}><Icono name="whatsapp" class="size-5" />Cotizar por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
     </div>
   </div>
-</section>
+</Caja>
 
 <style>
   .aguja :global(svg) {
@@ -57,7 +77,90 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
   .resultado strong {
     color: var(--color-llama);
   }
+  h3 {
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    font-stretch: 65%;
+    font-weight: 850;
+    line-height: 1;
+  }
+  .atajo {
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border: 1px solid rgb(255 255 255 / 0.7);
+    border-radius: 99px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .atajo:is(:hover, [aria-pressed='true']) {
+    background: #fff;
+    color: var(--color-marca);
+  }
+  .anio {
+    max-width: 44rem;
+    margin: 0 auto 1.25rem;
+  }
+  .dias {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .pista {
+    position: relative;
+    height: 0.875rem;
+    margin: 1.75rem 1.25rem 1rem;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.3);
+  }
+  .gastado {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--color-llama);
+    clip-path: inset(0 calc(100% - var(--va, 0) * 100%) 0 0 round 99px);
+  }
+  .aqui {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--va, 0) * 100%);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-accion);
+    translate: -50% -50%;
+  }
+  @media (width >= 64rem) {
+    .dentro {
+      display: grid;
+      grid-template-columns: auto 1fr 1.6fr;
+      align-items: center;
+      column-gap: 1.5rem;
+    }
+    .dentro .aguja {
+      margin: 0;
+    }
+    .dentro .cabeza {
+      text-align: left;
+    }
+    .dentro form {
+      margin-top: 0;
+    }
+    .dentro .respuesta {
+      grid-column: 1 / -1;
+    }
+    .dentro .respuesta:not(:has(> :not([hidden]))) {
+      display: none;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .gastado {
+      transition: clip-path 1.2s var(--ease-salida);
+    }
+    .aqui {
+      transition: left 1.2s var(--ease-salida);
+    }
     [data-al-dia],
     [data-vencido] {
       animation: salir 0.5s var(--ease-salida);
@@ -79,7 +182,7 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
 <script>
   import { fechaLarga } from '../lib/fecha.ts';
   import { fechaLima } from '../lib/horario.ts';
-  import { calcular, calendario, enGoogle } from '../lib/vencimiento.ts';
+  import { calcular, calendario, enGoogle, haceMeses } from '../lib/vencimiento.ts';
 
   const caja = document.querySelector<HTMLElement>('[data-vencimiento]');
   if (caja) {
@@ -92,7 +195,30 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
       una('[data-error]').textContent = '';
       campo.removeAttribute('aria-invalid');
       una('[data-al-dia]').hidden = una('[data-vencido]').hidden = true;
+      if (anio) anio.hidden = true;
+      atajos.forEach((b) => b.setAttribute('aria-pressed', 'false'));
     };
+    const anio = caja.querySelector<HTMLElement>('[data-anio]');
+    const atajos = [...caja.querySelectorAll<HTMLButtonElement>('[data-hace]')];
+    const dibujar = (fin: string) => {
+      if (!anio) return;
+      const faltan = Math.round((Date.parse(fin) - Date.parse(fechaLima(new Date()))) / 86_400_000);
+      const n = Math.abs(faltan);
+      const dias = `${n} ${n === 1 ? 'día' : 'días'}`;
+      anio.querySelector('[data-dias]')!.textContent = faltan > 0 ? `${n === 1 ? 'Falta' : 'Faltan'} ${dias}` : faltan ? `Se pasó por ${dias}` : 'Vence hoy';
+      anio.style.setProperty('--va', '0');
+      anio.hidden = false;
+      // Se mide para que el extintor salga del comienzo y corra hasta hoy.
+      void anio.offsetWidth;
+      anio.style.setProperty('--va', String(Math.min(1, Math.max(0, 1 - faltan / 365))));
+    };
+    atajos.forEach((b) =>
+      b.addEventListener('click', () => {
+        campo.value = haceMeses(fechaLima(new Date()), Number(b.dataset.hace));
+        una<HTMLFormElement>('form').requestSubmit();
+        b.setAttribute('aria-pressed', 'true');
+      }),
+    );
     campo.addEventListener('input', limpiar);
     una('form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -104,6 +230,7 @@ const secundario = 'inline-flex min-h-12 items-center gap-2 rounded-full border 
         campo.focus();
         return;
       }
+      dibujar(r.vence);
       const bloque = una(r.vencido ? '[data-vencido]' : '[data-al-dia]');
       bloque.querySelector('[data-fecha]')!.textContent = larga(r.vence);
       bloque.hidden = false;

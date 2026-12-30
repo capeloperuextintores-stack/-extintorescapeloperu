@@ -193,10 +193,10 @@ const servicios = defineCollection({
       recibe_imagen: opc(z.string()),
       recibe_alt: opc(z.string()),
       recibe: z.array(z.object({ icono, titulo: z.string(), texto: z.string() })).default([]),
-      // Sobre una línea de cinco años; con 0 meses no tiene fecha fija. Reemplaza el título «Detalles del servicio».
+      // Cada una con su línea de tiempo; con 0 meses toca después de usarlo. Reemplaza el título «Detalles del servicio».
       frecuencias_titulo: opc(z.string()),
       frecuencias_texto: opc(z.string()),
-      frecuencias: z.array(z.object({ nombre: z.string().max(20), icono, cada: z.string().max(20), texto: z.string(), meses: z.number().int().min(0).max(60) })).max(4).default([]),
+      frecuencias: z.array(z.object({ nombre: z.string().max(20), icono, cada: z.string().max(20), texto: z.string(), meses: z.number().int().min(0).max(60), imagen: z.string(), alt: z.string() })).max(4).default([]),
       vencimiento_titulo: opc(z.string()),
       vencimiento_texto: opc(z.string()),
       preguntas_titulo: opc(z.string()),

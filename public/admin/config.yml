@@ -349,13 +349,15 @@ collections:
         required: false
         max: 4
         summary: '{{nombre}}: {{cada}}'
-        hint: "Hasta 4, sobre una línea de cinco años. Sin ellos salen los «Detalles del servicio» de la descripción."
+        hint: "Hasta 4, cada uno con su línea de tiempo. Sin ellos salen los «Detalles del servicio» de la descripción."
         fields:
           - { name: nombre, label: Trabajo, widget: string, pattern: ['^.{1,20}$', 'Máximo 20 caracteres'] }
           - { name: icono, label: Icono, widget: select, options: [flame, shield-check, graduation-cap, signpost, home, store, building, truck, clipboard-check, map-pin, clock, calendar, search, arrow-up, badge-check, message-circle, wrench, users, package, heart-pulse, phone, whatsapp, zap, fuel, cooking-pot, file-text, bolt, alert, gauge, droplets, flask-flame, extinguisher, rodante, siren, lightbulb, gabinete] }
           - { name: cada, label: Cada cuánto, widget: string, hint: "Ejemplo: Cada 5 años", pattern: ['^.{1,20}$', 'Máximo 20 caracteres'] }
           - { name: texto, label: Explicación, widget: string }
-          - { name: meses, label: Meses entre uno y otro, widget: number, value_type: int, min: 0, max: 60, hint: "Marca la línea. 12 es un año. Ponga 0 si no tiene fecha fija" }
+          - { name: meses, label: Meses entre uno y otro, widget: number, value_type: int, min: 0, max: 60, hint: "Largo de su línea de tiempo. 1 son 30 días y 12 es un año. Ponga 0 si toca después de usarlo" }
+          - { name: imagen, label: Foto, widget: image, hint: "Horizontal 3:2, 1200×800 px" }
+          - { name: alt, label: Descripción de la foto, widget: string, hint: Describa la foto para quien no la ve }
       - { name: vencimiento_titulo, label: Título del recordatorio, widget: string, required: false, hint: "Si se deja vacío, el recordatorio no sale" }
       - { name: vencimiento_texto, label: Texto del recordatorio, widget: string, required: false }
       - { name: preguntas_titulo, label: Título de las preguntas, widget: string, required: false }

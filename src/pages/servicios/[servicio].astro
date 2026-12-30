@@ -178,9 +178,7 @@ const jsonld = {
           {datos.map((x) => <div class="flex flex-wrap justify-center gap-x-2 text-lg"><dt class="font-bold">{x.titulo}:</dt><dd set:html={x.html} /></div>)}
         </dl>
       )}
-      {d.vencimiento_titulo && (
-        <p class="mt-5 text-center"><a href="#titulo-vencimiento" class={`${boton} bg-accion text-white hover:bg-accion-hover`}><Icono name="calendar" class="size-5" />Calcular cuándo vence el mío</a></p>
-      )}
+      {d.vencimiento_titulo && <AvisoVencimiento slot="base" dentro titulo={d.vencimiento_titulo} texto={d.vencimiento_texto} />}
     </Frecuencias>
   ) : datos.length > 0 && (
     <section id="datos" aria-labelledby="datos-titulo" class="scroll-mt-16 py-10 lg:py-14">
@@ -213,7 +211,7 @@ const jsonld = {
     </section>
   )}
 
-  {d.vencimiento_titulo && <AvisoVencimiento titulo={d.vencimiento_titulo} texto={d.vencimiento_texto} />}
+  {d.vencimiento_titulo && d.frecuencias.length === 0 && <AvisoVencimiento titulo={d.vencimiento_titulo} texto={d.vencimiento_texto} />}
 
   {!cotizador && (
   <section id="cotizar" aria-labelledby="cotizar-titulo" class="sobre-marca scroll-mt-16 bg-marca px-4 py-10 text-center text-white lg:py-12">

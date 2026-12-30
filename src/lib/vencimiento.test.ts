@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calcular, calendario, enGoogle, vence } from './vencimiento.ts';
+import { calcular, calendario, enGoogle, vence, haceMeses } from './vencimiento.ts';
 
 test('vence: un año después, también el 29 de febrero', () => {
   assert.equal(vence('2026-03-10'), '2027-03-10');
@@ -22,4 +22,11 @@ test('calendario: evento de todo el día con las comas protegidas', () => {
   assert.match(c, /SUMMARY:Extintor\\, por vencer\r\n/);
   assert.match(c, /DESCRIPTION:Uno\\nDos\r\n/);
   assert.match(enGoogle('2027-06-05', 'a', 'b'), /dates=20270605%2F20270606/);
+});
+
+test('haceMeses: cruza el año y se queda en el último día de los meses cortos', () => {
+  assert.equal(haceMeses('2026-12-30', 6), '2026-06-30');
+  assert.equal(haceMeses('2027-01-15', 3), '2026-10-15');
+  assert.equal(haceMeses('2026-12-31', 6), '2026-06-30');
+  assert.equal(haceMeses('2027-03-30', 13), '2026-02-28');
 });

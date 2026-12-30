@@ -372,39 +372,47 @@
     }
   ],
   "frecuencias_titulo": "¿Cada cuánto le toca?",
-  "frecuencias_texto": "Son los plazos de la NTP 350.043-1. Toque un trabajo y mire sus fechas en cinco años.",
+  "frecuencias_texto": "Son los plazos de la NTP 350.043-1. Cada trabajo tiene el suyo.",
   "frecuencias": [
     {
       "nombre": "Inspección",
       "icono": "search",
       "cada": "Cada 30 días",
       "texto": "La hace quien tiene el extintor.",
-      "meses": 1
+      "meses": 1,
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
     },
     {
       "nombre": "Mantenimiento",
       "icono": "wrench",
       "cada": "Cada año",
       "texto": "Como máximo, aunque el extintor no se haya usado.",
-      "meses": 12
+      "meses": 12,
+      "imagen": "/images/uploads/recarga-limpieza.jpg",
+      "alt": "Manos con guantes limpian la boca de un cilindro de extintor, con la válvula y los sellos sobre la mesa"
     },
     {
       "nombre": "Prueba hidrostática",
       "icono": "droplets",
       "cada": "Cada 5 años",
       "texto": "Como máximo, aunque el extintor no se haya usado. Si está vencida, se hace antes de recargar.",
-      "meses": 60
+      "meses": 60,
+      "imagen": "/images/uploads/recarga-prueba-presion.jpg",
+      "alt": "Técnico con lentes anota datos junto a un extintor dentro de una cabina de prueba"
     },
     {
       "nombre": "Recarga",
       "icono": "extinguisher",
       "cada": "Después de usarlo",
       "texto": "Aunque sea un uso parcial. También cuando la inspección o el mantenimiento lo indiquen.",
-      "meses": 0
+      "meses": 0,
+      "imagen": "/images/uploads/blog-usar-extintor.jpg",
+      "alt": "Persona con casco descarga un extintor sobre un fuego"
     }
   ],
-  "vencimiento_titulo": "¿Cuándo me toca?",
-  "vencimiento_texto": "Escriba la fecha del último servicio y guarde un recordatorio en su calendario.",
+  "vencimiento_titulo": "¿Y al suyo, cuándo?",
+  "vencimiento_texto": "Diga cuándo fue la última recarga o mantenimiento.",
   "preguntas_titulo": "Preguntas frecuentes",
   "preguntas": [
     {

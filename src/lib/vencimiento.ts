@@ -12,6 +12,15 @@ export function vence(ultima: string): string {
   return aIso(d);
 }
 
+/** La misma fecha, `n` meses antes; si ese mes es más corto, su último día. */
+export function haceMeses(iso: string, n: number): string {
+  const d = aFecha(iso);
+  const dia = d.getUTCDate();
+  d.setUTCMonth(d.getUTCMonth() - n);
+  if (d.getUTCDate() !== dia) d.setUTCDate(0);
+  return aIso(d);
+}
+
 export type Estado = { error: string } | { vence: string; vencido: true } | { vence: string; vencido: false; aviso: string };
 
 export function calcular(ultima: string, hoy: string): Estado {
