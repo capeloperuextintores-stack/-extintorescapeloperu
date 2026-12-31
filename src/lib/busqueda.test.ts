@@ -25,7 +25,10 @@ test('los signos y los plurales no cambian el resultado', () => {
     assert.ok(buscar(b).ids.length, b);
     assert.deepEqual(buscar(a).ids, buscar(b).ids, a);
   }
-  for (const q of ['40%', 'S/ 275']) assert.ok(buscar(q).ids.length, q);
+  // El monto sale de la guía: cambia cada enero con la UIT.
+  const monto = JSON.stringify(guias['multas-municipales-por-extintores']).match(/S\/ [\d,]+/)?.[0];
+  assert.ok(monto);
+  for (const q of ['40%', monto]) assert.ok(buscar(q).ids.length, q);
 });
 
 test('la guía que trata del tema sale primera', () => {
