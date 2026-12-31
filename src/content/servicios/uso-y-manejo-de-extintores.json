@@ -165,8 +165,8 @@
         "Identificar los riesgos de su lugar de trabajo",
         "Prevenir: el mejor incendio es el que no empieza"
       ],
-      "imagen": "/images/uploads/ref/plan-tablero.jpg",
-      "alt": "Tablero eléctrico abierto con sus llaves y cables"
+      "imagen": "/images/uploads/curso-riesgos.jpg",
+      "alt": "Un instructor señala un tomacorriente recargado de enchufes, con cajas de cartón pegadas"
     },
     {
       "icono": "flame",
@@ -177,8 +177,8 @@
         "Triángulo: calor, oxígeno y combustible",
         "Clases: A, B, C, D y K"
       ],
-      "imagen": "/images/uploads/capacitacion-portatil-llama.jpg",
-      "alt": "Llamas altas durante una práctica al aire libre"
+      "imagen": "/images/uploads/curso-triangulo-fuego.jpg",
+      "alt": "Un instructor explica el triángulo del fuego en una pizarra: calor, oxígeno y combustible"
     },
     {
       "icono": "wind",
@@ -201,8 +201,8 @@
         "Elegir según la clase de fuego",
         "Leer la etiqueta antes de usarlo"
       ],
-      "imagen": "/images/uploads/contacto-comprar.jpg",
-      "alt": "Extintores de polvo, agua, CO2 y acetato de potasio en exhibición"
+      "imagen": "/images/uploads/curso-elegir-extintor.jpg",
+      "alt": "Un trabajador lee la etiqueta de un extintor antes de elegir entre cuatro tipos"
     },
     {
       "icono": "search",
@@ -213,8 +213,8 @@
         "Seguro, palanca, manguera y manómetro",
         "Para qué sirve cada una"
       ],
-      "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
-      "alt": "Un instructor con casco enseña un extintor antes de la práctica"
+      "imagen": "/images/uploads/curso-partes-extintor.jpg",
+      "alt": "Un instructor señala el manómetro de un extintor ante dos trabajadores"
     },
     {
       "icono": "graduation-cap",
@@ -248,8 +248,8 @@
       "puntos": [
         "Forma parte del curso, junto con la teoría y la práctica"
       ],
-      "imagen": "/images/uploads/capacitacion-teoria.jpg",
-      "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén"
+      "imagen": "/images/uploads/curso-evaluacion.jpg",
+      "alt": "Tres trabajadores responden una evaluación escrita mientras el instructor los observa"
     }
   ],
   "cotizador_titulo": "Cotice el curso",
