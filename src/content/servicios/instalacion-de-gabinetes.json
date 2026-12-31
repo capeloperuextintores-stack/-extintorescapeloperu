@@ -64,8 +64,8 @@
         "Extintor: según su peso, de 4 y 6 kg o de 9 y 12 kg",
         "Manguera: con espacio para la válvula y el pitón"
       ],
-      "imagen": "/images/uploads/gabinetes-tipos.jpg",
-      "alt": "Gabinete metálico, gabinete de policarbonato y gabinete para manguera, los tres rojos"
+      "imagen": "/images/uploads/gabinete-paso-1-eleccion.jpg",
+      "alt": "Técnico de Capelo compara un gabinete metálico, uno de policarbonato y uno para manguera"
     },
     {
       "icono": "map-pin",
@@ -76,8 +76,8 @@
         "Exteriores, patios y zonas con polvo o golpes: ahí es donde más conviene",
         "Libre: sin muebles ni cajas delante"
       ],
-      "imagen": "/images/uploads/gabinete-con-senal.jpg",
-      "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima"
+      "imagen": "/images/uploads/gabinete-paso-2-lugar.jpg",
+      "alt": "Técnico de Capelo mide y marca en una pared libre el lugar del gabinete"
     },
     {
       "icono": "wrench",
@@ -88,8 +88,8 @@
         "Pared: díganos de qué es, para llevar los anclajes correctos",
         "Extintor de hasta 18 kg: su parte más alta, a 1.50 m del piso como máximo"
       ],
-      "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
-      "alt": "Un técnico coloca un extintor en un gabinete metálico rojo"
+      "imagen": "/images/uploads/gabinete-paso-3-fijacion.jpg",
+      "alt": "Técnico de Capelo atornilla el gabinete vacío a la pared, con un nivel encima"
     },
     {
       "icono": "extinguisher",
@@ -100,8 +100,8 @@
         "Extintor: con la etiqueta hacia el frente",
         "Puerta: debe abrirse sin herramientas"
       ],
-      "imagen": "/images/uploads/servicio-gabinete.jpg",
-      "alt": "Un técnico acomoda un extintor dentro de un gabinete metálico"
+      "imagen": "/images/uploads/gabinete-paso-4-equipo.jpg",
+      "alt": "Técnico de Capelo coloca el extintor dentro del gabinete, con la etiqueta al frente"
     },
     {
       "icono": "signpost",
@@ -112,8 +112,8 @@
         "Encima del gabinete: roja, con el dibujo del equipo en blanco",
         "Manguera: con el aviso de que solo la use personal entrenado"
       ],
-      "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
-      "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor"
+      "imagen": "/images/uploads/gabinete-paso-5-senal.jpg",
+      "alt": "Técnico de Capelo atornilla la señal roja de extintor encima del gabinete"
     }
   ],
   "cotizador_titulo": "Cotice la instalación",

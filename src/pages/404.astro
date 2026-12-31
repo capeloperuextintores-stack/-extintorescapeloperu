@@ -44,7 +44,7 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
             <a href={`/productos/${c.id}/`} class="grupo block h-full overflow-hidden rounded-lg bg-noche text-white">
               {(c.data.portada ?? c.data.imagen) && (
                 <span class="block aspect-[4/3] overflow-hidden bg-superficie">
-                  <Foto src={c.data.portada ?? c.data.imagen} alt="" width="640" height="480" loading="lazy" sizes="(width >= 64rem) 300px, 50vw" class="foto size-full object-cover object-right" />
+                  <Foto src={(c.data.portada ?? c.data.imagen)!} alt="" width="640" height="480" loading="lazy" sizes="(width >= 64rem) 300px, 50vw" class="foto size-full object-cover object-right" />
                 </span>
               )}
               <span class="flex min-h-14 items-center justify-between gap-2 px-3 py-3 text-lg leading-tight font-bold [font-stretch:80%] sm:px-4">
