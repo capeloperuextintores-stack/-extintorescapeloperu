@@ -189,32 +189,32 @@
       "titulo": "Firme",
       "texto": "Bien fijado y con el equipo adentro.",
       "uso": "Protege de golpes, polvo y lluvia, pero no reemplaza la revisión mensual.",
-      "imagen": "/images/uploads/servicio-gabinete.jpg",
-      "alt": "Un técnico acomoda un extintor dentro de un gabinete metálico"
+      "imagen": "/images/uploads/gabinete-listo-firme.jpg",
+      "alt": "Gabinete de policarbonato cerrado y fijo en un muro bajo la lluvia, con el extintor seco adentro"
     },
     {
       "icono": "search",
       "titulo": "Fácil de abrir",
       "texto": "La puerta abre por completo y sin candado.",
       "uso": "Si trae cerradura con llave, déjela siempre abierta.",
-      "imagen": "/images/uploads/gabinete-abierto-ancho.jpg",
-      "alt": "Gabinete de policarbonato abierto, con ventanas en la puerta y dos seguros"
+      "imagen": "/images/uploads/gabinete-listo-abierto.jpg",
+      "alt": "Una trabajadora abre por completo la puerta de un gabinete sin candado, con el extintor a la mano"
     },
     {
       "icono": "signpost",
       "titulo": "Con su señal",
       "texto": "A la vista, sobre todo si la puerta es sólida.",
       "uso": "Quien no conoce el local debe saber qué hay adentro.",
-      "imagen": "/images/uploads/gabinete-con-senal.jpg",
-      "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima"
+      "imagen": "/images/uploads/gabinete-paso-5-senal.jpg",
+      "alt": "Gabinete cerrado, de puerta sólida, con la señal roja de extintor encima"
     },
     {
       "icono": "droplets",
       "titulo": "Manguera completa",
       "texto": "Con válvula, manguera de 1½ pulgadas y pitón.",
       "uso": "El pitón debe dar chorro y niebla.",
-      "imagen": "/images/uploads/gabinete-manguera-equipo.jpg",
-      "alt": "Gabinete rojo, manguera contra incendio enrollada y pitón"
+      "imagen": "/images/uploads/gabinete-listo-manguera.jpg",
+      "alt": "Gabinete abierto con la válvula, la manguera plegada y el pitón, conectados"
     }
   ],
   "preguntas_texto": "Qué gabinete le conviene, dónde va y cuánto cuesta instalarlo.",
