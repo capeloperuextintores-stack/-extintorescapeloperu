@@ -18,6 +18,7 @@ import Casos from '../../components/inicio/Casos.astro';
 import TituloFuego from '../../components/inicio/TituloFuego.astro';
 import Cotizador from '../../components/servicio/Cotizador.astro';
 import Frecuencias from '../../components/servicio/Frecuencias.astro';
+import Practica from '../../components/servicio/Practica.astro';
 import Preguntas from '../../components/servicio/Preguntas.astro';
 import Recibe from '../../components/servicio/Recibe.astro';
 import Recorrido from '../../components/servicio/Recorrido.astro';
@@ -167,7 +168,14 @@ const jsonld = {
     <section aria-labelledby="pasos-titulo" class="bg-superficie py-10 lg:py-14">
       <div class={ancho}>
         <TituloFuego id="pasos-titulo" titulo={d.pasos_titulo ?? 'Paso a paso'} />
-        <div class="mt-6 lg:mt-9"><PasosFoto pasos={d.pasos} ancho /></div>
+        {d.practica && d.pasos.length === 4 ? (
+          <>
+            {d.practica.texto && <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-balance text-tinta-suave">{d.practica.texto}</p>}
+            <div class="mt-6 lg:mt-9"><Practica pasos={d.pasos} practica={d.practica} cotizar={cotizador} /></div>
+          </>
+        ) : (
+          <div class="mt-6 lg:mt-9"><PasosFoto pasos={d.pasos} ancho /></div>
+        )}
       </div>
     </section>
   )}

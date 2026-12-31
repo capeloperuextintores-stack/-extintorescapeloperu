@@ -1,0 +1,527 @@
+---
+// Los cuatro pasos se practican sobre la foto: jalar el seguro, apuntar, oprimir y barrer hasta apagar el fuego.
+// Sin JavaScript, o al imprimir, salen los pasos con sus fotos.
+import type { CollectionEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import PasosFoto from '../PasosFoto.astro';
+
+type Datos = CollectionEntry<'servicios'>['data'];
+interface Props {
+  pasos: Datos['pasos'];
+  practica: NonNullable<Datos['practica']>;
+  cotizar: boolean;
+}
+const { pasos, practica, cotizar } = Astro.props;
+const [jalar, apuntar, oprimir] = pasos;
+const medidas = '(width >= 64rem) 560px, (width >= 40rem) 560px, 100vw';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
+---
+
+<div class="sin-js"><PasosFoto {pasos} ancho /></div>
+
+<div data-practica data-paso="0" class="practica">
+  <ol role="list" class="pasos">
+    {pasos.map((p, i) => (
+      <li>
+        <button type="button" data-ir={i} aria-current={i === 0 ? 'step' : undefined}>
+          <span class="mini"><Foto src={p.imagen} alt="" width="1000" height="1000" sizes="160px" loading="lazy" class="size-full object-cover" /><span class="hecho"><Icono name="check" class="size-5" /></span></span>
+          <span class="nombre"><span class="sr-only">Paso {i + 1}: </span>{p.titulo}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+
+  <div class="escena" data-campo>
+    <div class="capa fuego"><Foto src={practica.fuego} alt={practica.alt} width="1200" height="1200" sizes={medidas} loading="lazy" /></div>
+    <div class="capa apagado" data-apagado aria-hidden="true"><Foto src={practica.apagado} alt="" width="1200" height="1200" sizes={medidas} loading="lazy" /></div>
+    <div class="capa foto-jalar"><Foto src={jalar.imagen} alt={jalar.alt} width="1000" height="1000" sizes={medidas} loading="lazy" /></div>
+    <div class="capa foto-apuntar"><Foto src={apuntar.imagen} alt={apuntar.alt} width="1000" height="1000" sizes={medidas} loading="lazy" /></div>
+    <div class="capa foto-oprimir"><Foto src={oprimir.imagen} alt={oprimir.alt} width="1000" height="1000" sizes={medidas} loading="lazy" /></div>
+    <canvas data-polvo aria-hidden="true"></canvas>
+    <button type="button" class="punto" data-jalar data-en="0" style="--x: 62%; --y: 13%" aria-label="Jalar el seguro"></button>
+    <button type="button" class="punto mira" data-blanco="humo" data-en="1" style="--x: 50%; --y: 14%" aria-label="Apuntar al humo"><Icono name="plus" class="size-6" /></button>
+    <button type="button" class="punto mira" data-blanco="llamas" data-en="1" style="--x: 50%; --y: 42%" aria-label="Apuntar a las llamas"><Icono name="plus" class="size-6" /></button>
+    <button type="button" class="punto mira" data-blanco="base" data-en="1" style="--x: 50%; --y: 70%" aria-label="Apuntar a la base del fuego"><Icono name="plus" class="size-6" /></button>
+  </div>
+
+  <div class="panel">
+    {pasos.map((p, i) => (
+      <div data-panel={i} hidden={i !== 0}>
+        <h3 tabindex="-1">{i + 1}. {p.titulo}</h3>
+        <p class="mt-2 text-xl text-pretty text-tinta-suave">{p.texto}</p>
+        <div class="mt-5">
+          {i === 0 && <button type="button" data-jalar class={`${boton} bg-accion text-white hover:bg-accion-hover`}>Jalar el seguro</button>}
+          {i === 1 && <p class="orden">Toque en la foto dónde apuntaría.</p>}
+          {i === 2 && <button type="button" data-oprimir class={`${boton} oprimir relative overflow-hidden bg-accion text-white`}><span class="llenado" aria-hidden="true" /><span class="relative">Mantenga presionado</span></button>}
+          {i === 3 && (
+            <label class="barrer">
+              <span class="orden">Deslice de lado a lado, varias veces</span>
+              <input type="range" min="0" max="100" step="5" value="50" data-barrer />
+            </label>
+          )}
+        </div>
+      </div>
+    ))}
+    <div data-panel="4" hidden>
+      <h3 tabindex="-1">Fuego apagado</h3>
+      <p class="mt-2 text-xl text-pretty text-tinta-suave">{practica.final}</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {cotizar && <a href="#cotizar" class={`${boton} bg-accion text-white hover:bg-accion-hover`}>Cotizar el curso</a>}
+        <button type="button" data-ir="0" data-repetir class={`${boton} border border-borde-campo hover:bg-noche hover:text-white`}>Repetir</button>
+      </div>
+    </div>
+    <p class="respuesta" data-respuesta role="status"></p>
+  </div>
+</div>
+
+<style>
+  .practica {
+    display: grid;
+    gap: 1rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .pasos button {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    width: 100%;
+    height: 100%;
+    color: var(--color-tinta-suave);
+    font-stretch: 85%;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+  }
+  .mini {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: 1rem;
+    transition: border-color 0.25s;
+  }
+  .pasos button:hover .mini {
+    border-color: var(--color-borde-campo);
+  }
+  .pasos [aria-current] {
+    color: var(--color-noche);
+  }
+  .pasos [aria-current] .mini {
+    border-color: var(--color-accion);
+  }
+  .hecho {
+    position: absolute;
+    inset: auto 0.25rem 0.25rem auto;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 99px;
+    background: var(--color-noche);
+    color: #fff;
+    scale: 0;
+    transition: scale 0.35s var(--ease-salida);
+  }
+  [data-hecho] .hecho {
+    scale: 1;
+  }
+  .escena {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--color-bruma);
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .capa,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .capa {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.45s, visibility 0.45s;
+  }
+  .capa :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  canvas {
+    pointer-events: none;
+  }
+  [data-paso='0'] .foto-jalar,
+  [data-paso='2'] .foto-apuntar,
+  [data-paso='2'][data-descarga] .foto-oprimir,
+  [data-paso='1'] .fuego,
+  :is([data-paso='3'], [data-paso='4']) :is(.fuego, .apagado) {
+    visibility: visible;
+    opacity: 1;
+  }
+  [data-paso='3'] .escena {
+    cursor: ew-resize;
+  }
+  .punto {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: none;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 3px solid #fff;
+    border-radius: 99px;
+    background: rgb(11 12 58 / 0.35);
+    color: #fff;
+    cursor: pointer;
+    translate: -50% -50%;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .punto:not(.mira) {
+    border-color: var(--color-accion);
+    background: rgb(230 27 34 / 0.12);
+  }
+  .punto:hover {
+    background: rgb(11 12 58 / 0.7);
+  }
+  .punto:not(.mira):hover {
+    background: rgb(230 27 34 / 0.3);
+  }
+  .punto[data-mal] {
+    border-color: #fff;
+    background: var(--color-accion);
+  }
+  .punto[data-bien] {
+    background: var(--color-noche);
+  }
+  [data-paso='0'] .punto[data-en='0'],
+  [data-paso='1'] .punto[data-en='1'] {
+    display: grid;
+  }
+  h3 {
+    color: var(--color-noche);
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    font-stretch: 72%;
+    font-weight: 800;
+    line-height: 1.1;
+    outline: none;
+  }
+  .orden {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .respuesta {
+    min-height: 3.5rem;
+    margin-top: 0.75rem;
+    color: var(--color-marca);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .oprimir {
+    touch-action: none;
+    user-select: none;
+  }
+  .llenado {
+    position: absolute;
+    inset: 0;
+    background: var(--color-noche);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+  [data-descarga] .llenado {
+    transform: scaleX(1);
+    transition: transform 1.2s linear;
+  }
+  .barrer {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 26rem;
+  }
+  .barrer input {
+    width: 100%;
+    height: 3rem;
+    accent-color: var(--color-accion);
+    cursor: ew-resize;
+  }
+  :is(button, a, input):focus-visible {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+    border-radius: 1rem;
+  }
+  .punto:focus-visible {
+    outline-color: var(--color-llama);
+    border-radius: 99px;
+  }
+  @media (width >= 64rem) {
+    .practica {
+      grid-template: auto 1fr / minmax(0, 35rem) minmax(0, 1fr);
+      gap: 2rem 3.5rem;
+      max-width: none;
+    }
+    .escena {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+    .pasos {
+      gap: 1rem;
+    }
+  }
+  .sin-js {
+    display: none;
+  }
+  @media (scripting: none), print {
+    .sin-js {
+      display: block;
+    }
+    .practica {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fuego :global(img) {
+      transform-origin: 50% 80%;
+      animation: prc-arde 0.9s ease-in-out infinite alternate;
+    }
+    .punto::after {
+      position: absolute;
+      inset: -3px;
+      border: 3px solid currentColor;
+      border-radius: inherit;
+      animation: prc-onda 1.8s ease-out infinite;
+      content: '';
+    }
+    .punto:not(.mira) {
+      color: var(--color-accion);
+    }
+    .punto[data-mal] {
+      animation: prc-no 0.4s;
+    }
+    [data-panel] {
+      animation: prc-entra 0.45s var(--ease-salida);
+    }
+    /* Al jalar, la foto acompaña el tirón. */
+    [data-tiron] .foto-jalar :global(img) {
+      transition: translate 0.5s var(--ease-salida), scale 0.5s var(--ease-salida);
+      translate: 3% -1%;
+      scale: 1.08;
+    }
+  }
+  @keyframes prc-arde {
+    from {
+      filter: brightness(0.97);
+    }
+    to {
+      filter: brightness(1.06) saturate(1.08);
+      scale: 1.008 1.015;
+    }
+  }
+  @keyframes prc-onda {
+    to {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+  @keyframes prc-no {
+    25%,
+    75% {
+      margin-left: -0.5rem;
+    }
+    50% {
+      margin-left: 0.5rem;
+    }
+  }
+  @keyframes prc-entra {
+    from {
+      translate: 1.25rem 0;
+    }
+  }
+</style>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-practica]');
+  if (raiz) {
+    const uno = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
+    const todos = <T extends HTMLElement>(s: string) => [...raiz.querySelectorAll<T>(s)];
+    const escena = uno('[data-campo]');
+    const respuesta = uno('[data-respuesta]');
+    const apagado = uno('[data-apagado]');
+    const barrer = uno<HTMLInputElement>('[data-barrer]');
+    const lienzo = uno<HTMLCanvasElement>('[data-polvo]');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    // El fuego se apaga por franjas: hay que pasar varias veces por todo el ancho.
+    const FRANJAS = 9;
+    const PASADA = 0.34;
+    let franjas: number[] = [];
+    let paso = 0;
+    let espera = 0;
+
+    const pintarFuego = () => {
+      const m = `linear-gradient(90deg, ${franjas.map((f, i) => `rgb(0 0 0 / ${Math.min(1, f)}) ${((i + 0.5) / FRANJAS) * 100}%`).join(', ')})`;
+      apagado.style.maskImage = m;
+      apagado.style.setProperty('-webkit-mask-image', m);
+    };
+    const ir = (n: number, aviso = '') => {
+      clearTimeout(espera);
+      const dentro = raiz.contains(document.activeElement);
+      paso = n;
+      raiz.dataset.paso = String(n);
+      raiz.removeAttribute('data-descarga');
+      raiz.removeAttribute('data-tiron');
+      if (n < 4) {
+        franjas = Array(FRANJAS).fill(0);
+        pintarFuego();
+        barrer.value = '50';
+        todos('.punto').forEach((p) => { p.removeAttribute('data-mal'); p.removeAttribute('data-bien'); });
+      }
+      todos('[data-panel]').forEach((p) => (p.hidden = Number(p.dataset.panel) !== n));
+      todos('.pasos [data-ir]').forEach((b, i) => {
+        if (i === n) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+        b.toggleAttribute('data-hecho', i < n);
+      });
+      respuesta.textContent = aviso;
+      // El control usado desaparece: el foco pasa al título del paso para no perderse.
+      if (dentro) uno(`[data-panel="${n}"] h3`).focus({ preventScroll: true });
+    };
+    const luego = (n: number, aviso: string, ms = 1300) => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => ir(n, aviso), ms);
+    };
+    todos('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.ir))));
+
+    // 1. Jalar
+    todos('[data-jalar]').forEach((b) => b.addEventListener('click', () => {
+      raiz.setAttribute('data-tiron', '');
+      luego(1, 'Seguro afuera. Ahora elija a dónde apuntar.', 600);
+    }));
+
+    // 2. Apuntar
+    const avisos: Record<string, string> = {
+      humo: 'El humo no es lo que arde. Apunte más abajo.',
+      llamas: 'Ahí la descarga pasa entre las llamas y el fuego sigue. Apunte más abajo.',
+      base: 'Bien. En la base está lo que arde.',
+    };
+    todos('[data-blanco]').forEach((b) => b.addEventListener('click', () => {
+      const bien = b.dataset.blanco === 'base';
+      todos('[data-blanco]').forEach((o) => o.removeAttribute('data-mal'));
+      b.toggleAttribute(bien ? 'data-bien' : 'data-mal', true);
+      respuesta.textContent = avisos[b.dataset.blanco!];
+      if (bien) luego(2, '');
+    }));
+
+    // 3. Oprimir: hay que mantenerlo; con teclado o lector de pantalla basta activarlo.
+    const oprimir = uno('[data-oprimir]');
+    let listo = false;
+    const soltar = () => {
+      if (listo || !raiz.hasAttribute('data-descarga')) return;
+      clearTimeout(espera);
+      raiz.removeAttribute('data-descarga');
+      respuesta.textContent = 'Al soltar la palanca se corta la descarga. Manténgala presionada.';
+    };
+    const presionar = () => {
+      listo = false;
+      respuesta.textContent = '';
+      raiz.setAttribute('data-descarga', '');
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        listo = true;
+        respuesta.textContent = 'Ya sale el polvo.';
+        luego(3, '', 700);
+      }, 1200);
+    };
+    oprimir.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      oprimir.setPointerCapture(e.pointerId);
+      presionar();
+    });
+    ['pointerup', 'pointercancel'].forEach((t) => oprimir.addEventListener(t, soltar));
+    oprimir.addEventListener('contextmenu', (e) => e.preventDefault());
+    oprimir.addEventListener('click', (e) => { if (!e.detail) presionar(); });
+
+    // 4. Dirigir la descarga
+    const ctx = lienzo.getContext('2d')!;
+    type Grano = { x: number; y: number; vx: number; vy: number; r: number; v: number };
+    let granos: Grano[] = [];
+    let cuadro = 0;
+    const dibujar = () => {
+      const { width: w, height: h } = lienzo;
+      ctx.clearRect(0, 0, w, h);
+      granos = granos.filter((g) => (g.v -= 0.022) > 0);
+      for (const g of granos) {
+        // Sale rápido de la boquilla y se abre en nube al llegar al fuego.
+        g.x += g.vx; g.y += g.vy; g.vx *= 0.93; g.vy *= 0.93; g.r *= 1.035;
+        const a = Math.min(0.5, g.v * 0.6);
+        const d = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+        d.addColorStop(0, `rgb(250 250 252 / ${a})`);
+        d.addColorStop(1, 'rgb(250 250 252 / 0)');
+        ctx.fillStyle = d;
+        ctx.fillRect(g.x - g.r, g.y - g.r, g.r * 2, g.r * 2);
+      }
+      cuadro = granos.length ? requestAnimationFrame(dibujar) : 0;
+    };
+    const rociar = (x: number) => {
+      if (quieto.matches) return;
+      if (!granos.length) lienzo.width = lienzo.height = 480;
+      for (let i = 0; i < 6 && granos.length < 150; i++) {
+        const dx = x * 480 + (Math.random() - 0.5) * 60 - 240;
+        const dy = 335 + (Math.random() - 0.5) * 30 - 500;
+        granos.push({ x: 240, y: 500, vx: dx * 0.072, vy: dy * 0.072, r: 9 + Math.random() * 8, v: 1 });
+      }
+      cuadro ||= requestAnimationFrame(dibujar);
+    };
+    let antes = 50;
+    const mover = (valor: number) => {
+      if (paso !== 3) return;
+      const [a, b] = [antes, valor].sort((x, y) => x - y);
+      if (a === b) return;
+      antes = valor;
+      franjas = franjas.map((f, i) => {
+        const c = ((i + 0.5) / FRANJAS) * 100;
+        return c >= a && c <= b ? f + PASADA : f;
+      });
+      pintarFuego();
+      rociar(valor / 100);
+      const faltan = franjas.filter((f) => f < 1).length;
+      if (!faltan) {
+        paso = 4;
+        respuesta.textContent = '';
+        luego(4, '', 700);
+      } else if (franjas.some((f) => f >= 1)) respuesta.textContent = 'Va bien. Cubra todo el ancho del fuego, de borde a borde.';
+    };
+    barrer.addEventListener('input', () => mover(Number(barrer.value)));
+    let tocando = false;
+    const enFoto = (e: PointerEvent) => {
+      const r = escena.getBoundingClientRect();
+      // Los bordes de la foto cuentan como extremos: así se alcanza todo el ancho.
+      const v = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width - 0.1) * 125));
+      barrer.value = String(v);
+      mover(v);
+    };
+    escena.addEventListener('pointerdown', (e) => {
+      if (paso !== 3) return;
+      tocando = true;
+      escena.setPointerCapture(e.pointerId);
+      enFoto(e);
+    });
+    escena.addEventListener('pointermove', (e) => { if (tocando) enFoto(e); });
+    ['pointerup', 'pointercancel'].forEach((t) => escena.addEventListener(t, () => (tocando = false)));
+
+    franjas = Array(FRANJAS).fill(0);
+    pintarFuego();
+  }
+</script>

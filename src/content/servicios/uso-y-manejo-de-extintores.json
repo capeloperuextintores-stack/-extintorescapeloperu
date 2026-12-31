@@ -127,6 +127,13 @@
       "alt": "El extintor descarga y una flecha indica el movimiento de lado a lado"
     }
   ],
+  "practica": {
+    "texto": "Practique aquí los cuatro pasos. En una emergencia, úselo solo si el fuego es pequeño y tiene una salida libre a su espalda.",
+    "fuego": "/images/uploads/practica-fuego.jpg",
+    "apagado": "/images/uploads/practica-apagado.jpg",
+    "alt": "Fuego de práctica en una bandeja metálica, frente a un muro",
+    "final": "Así se hace. Aléjese sin darle la espalda, porque puede volver a encenderse. Y recargue el extintor aunque haya usado solo una parte."
+  },
   "en_menu": true,
   "orden": 1,
   "icono": "extinguisher",

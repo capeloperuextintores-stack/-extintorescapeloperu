@@ -261,6 +261,18 @@ collections:
           - { name: texto, label: Texto, widget: text }
           - { name: imagen, label: Imagen, widget: image, hint: "Cuadrada, 1000×1000 px" }
           - { name: alt, label: Texto alternativo de la imagen, widget: string, hint: Describa la foto para quien no la ve }
+      - name: practica
+        label: Práctica con el fuego
+        widget: object
+        collapsed: true
+        required: false
+        hint: "Convierte los cuatro pasos en una práctica sobre la foto. Necesita cuatro pasos"
+        fields:
+          - { name: texto, label: Texto bajo el título, widget: string, required: false }
+          - { name: fuego, label: Foto con fuego, widget: image, required: false, hint: "Cuadrada, 1200×1200 px, con la base del fuego en la parte de abajo" }
+          - { name: apagado, label: Foto con el fuego apagado, widget: image, required: false, hint: "El mismo lugar y encuadre que la foto con fuego" }
+          - { name: alt, label: Texto alternativo de la foto, widget: string, required: false }
+          - { name: final, label: Mensaje al terminar, widget: text, required: false }
       - { name: seo_titulo, label: Título para Google, widget: string, required: false, hint: "Ejemplo: Recarga y mantenimiento de extintores en Lima. Sin él sale el título" }
       - name: ventajas
         label: Franja bajo la portada
