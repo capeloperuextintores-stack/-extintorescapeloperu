@@ -80,8 +80,8 @@
     },
     {
       "icono": "users",
-      "titulo": "Para su equipo",
-      "texto": "Curso para empresas"
+      "titulo": "En su local",
+      "texto": "Vamos a su empresa"
     }
   ],
   "recorrido_titulo": "Lo que aprende su personal",
@@ -234,6 +234,15 @@
           "encuadre": "centro"
         },
         {
+          "pregunta": "¿Cuánto dura?",
+          "respuesta": "Lo coordinamos con su empresa antes del curso, según su grupo y su horario.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/auxilios-clase.jpg",
+          "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo",
+          "encuadre": "centro"
+        },
+        {
           "pregunta": "¿Qué datos envío para cotizar?",
           "respuesta": "Con esto le cotizamos:",
           "puntos": [
@@ -284,6 +293,20 @@
       "icono": "building",
       "imagen": "/images/uploads/auxilios-vendaje.jpg",
       "preguntas": [
+        {
+          "pregunta": "¿Dónde es el curso?",
+          "respuesta": "En su local: nosotros vamos a su empresa.",
+          "imagen": "/images/uploads/auxilios-vendaje.jpg",
+          "alt": "Un trabajador con casco venda la muñeca de su compañero",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Entregan certificado?",
+          "respuesta": "Sí, uno para la empresa, con la lista de asistentes. No es uno por persona.",
+          "imagen": "/images/uploads/auxilios-clase.jpg",
+          "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo",
+          "encuadre": "centro"
+        },
         {
           "pregunta": "¿Es obligatorio capacitar en primeros auxilios?",
           "respuesta": "La Ley 29783 y su reglamento piden ofrecer primeros auxilios, extinción de incendios y evacuación a quienes estén en el lugar de trabajo.",

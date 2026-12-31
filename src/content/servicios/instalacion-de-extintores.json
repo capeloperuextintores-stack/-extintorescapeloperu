@@ -154,12 +154,6 @@
       "alt": "Un técnico coloca un extintor en un gabinete metálico rojo"
     },
     {
-      "nombre": "En pedestal",
-      "capacidades": [],
-      "imagen": "/images/uploads/pareja-pedestales.jpg",
-      "alt": "Seis pedestales metálicos rojos de distinta altura"
-    },
-    {
       "nombre": "Ayúdeme a elegir",
       "capacidades": [],
       "llena": true,
@@ -306,6 +300,15 @@
           "imagen": "/images/uploads/contacto-otra.jpg",
           "alt": "Una persona fotografía un extintor colgado en la pared",
           "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿También colocan el pedestal?",
+          "respuesta": "No. El pedestal se lo vendemos y usted lo ubica en su local. Nosotros instalamos en pared y en gabinete.",
+          "enlace_texto": "Ver pedestales",
+          "enlace": "/productos/accesorios/pedestales/",
+          "imagen": "/images/uploads/pareja-pedestales.jpg",
+          "alt": "Seis pedestales metálicos rojos de distinta altura",
+          "encuadre": "centro"
         },
         {
           "pregunta": "¿Qué datos envío?",

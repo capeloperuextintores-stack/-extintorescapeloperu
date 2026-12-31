@@ -14,7 +14,7 @@
   "grupo": "Instalaciones",
   "resumen": "Instalación y mantenimiento de detectores de humo y alarmas contra incendio para su local.",
   "dato": "Avisan a tiempo para salir. Instalación y mantenimiento.",
-  "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Alarmas contra incendio.\n- Mantenimiento de los que ya tiene.",
+  "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Pulsadores para dar la alarma a mano.\n- Sirenas.\n- Panel de alarma.\n\n**Mantenimiento:** solo de los equipos que instalamos nosotros.",
   "en_menu": true,
   "orden": 5,
   "icono": "siren",
@@ -27,13 +27,13 @@
     },
     {
       "icono": "wrench",
-      "titulo": "Instalación",
-      "texto": "En su local"
+      "titulo": "Sistema completo",
+      "texto": "Detectores, sirenas y panel"
     },
     {
       "icono": "calendar",
       "titulo": "Mantenimiento",
-      "texto": "También de los que ya tiene"
+      "texto": "De lo que instalamos"
     },
     {
       "icono": "clipboard-check",
@@ -75,7 +75,8 @@
       "texto": "El detector siente el humo; la alarma avisa a todos.",
       "puntos": [
         "Detectores: en el techo, lejos de ventanas y ventiladores",
-        "Alarma: se debe oír en todo el local, también en baños y almacén"
+        "Pulsadores y sirenas: se deben oír en todo el local",
+        "Panel: muestra dónde empezó el aviso y si hay fallas"
       ],
       "imagen": "/images/uploads/servicio-detector.jpg",
       "alt": "Detector de humo blanco instalado en un techo"
@@ -94,7 +95,7 @@
     }
   ],
   "cotizador_titulo": "Cotice sus detectores",
-  "cotizador_texto": "Díganos qué necesita y cómo es su local. Pídalo por WhatsApp o súmelo a su cotización.",
+  "cotizador_texto": "Díganos qué necesita y cómo es su local. El mantenimiento es para los equipos que instalamos nosotros.",
   "cotizador_que": "¿Qué necesita?",
   "cotizador_cual": "¿Qué tipo de local es?",
   "cotizador_cuantos": "¿Cuántos ambientes tiene?",
@@ -344,8 +345,23 @@
           "encuadre": "derecha"
         },
         {
+          "pregunta": "¿Instalan el sistema completo?",
+          "respuesta": "Sí. Instalamos:",
+          "puntos": [
+            "Detectores de humo",
+            "Pulsadores para dar la alarma a mano",
+            "Sirenas",
+            "Panel de alarma"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/ref/detector-humo.jpg",
+          "alt": "Detector de humo visto desde abajo",
+          "encuadre": "centro"
+        },
+        {
           "pregunta": "¿Dan mantenimiento a equipos que no instalaron?",
-          "respuesta": "Sí, damos mantenimiento a los que ya tiene. Envíenos una foto del equipo para ver el modelo.",
+          "respuesta": "No, solo a los que instalamos nosotros. Si el suyo es de otra empresa, pídale a ella el mantenimiento o cotice con nosotros una instalación nueva.",
           "enlace_texto": "Llenar el cotizador",
           "enlace": "#cotizar",
           "imagen": "/images/uploads/servicio-detector.jpg",

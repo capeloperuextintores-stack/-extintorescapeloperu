@@ -323,6 +323,22 @@
           "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
           "alt": "Un grupo descarga un extintor rodante en un terreno abierto",
           "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Cuánto dura?",
+          "respuesta": "Lo coordinamos con su empresa antes del curso, según su grupo y su horario.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Entregan certificado?",
+          "respuesta": "Sí, uno para la empresa, con la lista de asistentes. No es uno por persona.",
+          "imagen": "/images/uploads/capacitacion-teoria.jpg",
+          "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén",
+          "encuadre": "centro"
         }
       ]
     },
@@ -332,8 +348,8 @@
       "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
       "preguntas": [
         {
-          "pregunta": "¿Dónde se hace la práctica?",
-          "respuesta": "En un espacio al aire libre, lejos de materiales que ardan. Avise a los vecinos si habrá humo.",
+          "pregunta": "¿Dónde es el curso?",
+          "respuesta": "En su local: nosotros vamos. Para la práctica se necesita un espacio al aire libre, lejos de materiales que ardan. Avise a los vecinos si habrá humo.",
           "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
           "alt": "Un trabajador descarga un extintor sobre una pila de madera en llamas",
           "encuadre": "centro"
@@ -399,7 +415,7 @@
         },
         {
           "pregunta": "¿Qué debo guardar?",
-          "respuesta": "La lista de asistencia firmada, la fecha, el tema y fotos del curso.",
+          "respuesta": "El certificado, la lista de asistencia firmada, la fecha, el tema y fotos del curso.",
           "imagen": "/images/uploads/proceso-seguimiento.jpg",
           "alt": "Una persona anota la revisión en la tarjeta de un extintor",
           "encuadre": "izquierda"
