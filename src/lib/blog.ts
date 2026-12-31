@@ -69,10 +69,6 @@ export function conPortada<T extends { id: string }>(posts: T[], elegidas: strin
   return [...primero, ...posts.filter((p) => !primero.includes(p))];
 }
 
-/** Google corta los títulos largos: el nombre de la empresa va entero, corto o no va. */
-export const tituloPagina = (titulo: string, marca: string, tope = 60): string =>
-  [marca, marca.split(' ').slice(1).join(' ')].filter(Boolean).map((m) => `${titulo} | ${m}`).find((t) => t.length <= tope) ?? titulo;
-
 /** Pone un id a cada h2 y devuelve la lista para el índice. `usados` evita repetir ids entre trozos del mismo artículo. */
 export function indexar(html: string, usados = new Set<string>()): { html: string; indice: { id: string; texto: string }[] } {
   const indice: { id: string; texto: string }[] = [];

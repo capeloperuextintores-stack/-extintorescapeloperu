@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { conMarcas, conPortada, indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca, tituloPagina } from './blog.ts';
+import { conMarcas, conPortada, indexar, minutosLectura, paraPortada, partirCuerpo, publicado, relacionadas, tieneMarca } from './blog.ts';
 
 test('publicado: oculta borradores y fechas futuras, con la hora de Lima', () => {
   const fecha = new Date('2026-12-15');
@@ -69,10 +69,4 @@ test('relacionadas: siguen las del mismo tema y todas salen en alguna', () => {
 test('conPortada: en el orden elegido, sin repetir ni inventar', () => {
   const lista = ['a', 'b', 'c'].map((id) => ({ id }));
   assert.deepEqual(conPortada(lista, ['c', 'x', 'c', 'a']).map((x) => x.id), ['c', 'a', 'b']);
-});
-
-test('tituloPagina: cabe en Google', () => {
-  assert.equal(tituloPagina('Corto', 'Extintores Capelo Perú'), 'Corto | Extintores Capelo Perú');
-  assert.equal(tituloPagina('x'.repeat(44), 'Extintores Capelo Perú'), `${'x'.repeat(44)} | Capelo Perú`);
-  assert.equal(tituloPagina('x'.repeat(57), 'Extintores Capelo Perú'), 'x'.repeat(57));
 });

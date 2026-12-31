@@ -383,15 +383,17 @@ const pastilla = 'inline-flex min-h-11 flex-1 items-center justify-center gap-2 
         translate 0.5s var(--ease-salida) calc(90ms + var(--k) * 45ms);
     }
 
-    /* Al bajar, el producto se acerca hasta su lugar. En una variable: el compactador uniría animation y animation-timeline. */
+    /* Al bajar, el producto se acerca hasta su lugar. En celular no: con muchas tarjetas frena la carga y casi no se nota. En una variable: el compactador uniría animation y animation-timeline. */
     @supports (animation-timeline: view()) {
       .producto {
         --al-ver: view();
       }
-      .producto-recorte {
-        animation: producto-al-ver linear both;
-        animation-timeline: var(--al-ver);
-        animation-range: entry 0% entry 90%;
+      @media (width >= 48rem) {
+        .producto-recorte {
+          animation: producto-al-ver linear both;
+          animation-timeline: var(--al-ver);
+          animation-range: entry 0% entry 90%;
+        }
       }
     }
   }

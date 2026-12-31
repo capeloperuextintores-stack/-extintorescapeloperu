@@ -4,8 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import PortadaFoto from '../../../components/PortadaFoto.astro';
 import ListaGuias from '../../../components/ListaGuias.astro';
-import { ancla, publicado, recientes, rutaTema, TEMAS, tituloPagina } from '../../../lib/blog';
-import { jsonLd } from '../../../lib/seo';
+import { ancla, publicado, recientes, rutaTema, TEMAS } from '../../../lib/blog';
+import { jsonLd, tituloPagina } from '../../../lib/seo';
 import { obtenerSitio } from '../../../lib/sitio';
 
 export async function getStaticPaths() {

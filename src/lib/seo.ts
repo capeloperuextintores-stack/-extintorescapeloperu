@@ -85,3 +85,11 @@ export function faqPage(preguntas: { pregunta: string; respuesta: string }[]): R
 export function jsonLd(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
+
+/** Google corta los títulos largos: el nombre de la empresa va entero, corto o no va. */
+export const tituloPagina = (titulo: string, marca: string, tope = 60): string =>
+  [marca, marca.split(' ').slice(1).join(' ')].filter(Boolean).map((m) => `${titulo} | ${m}`).find((t) => t.length <= tope) ?? titulo;
+
+/** El título de un producto para Google: sin lo que sobra cuando no cabe. El de la página no cambia. */
+export const tituloProducto = (titulo: string, tope = 60): string =>
+  titulo.length <= tope ? titulo : titulo.replace(/,? con certificación UL$/, ' UL').replace('portátil americano', 'americano');

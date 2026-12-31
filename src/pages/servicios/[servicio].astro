@@ -25,7 +25,7 @@ import Ventajas from '../../components/servicio/Ventajas.astro';
 import { publicado } from '../../lib/blog';
 import { partesServicio, partirNombre, puntosIncluye, relacionados, rotuloIncluye } from '../../lib/catalogo';
 import { aHtml } from '../../lib/markdown';
-import { localBusiness } from '../../lib/seo';
+import { localBusiness, tituloPagina } from '../../lib/seo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -86,7 +86,7 @@ const jsonld = {
 };
 ---
 
-<Base titulo={`${d.seo_titulo ?? d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+<Base titulo={tituloPagina(d.seo_titulo ?? d.titulo, sitio.nombre_comercial)} descripcion={d.resumen} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
   <PortadaPedido
     titulo={inicio}
     {acento}

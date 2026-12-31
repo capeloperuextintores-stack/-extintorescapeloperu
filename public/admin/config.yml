@@ -81,6 +81,7 @@ collections:
       - { name: titulo_distribuidor, label: Título para distribuidor, widget: string, required: false, hint: "P. ej. «Extintor PQS de 6 kg vacío, incluye accesorios». Vacío: se usa el título" }
       - { name: resumen_cliente, label: Resumen para cliente final, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
       - { name: resumen_distribuidor, label: Resumen para distribuidor, widget: text, required: false, pattern: ['^[\s\S]{0,140}$', 'Máximo 140 caracteres'] }
+      - { name: seo_titulo, label: Título para Google, widget: string, required: false, pattern: ['^.{0,60}$', 'Máximo 60 letras'], hint: "Solo si el título pasa de 60 letras. Vacío: se usa el título" }
       - name: publico
         label: ¿A quién se le muestra?
         widget: select

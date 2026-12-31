@@ -7,8 +7,8 @@ import Ruta from '../components/blog/Ruta.astro';
 import Situaciones from '../components/blog/Situaciones.astro';
 import ListaGuias from '../components/ListaGuias.astro';
 import AvisoVencimiento from '../components/AvisoVencimiento.astro';
-import { conPortada, paraPortada, publicado, recientes, tituloPagina } from '../lib/blog';
-import { jsonLd } from '../lib/seo';
+import { conPortada, paraPortada, publicado, recientes } from '../lib/blog';
+import { jsonLd, tituloPagina } from '../lib/seo';
 import { obtenerSitio } from '../lib/sitio';
 
 const sitio = await obtenerSitio();

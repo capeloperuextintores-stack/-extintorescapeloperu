@@ -100,6 +100,8 @@ const productos = defineCollection({
       titulo_distribuidor: opc(z.string()),
       resumen_cliente: opc(z.string().max(140)),
       resumen_distribuidor: opc(z.string().max(140)),
+      // Solo si el título no cabe en Google (60 letras).
+      seo_titulo: opc(z.string().max(60)),
       categoria: reference('categorias'),
       // Modelo de otro producto: sale en la página de ese producto, no en el catálogo general.
       familia: opc(reference('productos')),

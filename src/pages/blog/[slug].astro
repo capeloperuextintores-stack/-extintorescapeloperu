@@ -8,7 +8,7 @@ import PasosFoto from '../../components/PasosFoto.astro';
 import Icono from '../../components/Icono.astro';
 import VideoPasos from '../../components/VideoPasos.astro';
 import TarjetaGuia from '../../components/TarjetaGuia.astro';
-import { conMarcas, indexar, partirCuerpo, publicado, recientes, relacionadas, tituloPagina } from '../../lib/blog';
+import { conMarcas, indexar, partirCuerpo, publicado, recientes, relacionadas } from '../../lib/blog';
 import IndiceGuia from '../../components/IndiceGuia.astro';
 import LeSirvio from '../../components/LeSirvio.astro';
 import ListaRevision from '../../components/ListaRevision.astro';
@@ -18,7 +18,7 @@ import CotizarGuia from '../../components/CotizarGuia.astro';
 import Compartir from '../../components/Compartir.astro';
 import { aHtml } from '../../lib/markdown';
 import { paraDe, publicosDe } from '../../lib/publico';
-import { jsonLd } from '../../lib/seo';
+import { jsonLd, tituloPagina } from '../../lib/seo';
 import { obtenerSitio, enlaceWhatsApp } from '../../lib/sitio';
 
 export async function getStaticPaths() {

@@ -19,6 +19,7 @@ import { CLASES_FUEGO } from '../../../lib/clases-fuego';
 import { contarPublico, opcionesDePublico, paraDe, primerosPorPublico, PUBLICOS, publicosDe, textosPublico, type Publico } from '../../../lib/publico';
 import { aHtml } from '../../../lib/markdown';
 import { enlaceWhatsApp, obtenerSitio } from '../../../lib/sitio';
+import { tituloPagina, tituloProducto } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
@@ -86,7 +87,7 @@ const angosto = 'mx-auto max-w-5xl px-4 sm:px-6 lg:px-8';
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base titulo={`${d.titulo} | ${sitio.nombre_comercial}`} descripcion={d.resumen} completo>
+<Base titulo={tituloPagina(d.seo_titulo ?? tituloProducto(d.titulo), sitio.nombre_comercial)} descripcion={d.resumen} completo>
   <div class={`${angosto} pt-3 lg:pt-5`}>
       <MigasDePan
         items={[
@@ -259,6 +260,7 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
   document.querySelector('[data-marcas]')?.addEventListener('change', (e) => {
     const marca = (e.target as HTMLInputElement).value;
     let n = 0;
+    document.getElementById('modelos')!.toggleAttribute('data-filtrada', true);
     document.querySelectorAll<HTMLElement>('#modelos [data-marca]').forEach((f) => {
       f.hidden = !!marca && f.dataset.marca !== marca;
       if (!f.hidden) f.style.setProperty('--n', String(n++ % 8));
@@ -267,6 +269,11 @@ const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-fu
 </script>
 
 <style>
+  /* Al abrir la página las tarjetas quedan más abajo: animarlas no se ve y frena la carga. Solo entran en fila al filtrar por marca. */
+  :global(#modelos:not([data-filtrada]) .ficha-caja),
+  :global(#relacionados .ficha-caja) {
+    animation: none;
+  }
   .titulo {
     font-size: clamp(2rem, 1.75rem + 1vw, 2.625rem);
     font-stretch: 62%;

@@ -12,6 +12,7 @@ import { agruparPorCategoria, sinModelos } from '../lib/catalogo';
 import { esRecorte } from '../lib/fotos';
 import { contarPublico, publicosDe, type Publico } from '../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+import { tituloPagina } from '../lib/seo';
 
 const d = (await getEntry('paginaProductos', 'productos'))!.data;
 const sitio = await obtenerSitio();
@@ -43,7 +44,7 @@ const tipos = [
 const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base titulo={`${d.seo_titulo} | ${sitio.nombre_comercial}`} descripcion={d.seo_descripcion} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
+<Base titulo={tituloPagina(d.seo_titulo, sitio.nombre_comercial)} descripcion={d.seo_descripcion} imagen={d.imagen} imagenAlt={d.imagen_alt} completo>
   <PortadaPedido
     titulo={d.titulo}
     acento={d.titulo_acento}

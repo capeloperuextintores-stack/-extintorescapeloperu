@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fechaLarga } from './fecha.ts';
-import { coincide, faqPage, horarioSchema, jsonLd, localBusiness, type SitioSeo } from './seo.ts';
+import { coincide, faqPage, horarioSchema, jsonLd, localBusiness, tituloPagina, tituloProducto, type SitioSeo } from './seo.ts';
 
 test('horarioSchema: días y horas de cada tramo', () => {
   assert.deepEqual(horarioSchema([{ dias_semana: [1, 2, 3, 4, 5], desde: '08:30', hasta: '18:00' }, { dias_semana: [6, 7], desde: '08:30', hasta: '16:00' }]), [
@@ -48,4 +48,16 @@ test('coincide: sin tildes ni mayúsculas, todas las palabras', () => {
   assert.ok(coincide('¿Qué es la prueba hidrostática?', 'HIDROSTATICA prueba'));
   assert.ok(coincide('Recarga', '  '));
   assert.ok(!coincide('Recarga y mantenimiento', 'recarga precio'));
+});
+
+test('tituloPagina: cabe en Google', () => {
+  assert.equal(tituloPagina('Corto', 'Extintores Capelo Perú'), 'Corto | Extintores Capelo Perú');
+  assert.equal(tituloPagina('x'.repeat(44), 'Extintores Capelo Perú'), `${'x'.repeat(44)} | Capelo Perú`);
+  assert.equal(tituloPagina('x'.repeat(57), 'Extintores Capelo Perú'), 'x'.repeat(57));
+});
+
+test('tituloProducto: acorta solo lo que no cabe', () => {
+  assert.equal(tituloProducto('Extintor Amerex de CO2 de 5 libras, con certificación UL'), 'Extintor Amerex de CO2 de 5 libras, con certificación UL');
+  assert.equal(tituloProducto('Extintor Buckeye de agua desmineralizada de 9 litros, con certificación UL'), 'Extintor Buckeye de agua desmineralizada de 9 litros UL');
+  assert.equal(tituloProducto('Extintor portátil americano de agua presurizada tipo A con certificación UL'), 'Extintor americano de agua presurizada tipo A UL');
 });

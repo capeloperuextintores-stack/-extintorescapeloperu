@@ -1,16 +1,87 @@
 ---
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import PortadaFoto from '../components/PortadaFoto.astro';
+import TituloFuego from '../components/inicio/TituloFuego.astro';
+import { ordenar } from '../lib/catalogo';
 import { obtenerSitio, enlaceWhatsApp } from '../lib/sitio';
+
 const sitio = await obtenerSitio();
-const enlace = 'font-semibold text-marca underline underline-offset-4 decoration-2 hover:text-marca-oscuro';
+const productos = (await getEntry('paginaProductos', 'productos'))!.data;
+const categorias = ordenar(await getCollection('categorias'));
+const servicios = ordenar(await getCollection('servicios'));
+const contenedor = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const boton = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200';
 ---
 
-<Base titulo="Página no encontrada | Extintores Capelo Perú">
-  <h1 class="tipo-titulo text-marca">No encontramos esta página</h1>
-  <p class="tipo-entradilla mt-3">Puede que el enlace haya cambiado. Vuelva al inicio o escríbanos y le ayudamos.</p>
-  <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
-    <li><a href="/" class={enlace}>Inicio</a></li>
-    <li><a href="/productos/" class={enlace}>Productos</a></li>
-    <li><a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={enlace}>WhatsApp</a></li>
-  </ul>
+<Base titulo="Página no encontrada | Extintores Capelo Perú" descripcion="Esta página no existe o cambió de dirección. Busque el producto o el servicio que necesita, o escríbanos por WhatsApp." completo fuera>
+  <PortadaFoto
+    titulo="No encontramos esta página"
+    texto="Puede que el enlace haya cambiado. Busque lo que necesita o escríbanos y le ayudamos."
+    imagen={productos.imagen}
+    imagenAlt={productos.imagen_alt}
+    migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Página no encontrada', href: '/404.html' }]}
+    {contenedor}
+  >
+    <a href="/productos/" data-buscar class={`${boton} bg-accion text-white hover:bg-accion-hover`}>
+      <Icono name="search" class="size-5" />
+      Buscar en la web
+    </a>
+    <a href={enlaceWhatsApp(sitio.whatsapp, sitio.saludo_whatsapp)} target="_blank" rel="noopener" class={`${boton} border border-white/60 text-white hover:bg-white hover:text-noche`}>
+      <Icono name="whatsapp" class="size-5" />
+      WhatsApp<span class="sr-only"> (abre otra pestaña)</span>
+    </a>
+  </PortadaFoto>
+
+  <section aria-labelledby="productos-404" class="pt-9 lg:pt-11">
+    <div class={contenedor}>
+      <TituloFuego id="productos-404" titulo="Nuestros productos" />
+      <ul role="list" class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+        {categorias.map((c) => (
+          <li>
+            <a href={`/productos/${c.id}/`} class="grupo block h-full overflow-hidden rounded-lg bg-noche text-white">
+              {(c.data.portada ?? c.data.imagen) && (
+                <span class="block aspect-[4/3] overflow-hidden bg-superficie">
+                  <Foto src={c.data.portada ?? c.data.imagen} alt="" width="640" height="480" loading="lazy" sizes="(width >= 64rem) 300px, 50vw" class="foto size-full object-cover object-right" />
+                </span>
+              )}
+              <span class="flex min-h-14 items-center justify-between gap-2 px-3 py-3 text-lg leading-tight font-bold [font-stretch:80%] sm:px-4">
+                {c.data.titulo}
+                <Icono name="arrow-right" class="size-5 shrink-0" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="servicios-404" class="py-9 lg:py-11">
+    <div class={contenedor}>
+      <TituloFuego id="servicios-404" titulo="Nuestros servicios" />
+      <ul role="list" class="mx-auto mt-6 flex max-w-5xl flex-wrap justify-center gap-2.5">
+        {servicios.map((s) => (
+          <li>
+            <a href={`/servicios/${s.id}/`} class="inline-flex min-h-12 items-center gap-2 rounded-full border border-borde-campo bg-superficie px-4 font-semibold text-noche transition-colors duration-200 hover:border-noche hover:bg-noche hover:text-white">
+              {s.data.icono && <Icono name={s.data.icono} class="size-5 shrink-0" />}
+              {s.data.titulo_corto ?? s.data.titulo}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </Base>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .grupo :global(.foto) {
+      transition: scale 0.5s var(--ease-salida);
+    }
+    .grupo:hover :global(.foto) {
+      scale: 1.05;
+    }
+  }
+</style>

@@ -11,6 +11,7 @@ import TituloFuego from '../../../components/inicio/TituloFuego.astro';
 import { agruparPorCategoria, ordenar, partirNombre, sinModelos } from '../../../lib/catalogo';
 import { contarPublico } from '../../../lib/publico';
 import { obtenerSitio, enlaceWhatsApp } from '../../../lib/sitio';
+import { tituloPagina } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const categorias = await getCollection('categorias');
@@ -35,7 +36,7 @@ const enlace = 'inline-flex min-h-11 cursor-pointer items-center font-semibold t
 const descripcion = cat.data.descripcion ?? `${cat.data.titulo}: ${decir(n)}. Cotice sin compromiso por WhatsApp.`;
 ---
 
-<Base titulo={`${cat.data.titulo} | ${sitio.nombre_comercial}`} descripcion={descripcion} imagen={cat.data.portada ?? cat.data.imagen} imagenAlt={cat.data.portada ? cat.data.portada_alt : cat.data.imagen_alt} completo>
+<Base titulo={tituloPagina(cat.data.titulo, sitio.nombre_comercial)} descripcion={descripcion} imagen={cat.data.portada ?? cat.data.imagen} imagenAlt={cat.data.portada ? cat.data.portada_alt : cat.data.imagen_alt} completo>
   <PortadaPedido
     titulo={inicio}
     {acento}

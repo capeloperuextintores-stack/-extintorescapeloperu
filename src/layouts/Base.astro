@@ -19,6 +19,8 @@ interface Props {
   completo?: boolean;
   /** Página de un solo público: lo fija y lo recuerda. */
   publico?: 'distribuidor';
+  /** Fuera de los buscadores (página de error). */
+  fuera?: boolean;
 }
 const sitio = await obtenerSitio();
 const {
@@ -30,6 +32,7 @@ const {
   tipo = 'website',
   completo = false,
   publico,
+  fuera = false,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
@@ -77,7 +80,7 @@ const imagenOg = new URL(imagen ?? '/logo-capelo.png', Astro.site).href;
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={url} />
+    {fuera ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
