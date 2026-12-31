@@ -243,7 +243,7 @@ test('partirNombre: el último nombre lleva su enlace', () => {
 test('partesServicio: no pierde nada de la descripción', () => {
   const r = partesServicio(json('servicios/recarga-de-extintores').descripcion);
   assert.deepEqual(r.datos.map((d) => d.titulo), ['Plazo']);
-  const u = partesServicio(json('servicios/uso-y-manejo-de-extintores').descripcion);
+  const u = partesServicio('Curso.\n\n**Temas**\n\n- Uno\n\n![Práctica](/x.jpg)\n\n**Objetivos**\n\n- Prevenir incendios.');
   assert.deepEqual(u.datos.map((d) => d.titulo), ['Objetivos']);
   assert.match(u.datos[0].texto, /^- Prevenir incendios/);
   assert.equal(r.datos[0].texto, 'De 30 min a 1 h de trabajo por extintor. Con el recojo y la entrega, 1 o 2 días hábiles.');

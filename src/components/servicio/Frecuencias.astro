@@ -2,6 +2,7 @@
 // Cada cuánto toca cada trabajo: un extintor recorre su plazo, de la última vez a la siguiente. Avanza solo, con pausa.
 // Sin JavaScript salen todos los trabajos, uno debajo de otro. En `slot="base"` va la calculadora de su fecha.
 import type { CollectionEntry } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 import TituloFuego from '../inicio/TituloFuego.astro';
@@ -10,8 +11,10 @@ interface Props {
   titulo: string;
   texto?: string;
   frecuencias: CollectionEntry<'servicios'>['data']['frecuencias'];
+  /** El que recorre la línea. */
+  icono?: ComponentProps<typeof Icono>['name'];
 }
-const { titulo, texto, frecuencias } = Astro.props;
+const { titulo, texto, frecuencias, icono = 'extinguisher' } = Astro.props;
 /** Cada trabajo tiene su propia línea: en días, en meses o en años, según su plazo. */
 const escala = (meses: number) => {
   const [total, unidad, paso] = meses === 1 ? [30, 'días', 10] : meses > 12 && meses % 12 === 0 ? [meses / 12, 'años', meses > 120 ? 5 : 1] : [meses, 'meses', meses > 6 ? 3 : 1];
@@ -47,7 +50,7 @@ const escala = (meses: number) => {
                 <div class="via">
                   <span class="lleno"></span>
                   {f.meses > 0 && escala(f.meses).medios.map(({ n, en }) => <span class="medio" style={`--en:${en}`}><b>{n}</b></span>)}
-                  <span class="carro"><span><Icono name="extinguisher" class="size-6 lg:size-7" /></span></span>
+                  <span class="carro"><span><Icono name={icono} class="size-6 lg:size-7" /></span></span>
                 </div>
                 <div class="extremos">
                   <span>{f.inicio ?? (f.meses ? 'Última vez' : 'Lo usó')}</span>

@@ -14,14 +14,385 @@
   "grupo": "Instalaciones",
   "resumen": "Instalación y mantenimiento de detectores de humo y alarmas contra incendio para su local.",
   "dato": "Avisan a tiempo para salir. Instalación y mantenimiento.",
-  "pregunta": "¿Qué necesita?",
-  "pregunta_opciones": [
-    "Instalación",
-    "Mantenimiento",
-    "No sé qué me falta"
-  ],
-  "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Alarmas contra incendio.\n- Mantenimiento de los que ya tiene.\n\nCuéntenos qué tipo de local tiene y cuántos metros mide: de eso depende lo que pide la norma.\n\nVea [en qué locales son obligatorios](/blog/detectores-de-humo-y-alarmas/).",
+  "descripcion": "Instalamos y damos mantenimiento a los equipos que avisan cuando empieza un incendio.\n\n**Equipos**\n\n- Detectores de humo.\n- Alarmas contra incendio.\n- Mantenimiento de los que ya tiene.",
   "en_menu": true,
   "orden": 5,
-  "icono": "siren"
+  "icono": "siren",
+  "seo_titulo": "Detectores de humo y alarmas contra incendio en Lima",
+  "ventajas": [
+    {
+      "icono": "siren",
+      "titulo": "Avisan a tiempo",
+      "texto": "Dan minutos para salir"
+    },
+    {
+      "icono": "wrench",
+      "titulo": "Instalación",
+      "texto": "En su local"
+    },
+    {
+      "icono": "calendar",
+      "titulo": "Mantenimiento",
+      "texto": "También de los que ya tiene"
+    },
+    {
+      "icono": "clipboard-check",
+      "titulo": "Según su local",
+      "texto": "El área y el uso deciden"
+    }
+  ],
+  "recorrido_titulo": "Cómo trabajamos",
+  "recorrido_texto": "Cuatro pasos para que su local avise a tiempo.",
+  "recorrido": [
+    {
+      "icono": "message-circle",
+      "corto": "Su local",
+      "titulo": "Nos cuenta cómo es su local",
+      "texto": "De eso depende lo que pide la norma.",
+      "puntos": [
+        "Uso: tienda, restaurante, oficina, hotel…",
+        "Área: cuántos metros y cuántos pisos"
+      ],
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "alt": "Asesora explica una cotización a un cliente"
+    },
+    {
+      "icono": "clipboard-check",
+      "corto": "La norma",
+      "titulo": "Vemos qué le corresponde",
+      "texto": "La Norma A.130 no pide lo mismo a todos.",
+      "puntos": [
+        "Tienda: sistema de detección y alarma desde 250 m² techados",
+        "Restaurante, cafetería o bar: desde 300 m² construidos"
+      ],
+      "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+      "alt": "Interior de una tienda de ropa con vitrina refrigerada"
+    },
+    {
+      "icono": "siren",
+      "corto": "Instalación",
+      "titulo": "Instalamos los equipos",
+      "texto": "El detector siente el humo; la alarma avisa a todos.",
+      "puntos": [
+        "Detectores: en el techo, lejos de ventanas y ventiladores",
+        "Alarma: se debe oír en todo el local, también en baños y almacén"
+      ],
+      "imagen": "/images/uploads/servicio-detector.jpg",
+      "alt": "Detector de humo blanco instalado en un techo"
+    },
+    {
+      "icono": "badge-check",
+      "corto": "Prueba",
+      "titulo": "Probamos y mantenemos",
+      "texto": "Un detector que no se prueba puede fallar cuando importa.",
+      "puntos": [
+        "Botón de prueba: debe sonar",
+        "Limpieza: el polvo y los insectos causan falsas alarmas"
+      ],
+      "imagen": "/images/uploads/ref/detector-humo.jpg",
+      "alt": "Detector de humo visto desde abajo"
+    }
+  ],
+  "cotizador_titulo": "Cotice sus detectores",
+  "cotizador_texto": "Díganos qué necesita y cómo es su local. Pídalo por WhatsApp o súmelo a su cotización.",
+  "cotizador_que": "¿Qué necesita?",
+  "cotizador_cual": "¿Qué tipo de local es?",
+  "cotizador_cuantos": "¿Cuántos ambientes tiene?",
+  "cotizador_como": "¿Cuánto mide?",
+  "cotizador_unidad": "ambientes",
+  "cotizador_foto": "Local",
+  "cotizador_tipos": [
+    {
+      "nombre": "Instalación",
+      "capacidades": [
+        {
+          "nombre": "Tienda",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg"
+        },
+        {
+          "nombre": "Restaurante",
+          "imagen": "/images/uploads/ref/lugar-restaurante.jpg"
+        },
+        {
+          "nombre": "Oficina",
+          "imagen": "/images/uploads/ref/lugar-oficina.jpg"
+        },
+        {
+          "nombre": "Hotel o edificio",
+          "imagen": "/images/uploads/ref/lugar-hotel.jpg"
+        },
+        {
+          "nombre": "Mercado",
+          "imagen": "/images/uploads/ref/lugar-mercado.jpg"
+        },
+        {
+          "nombre": "Centro de salud",
+          "imagen": "/images/uploads/ref/lugar-clinica.jpg"
+        },
+        {
+          "nombre": "Casa",
+          "imagen": "/images/uploads/ref/lugar-hogar.jpg"
+        }
+      ],
+      "llena": true,
+      "imagen": "/images/uploads/servicio-detector.jpg",
+      "alt": "Detector de humo blanco instalado en un techo"
+    },
+    {
+      "nombre": "Mantenimiento",
+      "capacidades": [
+        {
+          "nombre": "Tienda",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg"
+        },
+        {
+          "nombre": "Restaurante",
+          "imagen": "/images/uploads/ref/lugar-restaurante.jpg"
+        },
+        {
+          "nombre": "Oficina",
+          "imagen": "/images/uploads/ref/lugar-oficina.jpg"
+        },
+        {
+          "nombre": "Hotel o edificio",
+          "imagen": "/images/uploads/ref/lugar-hotel.jpg"
+        },
+        {
+          "nombre": "Mercado",
+          "imagen": "/images/uploads/ref/lugar-mercado.jpg"
+        },
+        {
+          "nombre": "Centro de salud",
+          "imagen": "/images/uploads/ref/lugar-clinica.jpg"
+        },
+        {
+          "nombre": "Casa",
+          "imagen": "/images/uploads/ref/lugar-hogar.jpg"
+        }
+      ],
+      "llena": true,
+      "imagen": "/images/uploads/ref/detector-humo.jpg",
+      "alt": "Detector de humo visto desde abajo"
+    },
+    {
+      "nombre": "No sé qué me falta",
+      "capacidades": [
+        {
+          "nombre": "Tienda",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg"
+        },
+        {
+          "nombre": "Restaurante",
+          "imagen": "/images/uploads/ref/lugar-restaurante.jpg"
+        },
+        {
+          "nombre": "Oficina",
+          "imagen": "/images/uploads/ref/lugar-oficina.jpg"
+        },
+        {
+          "nombre": "Hotel o edificio",
+          "imagen": "/images/uploads/ref/lugar-hotel.jpg"
+        },
+        {
+          "nombre": "Mercado",
+          "imagen": "/images/uploads/ref/lugar-mercado.jpg"
+        },
+        {
+          "nombre": "Centro de salud",
+          "imagen": "/images/uploads/ref/lugar-clinica.jpg"
+        },
+        {
+          "nombre": "Casa",
+          "imagen": "/images/uploads/ref/lugar-hogar.jpg"
+        }
+      ],
+      "llena": true,
+      "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+      "alt": "Interior de una tienda de ropa con vitrina refrigerada"
+    }
+  ],
+  "cotizador_estados": [
+    "Menos de 250 m²",
+    "De 250 a 300 m²",
+    "Más de 300 m²",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Señales de que está en orden",
+  "recibe": [
+    {
+      "icono": "search",
+      "titulo": "Nada los tapa",
+      "texto": "Ningún detector pintado, tapado o suelto.",
+      "uso": "Si los cubre para pintar o hacer obras, destápelos al terminar.",
+      "imagen": "/images/uploads/ref/detector-humo.jpg",
+      "alt": "Detector de humo visto desde abajo"
+    },
+    {
+      "icono": "siren",
+      "titulo": "Se oye en todas partes",
+      "texto": "También en baños y almacén.",
+      "uso": "Pruebe con las puertas cerradas.",
+      "imagen": "/images/uploads/ref/lugar-hotel.jpg",
+      "alt": "Pasillo largo de un hotel"
+    },
+    {
+      "icono": "bolt",
+      "titulo": "Funciona sin luz",
+      "texto": "Con su batería de respaldo.",
+      "uso": "Debe avisar aunque se corte la electricidad.",
+      "imagen": "/images/uploads/ref/plan-tablero.jpg",
+      "alt": "Tablero eléctrico abierto con sus llaves y cables"
+    },
+    {
+      "icono": "users",
+      "titulo": "Todos saben qué hacer",
+      "texto": "Al sonar, primero se sale y después se averigua.",
+      "uso": "Llame al 116 desde afuera.",
+      "imagen": "/images/uploads/ref/lugar-oficina.jpg",
+      "alt": "Oficina con escritorios y computadoras"
+    }
+  ],
+  "frecuencias_titulo": "¿Cada cuánto se revisan?",
+  "frecuencias_texto": "Para los detectores a pilas, que solo sirven en viviendas. En un negocio, la revisión va según su sistema.",
+  "frecuencias": [
+    {
+      "nombre": "Prueba",
+      "icono": "badge-check",
+      "cada": "Cada mes",
+      "texto": "Apriete el botón de prueba. Debe sonar fuerte.",
+      "meses": 1,
+      "imagen": "/images/uploads/ref/detector-humo.jpg",
+      "alt": "Detector de humo visto desde abajo"
+    },
+    {
+      "nombre": "Cambio de pila",
+      "icono": "bolt",
+      "cada": "Cada año",
+      "texto": "Como mínimo, o apenas empiece a sonar bajito.",
+      "meses": 12,
+      "imagen": "/images/uploads/ref/lugar-hogar.jpg",
+      "alt": "Cocina de una casa"
+    },
+    {
+      "nombre": "Cambio del equipo",
+      "icono": "siren",
+      "cada": "Cada 10 años",
+      "texto": "A esa edad se reemplaza, aunque todavía suene.",
+      "meses": 120,
+      "inicio": "Año de fábrica",
+      "final": "Se cambia",
+      "imagen": "/images/uploads/servicio-detector.jpg",
+      "alt": "Detector de humo blanco instalado en un techo"
+    }
+  ],
+  "preguntas_texto": "Si su local está obligado, qué equipo sirve y cómo mantenerlo.",
+  "preguntas": [
+    {
+      "titulo": "La norma",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Mi local está obligado?",
+          "respuesta": "Depende del uso y del área. La Norma A.130 los pide, entre otros, en:",
+          "puntos": [
+            "Tiendas desde 250 m² techados",
+            "Restaurantes, cafeterías y bares desde 300 m²",
+            "Galerías comerciales",
+            "Edificios de vivienda de más de 5 pisos"
+          ],
+          "enlace_texto": "Ver todos los casos",
+          "enlace": "/blog/detectores-de-humo-y-alarmas/",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+          "alt": "Interior de una tienda de ropa con vitrina refrigerada",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Sirve uno a pilas en mi negocio?",
+          "respuesta": "Si su negocio está obligado a tener el sistema, no: los detectores sueltos a pilas no cumplen la norma. En una vivienda sí sirven.",
+          "imagen": "/images/uploads/ref/detector-humo.jpg",
+          "alt": "Detector de humo visto desde abajo",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "Ya tengo extintor. ¿Igual necesito detector?",
+          "respuesta": "Son cosas distintas: el extintor apaga y el detector avisa. De noche o en un ambiente cerrado, ese aviso permite salir a tiempo.",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal encima en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "message-circle",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué datos envío?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Qué tipo de local es",
+            "Cuántos metros, pisos y ambientes tiene",
+            "Si ya tiene equipos instalados",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía el extintor de su local",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Dan mantenimiento a equipos que no instalaron?",
+          "respuesta": "Sí, damos mantenimiento a los que ya tiene. Envíenos una foto del equipo para ver el modelo.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/servicio-detector.jpg",
+          "alt": "Detector de humo blanco instalado en un techo",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Uso",
+      "icono": "siren",
+      "imagen": "/images/uploads/servicio-detector.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Dónde se coloca en casa?",
+          "respuesta": "La NFPA recomienda uno en cada dormitorio, otro fuera de ellos y uno por piso:",
+          "puntos": [
+            "En el techo, o en la pared a 30 cm del techo como máximo",
+            "A 3 metros o más de la cocina",
+            "Lejos de ventanas y ventiladores"
+          ],
+          "imagen": "/images/uploads/ref/lugar-hogar.jpg",
+          "alt": "Cocina de una casa",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Por qué suena si no hay fuego?",
+          "respuesta": "Puede ser vapor, polvo, insectos o pila baja. Límpielo como indica el fabricante y no lo desconecte.",
+          "imagen": "/images/uploads/servicio-detector.jpg",
+          "alt": "Detector de humo blanco instalado en un techo",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué revisan en la ITSE?",
+          "respuesta": "Que el sistema funcione y, en riesgo alto o muy alto, que tenga su constancia o protocolo de mantenimiento.",
+          "enlace_texto": "Ver los requisitos",
+          "enlace": "/blog/requisitos-itse-segun-nivel-de-riesgo/",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo",
+          "encuadre": "derecha"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "detectores-de-humo-y-alarmas",
+    "plan-de-evacuacion-para-su-local",
+    "seguridad-en-hoteles-y-hospedajes"
+  ]
 }

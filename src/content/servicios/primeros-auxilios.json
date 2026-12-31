@@ -57,8 +57,266 @@
   "grupo": "Capacitaciones",
   "resumen": "Curso intensivo de primeros auxilios básicos y soporte básico de vida.",
   "dato": "RCP, hemorragias, fracturas y quemaduras.",
-  "descripcion": "Curso intensivo de primeros auxilios básicos y soporte básico de vida.\n\n**Temas**\n\n- Evaluación inicial.\n- RCP.\n- Control de hemorragias.\n- Fracturas y luxaciones.\n- Tratamiento de quemaduras.\n- Manejo de asfixias (maniobra de Heimlich).\n- Emergencias respiratorias.\n- Heridas y contusiones.\n- Quemaduras y congelaciones.\n- Lesiones de huesos y articulaciones.\n\n**Objetivos**\n\n- Definir los primeros auxilios básicos y sus objetivos.\n- Proporcionar soporte básico de vida.",
+  "descripcion": "Curso intensivo de primeros auxilios básicos y soporte básico de vida.\n\n**Temas**\n\n- Evaluación inicial.\n- RCP.\n- Control de hemorragias.\n- Fracturas y luxaciones.\n- Tratamiento de quemaduras.\n- Manejo de asfixias (maniobra de Heimlich).\n- Emergencias respiratorias.\n- Heridas y contusiones.\n- Quemaduras y congelaciones.\n- Lesiones de huesos y articulaciones.",
   "en_menu": true,
   "orden": 2,
-  "icono": "heart-pulse"
+  "icono": "heart-pulse",
+  "seo_titulo": "Capacitación en primeros auxilios para empresas en Lima",
+  "ventajas": [
+    {
+      "icono": "heart-pulse",
+      "titulo": "RCP",
+      "texto": "Soporte básico de vida"
+    },
+    {
+      "icono": "droplets",
+      "titulo": "Heridas",
+      "texto": "Hemorragias y contusiones"
+    },
+    {
+      "icono": "wind",
+      "titulo": "Asfixias",
+      "texto": "Maniobra de Heimlich"
+    },
+    {
+      "icono": "users",
+      "titulo": "Para su equipo",
+      "texto": "Curso para empresas"
+    }
+  ],
+  "recorrido_titulo": "Lo que aprende su personal",
+  "recorrido_texto": "Seis momentos en los que saber actuar cambia el resultado.",
+  "recorrido": [
+    {
+      "icono": "search",
+      "corto": "Evaluación",
+      "titulo": "Evaluación inicial",
+      "texto": "Lo primero es mirar, no correr.",
+      "puntos": [
+        "Lugar: que sea seguro para usted",
+        "Persona: si responde y si respira con normalidad",
+        "Ayuda: 106 del SAMU o 116 de los bomberos"
+      ],
+      "imagen": "/images/uploads/auxilios-clase.jpg",
+      "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo"
+    },
+    {
+      "icono": "heart-pulse",
+      "corto": "RCP",
+      "titulo": "Reanimación (RCP)",
+      "texto": "Para quien no responde y no respira.",
+      "puntos": [
+        "Dónde: en el centro del pecho",
+        "Ritmo en adultos: de 100 a 120 compresiones por minuto",
+        "Profundidad en adultos: de 5 a 6 cm"
+      ],
+      "imagen": "/images/uploads/heroe-auxilios.jpg",
+      "alt": "Una persona practica RCP sobre un maniquí en un curso"
+    },
+    {
+      "icono": "wind",
+      "corto": "Respiración",
+      "titulo": "Asfixias y emergencias respiratorias",
+      "texto": "Cuando el aire no pasa.",
+      "puntos": [
+        "Si puede toser: anímelo a seguir tosiendo",
+        "Si no puede hablar ni respirar: maniobra de Heimlich"
+      ],
+      "imagen": "/images/uploads/auxilios-ventilacion.jpg",
+      "alt": "Manos con guantes dan aire a un maniquí con una bolsa de ventilación"
+    },
+    {
+      "icono": "droplets",
+      "corto": "Heridas",
+      "titulo": "Hemorragias, heridas y contusiones",
+      "texto": "Detener el sangrado y cubrir.",
+      "puntos": [
+        "Guantes: antes de tocar la herida",
+        "Presión: con una gasa limpia, sin soltar",
+        "Vendaje: firme, sin cortar la circulación"
+      ],
+      "imagen": "/images/uploads/auxilios-vendaje.jpg",
+      "alt": "Un trabajador con casco venda la muñeca de su compañero"
+    },
+    {
+      "icono": "users",
+      "corto": "Huesos",
+      "titulo": "Fracturas y luxaciones",
+      "texto": "Lesiones de huesos y articulaciones.",
+      "puntos": [
+        "Reconocer una lesión",
+        "Cuidar a la persona mientras llega la ayuda"
+      ],
+      "imagen": "/images/uploads/auxilios-camilla.jpg",
+      "alt": "Camilla rígida naranja con correas negras"
+    },
+    {
+      "icono": "flame",
+      "corto": "Quemaduras",
+      "titulo": "Quemaduras y congelaciones",
+      "texto": "Lo que ayuda y lo que empeora.",
+      "puntos": [
+        "Quemadura: agua a temperatura ambiente, de 15 a 20 minutos",
+        "Nunca: hielo, pomada, aceite ni pasta de dientes"
+      ],
+      "imagen": "/images/uploads/auxilios-botiquin.jpg",
+      "alt": "Botiquín metálico blanco, cerrado y abierto"
+    }
+  ],
+  "cotizador_titulo": "Cotice el curso",
+  "cotizador_texto": "Díganos cuántas personas son y pídalo por WhatsApp o súmelo a su cotización.",
+  "cotizador_que": "¿Para quiénes es el curso?",
+  "cotizador_cuantos": "¿Cuántas personas son?",
+  "cotizador_como": "¿Ya llevaron un curso antes?",
+  "cotizador_unidad": "personas",
+  "cotizador_foto": "Ninguna",
+  "cotizador_tipos": [
+    {
+      "nombre": "Personal de la empresa",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/auxilios-vendaje.jpg",
+      "alt": "Un trabajador con casco venda la muñeca de su compañero"
+    },
+    {
+      "nombre": "Brigada de emergencia",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/heroe-movil-auxilios.jpg",
+      "alt": "Manos con guantes comprimen el pecho de un maniquí"
+    },
+    {
+      "nombre": "Otro grupo",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/auxilios-clase.jpg",
+      "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo"
+    }
+  ],
+  "cotizador_estados": [
+    "Es la primera vez",
+    "Quieren repasar",
+    "No lo sé"
+  ],
+  "preguntas_texto": "Sobre el curso y sobre qué hacer en una emergencia.",
+  "preguntas": [
+    {
+      "titulo": "El curso",
+      "icono": "graduation-cap",
+      "imagen": "/images/uploads/auxilios-clase.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué temas incluye?",
+          "respuesta": "Primeros auxilios básicos y soporte básico de vida:",
+          "puntos": [
+            "Evaluación inicial y RCP",
+            "Asfixias y emergencias respiratorias",
+            "Hemorragias, heridas y contusiones",
+            "Fracturas y luxaciones",
+            "Quemaduras y congelaciones"
+          ],
+          "imagen": "/images/uploads/auxilios-clase.jpg",
+          "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Hace falta saber algo antes?",
+          "respuesta": "No. Se enseña desde lo básico.",
+          "imagen": "/images/uploads/ref/servicio-primeros-auxilios.jpg",
+          "alt": "Manos con guantes practican compresiones sobre un maniquí",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Basta con ver el video?",
+          "respuesta": "No. El video es una guía breve: no reemplaza la práctica con un instructor.",
+          "imagen": "/images/uploads/heroe-auxilios.jpg",
+          "alt": "Una persona practica RCP sobre un maniquí en un curso",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué datos envío para cotizar?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Cuántas personas son",
+            "Si es personal, brigada u otro grupo",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "Qué hacer",
+      "icono": "heart-pulse",
+      "imagen": "/images/uploads/auxilios-ayuda.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Llamo al 106 o al 116?",
+          "respuesta": "El 106 es el SAMU, para emergencias médicas. El 116 es el de los bomberos. Los dos son gratuitos y atienden las 24 horas.",
+          "imagen": "/images/uploads/auxilios-ayuda.jpg",
+          "alt": "Persona arrodillada al lado de un maniquí tendido en el piso",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Puedo hacer compresiones si no llevé el curso?",
+          "respuesta": "Sí. Si la persona no responde y no respira, llame al 106 y haga solo compresiones, fuertes y rápidas, en el centro del pecho.",
+          "imagen": "/images/uploads/ref/servicio-primeros-auxilios.jpg",
+          "alt": "Manos con guantes practican compresiones sobre un maniquí",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué hago con una quemadura?",
+          "respuesta": "Deje correr agua a temperatura ambiente de 15 a 20 minutos. No use hielo, aceite, pomada ni pasta de dientes.",
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/primeros-auxilios-que-hacer-en-una-emergencia/",
+          "imagen": "/images/uploads/auxilios-botiquin.jpg",
+          "alt": "Botiquín metálico blanco, cerrado y abierto",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Su empresa",
+      "icono": "building",
+      "imagen": "/images/uploads/auxilios-vendaje.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Es obligatorio capacitar en primeros auxilios?",
+          "respuesta": "La Ley 29783 y su reglamento piden ofrecer primeros auxilios, extinción de incendios y evacuación a quienes estén en el lugar de trabajo.",
+          "enlace_texto": "Leer qué pide la ley",
+          "enlace": "/blog/capacitacion-en-extintores-para-empresas/",
+          "imagen": "/images/uploads/auxilios-vendaje.jpg",
+          "alt": "Un trabajador con casco venda la muñeca de su compañero",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Necesito un botiquín?",
+          "respuesta": "Sí, si su negocio atiende público: lo pide la Ley 30200. Revíselo cada tres meses y reponga lo que se usó.",
+          "enlace_texto": "Qué debe tener",
+          "enlace": "/blog/botiquin-para-negocio-que-debe-tener/",
+          "imagen": "/images/uploads/auxilios-botiquin.jpg",
+          "alt": "Botiquín metálico blanco, cerrado y abierto",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Puedo pedirlo junto con el de extintores?",
+          "respuesta": "Sí. Agregue los dos cursos a su cotización y los vemos juntos.",
+          "enlace_texto": "Ver el curso de extintores",
+          "enlace": "/servicios/uso-y-manejo-de-extintores/",
+          "imagen": "/images/uploads/capacitacion-empresa.jpg",
+          "alt": "Un instructor guía a una trabajadora con casco que apaga un fuego de práctica",
+          "encuadre": "izquierda"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "primeros-auxilios-que-hacer-en-una-emergencia",
+    "botiquin-para-negocio-que-debe-tener",
+    "brigada-de-emergencia-en-su-empresa"
+  ]
 }

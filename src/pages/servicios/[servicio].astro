@@ -59,6 +59,7 @@ const datos = await Promise.all([...(d.norma ? [{ titulo: 'Norma', texto: d.norm
 const foto = partes.foto && (await aHtml(`![${partes.foto.alt}](${partes.foto.imagen})`));
 const nombreFoto = partes.foto && decodeURI(partes.foto.imagen).split('/').pop()!.replace(/\.\w+$/, '');
 const cotizador = d.cotizador_tipos.length > 0;
+const viajero = d.grupo === 'Mantenimiento' ? 'extinguisher' : d.icono;
 const casos = d.casos_titulo ? (await getEntry('inicio', 'inicio'))!.data.casos : [];
 const guias = (await getEntries(d.guias)).filter((g) => publicado(g.data));
 const sueltos = partes.sueltos.length ? await aHtml(partes.sueltos.join('\n\n')) : '';
@@ -115,7 +116,7 @@ const jsonld = {
     <div class={ancho}>
       <TituloFuego id="incluye-titulo" titulo={d.recorrido_titulo ?? 'Así trabajamos'} />
       {d.recorrido_texto && <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-balance text-tinta-suave">{d.recorrido_texto}</p>}
-      <div class="mt-6 lg:mt-8"><Recorrido etapas={d.recorrido} titulo={d.recorrido_titulo ?? 'Así trabajamos'} /></div>
+      <div class="mt-6 lg:mt-8"><Recorrido etapas={d.recorrido} titulo={d.recorrido_titulo ?? 'Así trabajamos'} icono={viajero} /></div>
       {d.videos.length > 0 && (
         <section id="video" aria-labelledby="video-titulo" class="scroll-mt-16 pt-12 lg:pt-16">
           <TituloFuego id="video-titulo" titulo="Véalo en video" />
@@ -172,7 +173,7 @@ const jsonld = {
   )}
 
   {d.frecuencias.length > 0 ? (
-    <Frecuencias titulo={d.frecuencias_titulo ?? '¿Cada cuánto le toca?'} texto={d.frecuencias_texto} frecuencias={d.frecuencias}>
+    <Frecuencias titulo={d.frecuencias_titulo ?? '¿Cada cuánto le toca?'} texto={d.frecuencias_texto} frecuencias={d.frecuencias} icono={viajero}>
       {datos.length > 0 && (
         <dl class="mx-auto mt-5 grid max-w-3xl gap-3 text-center">
           {datos.map((x) => <div class="flex flex-wrap justify-center gap-x-2 text-lg"><dt class="font-bold">{x.titulo}:</dt><dd set:html={x.html} /></div>)}

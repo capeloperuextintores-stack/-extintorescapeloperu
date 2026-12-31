@@ -187,7 +187,15 @@ const servicios = defineCollection({
       casos_texto: opc(z.string()),
       cotizador_titulo: opc(z.string()),
       cotizador_texto: opc(z.string()),
-      cotizador_tipos: z.array(z.object({ nombre: z.string().max(30), capacidades: z.array(z.object({ nombre: z.string(), imagen: opc(z.string()) })).default([]), sin_aguja: z.boolean().optional(), imagen: z.string(), alt: z.string() })).default([]),
+      cotizador_tipos: z.array(z.object({ nombre: z.string().max(30), capacidades: z.array(z.object({ nombre: z.string(), imagen: opc(z.string()) })).default([]), sin_aguja: z.boolean().optional(), llena: z.boolean().optional(), imagen: z.string(), alt: z.string() })).default([]),
+      // Preguntas propias; vacías quedan las del extintor.
+      cotizador_que: opc(z.string()),
+      cotizador_cual: opc(z.string()),
+      cotizador_cuantos: opc(z.string()),
+      cotizador_como: opc(z.string()),
+      // «personas»: el resumen dice «10 personas» en vez de «10 ×».
+      cotizador_unidad: opc(z.string().max(16)),
+      cotizador_foto: opc(z.enum(['Etiqueta', 'Local', 'Ninguna'])),
       cotizador_estados: z.array(z.string()).default([]),
       recibe_titulo: opc(z.string()),
       recibe: z.array(z.object({ icono, titulo: z.string().max(24), texto: z.string(), uso: opc(z.string()), imagen: z.string(), alt: z.string() })).max(4).default([]),

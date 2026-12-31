@@ -20,14 +20,285 @@
   "grupo": "Instalaciones",
   "resumen": "Instalamos las luces de emergencia en su local para que alumbren la salida cuando se va la luz.",
   "dato": "La instalación se cotiza aparte.",
-  "pregunta": "¿Ya tiene las luces?",
-  "pregunta_opciones": [
-    "Sí, ya las tengo",
-    "Quiero comprarlas",
-    "No sé cuántas necesito"
-  ],
-  "descripcion": "Fijamos las luces de emergencia en la pared y las dejamos listas para encender cuando se corte la electricidad.\n\n**Qué incluye**\n\n- Ubicación según las salidas de su local.\n- Lámpara fijada en la pared.\n- Faros orientados hacia el camino de salida.\n- Prueba de encendido sin corriente.\n\n**Costo:** la instalación se cotiza aparte de la lámpara. Díganos cuántos ambientes y salidas tiene.\n\nVea [dónde instalar las luces de emergencia](/blog/luces-de-emergencia-para-su-local/).",
+  "descripcion": "Fijamos las luces de emergencia en la pared y las dejamos listas para encender cuando se corte la electricidad.\n\n**Qué incluye**\n\n- Ubicación según las salidas de su local.\n- Lámpara fijada en la pared.\n- Faros orientados hacia el camino de salida.\n- Prueba de encendido sin corriente.",
   "en_menu": true,
   "orden": 4,
-  "icono": "lightbulb"
+  "icono": "lightbulb",
+  "seo_titulo": "Instalación de luces de emergencia en Lima",
+  "ventajas": [
+    {
+      "icono": "map-pin",
+      "titulo": "En su local",
+      "texto": "Según sus salidas y pasillos"
+    },
+    {
+      "icono": "lightbulb",
+      "titulo": "Encienden solas",
+      "texto": "Al cortarse la electricidad"
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Probadas",
+      "texto": "Las dejamos encendiendo"
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Precio aparte",
+      "texto": "No está en el de la lámpara"
+    }
+  ],
+  "recorrido_titulo": "Cómo las instalamos",
+  "recorrido_texto": "Cinco pasos para que la salida se vea aunque se vaya la luz.",
+  "recorrido": [
+    {
+      "icono": "message-circle",
+      "corto": "Su local",
+      "titulo": "Nos cuenta cómo es su local",
+      "texto": "Con eso calculamos cuántas luces hacen falta.",
+      "puntos": [
+        "Ambientes, pisos y salidas que tiene",
+        "Lámparas: si ya las compró o las necesita"
+      ],
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "alt": "Asesora explica una cotización a un cliente"
+    },
+    {
+      "icono": "map-pin",
+      "corto": "Lugares",
+      "titulo": "Elegimos los lugares",
+      "texto": "Se sigue el camino que haría la gente al salir.",
+      "puntos": [
+        "Puertas de salida y escaleras",
+        "Pasillos: sobre todo donde cambian de dirección",
+        "Desniveles, tablero eléctrico y extintores"
+      ],
+      "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
+      "alt": "Letrero verde de salida iluminado en la oscuridad"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Fijación",
+      "titulo": "Fijamos la lámpara",
+      "texto": "Va en la pared, firme y conectada a la corriente.",
+      "puntos": [
+        "Siempre enchufada: así la batería se mantiene cargada",
+        "Libre: sin muebles ni carteles que la tapen"
+      ],
+      "imagen": "/images/uploads/luces-fijacion.jpg",
+      "alt": "Un técnico atornilla una luz de emergencia en la pared"
+    },
+    {
+      "icono": "lightbulb",
+      "corto": "Faros",
+      "titulo": "Orientamos los faros",
+      "texto": "Alumbran el piso y el camino de salida.",
+      "puntos": [
+        "Hacia el piso: 10 lux como mínimo a ese nivel, según la Norma A.130",
+        "Nunca hacia los ojos de quien sale"
+      ],
+      "imagen": "/images/uploads/blog-luces-emergencia.jpg",
+      "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos"
+    },
+    {
+      "icono": "badge-check",
+      "corto": "Prueba",
+      "titulo": "Probamos sin corriente",
+      "texto": "Se corta la energía y deben encender solas.",
+      "puntos": [
+        "Demora: 10 segundos como máximo, según la norma",
+        "Botón de prueba: con él puede repetir la prueba cada mes"
+      ],
+      "imagen": "/images/uploads/luces-botones.jpg",
+      "alt": "Frente de una lámpara de emergencia con sus botones y luces indicadoras"
+    }
+  ],
+  "cotizador_titulo": "Cotice sus luces",
+  "cotizador_texto": "Marque la lámpara y dónde iría. Pídala por WhatsApp o súmela a su cotización.",
+  "cotizador_que": "¿Qué lámpara quiere instalar?",
+  "cotizador_cuantos": "¿Cuántas son?",
+  "cotizador_como": "¿Dónde irán?",
+  "cotizador_foto": "Local",
+  "cotizador_tipos": [
+    {
+      "nombre": "Ya la tengo",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/servicio-luces.jpg",
+      "alt": "Un técnico con casco fija una luz de emergencia sobre una puerta"
+    },
+    {
+      "nombre": "Opalux",
+      "capacidades": [],
+      "imagen": "/images/uploads/pareja-lampara-opalux.jpg",
+      "alt": "Lámpara de emergencia Opalux de dos faros"
+    },
+    {
+      "nombre": "Schubert",
+      "capacidades": [],
+      "imagen": "/images/uploads/pareja-lampara-schubert.jpg",
+      "alt": "Lámpara de emergencia Schubert de dos faros"
+    },
+    {
+      "nombre": "Ayúdeme a elegir",
+      "capacidades": [],
+      "imagen": "/images/uploads/pareja-lamparas-emergencia.jpg",
+      "alt": "Dos modelos de lámpara de emergencia, uno encima del otro"
+    }
+  ],
+  "cotizador_estados": [
+    "En las salidas",
+    "En pasillos o escaleras",
+    "En todo el local",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Así deben quedar sus luces",
+  "recibe": [
+    {
+      "icono": "map-pin",
+      "titulo": "En toda la salida",
+      "texto": "Una en cada puerta de salida y a lo largo del camino.",
+      "uso": "Recorra su local con la luz apagada: donde no se ve el piso, falta una.",
+      "imagen": "/images/uploads/servicio-luces.jpg",
+      "alt": "Un técnico con casco fija una luz de emergencia sobre una puerta"
+    },
+    {
+      "icono": "bolt",
+      "titulo": "Siempre enchufadas",
+      "texto": "Con el indicador de carga encendido.",
+      "uso": "Si la desconecta para usar el tomacorriente, la batería se descarga.",
+      "imagen": "/images/uploads/luces-botones.jpg",
+      "alt": "Frente de una lámpara de emergencia con sus botones y luces indicadoras"
+    },
+    {
+      "icono": "lightbulb",
+      "titulo": "Bien orientadas",
+      "texto": "Los faros apuntan al piso y al camino.",
+      "uso": "Así alumbran sin encandilar a nadie.",
+      "imagen": "/images/uploads/blog-luces-emergencia.jpg",
+      "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos"
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Probadas",
+      "texto": "Siguen encendidas al cortar la corriente.",
+      "uso": "La Norma A.130 pide hora y media de luz en la ruta de evacuación.",
+      "imagen": "/images/uploads/luces-fijacion.jpg",
+      "alt": "Un técnico atornilla una luz de emergencia en la pared"
+    }
+  ],
+  "preguntas_texto": "Cuántas necesita, dónde van y cómo saber si funcionan.",
+  "preguntas": [
+    {
+      "titulo": "El lugar",
+      "icono": "map-pin",
+      "imagen": "/images/uploads/servicio-luces.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Dónde deben ir?",
+          "respuesta": "En todo el camino hacia la calle:",
+          "puntos": [
+            "Sobre las puertas de salida",
+            "En pasillos y escaleras",
+            "Donde haya un desnivel",
+            "Cerca del tablero eléctrico y los extintores"
+          ],
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/luces-de-emergencia-para-su-local/",
+          "imagen": "/images/uploads/servicio-luces.jpg",
+          "alt": "Un técnico con casco fija una luz de emergencia sobre una puerta",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Cuántas necesito?",
+          "respuesta": "Depende de cuántos ambientes, pasillos y salidas tiene. Envíenos fotos o un plano y le decimos.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/ref/lugar-hotel.jpg",
+          "alt": "Pasillo largo de un hotel",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Hacia dónde apuntan los faros?",
+          "respuesta": "Hacia el piso y el camino de salida, no hacia los ojos de la gente.",
+          "imagen": "/images/uploads/blog-luces-emergencia.jpg",
+          "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿La instalación incluye la lámpara?",
+          "respuesta": "No, se cotiza aparte. Puede comprarla con nosotros o instalamos la que ya tiene.",
+          "enlace_texto": "Ver las lámparas",
+          "enlace": "/productos/senalizacion-y-emergencia/luces-de-emergencia/",
+          "imagen": "/images/uploads/blog-luces-emergencia.jpg",
+          "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué datos envío?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Cuántos ambientes, pisos y salidas tiene",
+            "Si ya tiene las lámparas",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía el extintor de su local",
+          "encuadre": "derecha"
+        }
+      ]
+    },
+    {
+      "titulo": "Después",
+      "icono": "calendar",
+      "imagen": "/images/uploads/luces-botones.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Cada cuánto las pruebo?",
+          "respuesta": "Una vez al mes: desconéctela, vea que siga encendida y vuelva a conectarla. Anote la fecha.",
+          "imagen": "/images/uploads/luces-botones.jpg",
+          "alt": "Frente de una lámpara de emergencia con sus botones y luces indicadoras",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Por qué se apaga a los pocos minutos?",
+          "respuesta": "Casi siempre porque la batería está gastada. Se cambia la batería o el equipo.",
+          "imagen": "/images/uploads/luces-fijacion.jpg",
+          "alt": "Un técnico atornilla una luz de emergencia en la pared",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Hay multa por no tenerlas?",
+          "respuesta": "Sí. En Lima, no tenerlas o que no funcionen cuesta 0.25 UIT: S/ 1,375 en 2026.",
+          "enlace_texto": "Ver las multas",
+          "enlace": "/blog/multas-municipales-por-extintores/",
+          "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
+          "alt": "Letrero verde de salida iluminado en la oscuridad",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Las piden en la ITSE?",
+          "respuesta": "En locales de riesgo alto o muy alto piden, además, el protocolo de pruebas de las luces.",
+          "enlace_texto": "Ver los requisitos",
+          "enlace": "/blog/requisitos-itse-segun-nivel-de-riesgo/",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo",
+          "encuadre": "derecha"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "luces-de-emergencia-para-su-local",
+    "plan-de-evacuacion-para-su-local",
+    "que-hacer-en-un-sismo-en-su-local"
+  ]
 }

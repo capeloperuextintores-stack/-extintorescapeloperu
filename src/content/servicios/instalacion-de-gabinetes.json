@@ -25,15 +25,316 @@
   "grupo": "Instalaciones",
   "resumen": "Instalamos en su local gabinetes metálicos o de policarbonato, para extintores y para manguera contra incendio.",
   "dato": "La instalación se cotiza aparte.",
-  "pregunta": "¿Qué gabinetes busca?",
-  "pregunta_opciones": [
-    "Metálico",
-    "Policarbonato",
-    "Para manguera",
-    "No sé cuál"
-  ],
-  "descripcion": "Instalamos los gabinetes en su local, para que el equipo quede protegido y a la mano.\n\n**Tipos de gabinetes**\n\n- Metálicos para extintor.\n- De policarbonato para extintor.\n- Metálicos para manguera contra incendio.\n\n**Costo:** la instalación se cotiza aparte del gabinete. Díganos cuántos son y dónde irán.\n\nVea los [gabinetes para extintores](/productos/accesorios/gabinetes/).",
+  "descripcion": "Instalamos los gabinetes en su local, para que el equipo quede protegido y a la mano.\n\n**Tipos de gabinetes**\n\n- Metálicos para extintor.\n- De policarbonato para extintor.\n- Metálicos para manguera contra incendio.",
   "en_menu": true,
   "orden": 3,
-  "icono": "gabinete"
+  "icono": "gabinete",
+  "seo_titulo": "Instalación de gabinetes contra incendio en Lima",
+  "ventajas": [
+    {
+      "icono": "map-pin",
+      "titulo": "En su local",
+      "texto": "Lo dejamos fijo en la pared"
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "Protegido",
+      "texto": "De golpes, polvo y lluvia"
+    },
+    {
+      "icono": "gabinete",
+      "titulo": "Tres tipos",
+      "texto": "Metal, policarbonato y manguera"
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Precio aparte",
+      "texto": "No está en el del gabinete"
+    }
+  ],
+  "recorrido_titulo": "Cómo lo instalamos",
+  "recorrido_texto": "Cinco pasos para que el equipo quede protegido y se saque en segundos.",
+  "recorrido": [
+    {
+      "icono": "gabinete",
+      "corto": "Elección",
+      "titulo": "Elegimos el gabinete",
+      "texto": "Depende de lo que va adentro y de dónde estará.",
+      "puntos": [
+        "Extintor: según su peso, de 4 y 6 kg o de 9 y 12 kg",
+        "Manguera: con espacio para la válvula y el pitón"
+      ],
+      "imagen": "/images/uploads/gabinetes-tipos.jpg",
+      "alt": "Gabinete metálico, gabinete de policarbonato y gabinete para manguera, los tres rojos"
+    },
+    {
+      "icono": "map-pin",
+      "corto": "Lugar",
+      "titulo": "Elegimos el lugar",
+      "texto": "A la vista y con espacio para abrir la puerta por completo.",
+      "puntos": [
+        "Exteriores, patios y zonas con polvo o golpes: ahí es donde más conviene",
+        "Libre: sin muebles ni cajas delante"
+      ],
+      "imagen": "/images/uploads/gabinete-con-senal.jpg",
+      "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Fijación",
+      "titulo": "Lo fijamos en la pared",
+      "texto": "Queda firme y nivelado.",
+      "puntos": [
+        "Pared: díganos de qué es, para llevar los anclajes correctos",
+        "Extintor de hasta 18 kg: su parte más alta, a 1.50 m del piso como máximo"
+      ],
+      "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+      "alt": "Un técnico coloca un extintor en un gabinete metálico rojo"
+    },
+    {
+      "icono": "extinguisher",
+      "corto": "Equipo",
+      "titulo": "Colocamos el equipo",
+      "texto": "Se prueba que entre, salga y que la puerta abra bien.",
+      "puntos": [
+        "Extintor: con la etiqueta hacia el frente",
+        "Puerta: debe abrirse sin herramientas"
+      ],
+      "imagen": "/images/uploads/servicio-gabinete.jpg",
+      "alt": "Un técnico acomoda un extintor dentro de un gabinete metálico"
+    },
+    {
+      "icono": "signpost",
+      "corto": "Señal",
+      "titulo": "Colocamos la señal",
+      "texto": "Para que se sepa qué hay adentro.",
+      "puntos": [
+        "Encima del gabinete: roja, con el dibujo del equipo en blanco",
+        "Manguera: con el aviso de que solo la use personal entrenado"
+      ],
+      "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
+      "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor"
+    }
+  ],
+  "cotizador_titulo": "Cotice la instalación",
+  "cotizador_texto": "Marque qué gabinete busca y pídala por WhatsApp o súmela a su cotización.",
+  "cotizador_que": "¿Qué gabinete quiere?",
+  "cotizador_cual": "¿Para qué extintor?",
+  "cotizador_como": "¿Ya tiene los gabinetes?",
+  "cotizador_foto": "Local",
+  "cotizador_tipos": [
+    {
+      "nombre": "Metálico",
+      "capacidades": [
+        {
+          "nombre": "4 y 6 kg",
+          "imagen": "/images/uploads/gabinete-metalico-6-kg.jpg"
+        },
+        {
+          "nombre": "9 y 12 kg",
+          "imagen": "/images/uploads/gabinete-metalico-12-kg.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/gabinete-metalico-12-kg.jpg",
+      "alt": "Gabinete metálico rojo para extintor"
+    },
+    {
+      "nombre": "Policarbonato",
+      "capacidades": [
+        {
+          "nombre": "4 y 6 kg",
+          "imagen": "/images/uploads/pareja-gabinete-6.jpg"
+        },
+        {
+          "nombre": "9 y 12 kg",
+          "imagen": "/images/uploads/gabinete-policarbonato-9-12-kg-abierto.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/gabinete-policarbonato-9-12-kg-cerrado.jpg",
+      "alt": "Gabinete de policarbonato rojo con dos ventanas"
+    },
+    {
+      "nombre": "PVC ABS",
+      "capacidades": [
+        {
+          "nombre": "6 kg",
+          "imagen": "/images/uploads/gabinete-pvc-abs-6-kg-abierto.jpg"
+        }
+      ],
+      "imagen": "/images/uploads/gabinete-pvc-abs-6-kg-cerrado.jpg",
+      "alt": "Gabinete de PVC ABS rojo y negro"
+    },
+    {
+      "nombre": "Para manguera",
+      "capacidades": [],
+      "imagen": "/images/uploads/gabinete-manguera-contra-incendio.jpg",
+      "alt": "Gabinete metálico rojo para manguera contra incendio"
+    },
+    {
+      "nombre": "Ayúdeme a elegir",
+      "capacidades": [],
+      "imagen": "/images/uploads/pareja-gabinetes.jpg",
+      "alt": "Gabinetes de policarbonato rojos y negros, uno abierto con un extintor"
+    }
+  ],
+  "cotizador_estados": [
+    "Sí, ya los tengo",
+    "Quiero comprarlos",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Así debe quedar su gabinete",
+  "recibe": [
+    {
+      "icono": "shield-check",
+      "titulo": "Firme",
+      "texto": "Bien fijado y con el equipo adentro.",
+      "uso": "Protege de golpes, polvo y lluvia, pero no reemplaza la revisión mensual.",
+      "imagen": "/images/uploads/servicio-gabinete.jpg",
+      "alt": "Un técnico acomoda un extintor dentro de un gabinete metálico"
+    },
+    {
+      "icono": "search",
+      "titulo": "Fácil de abrir",
+      "texto": "La puerta abre por completo y sin candado.",
+      "uso": "Si trae cerradura con llave, déjela siempre abierta.",
+      "imagen": "/images/uploads/gabinete-abierto-ancho.jpg",
+      "alt": "Gabinete de policarbonato abierto, con ventanas en la puerta y dos seguros"
+    },
+    {
+      "icono": "signpost",
+      "titulo": "Con su señal",
+      "texto": "A la vista, sobre todo si la puerta es sólida.",
+      "uso": "Quien no conoce el local debe saber qué hay adentro.",
+      "imagen": "/images/uploads/gabinete-con-senal.jpg",
+      "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima"
+    },
+    {
+      "icono": "droplets",
+      "titulo": "Manguera completa",
+      "texto": "Con válvula, manguera de 1½ pulgadas y pitón.",
+      "uso": "El pitón debe dar chorro y niebla.",
+      "imagen": "/images/uploads/gabinete-manguera-equipo.jpg",
+      "alt": "Gabinete rojo, manguera contra incendio enrollada y pitón"
+    }
+  ],
+  "preguntas_texto": "Qué gabinete le conviene, dónde va y cuánto cuesta instalarlo.",
+  "preguntas": [
+    {
+      "titulo": "Elegir",
+      "icono": "gabinete",
+      "imagen": "/images/uploads/gabinetes-tipos.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Metálico o de policarbonato?",
+          "respuesta": "Los dos protegen el extintor. La diferencia está en el material:",
+          "puntos": [
+            "Metálico: plancha con pintura electrostática y cerradura",
+            "Policarbonato: resiste golpes, óxido y corrosión, y deja ver el extintor por sus ventanas"
+          ],
+          "enlace_texto": "Ver los gabinetes",
+          "enlace": "/productos/accesorios/gabinetes/",
+          "imagen": "/images/uploads/gabinetes-tipos.jpg",
+          "alt": "Gabinete metálico, gabinete de policarbonato y gabinete para manguera, los tres rojos",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Cuándo conviene un gabinete?",
+          "respuesta": "En exteriores, patios y zonas con polvo o golpes. En una oficina o tienda suele bastar el soporte de pared.",
+          "imagen": "/images/uploads/gabinete-con-senal.jpg",
+          "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿De qué tamaño lo pido?",
+          "respuesta": "Según el peso de su extintor. Hay para los de 4 y 6 kg y para los de 9 y 12 kg. El peso está en la etiqueta.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/contacto-otra.jpg",
+          "alt": "Una persona fotografía un extintor colgado en la pared",
+          "encuadre": "derecha"
+        }
+      ]
+    },
+    {
+      "titulo": "Uso",
+      "icono": "search",
+      "imagen": "/images/uploads/gabinete-abierto-ancho.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Puedo cerrarlo con candado?",
+          "respuesta": "No. En una emergencia debe abrirse en segundos. Si trae llave, déjelo abierto.",
+          "imagen": "/images/uploads/gabinete-abierto-ancho.jpg",
+          "alt": "Gabinete de policarbonato abierto, con ventanas en la puerta y dos seguros",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué va dentro del gabinete de manguera?",
+          "respuesta": "Tres cosas: la válvula, la manguera de 1½ pulgadas y 30 metros, y un pitón que dé chorro y niebla.",
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/gabinete-con-manguera-contra-incendio/",
+          "imagen": "/images/uploads/gabinete-manguera-equipo.jpg",
+          "alt": "Gabinete rojo, manguera contra incendio enrollada y pitón",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿El de manguera reemplaza a los extintores?",
+          "respuesta": "No. Son equipos distintos, y el extintor es obligatorio aunque haya gabinetes en cada piso.",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal encima en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Mi edificio necesita gabinetes con manguera?",
+          "respuesta": "La Norma A.130 los pide, entre otros, en viviendas y oficinas de más de 5 pisos. Un ingeniero define cuántos y dónde.",
+          "enlace_texto": "Ver en qué edificios",
+          "enlace": "/blog/gabinete-con-manguera-contra-incendio/",
+          "imagen": "/images/uploads/ref/lugar-hotel.jpg",
+          "alt": "Pasillo largo de un hotel",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿La instalación está en el precio del gabinete?",
+          "respuesta": "No, se cotiza aparte. Pida que le coticen los dos juntos.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Qué datos envío?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Cuántos gabinetes son y para qué equipo",
+            "Dónde irán y de qué es la pared",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía el extintor de su local",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Instalan también la red de agua?",
+          "respuesta": "Este servicio es la instalación del gabinete. Si su local necesita la red de agua, escríbanos y vemos su caso.",
+          "imagen": "/images/uploads/gabinete-manguera-equipo.jpg",
+          "alt": "Gabinete rojo, manguera contra incendio enrollada y pitón",
+          "encuadre": "centro"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "gabinete-con-manguera-contra-incendio",
+    "donde-colocar-los-extintores",
+    "extintores-en-edificios-y-condominios"
+  ]
 }

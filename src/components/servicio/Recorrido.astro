@@ -2,6 +2,7 @@
 // El servicio etapa por etapa: un extintor avanza por el riel y la foto cambia con él cada 5 s, con pausa.
 // Sin JavaScript salen todas las etapas, una debajo de otra.
 import type { CollectionEntry } from 'astro:content';
+import type { ComponentProps } from 'astro/types';
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
 
@@ -9,8 +10,10 @@ interface Props {
   etapas: CollectionEntry<'servicios'>['data']['recorrido'];
   /** Nombre del recorrido para lectores de pantalla. */
   titulo: string;
+  /** El que avanza por el riel. */
+  icono?: ComponentProps<typeof Icono>['name'];
 }
-const { etapas, titulo } = Astro.props;
+const { etapas, titulo, icono = 'extinguisher' } = Astro.props;
 // «Prueba de presión: comprobamos…» lleva en negrita lo que va antes de los dos puntos.
 const partir = (p: string) => p.match(/^([^:]{3,60}: )(.+)$/s)?.slice(1) ?? ['', p];
 const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$/, '');
@@ -27,7 +30,7 @@ const nombre = (src: string) => decodeURI(src).split('/').pop()!.replace(/\.\w+$
         </button>
       ))}
     </div>
-    <span class="carro" aria-hidden="true"><span><Icono name="extinguisher" class="size-7 lg:size-8" /></span></span>
+    <span class="carro" aria-hidden="true"><span><Icono name={icono} class="size-7 lg:size-8" /></span></span>
   </div>
 
   <div data-album class="pantalla mt-4 lg:mt-6">

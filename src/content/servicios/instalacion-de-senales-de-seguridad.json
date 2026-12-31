@@ -25,16 +25,383 @@
   "grupo": "Instalaciones",
   "resumen": "Suministro e instalación de señales de extintor, evacuación, advertencia y prohibición para su local.",
   "dato": "Le indicamos qué señales colocar y dónde.",
-  "pregunta": "¿Qué señales busca?",
-  "pregunta_opciones": [
-    "Extintores y equipos",
-    "Salida y evacuación",
-    "Advertencia",
-    "Prohibición y obligación",
-    "No sé cuáles"
-  ],
   "descripcion": "Suministro e instalación de señales de seguridad para locales comerciales, oficinas, almacenes e industrias.\n\n**Tipos de señales**\n\n- Ubicación de extintores y equipos contra incendio.\n- Evacuación y salida.\n- Advertencia de riesgos.\n- Prohibición y obligación.\n\nCuéntenos cómo es su local y le indicamos qué señales conviene colocar y dónde.",
   "en_menu": true,
   "orden": 1,
-  "icono": "signpost"
+  "icono": "signpost",
+  "seo_titulo": "Señales de seguridad en Lima: venta e instalación",
+  "ventajas": [
+    {
+      "icono": "signpost",
+      "titulo": "Todos los tipos",
+      "texto": "Extintor, salida, riesgo y más"
+    },
+    {
+      "icono": "search",
+      "titulo": "Tamaño correcto",
+      "texto": "Según la distancia a la vista"
+    },
+    {
+      "icono": "wrench",
+      "titulo": "Instaladas",
+      "texto": "Las dejamos fijas en su lugar"
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "NTP 399.010-1",
+      "texto": "La norma de colores y formas"
+    }
+  ],
+  "recorrido_titulo": "Cómo señalizamos su local",
+  "recorrido_texto": "Cinco pasos para que cualquiera encuentre la salida, el extintor y los riesgos.",
+  "recorrido": [
+    {
+      "icono": "message-circle",
+      "corto": "Su local",
+      "titulo": "Nos cuenta cómo es su local",
+      "texto": "Con un plano o fotos basta para empezar.",
+      "puntos": [
+        "Salidas, pasillos y escaleras",
+        "Extintores y otros equipos contra incendio"
+      ],
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "alt": "Extintor con su señal encima en el pasillo de una oficina"
+    },
+    {
+      "icono": "alert",
+      "corto": "Riesgos",
+      "titulo": "Ubicamos los riesgos",
+      "texto": "Lo que puede hacer daño también se señala.",
+      "puntos": [
+        "Tablero eléctrico: con su señal amarilla",
+        "Zonas restringidas: con señales de prohibición u obligación"
+      ],
+      "imagen": "/images/uploads/ref/plan-tablero.jpg",
+      "alt": "Tablero eléctrico abierto con sus llaves y cables"
+    },
+    {
+      "icono": "signpost",
+      "corto": "Elección",
+      "titulo": "Elegimos las señales",
+      "texto": "Cada color dice algo distinto.",
+      "puntos": [
+        "Rojo: equipos contra incendio y prohibiciones",
+        "Verde: salidas, rutas de escape y botiquín",
+        "Amarillo: peligro. Azul: algo que es obligatorio"
+      ],
+      "imagen": "/images/uploads/letreros-seguridad.jpg",
+      "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa"
+    },
+    {
+      "icono": "search",
+      "corto": "Tamaño",
+      "titulo": "Calculamos el tamaño",
+      "texto": "Depende de la distancia desde donde se debe ver.",
+      "puntos": [
+        "Hasta 10 m: señal cuadrada de 20 cm de lado",
+        "Hasta 15 m: de 30 cm"
+      ],
+      "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
+      "alt": "Señal verde de escaleras de emergencia en una pared"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Colocación",
+      "titulo": "Las colocamos",
+      "texto": "A una altura donde se vean y sin nada que las tape.",
+      "puntos": [
+        "Extintor: la señal va encima",
+        "Salida: con flechas donde el camino cambia de dirección"
+      ],
+      "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
+      "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor"
+    }
+  ],
+  "cotizador_titulo": "Cotice sus señales",
+  "cotizador_texto": "Elija un tipo y agréguelo. Después puede sumar los demás a la misma cotización.",
+  "cotizador_que": "¿Qué señal necesita?",
+  "cotizador_cual": "¿Desde qué distancia se debe ver?",
+  "cotizador_cuantos": "¿Cuántas son?",
+  "cotizador_como": "¿Las instalamos?",
+  "cotizador_foto": "Local",
+  "cotizador_tipos": [
+    {
+      "nombre": "Contra incendio",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-contra-incendio.jpg",
+      "alt": "Señal roja de extintor"
+    },
+    {
+      "nombre": "Salida y evacuación",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-evacuacion.jpg",
+      "alt": "Señal verde de salida"
+    },
+    {
+      "nombre": "Advertencia",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-advertencia.jpg",
+      "alt": "Señal amarilla de riesgo eléctrico"
+    },
+    {
+      "nombre": "Prohibición",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-prohibicion.jpg",
+      "alt": "Señal roja de prohibido el ingreso"
+    },
+    {
+      "nombre": "Obligación",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-obligacion.jpg",
+      "alt": "Señal azul de uso obligatorio de casco"
+    },
+    {
+      "nombre": "Informativa",
+      "capacidades": [
+        {
+          "nombre": "Hasta 5 m"
+        },
+        {
+          "nombre": "De 5 a 10 m"
+        },
+        {
+          "nombre": "De 10 a 15 m"
+        },
+        {
+          "nombre": "De 15 a 20 m"
+        }
+      ],
+      "imagen": "/images/uploads/pareja-senal-informativas.jpg",
+      "alt": "Señal azul de aforo"
+    },
+    {
+      "nombre": "No sé cuáles",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/letreros-seguridad.jpg",
+      "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa"
+    }
+  ],
+  "cotizador_estados": [
+    "Sí, con instalación",
+    "Solo las señales",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Lo mínimo que debe tener su local",
+  "recibe": [
+    {
+      "icono": "arrow-up",
+      "titulo": "Salidas y rutas",
+      "texto": "Con flechas donde el camino cambia de dirección.",
+      "uso": "La palabra SALIDA va en las puertas de la ruta de evacuación.",
+      "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
+      "alt": "Señal verde de escaleras de emergencia en una pared"
+    },
+    {
+      "icono": "extinguisher",
+      "titulo": "Equipos",
+      "texto": "La señal roja va encima de cada extintor.",
+      "uso": "Que ningún mueble la tape.",
+      "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
+      "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor"
+    },
+    {
+      "icono": "alert",
+      "titulo": "Riesgos",
+      "texto": "El tablero eléctrico y otros peligros del local.",
+      "uso": "Triángulo amarillo con el dibujo en negro.",
+      "imagen": "/images/uploads/ref/senal-riesgo.jpg",
+      "alt": "Señal amarilla triangular de riesgo eléctrico"
+    },
+    {
+      "icono": "lightbulb",
+      "titulo": "Que se vean sin luz",
+      "texto": "Las fotoluminiscentes brillan en la oscuridad.",
+      "uso": "Convienen en las salidas y en los equipos contra incendio.",
+      "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
+      "alt": "Letrero verde de salida iluminado en la oscuridad"
+    }
+  ],
+  "preguntas_texto": "Qué señales le faltan, de qué tamaño y dónde van.",
+  "preguntas": [
+    {
+      "titulo": "Cuáles",
+      "icono": "signpost",
+      "imagen": "/images/uploads/letreros-seguridad.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Qué señales necesito?",
+          "respuesta": "Como mínimo, la norma pide señalizar tres cosas:",
+          "puntos": [
+            "Las salidas y las rutas de evacuación",
+            "Los equipos contra incendio",
+            "Los riesgos del local, como el tablero eléctrico"
+          ],
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/senales-de-seguridad-colores-y-norma/",
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué significa cada color?",
+          "respuesta": "Cada color y forma dice algo distinto:",
+          "puntos": [
+            "Rojo: equipos contra incendio y prohibiciones",
+            "Verde: salida, ruta de escape y botiquín",
+            "Amarillo: peligro",
+            "Azul: obligatorio"
+          ],
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Deben brillar en la oscuridad?",
+          "respuesta": "Conviene en las salidas y en los equipos contra incendio, por si se va la luz.",
+          "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
+          "alt": "Letrero verde de salida iluminado en la oscuridad",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Tamaño",
+      "icono": "search",
+      "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿De qué tamaño las pido?",
+          "respuesta": "Mida desde el punto más lejano donde alguien la buscaría. Para señales cuadradas:",
+          "puntos": [
+            "Hasta 5 m: 10 cm de lado",
+            "De 5 a 10 m: 20 cm",
+            "De 10 a 15 m: 30 cm",
+            "De 15 a 20 m: 40 cm"
+          ],
+          "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
+          "alt": "Señal verde de escaleras de emergencia en una pared",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Puedo imprimirlas en papel?",
+          "respuesta": "La señal debe tener los colores, la forma y el tamaño de la norma, y seguir legible. Una hoja común se decolora y se rompe pronto.",
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Dónde va la del extintor?",
+          "respuesta": "Encima del extintor, donde nada la tape.",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal encima en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Me ayudan a saber cuáles me faltan?",
+          "respuesta": "Sí. Envíenos fotos o un plano de su local y le indicamos cuáles conviene colocar y dónde.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía el extintor de su local",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Venden solo las señales?",
+          "respuesta": "Sí. En el cotizador marque «Solo las señales», o véalas en productos.",
+          "enlace_texto": "Ver las señales",
+          "enlace": "/productos/senalizacion-y-emergencia/senales-de-seguridad/",
+          "imagen": "/images/uploads/letreros-seguridad.jpg",
+          "alt": "Letreros de salida, riesgo eléctrico, extintor, zona segura, aforo y botiquín sobre una mesa",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Hay multa por no tenerlas?",
+          "respuesta": "Sí. La Municipalidad de Lima multa con 1 UIT, S/ 5,500 en 2026, por no contar con las señales normadas.",
+          "enlace_texto": "Ver las multas",
+          "enlace": "/blog/multas-municipales-por-extintores/",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo",
+          "encuadre": "derecha"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "senales-de-seguridad-colores-y-norma",
+    "plan-de-evacuacion-para-su-local",
+    "donde-colocar-los-extintores"
+  ]
 }

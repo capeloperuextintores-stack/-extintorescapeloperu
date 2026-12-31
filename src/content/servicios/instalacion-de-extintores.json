@@ -20,14 +20,346 @@
   "grupo": "Instalaciones",
   "resumen": "Fijamos el soporte en la pared, ubicamos el extintor donde corresponde y lo dejamos montado.",
   "dato": "La instalación se cotiza aparte.",
-  "pregunta": "¿Qué quiere instalar?",
-  "pregunta_opciones": [
-    "Extintores que ya tengo",
-    "Extintores nuevos",
-    "También las señales"
-  ],
-  "descripcion": "Los extintores vienen con su soporte, pero hay que fijarlo en la pared. Nosotros lo hacemos en su local.\n\n**Qué incluye**\n\n- Ubicación del extintor, a la vista y al alcance.\n- Soporte fijado en la pared.\n- Montaje del extintor a la altura correcta.\n\n**Altura:** en los extintores de hasta 18 kg, la parte más alta no debe pasar de 1.50 m desde el piso.\n\n**Costo:** la instalación se cotiza aparte del extintor. Díganos cuántos son y cómo son sus paredes.\n\n¿Le falta la señal? También la colocamos. Vea [dónde colocar los extintores](/blog/donde-colocar-los-extintores/).",
+  "descripcion": "Los extintores vienen con su soporte, pero hay que fijarlo en la pared. Nosotros lo hacemos en su local.\n\n**Qué incluye**\n\n- Ubicación del extintor, a la vista y al alcance.\n- Soporte fijado en la pared.\n- Montaje del extintor a la altura correcta.",
   "en_menu": true,
   "orden": 2,
-  "icono": "extinguisher"
+  "icono": "extinguisher",
+  "seo_titulo": "Instalación de extintores en Lima",
+  "ventajas": [
+    {
+      "icono": "map-pin",
+      "titulo": "En su local",
+      "texto": "Vamos y lo dejamos montado"
+    },
+    {
+      "icono": "arrow-up",
+      "titulo": "1.50 m",
+      "texto": "Altura máxima hasta 18 kg"
+    },
+    {
+      "icono": "signpost",
+      "titulo": "Con señal",
+      "texto": "También la colocamos"
+    },
+    {
+      "icono": "file-text",
+      "titulo": "Precio aparte",
+      "texto": "No está en el del extintor"
+    }
+  ],
+  "recorrido_titulo": "Cómo lo instalamos",
+  "recorrido_texto": "Cinco pasos para que el extintor se vea, se alcance y no lo observen en una inspección.",
+  "recorrido": [
+    {
+      "icono": "message-circle",
+      "corto": "Su local",
+      "titulo": "Nos cuenta cómo es su local",
+      "texto": "Con eso preparamos la cotización.",
+      "puntos": [
+        "Cuántos son: los que ya tiene o los que quiere comprar",
+        "Paredes: ladrillo, drywall, vidrio o metal"
+      ],
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "alt": "Asesora explica una cotización a un cliente"
+    },
+    {
+      "icono": "map-pin",
+      "corto": "Lugar",
+      "titulo": "Elegimos el lugar",
+      "texto": "Donde se vea y se llegue rápido.",
+      "puntos": [
+        "Salida: cerca de ella y en el camino para llegar",
+        "Riesgo: cerca, pero no encima del fuego posible",
+        "Libre: sin cajas, muebles ni puertas que lo tapen"
+      ],
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "alt": "Extintor con su señal encima en el pasillo de una oficina"
+    },
+    {
+      "icono": "arrow-up",
+      "corto": "Altura",
+      "titulo": "Medimos la altura",
+      "texto": "Se mide hasta la parte más alta del extintor, no hasta el soporte.",
+      "puntos": [
+        "Hasta 18 kg: la parte más alta a 1.50 m del piso como máximo",
+        "Prueba: la persona más baja del equipo debe poder descolgarlo"
+      ],
+      "imagen": "/images/uploads/contacto-otra.jpg",
+      "alt": "Una persona fotografía un extintor colgado en la pared"
+    },
+    {
+      "icono": "wrench",
+      "corto": "Soporte",
+      "titulo": "Fijamos el soporte y lo colgamos",
+      "texto": "El extintor queda firme y se descuelga sin esfuerzo.",
+      "puntos": [
+        "Soporte: viene con el extintor y va fijo en la pared",
+        "Sin llave: nada debe trabarlo en una emergencia"
+      ],
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+    },
+    {
+      "icono": "signpost",
+      "corto": "Señal",
+      "titulo": "Colocamos la señal",
+      "texto": "Va encima del extintor, para encontrarlo desde lejos.",
+      "puntos": [
+        "Roja: con el dibujo del extintor en blanco",
+        "Tamaño: según la distancia desde donde se debe ver"
+      ],
+      "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
+      "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor"
+    }
+  ],
+  "cotizador_titulo": "Cotice la instalación",
+  "cotizador_texto": "Marque dónde irán y pídala por WhatsApp o súmela a su cotización.",
+  "cotizador_que": "¿Dónde irá el extintor?",
+  "cotizador_cual": "¿De qué es la pared?",
+  "cotizador_como": "¿Ya tiene los extintores?",
+  "cotizador_foto": "Local",
+  "cotizador_tipos": [
+    {
+      "nombre": "En la pared",
+      "capacidades": [
+        {
+          "nombre": "Ladrillo o concreto"
+        },
+        {
+          "nombre": "Drywall"
+        },
+        {
+          "nombre": "Vidrio o metal"
+        }
+      ],
+      "llena": true,
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "alt": "Extintor con su señal encima en el pasillo de una oficina"
+    },
+    {
+      "nombre": "En gabinete",
+      "capacidades": [
+        {
+          "nombre": "Ladrillo o concreto"
+        },
+        {
+          "nombre": "Drywall"
+        },
+        {
+          "nombre": "Vidrio o metal"
+        }
+      ],
+      "llena": true,
+      "imagen": "/images/uploads/galeria-gabinete-metalico-uso.jpg",
+      "alt": "Un técnico coloca un extintor en un gabinete metálico rojo"
+    },
+    {
+      "nombre": "En pedestal",
+      "capacidades": [],
+      "imagen": "/images/uploads/pareja-pedestales.jpg",
+      "alt": "Seis pedestales metálicos rojos de distinta altura"
+    },
+    {
+      "nombre": "Ayúdeme a elegir",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/proceso-contacto.jpg",
+      "alt": "Dueña de una tienda fotografía el extintor de su local"
+    }
+  ],
+  "cotizador_estados": [
+    "Sí, ya los tengo",
+    "Quiero comprarlos",
+    "Me falta la señal",
+    "No lo sé"
+  ],
+  "recibe_titulo": "Así debe quedar su extintor",
+  "recibe": [
+    {
+      "icono": "arrow-up",
+      "titulo": "A la altura correcta",
+      "texto": "La parte más alta, a 1.50 m del piso como máximo.",
+      "uso": "Vale para los extintores de hasta 18 kg.",
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+    },
+    {
+      "icono": "search",
+      "titulo": "A la vista",
+      "texto": "Se ve desde lejos y no tiene nada delante.",
+      "uso": "No lo guarde en una oficina con llave ni detrás de la mercadería.",
+      "imagen": "/images/uploads/contacto-otra.jpg",
+      "alt": "Una persona fotografía un extintor colgado en la pared"
+    },
+    {
+      "icono": "signpost",
+      "titulo": "Con su señal",
+      "texto": "Encima del extintor, sin muebles que la tapen.",
+      "uso": "En Lima también se multa tener el extintor sin su señal.",
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "alt": "Extintor con su señal encima en el pasillo de una oficina"
+    },
+    {
+      "icono": "shield-check",
+      "titulo": "Protegido",
+      "texto": "De golpes, lluvia y sol directo.",
+      "uso": "En patios y exteriores conviene ponerlo en un gabinete.",
+      "imagen": "/images/uploads/gabinete-con-senal.jpg",
+      "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima"
+    }
+  ],
+  "frecuencias_titulo": "Después de instalarlo",
+  "frecuencias_texto": "Colgarlo no es todo: estos son los plazos para que siga sirviendo.",
+  "frecuencias": [
+    {
+      "nombre": "Revisión",
+      "icono": "search",
+      "cada": "Cada 30 días",
+      "texto": "La hace usted, solo mirando: que esté en su lugar, sin nada delante y, si tiene aguja, en verde.",
+      "meses": 1,
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "alt": "Una persona anota la revisión en la tarjeta de un extintor"
+    },
+    {
+      "nombre": "Mantenimiento",
+      "icono": "wrench",
+      "cada": "Cada año",
+      "texto": "Como máximo, aunque no lo haya usado. Lo hace un taller.",
+      "meses": 12,
+      "imagen": "/images/uploads/servicio-recarga-taller.jpg",
+      "alt": "Técnico con lentes y guantes revisa un extintor de polvo en el taller"
+    },
+    {
+      "nombre": "Prueba hidrostática",
+      "icono": "droplets",
+      "cada": "Cada 5 años",
+      "texto": "Como máximo. Comprueba si el cilindro todavía resiste la presión.",
+      "meses": 60,
+      "imagen": "/images/uploads/servicio-prueba-hidrostatica.jpg",
+      "alt": "Técnico de Capelo prueba con agua a presión un extintor dentro de una jaula de seguridad"
+    }
+  ],
+  "preguntas_texto": "Sobre el lugar, la altura y el precio.",
+  "preguntas": [
+    {
+      "titulo": "El lugar",
+      "icono": "map-pin",
+      "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿A qué altura va?",
+          "respuesta": "En los de hasta 18 kg, la parte más alta no debe pasar de 1.50 m desde el piso. Se mide hasta la manija, no hasta el soporte.",
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/donde-colocar-los-extintores/",
+          "imagen": "/images/uploads/proceso-inspeccion.jpg",
+          "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Puede quedarse en el piso?",
+          "respuesta": "No es buena idea: ahí lo golpean y lo tapan. Cuélguelo, o use un pedestal o un gabinete.",
+          "enlace_texto": "Ver pedestales",
+          "enlace": "/productos/accesorios/pedestales/",
+          "imagen": "/images/uploads/pareja-pedestales.jpg",
+          "alt": "Seis pedestales metálicos rojos de distinta altura",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Y si va al aire libre?",
+          "respuesta": "Solo si está protegido, por ejemplo en un gabinete. La lluvia y el sol lo dañan.",
+          "enlace_texto": "Ver la instalación de gabinetes",
+          "enlace": "/servicios/instalacion-de-gabinetes/",
+          "imagen": "/images/uploads/gabinete-con-senal.jpg",
+          "alt": "Un técnico coloca un extintor en un gabinete rojo, con su señal encima",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Cuántos necesito?",
+          "respuesta": "Depende del área, de lo que guarda y del riesgo de su local.",
+          "enlace_texto": "Calcular cuántos",
+          "enlace": "/blog/cuantos-extintores-necesita-mi-local/",
+          "imagen": "/images/uploads/ref/lugar-tienda.jpg",
+          "alt": "Interior de una tienda de ropa con vitrina refrigerada",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Cotizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/proceso-cotizacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿La instalación está incluida en el precio del extintor?",
+          "respuesta": "No. El extintor trae su soporte, pero fijarlo en su local se cotiza aparte.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Instalan extintores que ya tengo?",
+          "respuesta": "Sí. En el cotizador marque «Sí, ya los tengo» y díganos cuántos son.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/contacto-otra.jpg",
+          "alt": "Una persona fotografía un extintor colgado en la pared",
+          "encuadre": "derecha"
+        },
+        {
+          "pregunta": "¿Qué datos envío?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Cuántos extintores son",
+            "De qué son las paredes",
+            "Su distrito",
+            "Una foto del lugar, si puede"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-contacto.jpg",
+          "alt": "Dueña de una tienda fotografía el extintor de su local",
+          "encuadre": "derecha"
+        }
+      ]
+    },
+    {
+      "titulo": "Inspección",
+      "icono": "shield-check",
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿La señal es obligatoria?",
+          "respuesta": "Sí, los equipos contra incendio deben señalizarse. En Lima, tener el extintor sin señal también se multa.",
+          "enlace_texto": "Ver las señales",
+          "enlace": "/servicios/instalacion-de-senales-de-seguridad/",
+          "imagen": "/images/uploads/servicio-senal-colocacion.jpg",
+          "alt": "Técnico de Capelo atornilla una señal roja encima de un extintor",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué revisan en la ITSE?",
+          "respuesta": "Que estén en su lugar, con carga vigente, a la vista y con su señal.",
+          "enlace_texto": "Ver qué revisan",
+          "enlace": "/blog/que-revisan-de-los-extintores-en-la-itse/",
+          "imagen": "/images/uploads/nosotros-senal-pasillo.jpg",
+          "alt": "Extintor con su señal encima en el pasillo de una oficina",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Puedo cerrarlo con llave para que no se lo lleven?",
+          "respuesta": "No lo cierre con candado. En una emergencia debe abrirse en segundos.",
+          "imagen": "/images/uploads/servicio-gabinete.jpg",
+          "alt": "Un técnico acomoda un extintor dentro de un gabinete metálico",
+          "encuadre": "centro"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "donde-colocar-los-extintores",
+    "cuantos-extintores-necesita-mi-local",
+    "que-revisan-de-los-extintores-en-la-itse"
+  ]
 }

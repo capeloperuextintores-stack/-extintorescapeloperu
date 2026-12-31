@@ -21,30 +21,38 @@ const tamano = (c: string, todas: { nombre: string }[]) => {
   return carga(c) && mayor ? ((carga(c) / mayor) ** 0.2).toFixed(2) : 1;
 };
 const fotos = tipos.flatMap((t, i) => [
-  { i, capacidad: '', src: t.imagen, alt: t.alt, tamano: 1 as string | number },
-  ...t.capacidades.flatMap((c) => (c.imagen ? [{ i, capacidad: c.nombre, src: c.imagen, alt: `Extintor de ${t.nombre} de ${c.nombre}`, tamano: tamano(c.nombre, t.capacidades) }] : [])),
+  { i, capacidad: '', src: t.imagen, alt: t.alt, llena: t.llena, tamano: 1 as string | number },
+  ...t.capacidades.flatMap((c) => (c.imagen ? [{ i, capacidad: c.nombre, src: c.imagen, alt: d.cotizador_que ? `${t.nombre}: ${c.nombre}` : `Extintor de ${t.nombre} de ${c.nombre}`, llena: t.llena, tamano: t.llena ? 1 : tamano(c.nombre, t.capacidades) }] : [])),
 ]);
-const foto = enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}. Les envío la foto de la etiqueta de mi extintor.`);
+const pide = {
+  Etiqueta: { duda: '¿No sabe cuál tiene?', enlace: 'Envíenos una foto de la etiqueta', mensaje: ' Les envío la foto de la etiqueta de mi extintor.' },
+  Local: { duda: '¿No sabe qué necesita?', enlace: 'Envíenos una foto de su local', mensaje: ' Les envío fotos de mi local.' },
+  Ninguna: undefined,
+}[d.cotizador_foto ?? 'Etiqueta'];
+const foto = enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}.${pide?.mensaje ?? ''}`);
+// En el mensaje cada respuesta lleva su pregunta: «¿Dónde irá?» → «Dónde irá: En la pared».
+const rotulo = (pregunta: string | undefined, normal: string) => pregunta?.replace(/[¿?]/g, '').trim() || normal;
+const rotulos = JSON.stringify([rotulo(d.cotizador_que, 'Extintor'), rotulo(d.cotizador_cual, 'Capacidad'), rotulo(d.cotizador_cuantos, 'Cantidad'), rotulo(d.cotizador_como, 'Estado')]);
 const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-lg font-semibold transition-colors duration-200';
 ---
 
 <section id="cotizar" aria-labelledby="cotizar-titulo" class="sobre-marca scroll-mt-16 bg-marca px-4 py-10 sm:px-6 lg:py-14">
   <TituloFuego oscuro id="cotizar-titulo" titulo={d.cotizador_titulo ?? 'Pida su cotización'} subtitulo={d.cotizador_texto} />
-  <form data-cotizador data-servicio={servicio.id} data-titulo={d.titulo} data-numero={whatsapp} class="mx-auto mt-6 max-w-6xl overflow-clip rounded-2xl bg-superficie text-tinta lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+  <form data-cotizador data-servicio={servicio.id} data-titulo={d.titulo} data-numero={whatsapp} data-rotulos={rotulos} data-propio={d.cotizador_que ? '' : undefined} data-unidad={d.cotizador_unidad} class="mx-auto mt-6 max-w-6xl overflow-clip rounded-2xl bg-superficie text-tinta lg:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
     <div class="vitrina">
       <div class="fotos">
         {fotos.map((f, n) => (
-          <div data-foto-tipo={f.i} data-foto-capacidad={f.capacidad} data-activo={n === 0 ? '' : undefined} style={`--t:${f.tamano}`}><Foto src={f.src} alt={f.alt} width="1000" height="1250" sizes="(width >= 64rem) 340px, 280px" loading="lazy" class="size-full object-contain" /></div>
+          <div data-foto-tipo={f.i} data-foto-capacidad={f.capacidad} data-llena={f.llena ? '' : undefined} data-activo={n === 0 ? '' : undefined} style={`--t:${f.tamano}`}><Foto src={f.src} alt={f.alt} width="1000" height="1250" sizes="(width >= 64rem) 340px, 280px" loading="lazy" class:list={['size-full', f.llena ? 'object-cover' : 'object-contain']} /></div>
         ))}
       </div>
       <p aria-live="polite" class="resumen">
-        <strong><span data-cuantos class="cifras">1</span> × <span data-que>{tipos[0].nombre}</span></strong>
+        <strong><span data-cuantos class="cifras">{d.cotizador_unidad ? 10 : 1}</span> <span data-por>{d.cotizador_unidad ?? '×'}</span> <span data-que>{!d.cotizador_unidad && tipos[0].nombre}</span></strong>
         <span data-detalle></span>
       </p>
     </div>
     <div class="grid content-start gap-5 p-4 sm:p-6 lg:gap-6 lg:p-8">
       <fieldset>
-        <legend class="pregunta">¿Qué extintor tiene?</legend>
+        <legend class="pregunta">{d.cotizador_que ?? '¿Qué extintor tiene?'}</legend>
         <div class="opciones">
           {tipos.map((t, i) => (
             <label class="opcion"><input type="radio" name="tipo" value={t.nombre} checked={i === 0} data-indice={i} data-sin-aguja={t.sin_aguja ? '' : undefined} class="sr-only" />{t.nombre}</label>
@@ -52,8 +60,8 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         </div>
       </fieldset>
       {tipos.map((t, i) => (
-        <fieldset data-capacidades={i} hidden={i !== 0} disabled={i !== 0}>
-          <legend class="pregunta">¿De qué capacidad?</legend>
+        <fieldset data-capacidades={i} data-vacia={t.capacidades.length ? undefined : ''} hidden={i !== 0 || !t.capacidades.length} disabled={i !== 0}>
+          <legend class="pregunta">{d.cotizador_cual ?? '¿De qué capacidad?'}</legend>
           <div class="opciones">
             {t.capacidades.map((c) => <label class="opcion"><input type="radio" name="capacidad" value={c.nombre} class="sr-only" />{c.nombre}</label>)}
             <label class="opcion"><input type="radio" name="capacidad" value="" checked={i === 0} class="sr-only" />No lo sé</label>
@@ -61,16 +69,16 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         </fieldset>
       ))}
       <div>
-        <label for="cotizador-cantidad" class="pregunta block">¿Cuántos son?</label>
+        <label for="cotizador-cantidad" class="pregunta block">{d.cotizador_cuantos ?? '¿Cuántos son?'}</label>
         <div class="mt-2 inline-flex items-center rounded-full border border-borde-campo">
           <button type="button" data-salto="-1" aria-label="Uno menos" class="salto"><Icono name="minus" class="size-5" /></button>
-          <input id="cotizador-cantidad" name="cantidad" type="text" inputmode="numeric" value="1" maxlength="3" autocomplete="off" class="cifras h-12 w-14 bg-transparent text-center text-xl font-bold" />
+          <input id="cotizador-cantidad" name="cantidad" type="text" inputmode="numeric" value={d.cotizador_unidad ? 10 : 1} maxlength="3" autocomplete="off" class="cifras h-12 w-14 bg-transparent text-center text-xl font-bold" />
           <button type="button" data-salto="1" aria-label="Uno más" class="salto"><Icono name="plus" class="size-5" /></button>
         </div>
       </div>
       {d.cotizador_estados.length > 0 && (
         <fieldset>
-          <legend class="pregunta">¿Cómo están?</legend>
+          <legend class="pregunta">{d.cotizador_como ?? '¿Cómo están?'}</legend>
           <div class="opciones">
             {d.cotizador_estados.map((e, i) => (
               <label class="opcion" data-de-aguja={/aguja/i.test(e) ? '' : undefined}><input type="radio" name="estado" value={e} checked={i === d.cotizador_estados.length - 1} class="sr-only" />{e}</label>
@@ -83,10 +91,10 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         <a data-enviar href={enlaceWhatsApp(whatsapp, `Hola, quiero cotizar este servicio: ${d.titulo}.`)} target="_blank" rel="noopener" class={`${grande} bg-whatsapp text-[#062E14] hover:brightness-95`}><Icono name="whatsapp" class="size-6" />Pedir por WhatsApp<span class="sr-only"> (abre otra pestaña)</span></a>
         <p data-aviso role="status" class="w-full font-semibold empty:hidden"></p>
       </div>
-      <p class="text-pretty">
-        ¿No sabe cuál tiene?{' '}
-        <a href={foto} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">Envíenos una foto de la etiqueta<span class="sr-only"> por WhatsApp (abre otra pestaña)</span></a>
-      </p>
+      {pide && <p class="text-pretty">
+        {pide.duda}{' '}
+        <a href={foto} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 font-semibold text-marca underline underline-offset-4 hover:text-marca-oscuro">{pide.enlace}<span class="sr-only"> por WhatsApp (abre otra pestaña)</span></a>
+      </p>}
     </div>
   </form>
   <noscript>
@@ -119,6 +127,14 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
       scale: calc((0.4 + 0.6 * var(--t)) * 1.1);
       transform-origin: 50% 92%;
       mix-blend-mode: multiply;
+    }
+    & > [data-llena] {
+      overflow: hidden;
+      border-radius: 1rem;
+      & :global(img) {
+        scale: 1;
+        mix-blend-mode: normal;
+      }
     }
   }
   .resumen strong {
@@ -243,7 +259,9 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
   if (form) {
     const una = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
     const cantidad = una<HTMLInputElement>('[name="cantidad"]');
-    const { servicio, titulo, numero } = form.dataset as Record<string, string>;
+    const { servicio, titulo, numero, unidad } = form.dataset as Record<string, string>;
+    const rotulos = JSON.parse(form.dataset.rotulos!) as string[];
+    const propio = 'propio' in form.dataset;
     const elegido = () => {
       const d = new FormData(form);
       const texto = (k: string) => String(d.get(k) ?? '');
@@ -268,9 +286,12 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
         void cuantos.offsetWidth; // vuelve a empezar la animación
         cuantos.setAttribute('data-pulso', '');
       }
-      una('[data-que]').textContent = [tipo, capacidad].filter(Boolean).join(' de ');
-      una('[data-detalle]').textContent = sabido;
-      const lineas = [`Hola, quiero cotizar este servicio: ${titulo}.`, `- Extintor: ${tipo}`, `- Capacidad: ${capacidad || 'no la sé'}`, `- Cantidad: ${n}`, ...(estado ? [`- Estado: ${sabido || 'no lo sé'}`] : [])];
+      // «10 personas» y, debajo, lo elegido; o «2 × CO2 de 5 kg».
+      if (unidad) una('[data-por]').textContent = n === 1 ? unidad.replace(/s$/, '') : unidad;
+      una('[data-que]').textContent = unidad ? '' : propio ? tipo : [tipo, capacidad].filter(Boolean).join(' de ');
+      una('[data-detalle]').textContent = [unidad && tipo, propio && capacidad, sabido].filter(Boolean).join(' · ');
+      const conCapacidad = !form.querySelector('[data-capacidades]:not(:disabled)')!.hasAttribute('data-vacia');
+      const lineas = [`Hola, quiero cotizar este servicio: ${titulo}.`, `- ${rotulos[0]}: ${tipo}`, ...(conCapacidad ? [`- ${rotulos[1]}: ${capacidad || (propio ? 'no lo sé' : 'no la sé')}`] : []), `- ${rotulos[2]}: ${n}`, ...(estado ? [`- ${rotulos[3]}: ${sabido || 'no lo sé'}`] : [])];
       una<HTMLAnchorElement>('[data-enviar]').href = `https://wa.me/${numero}?text=${encodeURIComponent(lineas.join('\n'))}`;
       una('[data-aviso]').textContent = '';
     };
@@ -279,7 +300,8 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
       const i = tipo.dataset.indice!;
       form.querySelectorAll<HTMLFieldSetElement>('[data-capacidades]').forEach((f) => {
         const suyo = f.dataset.capacidades === i;
-        f.hidden = f.disabled = !suyo;
+        f.disabled = !suyo;
+        f.hidden = !suyo || f.hasAttribute('data-vacia');
         // Todas comparten nombre: al cambiar de tipo se vuelve a «No lo sé».
         if (suyo) f.querySelector<HTMLInputElement>('[value=""]')!.checked = true;
       });
@@ -310,15 +332,16 @@ const grande = 'inline-flex min-h-13 cursor-pointer items-center justify-center 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const { tipo, capacidad, estado, n } = elegido();
-      const opcion = [tipo, capacidad, estado !== 'No lo sé' && estado].filter(Boolean).join(' · ');
+      // «10 personas» va en el detalle: el servicio es uno solo.
+      const opcion = [tipo, capacidad, unidad && una('[data-cuantos]').textContent + ' ' + una('[data-por]').textContent, estado !== 'No lo sé' && estado].filter(Boolean).join(' · ');
       const antes = cargar();
-      if (guardar({ ...antes, items: agregar(antes.items, { tipo: 'servicio', slug: servicio, titulo, opcion, cantidad: n }) })) avisarAgregado(crearId('servicio', servicio, opcion));
+      if (guardar({ ...antes, items: agregar(antes.items, { tipo: 'servicio', slug: servicio, titulo, opcion, cantidad: unidad ? 1 : n }) })) avisarAgregado(crearId('servicio', servicio, opcion));
       else una('[data-aviso]').textContent = 'No se pudo guardar en este navegador. Pídalo por WhatsApp.';
     });
     // Al volver atrás el navegador conserva lo marcado, pero no la foto ni las capacidades.
     const capacidad = una<HTMLInputElement>('[name="capacidad"]:checked')?.value;
     cambiarTipo();
-    const suya = [...form.querySelectorAll<HTMLInputElement>('[data-capacidades]:not([hidden]) input')].find((r) => r.value === capacidad);
+    const suya = [...form.querySelectorAll<HTMLInputElement>('[data-capacidades]:not(:disabled) input')].find((r) => r.value === capacidad);
     if (suya) suya.checked = true;
     pintar();
   }

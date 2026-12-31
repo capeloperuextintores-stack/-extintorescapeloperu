@@ -99,7 +99,7 @@
   "grupo": "Capacitaciones",
   "resumen": "Curso teórico y práctico de prevención y control de incendios, dictado por personal del Cuerpo General de Bomberos del Perú.",
   "dato": "Teoría y práctica, con personal del Cuerpo de Bomberos.",
-  "descripcion": "Curso teórico y práctico de prevención y control de incendios, dictado por personal especializado en seguridad y salud en el trabajo, perteneciente al Cuerpo General de Bomberos del Perú.\n\n**Temas**\n\n- Identificación de riesgos de incendio.\n- Teoría del fuego: triángulo y clases de fuego A, B, C, D, K.\n- Métodos de extinción: sofocación, separación, inhibición y enfriamiento.\n- Tipos de extintor por clase de fuego.\n- Uso de extintores y partes del extintor.\n- Forma de uso (práctica).\n- Inspección de dispositivos.\n- Evaluación.\n\n![Trabajador con casco, lentes y mascarilla descarga un extintor sobre un fuego de práctica](/images/uploads/capacitacion-practica.jpg)\n\n**Objetivos**\n\n- Prevenir incendios.\n- Identificar las clases de fuego.\n- Seleccionar el extintor adecuado.\n- Usarlo correctamente.\n- Mantenerlo e inspeccionarlo.",
+  "descripcion": "Curso teórico y práctico de prevención y control de incendios, dictado por personal especializado en seguridad y salud en el trabajo, perteneciente al Cuerpo General de Bomberos del Perú.\n\n**Temas**\n\n- Identificación de riesgos de incendio.\n- Teoría del fuego: triángulo y clases de fuego A, B, C, D, K.\n- Métodos de extinción: sofocación, separación, inhibición y enfriamiento.\n- Tipos de extintor por clase de fuego.\n- Uso de extintores y partes del extintor.\n- Forma de uso (práctica).\n- Inspección de dispositivos.\n- Evaluación.",
   "pasos_titulo": "Cómo usar un extintor portátil",
   "pasos": [
     {
@@ -129,5 +129,287 @@
   ],
   "en_menu": true,
   "orden": 1,
-  "icono": "extinguisher"
+  "icono": "extinguisher",
+  "seo_titulo": "Capacitación en uso de extintores para empresas en Lima",
+  "ventajas": [
+    {
+      "icono": "graduation-cap",
+      "titulo": "Teoría",
+      "texto": "El fuego y cómo se apaga"
+    },
+    {
+      "icono": "flame",
+      "titulo": "Práctica",
+      "texto": "Con un extintor en la mano"
+    },
+    {
+      "icono": "users",
+      "titulo": "Con bomberos",
+      "texto": "Lo dicta personal del CGBVP"
+    },
+    {
+      "icono": "badge-check",
+      "titulo": "Evaluación",
+      "texto": "De lo aprendido en el curso"
+    }
+  ],
+  "recorrido_titulo": "Lo que aprende su personal",
+  "recorrido_texto": "Ocho temas, de reconocer un riesgo a usar el extintor.",
+  "recorrido": [
+    {
+      "icono": "alert",
+      "corto": "Riesgos",
+      "titulo": "Riesgos de incendio",
+      "texto": "Reconocer dónde puede empezar un fuego.",
+      "puntos": [
+        "Identificar los riesgos de su lugar de trabajo",
+        "Prevenir: el mejor incendio es el que no empieza"
+      ],
+      "imagen": "/images/uploads/ref/plan-tablero.jpg",
+      "alt": "Tablero eléctrico abierto con sus llaves y cables"
+    },
+    {
+      "icono": "flame",
+      "corto": "El fuego",
+      "titulo": "Teoría del fuego",
+      "texto": "Qué necesita para arder y qué clases hay.",
+      "puntos": [
+        "Triángulo: calor, oxígeno y combustible",
+        "Clases: A, B, C, D y K"
+      ],
+      "imagen": "/images/uploads/capacitacion-portatil-llama.jpg",
+      "alt": "Llamas altas durante una práctica al aire libre"
+    },
+    {
+      "icono": "wind",
+      "corto": "Extinción",
+      "titulo": "Métodos para apagarlo",
+      "texto": "Cuatro formas de quitarle lo que necesita.",
+      "puntos": [
+        "Sofocación y separación",
+        "Inhibición y enfriamiento"
+      ],
+      "imagen": "/images/uploads/capacitacion-portatil-barrido.jpg",
+      "alt": "Un trabajador cubre el fuego con polvo durante la práctica"
+    },
+    {
+      "icono": "extinguisher",
+      "corto": "Tipos",
+      "titulo": "Qué extintor para cada fuego",
+      "texto": "El equivocado no apaga o puede ser peligroso.",
+      "puntos": [
+        "Elegir según la clase de fuego",
+        "Leer la etiqueta antes de usarlo"
+      ],
+      "imagen": "/images/uploads/contacto-comprar.jpg",
+      "alt": "Extintores de polvo, agua, CO2 y acetato de potasio en exhibición"
+    },
+    {
+      "icono": "search",
+      "corto": "Partes",
+      "titulo": "Partes del extintor",
+      "texto": "Conocerlo antes de necesitarlo.",
+      "puntos": [
+        "Seguro, palanca, manguera y manómetro",
+        "Para qué sirve cada una"
+      ],
+      "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
+      "alt": "Un instructor con casco enseña un extintor antes de la práctica"
+    },
+    {
+      "icono": "graduation-cap",
+      "corto": "Práctica",
+      "titulo": "Práctica de uso",
+      "texto": "Cada paso, con el extintor en la mano.",
+      "puntos": [
+        "Jalar, apuntar, oprimir y dirigir la descarga",
+        "Siempre a la base del fuego"
+      ],
+      "imagen": "/images/uploads/capacitacion-practica.jpg",
+      "alt": "Trabajador con casco, lentes y mascarilla descarga un extintor sobre un fuego de práctica"
+    },
+    {
+      "icono": "clipboard-check",
+      "corto": "Inspección",
+      "titulo": "Inspección de equipos",
+      "texto": "Cómo saber si el extintor está listo.",
+      "puntos": [
+        "Aguja, precinto, manguera y fechas",
+        "Que esté en su lugar y sin nada delante"
+      ],
+      "imagen": "/images/uploads/proceso-inspeccion.jpg",
+      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+    },
+    {
+      "icono": "badge-check",
+      "corto": "Evaluación",
+      "titulo": "Evaluación",
+      "texto": "Se comprueba lo aprendido.",
+      "puntos": [
+        "Forma parte del curso, junto con la teoría y la práctica"
+      ],
+      "imagen": "/images/uploads/capacitacion-teoria.jpg",
+      "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén"
+    }
+  ],
+  "cotizador_titulo": "Cotice el curso",
+  "cotizador_texto": "Díganos cuántas personas son y pídalo por WhatsApp o súmelo a su cotización.",
+  "cotizador_que": "¿Qué quieren practicar?",
+  "cotizador_cuantos": "¿Cuántas personas son?",
+  "cotizador_como": "¿Tienen espacio al aire libre?",
+  "cotizador_unidad": "personas",
+  "cotizador_foto": "Ninguna",
+  "cotizador_tipos": [
+    {
+      "nombre": "Extintor portátil",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/nosotros-practica.jpg",
+      "alt": "Un trabajador con casco descarga un extintor sobre un fuego de práctica"
+    },
+    {
+      "nombre": "Extintor rodante",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/capacitacion-rodante-traslado.jpg",
+      "alt": "Trabajadores con casco trasladan extintores rodantes"
+    },
+    {
+      "nombre": "Los dos",
+      "capacidades": [],
+      "llena": true,
+      "imagen": "/images/uploads/capacitacion-empresa.jpg",
+      "alt": "Un instructor guía a una trabajadora con casco que apaga un fuego de práctica"
+    }
+  ],
+  "cotizador_estados": [
+    "Sí",
+    "No",
+    "No lo sé"
+  ],
+  "preguntas_texto": "Quién lo dicta, qué necesita su empresa y qué dice la ley.",
+  "preguntas": [
+    {
+      "titulo": "El curso",
+      "icono": "graduation-cap",
+      "imagen": "/images/uploads/capacitacion-teoria.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Quién lo dicta?",
+          "respuesta": "Personal especializado en seguridad y salud en el trabajo, que pertenece al Cuerpo General de Bomberos del Perú.",
+          "imagen": "/images/uploads/capacitacion-empresa.jpg",
+          "alt": "Un instructor guía a una trabajadora con casco que apaga un fuego de práctica",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Qué sabrá hacer mi personal?",
+          "respuesta": "Al terminar, cada persona podrá:",
+          "puntos": [
+            "Prevenir incendios",
+            "Identificar las clases de fuego",
+            "Elegir el extintor adecuado",
+            "Usarlo correctamente",
+            "Revisarlo cada mes"
+          ],
+          "imagen": "/images/uploads/capacitacion-practica.jpg",
+          "alt": "Trabajador con casco, lentes y mascarilla descarga un extintor sobre un fuego de práctica",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿También enseñan el extintor rodante?",
+          "respuesta": "Sí. Márquelo en el cotizador. Arriba puede ver un video de cómo se usa.",
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/capacitacion-rodante-descarga.jpg",
+          "alt": "Un grupo descarga un extintor rodante en un terreno abierto",
+          "encuadre": "centro"
+        }
+      ]
+    },
+    {
+      "titulo": "Organizar",
+      "icono": "clipboard-check",
+      "imagen": "/images/uploads/capacitacion-portatil-explicacion.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Dónde se hace la práctica?",
+          "respuesta": "En un espacio al aire libre, lejos de materiales que ardan. Avise a los vecinos si habrá humo.",
+          "imagen": "/images/uploads/capacitacion-portatil-fuego.jpg",
+          "alt": "Un trabajador descarga un extintor sobre una pila de madera en llamas",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué ropa deben llevar?",
+          "respuesta": "Ropa de algodón y zapatos cerrados.",
+          "imagen": "/images/uploads/capacitacion-portatil-seguro.jpg",
+          "alt": "Un instructor ayuda a retirar el seguro de un extintor",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Quiénes deben ir primero?",
+          "respuesta": "Si no pueden ir todos a la vez, empiece por:",
+          "puntos": [
+            "La brigada de emergencia",
+            "Vigilancia y recepción",
+            "Cocina, soldadura, almacén y tableros eléctricos",
+            "Los trabajadores nuevos"
+          ],
+          "enlace_texto": "Cómo formar la brigada",
+          "enlace": "/blog/brigada-de-emergencia-en-su-empresa/",
+          "imagen": "/images/uploads/capacitacion-teoria.jpg",
+          "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Qué datos envío para cotizar?",
+          "respuesta": "Con esto le cotizamos:",
+          "puntos": [
+            "Cuántas personas son",
+            "Qué quieren practicar",
+            "Su distrito"
+          ],
+          "enlace_texto": "Llenar el cotizador",
+          "enlace": "#cotizar",
+          "imagen": "/images/uploads/proceso-cotizacion.jpg",
+          "alt": "Asesora explica una cotización a un cliente",
+          "encuadre": "izquierda"
+        }
+      ]
+    },
+    {
+      "titulo": "La ley",
+      "icono": "file-text",
+      "imagen": "/images/uploads/capacitacion-portatil-barrido.jpg",
+      "preguntas": [
+        {
+          "pregunta": "¿Es obligatorio capacitar?",
+          "respuesta": "La Ley 29783 y su reglamento piden dar como mínimo cuatro capacitaciones al año en seguridad y salud en el trabajo, y preparar al personal para emergencias.",
+          "enlace_texto": "Leer la guía completa",
+          "enlace": "/blog/capacitacion-en-extintores-para-empresas/",
+          "imagen": "/images/uploads/capacitacion-teoria.jpg",
+          "alt": "Un instructor explica a un grupo de trabajadores sentados en un almacén",
+          "encuadre": "centro"
+        },
+        {
+          "pregunta": "¿Este curso cuenta para esas cuatro?",
+          "respuesta": "Es una capacitación en seguridad y salud en el trabajo. La ley no dice que las cuatro deban ser de extintores: elija los temas según sus riesgos.",
+          "imagen": "/images/uploads/capacitacion-empresa.jpg",
+          "alt": "Un instructor guía a una trabajadora con casco que apaga un fuego de práctica",
+          "encuadre": "izquierda"
+        },
+        {
+          "pregunta": "¿Qué debo guardar?",
+          "respuesta": "La lista de asistencia firmada, la fecha, el tema y fotos del curso.",
+          "imagen": "/images/uploads/proceso-seguimiento.jpg",
+          "alt": "Una persona anota la revisión en la tarjeta de un extintor",
+          "encuadre": "izquierda"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    "capacitacion-en-extintores-para-empresas",
+    "como-usar-un-extintor-metodo-pass",
+    "brigada-de-emergencia-en-su-empresa"
+  ]
 }
