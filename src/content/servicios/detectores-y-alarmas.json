@@ -78,8 +78,8 @@
         "Pulsadores y sirenas: se deben oír en todo el local",
         "Panel: muestra dónde empezó el aviso y si hay fallas"
       ],
-      "imagen": "/images/uploads/servicio-detector.jpg",
-      "alt": "Detector de humo blanco instalado en un techo"
+      "imagen": "/images/uploads/detectores-instalacion.jpg",
+      "alt": "Técnico de Capelo atornilla un detector de humo en el techo de una oficina"
     },
     {
       "icono": "badge-check",
@@ -90,8 +90,8 @@
         "Botón de prueba: debe sonar",
         "Limpieza: el polvo y los insectos causan falsas alarmas"
       ],
-      "imagen": "/images/uploads/ref/detector-humo.jpg",
-      "alt": "Detector de humo visto desde abajo"
+      "imagen": "/images/uploads/detectores-prueba.jpg",
+      "alt": "Técnico de Capelo prueba un detector del techo con una vara larga"
     }
   ],
   "cotizador_titulo": "Cotice sus detectores",
@@ -233,24 +233,24 @@
       "titulo": "Se oye en todas partes",
       "texto": "También en baños y almacén.",
       "uso": "Pruebe con las puertas cerradas.",
-      "imagen": "/images/uploads/ref/lugar-hotel.jpg",
-      "alt": "Pasillo largo de un hotel"
+      "imagen": "/images/uploads/detectores-sirena-pasillo.jpg",
+      "alt": "Sirena roja con luz encendida en el pasillo de un edificio con varias puertas"
     },
     {
       "icono": "bolt",
       "titulo": "Funciona sin luz",
       "texto": "Con su batería de respaldo.",
       "uso": "Debe avisar aunque se corte la electricidad.",
-      "imagen": "/images/uploads/ref/plan-tablero.jpg",
-      "alt": "Tablero eléctrico abierto con sus llaves y cables"
+      "imagen": "/images/uploads/detectores-bateria.jpg",
+      "alt": "Panel de alarma abierto con sus dos baterías de respaldo"
     },
     {
       "icono": "users",
       "titulo": "Todos saben qué hacer",
       "texto": "Al sonar, primero se sale y después se averigua.",
       "uso": "Llame al 116 desde afuera.",
-      "imagen": "/images/uploads/ref/lugar-oficina.jpg",
-      "alt": "Oficina con escritorios y computadoras"
+      "imagen": "/images/uploads/detectores-evacuacion.jpg",
+      "alt": "Trabajadores salen en orden de una oficina mientras una compañera sostiene la puerta"
     }
   ],
   "frecuencias_titulo": "¿Cada cuánto se revisan?",
@@ -262,8 +262,8 @@
       "cada": "Cada mes",
       "texto": "Apriete el botón de prueba. Debe sonar fuerte.",
       "meses": 1,
-      "imagen": "/images/uploads/ref/detector-humo.jpg",
-      "alt": "Detector de humo visto desde abajo"
+      "imagen": "/images/uploads/detectores-boton.jpg",
+      "alt": "Un dedo aprieta el botón de prueba de un detector de humo"
     },
     {
       "nombre": "Cambio de pila",
@@ -271,8 +271,8 @@
       "cada": "Cada año",
       "texto": "Como mínimo, o apenas empiece a sonar bajito.",
       "meses": 12,
-      "imagen": "/images/uploads/ref/lugar-hogar.jpg",
-      "alt": "Cocina de una casa"
+      "imagen": "/images/uploads/detectores-pila.jpg",
+      "alt": "Dos manos cambian la pila de un detector de humo"
     },
     {
       "nombre": "Cambio del equipo",
@@ -383,8 +383,8 @@
             "A 3 metros o más de la cocina",
             "Lejos de ventanas y ventiladores"
           ],
-          "imagen": "/images/uploads/ref/lugar-hogar.jpg",
-          "alt": "Cocina de una casa",
+          "imagen": "/images/uploads/detectores-dormitorio.jpg",
+          "alt": "Dormitorio con un detector de humo en el techo",
           "encuadre": "centro"
         },
         {

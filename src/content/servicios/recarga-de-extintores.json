@@ -442,8 +442,8 @@
       "cada": "Cada 30 días",
       "texto": "La hace quien tiene el extintor.",
       "meses": 1,
-      "imagen": "/images/uploads/proceso-inspeccion.jpg",
-      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+      "imagen": "/images/uploads/proceso-seguimiento.jpg",
+      "alt": "Una persona anota la revisión del mes en la tarjeta de su extintor"
     },
     {
       "nombre": "Mantenimiento",
@@ -700,7 +700,7 @@
     {
       "titulo": "Entrega",
       "icono": "truck",
-      "imagen": "/images/uploads/servicio-vertical-senales.jpg",
+      "imagen": "/images/uploads/proceso-entrega.jpg",
       "preguntas": [
         {
           "pregunta": "¿Qué documentos recibo?",
@@ -754,8 +754,8 @@
           ],
           "enlace_texto": "Qué cubre y qué no",
           "enlace": "/blog/garantia-de-la-recarga-que-cubre/",
-          "imagen": "/images/uploads/servicio-vertical-senales.jpg",
-          "alt": "Técnico deja el extintor en su lugar, con su señal"
+          "imagen": "/images/uploads/taller-precinto.jpg",
+          "alt": "Manos colocan el precinto blanco en la manija del extintor"
         },
         {
           "pregunta": "La aguja bajó sin usarlo. ¿Me cobran?",
@@ -772,9 +772,9 @@
             "Si está completo, le ponemos un precinto nuevo",
             "Si le falta carga, se recarga"
           ],
-          "imagen": "/images/uploads/blog-recargar-extintor.jpg",
-          "alt": "Mano sobre la válvula de un extintor",
-          "encuadre": "derecha"
+          "imagen": "/images/uploads/taller-seguro.jpg",
+          "alt": "Manos revisan el seguro en la manija de un extintor sin precinto",
+          "encuadre": "centro"
         },
         {
           "pregunta": "¿Cómo pido la garantía?",

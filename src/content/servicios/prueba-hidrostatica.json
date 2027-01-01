@@ -457,9 +457,9 @@
         {
           "pregunta": "¿Me quedo sin extintor mientras tanto?",
           "respuesta": "No. Al recoger el suyo le dejamos otro en préstamo, sin costo, hasta que se lo devolvemos.",
-          "imagen": "/images/uploads/proceso-seguimiento.jpg",
-          "alt": "Una persona anota la revisión en la tarjeta de un extintor",
-          "encuadre": "centro"
+          "imagen": "/images/uploads/proceso-recojo.jpg",
+          "alt": "Técnico con extintores en la furgoneta",
+          "encuadre": "derecha"
         },
         {
           "pregunta": "¿Por qué con agua?",
