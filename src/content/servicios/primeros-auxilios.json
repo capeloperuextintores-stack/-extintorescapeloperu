@@ -97,8 +97,8 @@
         "Persona: si responde y si respira con normalidad",
         "Ayuda: 106 del SAMU o 116 de los bomberos"
       ],
-      "imagen": "/images/uploads/auxilios-clase.jpg",
-      "alt": "Una instructora muestra las compresiones sobre un maniquí ante un grupo sentado en círculo"
+      "imagen": "/images/uploads/auxilios-evaluacion.jpg",
+      "alt": "Una socorrista comprueba si su compañero tendido responde mientras otro trabajador pide ayuda por teléfono"
     },
     {
       "icono": "heart-pulse",
@@ -122,8 +122,8 @@
         "Si puede toser: anímelo a seguir tosiendo",
         "Si no puede hablar ni respirar: maniobra de Heimlich"
       ],
-      "imagen": "/images/uploads/auxilios-ventilacion.jpg",
-      "alt": "Manos con guantes dan aire a un maniquí con una bolsa de ventilación"
+      "imagen": "/images/uploads/auxilios-heimlich.jpg",
+      "alt": "Una socorrista abraza por detrás a un compañero atragantado y le comprime el abdomen por encima del ombligo"
     },
     {
       "icono": "droplets",
@@ -147,8 +147,8 @@
         "Reconocer una lesión",
         "Cuidar a la persona mientras llega la ayuda"
       ],
-      "imagen": "/images/uploads/auxilios-camilla.jpg",
-      "alt": "Camilla rígida naranja con correas negras"
+      "imagen": "/images/uploads/auxilios-fractura.jpg",
+      "alt": "Una socorrista inmoviliza con férulas y vendas el antebrazo de su compañero sentado"
     },
     {
       "icono": "flame",
@@ -159,8 +159,8 @@
         "Quemadura: agua a temperatura ambiente, de 15 a 20 minutos",
         "Nunca: hielo, pomada, aceite ni pasta de dientes"
       ],
-      "imagen": "/images/uploads/auxilios-botiquin.jpg",
-      "alt": "Botiquín metálico blanco, cerrado y abierto"
+      "imagen": "/images/uploads/auxilios-quemadura.jpg",
+      "alt": "Una socorrista sostiene el antebrazo de su compañero bajo el agua del caño"
     }
   ],
   "cotizador_titulo": "Cotice el curso",
@@ -261,7 +261,7 @@
     {
       "titulo": "Qué hacer",
       "icono": "heart-pulse",
-      "imagen": "/images/uploads/auxilios-ayuda.jpg",
+      "imagen": "/images/uploads/auxilios-evaluacion-cerca.jpg",
       "preguntas": [
         {
           "pregunta": "¿Llamo al 106 o al 116?",
@@ -282,8 +282,8 @@
           "respuesta": "Deje correr agua a temperatura ambiente de 15 a 20 minutos. No use hielo, aceite, pomada ni pasta de dientes.",
           "enlace_texto": "Leer la guía completa",
           "enlace": "/blog/primeros-auxilios-que-hacer-en-una-emergencia/",
-          "imagen": "/images/uploads/auxilios-botiquin.jpg",
-          "alt": "Botiquín metálico blanco, cerrado y abierto",
+          "imagen": "/images/uploads/auxilios-quemadura-agua.jpg",
+          "alt": "Antebrazo bajo el agua del caño, sostenido por una mano con guante",
           "encuadre": "centro"
         }
       ]
