@@ -72,8 +72,8 @@
         "Pasillos: sobre todo donde cambian de dirección",
         "Desniveles, tablero eléctrico y extintores"
       ],
-      "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
-      "alt": "Letrero verde de salida iluminado en la oscuridad"
+      "imagen": "/images/uploads/luces-elegir-lugar.jpg",
+      "alt": "Un técnico con un plano señala la pared junto a una puerta"
     },
     {
       "icono": "wrench",
@@ -96,8 +96,8 @@
         "Hacia el piso: 10 lux como mínimo a ese nivel, según la Norma A.130",
         "Nunca hacia los ojos de quien sale"
       ],
-      "imagen": "/images/uploads/blog-luces-emergencia.jpg",
-      "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos"
+      "imagen": "/images/uploads/luces-orientar-faros.jpg",
+      "alt": "Un técnico en una escalera gira los faros de una luz de emergencia que alumbra el piso"
     },
     {
       "icono": "badge-check",
@@ -108,8 +108,8 @@
         "Demora: 10 segundos como máximo, según la norma",
         "Botón de prueba: con él puede repetir la prueba cada mes"
       ],
-      "imagen": "/images/uploads/luces-botones.jpg",
-      "alt": "Frente de una lámpara de emergencia con sus botones y luces indicadoras"
+      "imagen": "/images/uploads/luces-sin-corriente.jpg",
+      "alt": "Luz de emergencia encendida sobre una puerta en un pasillo a oscuras"
     }
   ],
   "cotizador_titulo": "Cotice sus luces",
@@ -166,24 +166,24 @@
       "titulo": "Siempre enchufadas",
       "texto": "Con el indicador de carga encendido.",
       "uso": "Si la desconecta para usar el tomacorriente, la batería se descarga.",
-      "imagen": "/images/uploads/luces-botones.jpg",
-      "alt": "Frente de una lámpara de emergencia con sus botones y luces indicadoras"
+      "imagen": "/images/uploads/luces-enchufada.jpg",
+      "alt": "Luz de emergencia enchufada a un tomacorriente, con su indicador verde encendido"
     },
     {
       "icono": "lightbulb",
       "titulo": "Bien orientadas",
       "texto": "Los faros apuntan al piso y al camino.",
       "uso": "Así alumbran sin encandilar a nadie.",
-      "imagen": "/images/uploads/blog-luces-emergencia.jpg",
-      "alt": "Dos lámparas de emergencia blancas, cada una con dos faros encendidos"
+      "imagen": "/images/uploads/luces-orientar-faros.jpg",
+      "alt": "Un técnico en una escalera gira los faros de una luz de emergencia que alumbra el piso"
     },
     {
       "icono": "badge-check",
       "titulo": "Probadas",
       "texto": "Siguen encendidas al cortar la corriente.",
       "uso": "La Norma A.130 pide hora y media de luz en la ruta de evacuación.",
-      "imagen": "/images/uploads/luces-fijacion.jpg",
-      "alt": "Un técnico atornilla una luz de emergencia en la pared"
+      "imagen": "/images/uploads/luces-sin-corriente.jpg",
+      "alt": "Luz de emergencia encendida sobre una puerta en un pasillo a oscuras"
     }
   ],
   "preguntas_texto": "Cuántas necesita, dónde van y cómo saber si funcionan.",
@@ -271,8 +271,8 @@
         {
           "pregunta": "¿Por qué se apaga a los pocos minutos?",
           "respuesta": "Casi siempre porque la batería está gastada. Se cambia la batería o el equipo.",
-          "imagen": "/images/uploads/luces-fijacion.jpg",
-          "alt": "Un técnico atornilla una luz de emergencia en la pared",
+          "imagen": "/images/uploads/luces-enchufada.jpg",
+          "alt": "Luz de emergencia enchufada a un tomacorriente, con su indicador verde encendido",
           "encuadre": "centro"
         },
         {

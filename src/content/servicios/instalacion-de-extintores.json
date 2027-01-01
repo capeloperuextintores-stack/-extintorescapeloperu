@@ -84,8 +84,8 @@
         "Hasta 18 kg: la parte más alta a 1.50 m del piso como máximo",
         "Prueba: la persona más baja del equipo debe poder descolgarlo"
       ],
-      "imagen": "/images/uploads/contacto-otra.jpg",
-      "alt": "Una persona fotografía un extintor colgado en la pared"
+      "imagen": "/images/uploads/extintor-medir-altura.jpg",
+      "alt": "Un técnico mide con una cinta la altura de un extintor colgado en la pared"
     },
     {
       "icono": "wrench",
@@ -96,8 +96,8 @@
         "Soporte: viene con el extintor y va fijo en la pared",
         "Sin llave: nada debe trabarlo en una emergencia"
       ],
-      "imagen": "/images/uploads/proceso-inspeccion.jpg",
-      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+      "imagen": "/images/uploads/extintor-fijar-soporte.jpg",
+      "alt": "Un técnico atornilla el soporte en la pared, con el extintor a su lado"
     },
     {
       "icono": "signpost",
@@ -174,8 +174,8 @@
       "titulo": "A la altura correcta",
       "texto": "La parte más alta, a 1.50 m del piso como máximo.",
       "uso": "Vale para los extintores de hasta 18 kg.",
-      "imagen": "/images/uploads/proceso-inspeccion.jpg",
-      "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo"
+      "imagen": "/images/uploads/extintor-medir-altura.jpg",
+      "alt": "Un técnico mide con una cinta la altura de un extintor colgado en la pared"
     },
     {
       "icono": "search",
@@ -245,8 +245,8 @@
           "respuesta": "En los de hasta 18 kg, la parte más alta no debe pasar de 1.50 m desde el piso. Se mide hasta la manija, no hasta el soporte.",
           "enlace_texto": "Leer la guía completa",
           "enlace": "/blog/donde-colocar-los-extintores/",
-          "imagen": "/images/uploads/proceso-inspeccion.jpg",
-          "alt": "Técnico con guantes y una tabla de apuntes revisa un extintor colgado en un pasillo",
+          "imagen": "/images/uploads/extintor-medir-altura.jpg",
+          "alt": "Un técnico mide con una cinta la altura de un extintor colgado en la pared",
           "encuadre": "derecha"
         },
         {

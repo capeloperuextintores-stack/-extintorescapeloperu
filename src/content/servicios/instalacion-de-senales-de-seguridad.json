@@ -101,8 +101,8 @@
         "Hasta 10 m: señal cuadrada de 20 cm de lado",
         "Hasta 15 m: de 30 cm"
       ],
-      "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
-      "alt": "Señal verde de escaleras de emergencia en una pared"
+      "imagen": "/images/uploads/senal-distancia.jpg",
+      "alt": "Un técnico mide la distancia hasta una señal verde de salida al fondo de un almacén"
     },
     {
       "icono": "wrench",
@@ -283,8 +283,8 @@
       "titulo": "Que se vean sin luz",
       "texto": "Las fotoluminiscentes brillan en la oscuridad.",
       "uso": "Convienen en las salidas y en los equipos contra incendio.",
-      "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
-      "alt": "Letrero verde de salida iluminado en la oscuridad"
+      "imagen": "/images/uploads/senal-fotoluminiscente.jpg",
+      "alt": "Dos señales que brillan en la oscuridad: la de salida y la del extintor"
     }
   ],
   "preguntas_texto": "Qué señales le faltan, de qué tamaño y dónde van.",
@@ -324,8 +324,8 @@
         {
           "pregunta": "¿Deben brillar en la oscuridad?",
           "respuesta": "Conviene en las salidas y en los equipos contra incendio, por si se va la luz.",
-          "imagen": "/images/uploads/ref/producto-luz-emergencia.jpg",
-          "alt": "Letrero verde de salida iluminado en la oscuridad",
+          "imagen": "/images/uploads/senal-fotoluminiscente.jpg",
+          "alt": "Dos señales que brillan en la oscuridad: la de salida y la del extintor",
           "encuadre": "centro"
         }
       ]
@@ -344,8 +344,8 @@
             "De 10 a 15 m: 30 cm",
             "De 15 a 20 m: 40 cm"
           ],
-          "imagen": "/images/uploads/servicio-senal-evacuacion.jpg",
-          "alt": "Señal verde de escaleras de emergencia en una pared",
+          "imagen": "/images/uploads/senal-distancia.jpg",
+          "alt": "Un técnico mide la distancia hasta una señal verde de salida al fondo de un almacén",
           "encuadre": "centro"
         },
         {
