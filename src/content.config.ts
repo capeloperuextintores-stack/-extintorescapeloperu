@@ -179,7 +179,7 @@ const servicios = defineCollection({
       pasos_titulo: opc(z.string()),
       pasos: z.array(z.object({ titulo: z.string(), texto: z.string(), imagen: z.string(), alt: z.string() })).default([]),
       // Con ella y cuatro pasos, se practican sobre la foto (Practica.astro). Vacía en el panel llega como "".
-      practica: z.preprocess((v) => ((v as { fuego?: string } | undefined)?.fuego ? v : undefined), z.object({ texto: opc(z.string()), fuego: z.string(), apagado: z.string(), alt: z.string(), final: z.string() }).optional()),
+      practica: z.preprocess((v) => ((v as { apagado?: string } | undefined)?.apagado ? v : undefined), z.object({ texto: opc(z.string()), apagado: z.string(), alt: z.string(), final: z.string() }).optional()),
       icono: opc(icono),
       // Lo que sigue es opcional: cada sección de la ficha sale solo si tiene datos.
       seo_titulo: opc(z.string()),

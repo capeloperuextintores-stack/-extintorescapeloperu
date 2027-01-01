@@ -105,33 +105,32 @@
     {
       "titulo": "Jalar",
       "texto": "Jale el pasador de seguridad. Al salir, rompe el precinto y libera la palanca.",
-      "imagen": "/images/uploads/uso-1-jalar.jpg",
-      "alt": "Una mano jala la argolla del pasador de un extintor rojo"
+      "imagen": "/images/uploads/uso-paso-1-jalar.jpg",
+      "alt": "Una persona con uniforme y guantes sostiene un extintor rojo y jala la argolla del seguro; al fondo arde una bandeja"
     },
     {
       "titulo": "Apuntar",
       "texto": "Apunte la boquilla a la base del fuego, no a lo alto de las llamas.",
-      "imagen": "/images/uploads/uso-2-apuntar.jpg",
-      "alt": "Una persona sostiene el extintor inclinado, con la boquilla hacia delante"
+      "imagen": "/images/uploads/uso-paso-2-apuntar.jpg",
+      "alt": "La misma persona toma la manguera y apunta la boquilla a la base del fuego"
     },
     {
       "titulo": "Oprimir",
       "texto": "Oprima la palanca con firmeza para que salga la descarga.",
-      "imagen": "/images/uploads/uso-3-oprimir.jpg",
-      "alt": "Una mano oprime la palanca y el extintor empieza a descargar"
+      "imagen": "/images/uploads/uso-paso-3-oprimir.jpg",
+      "alt": "Con la palanca oprimida, sale un chorro de polvo blanco hacia la base del fuego"
     },
     {
       "titulo": "Dirigir la descarga",
       "texto": "Mueva la descarga de lado a lado sobre la base del fuego, hasta que se apague.",
-      "imagen": "/images/uploads/uso-4-dirigir.jpg",
-      "alt": "El extintor descarga y una flecha indica el movimiento de lado a lado"
+      "imagen": "/images/uploads/uso-paso-4-dirigir.jpg",
+      "alt": "El polvo cubre la bandeja de lado a lado y quedan pocas llamas"
     }
   ],
   "practica": {
     "texto": "Practique aquí los cuatro pasos. En una emergencia, úselo solo si el fuego es pequeño y tiene una salida libre a su espalda.",
-    "fuego": "/images/uploads/practica-fuego.jpg",
-    "apagado": "/images/uploads/practica-apagado.jpg",
-    "alt": "Fuego de práctica en una bandeja metálica, frente a un muro",
+    "apagado": "/images/uploads/uso-paso-5-apagado.jpg",
+    "alt": "El fuego está apagado y la bandeja quedó cubierta de polvo blanco",
     "final": "Así se hace. Aléjese sin darle la espalda, porque puede volver a encenderse. Y recargue el extintor aunque haya usado solo una parte."
   },
   "en_menu": true,
